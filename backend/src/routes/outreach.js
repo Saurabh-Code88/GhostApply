@@ -49,8 +49,11 @@ router.post('/enrich/:jobId', async (req, res) => {
 
         const newsData = await fetch_company_news({ companyName: job.company })
 
-        // Get resume summary for draft
-        const resume = await prisma.resume.findFirst({ where: { userId: 'default' } })
+        // Get resume summary for draft (scoped to job owner, fallback to auth user)
+        const resumeUserId = job.userId || req.user?.userId
+        const resume = resumeUserId
+          ? await prisma.resume.findFirst({ where: { userId: resumeUserId } })
+          : null
         const resumeSummary = resume
           ? resume.content.split('\n').filter(l => l.trim().length > 20).slice(0, 8).join(' ').slice(0, 600)
           : ''

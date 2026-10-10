@@ -1,7 +1,7 @@
 // src/agents/startupHuntAgent.js
 // STARTUP HUNT AGENT — scrapes Wellfound + LinkedIn founder/HR hiring posts
 
-import { chromium } from 'playwright'
+import { launchBrowser } from '../utils/browser.js'
 import axios from 'axios'
 import * as cheerio from 'cheerio'
 import Groq from 'groq-sdk'
@@ -731,10 +731,7 @@ export async function runStartupHunt(options = {}) {
   if (skills) console.log(`  Using ${skills.length} skills from resume profile`)
   if (keywords) console.log(`  Using ${keywords.length} search keywords from resume`)
 
-  const browser = await chromium.launch({
-    headless: true,
-    args: ['--no-sandbox', '--disable-setuid-sandbox'],
-  })
+  const browser = await launchBrowser()
 
   const context = await browser.newContext({
     userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',

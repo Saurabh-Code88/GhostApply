@@ -1,12 +1,12 @@
 // src/agents/huntAgent.js
 // HUNT AGENT - scrapes Indeed + LinkedIn for fresh jobs daily
 
-import { chromium } from 'playwright'
 import axios from 'axios'
 import * as cheerio from 'cheerio'
 import { prisma } from '../db/client.js'
 import { generateEmbedding } from '../utils/embeddings.js'
 import { saveJobEmbedding } from '../db/client.js'
+import { launchBrowser } from '../utils/browser.js'
 
 const INDEED_PAGES_PER_QUERY = 2
 const INDEED_SEARCH_KEYWORDS = [
@@ -712,10 +712,7 @@ export async function runHuntAgent(options = {}) {
     console.log('\n👻 GhostApply - HUNT AGENT starting (default keywords)...\n')
   }
 
-  const browser = await chromium.launch({
-    headless: true,
-    args: ['--no-sandbox', '--disable-setuid-sandbox']
-  })
+  const browser = await launchBrowser()
 
   const context = await browser.newContext({
     userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',

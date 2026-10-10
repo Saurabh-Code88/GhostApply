@@ -1,7 +1,7 @@
 // src/mcp/mcpServer.js
 // MCP SERVER - custom tools for GhostApply
 
-import { chromium } from 'playwright'
+import { launchBrowser } from '../utils/browser.js'
 import Groq from 'groq-sdk'
 import * as cheerio from 'cheerio'
 import axios from 'axios'
@@ -732,7 +732,7 @@ Write ONLY the message, no subject line, no preamble:`
 export async function scrape_job_description({ url }) {
   console.log(`MCP: scraping JD from ${url}...`)
 
-  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] })
+  const browser = await launchBrowser()
   const page = await browser.newPage()
 
   try {

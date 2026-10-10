@@ -5,6 +5,10 @@
   "scripts": {
     "dev": "nodemon src/index.js",
     "start": "node src/index.js",
+    "start:prod": "npx prisma migrate deploy && node src/index.js",
+    "db:migrate": "prisma migrate deploy",
+    "db:push": "prisma db push",
+    "db:generate": "prisma generate",
     "scrape": "node src/agents/huntAgent.js",
     "embed": "node src/agents/matchAgent.js"
   },

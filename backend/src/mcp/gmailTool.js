@@ -7,7 +7,8 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const TOKEN_PATH = path.join(__dirname, '../../.gmail_token.json')
+const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, '../..')
+const TOKEN_PATH = path.join(DATA_DIR, '.gmail_token.json')
 
 // ─── OAuth2 Client Setup ──────────────────────────────────────────────────────
 

@@ -1,13 +1,14 @@
 // src/mcp/linkedinTool.js
 // 🔗 LINKEDIN MCP TOOL — automated message sending via Playwright
 
-import { chromium } from 'playwright'
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import { launchBrowser } from '../utils/browser.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const SESSION_PATH = path.join(__dirname, '../../.linkedin_session.json')
+const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, '../..')
+const SESSION_PATH = path.join(DATA_DIR, '.linkedin_session.json')
 
 // ─── Session Management ───────────────────────────────────────────────────────
 
@@ -23,7 +24,10 @@ function loadLinkedInSession() {
 
 // Login once manually — saves session so you never login again
 export async function linkedInLogin({ email, password }) {
-  const browser = await chromium.launch({ headless: false }) // show UI for login
+  // Headed login only works locally; production/Docker must be headless
+  const browser = await launchBrowser({
+    headless: process.env.NODE_ENV === 'production',
+  })
   const context = await browser.newContext()
   const page = await context.newPage()
 
@@ -52,7 +56,7 @@ export async function send_linkedin_message({ profileUrl, message, founderName }
     throw new Error('LinkedIn not connected. Call linkedInLogin() first.')
   }
 
-  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] })
+  const browser = await launchBrowser()
   const context = await browser.newContext()
 
   // Restore session

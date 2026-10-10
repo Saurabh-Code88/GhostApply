@@ -13,8 +13,14 @@ import { requireAuth } from './middleware/requireAuth.js'
 const app = express()
 const PORT = process.env.PORT || 3001
 
-app.use(cors({ origin: process.env.FRONTEND_URL || 'http://localhost:5173' }))
-app.use(express.json())
+// Required behind Railway / reverse proxies
+app.set('trust proxy', 1)
+
+app.use(cors({
+  origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+  credentials: true,
+}))
+app.use(express.json({ limit: '2mb' }))
 
 // Public routes (no auth needed)
 app.use('/auth', authRouter)
@@ -31,9 +37,26 @@ app.use('/api/jobs', requireAuth, jobsRouter)
 app.use('/api/outreach', requireAuth, outreachRouter)
 app.use('/api/schedules', requireAuth, scheduleRouter)
 
+function assertEnv() {
+  const missing = []
+  if (!process.env.DATABASE_URL) missing.push('DATABASE_URL')
+  if (!process.env.JWT_SECRET) missing.push('JWT_SECRET')
+  if (process.env.NODE_ENV === 'production') {
+    if (!process.env.GROQ_API_KEY) missing.push('GROQ_API_KEY')
+    if (!process.env.HUGGINGFACE_API_KEY) missing.push('HUGGINGFACE_API_KEY')
+    if (process.env.JWT_SECRET === 'change-me-to-a-long-random-string') {
+      missing.push('JWT_SECRET(real value)')
+    }
+  }
+  if (missing.length) {
+    throw new Error(`Missing required env: ${missing.join(', ')}`)
+  }
+}
+
 // Startup
 async function start() {
   try {
+    assertEnv()
     await initDB()
     startScheduler()
     app.listen(PORT, () => {

@@ -1,0 +1,17 @@
+node_modules
+npm-debug.log
+.env
+.env.*
+!.env.example
+uploads
+data
+*.log
+.gmail_token.json
+.linkedin_session.json
+check-db.js
+clear-jobs.js
+fix-db.js
+scripts
+.git
+.gitignore
+README.md

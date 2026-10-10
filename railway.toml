@@ -1,4 +1,6 @@
-# railway.toml — deploy backend to Railway
+# Railway: deploy the backend service from this repo root.
+# Attach a Postgres plugin with pgvector (or use image pgvector/pgvector:pg16).
+# Set the env vars listed in backend/.env.example (JWT_SECRET required).
 
 [build]
 builder = "dockerfile"
@@ -7,17 +9,6 @@ dockerfilePath = "backend/Dockerfile"
 [deploy]
 startCommand = "npx prisma migrate deploy && node src/index.js"
 healthcheckPath = "/health"
-healthcheckTimeout = 30
+healthcheckTimeout = 100
 restartPolicyType = "on_failure"
 restartPolicyMaxRetries = 3
-
-[[services]]
-name = "ghostapply-backend"
-
-[[services]]
-name = "ghostapply-postgres"
-image = "pgvector/pgvector:pg16"
-
-[[services]]
-name = "ghostapply-redis"
-image = "redis:7-alpine"

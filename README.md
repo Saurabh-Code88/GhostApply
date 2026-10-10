@@ -48,14 +48,14 @@ Hunt → Match → Research → Draft → [You Approve] → Send → Track Repli
 |---|---|
 | Scraping | Playwright (Chromium) |
 | Vector DB | PostgreSQL + pgvector |
-| Embeddings | OpenAI text-embedding-3-small |
+| Embeddings | HuggingFace MiniLM (384-d) |
 | LLM | Groq Llama-3.3-70B |
-| MCP Tools | Custom Node.js server |
+| MCP Tools | Custom Node.js tools |
 | Email | Gmail OAuth2 (googleapis) |
 | LinkedIn | Playwright automation |
 | Frontend | React + Vite |
-| Queue | Bull + Redis |
-| Deploy | Docker + Railway |
+| Scheduler | node-cron (per-user schedules) |
+| Deploy | Docker Compose + Railway |
 
 ---
 
@@ -133,39 +133,62 @@ curl -X POST http://localhost:3001/api/jobs/pipeline/run
 
 ---
 
-## Deploy to Railway
+## Deploy
+
+### Docker Compose (full stack)
 
 ```bash
-# Install Railway CLI
-npm install -g @railway/cli
+# From repo root — copy keys into a .env next to docker-compose.yml
+cp backend/.env.example .env
+# Set at least: GROQ_API_KEY, HUGGINGFACE_API_KEY, JWT_SECRET
 
-# Login + deploy
+docker compose up --build -d
+# App: http://localhost  |  API: http://localhost:3001/health
+```
+
+### Railway (backend)
+
+```bash
+npm install -g @railway/cli
 railway login
 railway init
+# Add Postgres with pgvector (or pgvector/pgvector:pg16 image)
 railway up
 
-# Set environment variables
+railway variables set JWT_SECRET="$(openssl rand -hex 32)"
 railway variables set GROQ_API_KEY=...
-railway variables set OPENAI_API_KEY=...
+railway variables set HUGGINGFACE_API_KEY=...
+railway variables set FRONTEND_URL=https://your-frontend.example
 railway variables set GMAIL_CLIENT_ID=...
 railway variables set GMAIL_CLIENT_SECRET=...
+railway variables set GMAIL_REDIRECT_URI=https://your-api.up.railway.app/auth/gmail/callback
 ```
+
+Startup runs `prisma migrate deploy` then the API. Health check: `GET /health`.
+
+### Frontend (split host)
+
+Build with the public API origin:
+
+```bash
+cd frontend
+docker build --build-arg VITE_API_URL=https://your-api.up.railway.app -t ghostapply-web .
+```
+
+Or keep `VITE_API_URL` empty when nginx proxies `/api` and `/auth` (compose default).
 
 ---
 
 ## Environment Variables
 
-```env
-# Required
-DATABASE_URL=postgresql://ghost:ghost123@localhost:5432/ghostapply
-REDIS_URL=redis://localhost:6379
-GROQ_API_KEY=your_groq_api_key
-OPENAI_API_KEY=your_openai_api_key
+See `backend/.env.example`. Required for production:
 
-# Gmail (optional — for email sending)
-GMAIL_CLIENT_ID=your_google_oauth_client_id
-GMAIL_CLIENT_SECRET=your_google_oauth_client_secret
-GMAIL_REDIRECT_URI=http://localhost:3001/auth/gmail/callback
+```env
+DATABASE_URL=postgresql://ghost:ghost123@127.0.0.1:5433/ghostapply
+JWT_SECRET=long-random-secret
+GROQ_API_KEY=...
+HUGGINGFACE_API_KEY=...
+FRONTEND_URL=http://localhost:5173
 ```
 
 ---
