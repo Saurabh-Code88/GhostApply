@@ -17,3 +17,7 @@ scripts
 README.md
 
 .cache
+
+# Keep the scoped runtime re-embedding CLI in the image.
+!src/scripts/
+!src/scripts/**

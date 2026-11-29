@@ -5,7 +5,7 @@ const messages = {
   invalid_output: 'Embedding output must contain exactly 384 finite numbers.',
   configuration: 'Select EMBEDDING_PROVIDER=local or configure the huggingface provider and its API key.',
   inference_failed: 'Embedding inference failed. Retry or check local model availability.',
-  storage_failed: 'Resume was saved, but its embedding could not be stored. Check database readiness and retry.',
+  storage_failed: 'Embedding could not be stored. Check database readiness and retry.',
 }
 
 export class EmbeddingError extends Error {

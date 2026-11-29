@@ -48,7 +48,7 @@ Hunt → Match → Research → Draft → [You Approve] → Send → Track Repli
 |---|---|
 | Scraping | Playwright (Chromium) |
 | Vector DB | PostgreSQL + pgvector |
-| Embeddings | HuggingFace MiniLM (384-d) |
+| Embeddings | Local quantized Xenova/all-MiniLM-L6-v2 (384-d); hosted opt-in |
 | LLM | Groq GPT-OSS (configurable 20B / 120B) |
 | MCP Tools | Custom Node.js tools |
 | Email | Gmail OAuth2 (googleapis) |
@@ -152,7 +152,7 @@ curl -X POST http://localhost:3001/api/jobs/pipeline/run -H "Authorization: Bear
 ```bash
 # From repo root — copy keys into a .env next to docker-compose.yml
 cp .env.example .env
-# Set at least: GROQ_API_KEY, HUGGINGFACE_API_KEY, JWT_SECRET, POSTGRES_PASSWORD
+# Set at least: GROQ_API_KEY, JWT_SECRET, POSTGRES_PASSWORD
 # Use a URI-safe password (for example random hex); the backend URL uses it directly.
 # Existing Postgres volumes keep their existing password until explicitly rotated.
 
@@ -171,7 +171,7 @@ railway up
 
 railway variables set JWT_SECRET="$(openssl rand -hex 32)"
 railway variables set GROQ_API_KEY=...
-railway variables set HUGGINGFACE_API_KEY=...
+# Only for EMBEDDING_PROVIDER=huggingface: set HUGGINGFACE_API_KEY
 railway variables set FRONTEND_URL=https://your-frontend.example
 railway variables set GMAIL_CLIENT_ID=...
 railway variables set GMAIL_CLIENT_SECRET=...
@@ -204,7 +204,8 @@ Required for production:
 DATABASE_URL=postgresql://ghost:ghost123@127.0.0.1:5433/ghostapply
 JWT_SECRET=long-random-secret
 GROQ_API_KEY=...
-HUGGINGFACE_API_KEY=...
+EMBEDDING_PROVIDER=local
+# HUGGINGFACE_API_KEY is optional; required only for EMBEDDING_PROVIDER=huggingface
 FRONTEND_URL=http://localhost:5173
 ```
 
@@ -253,7 +254,7 @@ ghostapply/
 │   │   │   ├── jobs.js             # Job CRUD + pipeline trigger
 │   │   │   └── outreach.js         # Send + track outreach
 │   │   ├── utils/
-│   │   │   └── embeddings.js       # HuggingFace all-MiniLM-L6-v2 embeddings util
+│   │   │   └── embeddings.js       # Local MiniLM embeddings; optional hosted provider
 │   │   └── index.js                # Express entry point
 │   ├── prisma/
 │   │   └── schema.prisma           # DB schema
@@ -302,3 +303,96 @@ for the raw pg pool. This flag does not configure Prisma TLS.
 
 Postgres and Redis published ports bind to loopback in Compose. Redis remains an
 infrastructure service but the current backend does not consume `REDIS_URL`.
+
+## Local embeddings
+
+The default provider is `local`: `Xenova/all-MiniLM-L6-v2` runs on the CPU through
+`@huggingface/transformers` 3.8.1, with `dtype: 'q8'`, mean pooling and `normalize: true`.
+The documented q8 suffix is `_quantized`, selecting `onnx/model_quantized.onnx`
+(about 23 MB of weights). Output stays 384-dimensional; no vector migration is needed.
+Input whitespace is collapsed and input is limited to 4000 characters before the
+model tokenizer applies its own token limit. Quantization/tokenization can differ
+from hosted vectors, so re-embed both resumes and jobs before comparing them.
+
+API references: [model and pooling](https://huggingface.co/Xenova/all-MiniLM-L6-v2),
+[dtype mapping](https://github.com/huggingface/transformers.js/blob/3.8.1/src/utils/dtypes.js),
+[cache setting](https://huggingface.co/docs/transformers.js/v3.8.1/en/api/env).
+
+From the backend directory, install the pinned dependency and update the lockfile:
+
+```powershell
+npm install --save-exact @huggingface/transformers@3.8.1
+node --test test/*.test.js
+```
+
+The dependency was added without installing it or regenerating the lockfile.
+**Run the install command before a Docker build**: Docker retains `npm ci`, which
+requires the updated lockfile. No dependency upgrade or model download was performed
+as part of this change. Use Node 20.x, matching the backend engines and image.
+
+Configuration:
+
+- `EMBEDDING_PROVIDER=local` (default), or explicitly `huggingface` to use the existing
+  hosted endpoint. Local failures never silently switch to hosted inference.
+- `EMBEDDING_CACHE_DIR` overrides the cache path. Otherwise it is `DATA_DIR/models`
+  when DATA_DIR is set, or `backend/.cache/models` relative to the project, not cwd.
+- `HUGGINGFACE_API_KEY` is optional for local inference, required only for hosted.
+  The public local model does not require a key. First use still needs access to
+  public model files unless the cache has already been populated.
+
+### Deployment and memory
+
+The image now uses Debian bookworm slim instead of Alpine, providing glibc for
+native ONNX runtime. The node user can write `/app/data/models` and
+`/app/.cache/models`. Compose's existing backend data volume preserves the default
+model cache across container recreation. A custom cache path must also be writable
+and persisted if desired; keep custom caches outside tracked source.
+
+Models are **not pre-downloaded during the Docker build**. This avoids embedding
+weights in the image (at least about 23 MB plus tokenizer/config files), but the
+first embedding is slower and requires outbound model-file access. A prewarmed
+persistent cache avoids repeated downloads. No model download was run here.
+
+One pipeline/model stays resident in RAM per backend process. RAM use exceeds the
+weight-file size because ONNX sessions, tokenizers and inference buffers also use
+memory; multiple workers multiply that cost. Measure RSS under your workload before
+setting deployment memory limits. The Debian image and native libraries also change
+image size; no image build or runtime memory measurement was performed.
+
+### Resume readiness and failures
+
+Resume uploads return `embeddingReady: true` only after the vector is stored.
+When text is saved but embedding fails, the response has `success: false`,
+`resumeSaved: true`, `embeddingReady: false`, a human-readable `error`, and an
+`embeddingErrorCategory`. This partial result currently uses HTTP 200; callers must
+check the JSON flags. The previous resume vector is cleared before new inference,
+so failed replacement uploads do not retain the old text's vector.
+
+Success logs include `Embedding succeeded: provider=local dimensions=384` followed
+by `Resume embedding saved: embeddingReady=true dimensions=384`. Failure lines
+identify `model_load_failed`, `provider_quota` (HTTP 402), `network`, `invalid_output`,
+or a configuration/inference/storage category without logging keys or raw URLs.
+
+### Re-embed existing records
+
+The script always uses local embeddings. Run it with an explicit owner ID:
+
+```powershell
+npm run reembed -- YOUR_USER_ID
+# Resume an interrupted run: repeat the same command.
+npm run reembed -- YOUR_USER_ID --force
+# Administrators only: explicit all-user scope prints a warning.
+npm run reembed -- --all
+```
+
+Valid IDs are Prisma CUIDs, UUIDs, or positive integer strings. Work is paged in
+batches of ten, processed sequentially. Checkpoints under `backend/.cache/reembed`
+contain IDs and text fingerprints, not source text. Rows with matching checkpoints
+and a non-null vector are skipped; `--force` ignores the prior checkpoint. Failed
+rows are retried on the next invocation, and a nonzero exit code signals failures.
+Run only one script for the scope at a time and avoid concurrent uploads/edits:
+updates check the row timestamp and owner to avoid overwriting changed rows.
+If another provider overwrites vectors later, rerun with `--force`.
+
+No database schema is changed. The script does not recalculate stored fit scores;
+use the existing matching flow separately when you want to rescore jobs.

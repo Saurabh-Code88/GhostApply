@@ -1,14 +1,14 @@
-FROM node:20-alpine
+FROM node:20-bookworm-slim
 
-# System Chromium for Playwright (skip Playwright's browser download)
-RUN apk add --no-cache \
+# glibc is required by native ONNX runtime; keep Chromium for existing scrapers.
+RUN apt-get update && apt-get install -y --no-install-recommends \
   chromium \
-  nss \
-  freetype \
-  harfbuzz \
+  libnss3 \
+  libgomp1 \
   ca-certificates \
-  ttf-freefont \
-  dumb-init
+  fonts-freefont-ttf \
+  dumb-init \
+  && rm -rf /var/lib/apt/lists/*
 
 ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
 ENV PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium
@@ -25,7 +25,7 @@ RUN npx prisma generate
 
 COPY . .
 
-RUN mkdir -p /app/data /app/uploads && chown -R node:node /app
+RUN mkdir -p /app/data/models /app/.cache/models /app/uploads && chown -R node:node /app
 
 USER node
 

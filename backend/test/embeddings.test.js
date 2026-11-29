@@ -55,3 +55,13 @@ test('cache override and backend-relative default do not depend on cwd', () => {
   assert.equal(embeddingCacheDir({ EMBEDDING_CACHE_DIR: 'custom-cache' }), path.resolve('custom-cache'))
   assert.match(embeddingCacheDir({}).replaceAll('\\', '/'), /backend\/\.cache\/models$/)
 })
+
+test('default local provider never calls hosted inference; unknown providers fail safely', async () => {
+  const generate = createEmbeddingGenerator({ environment: {}, logger: { log() {}, warn() {} },
+    post: () => assert.fail('hosted inference must not run by default'),
+    loadTransformers: async () => ({ env: {}, pipeline: async () => async () => ({ data: vector() }) }),
+  })
+  await generate('local text')
+  await assert.rejects(createEmbeddingGenerator({ environment: { EMBEDDING_PROVIDER: 'unknown' },
+    logger: { log() {}, warn() {} } })('text'), error => error.category === 'configuration')
+})

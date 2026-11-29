@@ -51,3 +51,19 @@ test('failed embeddings are not checkpointed and are retried on the next run', a
   assert.equal(Object.keys(checkpoint).length, 0)
   assert.equal((await runReembed({ ...dependencies, generate: async () => Array(384).fill(0) })).updated, 1)
 })
+
+test('jobs use the same text fields and failed guarded updates do not get a marker', async () => {
+  const checkpoint = {}
+  let text
+  const row = { id: 'j1', userid: userId, updatedat: new Date(0), title: 'Developer', company: 'Example', location: 'India', salary: '', description: 'Build APIs' }
+  const pool = { query: async (sql, args) => {
+    if (sql.startsWith('UPDATE')) return { rowCount: 0 }
+    return { rows: sql.includes('FROM jobs') && !args[1] ? [row] : [] }
+  } }
+  const result = await runReembed({ pool, options: parseArgs([userId]), checkpoint, logger,
+    generate: async input => { text = input; return Array(384).fill(0) },
+  })
+  assert.equal(text, 'Developer Example India Build APIs')
+  assert.equal(result.failed, 1)
+  assert.equal(Object.keys(checkpoint).length, 0)
+})
