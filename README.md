@@ -49,7 +49,7 @@ Hunt → Match → Research → Draft → [You Approve] → Send → Track Repli
 | Scraping | Playwright (Chromium) |
 | Vector DB | PostgreSQL + pgvector |
 | Embeddings | HuggingFace MiniLM (384-d) |
-| LLM | Groq Llama-3.3-70B |
+| LLM | Groq GPT-OSS (configurable 20B / 120B) |
 | MCP Tools | Custom Node.js tools |
 | Email | Gmail OAuth2 (googleapis) |
 | LinkedIn | Playwright automation |
@@ -232,7 +232,7 @@ ghostapply/
 │   │   │   ├── jobs.js             # Job CRUD + pipeline trigger
 │   │   │   └── outreach.js         # Send + track outreach
 │   │   ├── utils/
-│   │   │   └── embeddings.js       # OpenAI embeddings util
+│   │   │   └── embeddings.js       # HuggingFace all-MiniLM-L6-v2 embeddings util
 │   │   └── index.js                # Express entry point
 │   ├── prisma/
 │   │   └── schema.prisma           # DB schema

@@ -36,6 +36,8 @@ services:
       DATABASE_URL: postgresql://ghost:ghost123@postgres:5432/ghostapply
       REDIS_URL: redis://redis:6379
       GROQ_API_KEY: ${GROQ_API_KEY}
+      GROQ_MODEL_FAST: ${GROQ_MODEL_FAST:-openai/gpt-oss-20b}
+      GROQ_MODEL_QUALITY: ${GROQ_MODEL_QUALITY:-openai/gpt-oss-120b}
       HUGGINGFACE_API_KEY: ${HUGGINGFACE_API_KEY}
       JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
       GMAIL_CLIENT_ID: ${GMAIL_CLIENT_ID:-}

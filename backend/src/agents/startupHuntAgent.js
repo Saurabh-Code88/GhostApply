@@ -1,3 +1,5 @@
+import { FAST_MODEL } from '../config/llm.js'
+import { completeWithContent } from '../utils/llmCompletion.js'
 // src/agents/startupHuntAgent.js
 // STARTUP HUNT AGENT — scrapes Wellfound + LinkedIn founder/HR hiring posts
 
@@ -494,8 +496,8 @@ async function parsePostWithGroq(postText, posterName, posterTitle, postUrl) {
   const groq = new Groq({ apiKey: process.env.GROQ_API_KEY })
 
   try {
-    const response = await groq.chat.completions.create({
-      model: 'llama-3.1-8b-instant',
+    const response = await completeWithContent(groq, {
+      model: FAST_MODEL,
       messages: [{
         role: 'user',
         content: `Analyze this LinkedIn post and determine if it's about hiring/recruiting for a tech role at a startup or small company.
@@ -517,7 +519,7 @@ Respond with ONLY a JSON object (no explanation, no markdown):
 }`
       }],
       temperature: 0,
-      max_tokens: 300,
+      max_tokens: 2048,
     })
 
     const raw = response.choices[0].message.content.trim()

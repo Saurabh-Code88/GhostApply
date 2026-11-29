@@ -1,3 +1,5 @@
+import { FAST_MODEL } from '../config/llm.js'
+import { completeWithContent } from '../utils/llmCompletion.js'
 // src/mcp/mcpServer.js
 // MCP SERVER - custom tools for GhostApply
 
@@ -80,8 +82,8 @@ function isDomainMatch(domainA, domainB) {
 async function extractFromJobDescription(jobDescription) {
   if (!jobDescription || jobDescription.length < 100) return null
   try {
-    const response = await groq.chat.completions.create({
-      model: 'llama-3.1-8b-instant',
+    const response = await completeWithContent(groq, {
+      model: FAST_MODEL,
       messages: [{
         role: 'user',
         content: `From the following job description, extract the name of any person mentioned:
@@ -98,7 +100,7 @@ ${jobDescription.slice(0, 2000)}
 Respond with ONLY the person's name (first + last if available) or null. No explanation.`
       }],
       temperature: 0,
-      max_tokens: 30,
+      max_tokens: 2048,
     })
     const extracted = response.choices[0].message.content.trim().replace(/['"]/g, '')
     if (extracted && extracted.toLowerCase() !== 'null' && extracted.split(' ').length <= 5) {
@@ -716,11 +718,11 @@ Write ONLY the message, no subject line, no preamble:`
 
   console.log(`  Tone: ${looksLikeLargeCompany ? 'recruiter/hiring-manager (large company)' : `startup${hasFounder ? ` - founder: ${founderName}` : ' - no founder found, generic greeting'}`}`)
 
-  const response = await groq.chat.completions.create({
-    model: 'llama-3.1-8b-instant',
+  const response = await completeWithContent(groq, {
+    model: FAST_MODEL,
     messages: [{ role: 'user', content: prompt }],
     temperature: 0.7,
-    max_tokens: 300,
+    max_tokens: 2048,
   })
 
   const message = response.choices[0].message.content.trim()

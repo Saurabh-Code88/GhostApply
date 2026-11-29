@@ -1,3 +1,5 @@
+import { FAST_MODEL } from '../config/llm.js'
+import { completeWithContent } from '../utils/llmCompletion.js'
 // src/mcp/gmailTool.js
 // 📧 GMAIL MCP TOOL — OAuth2 + send cold outreach emails
 
@@ -163,11 +165,11 @@ Rules:
 
 Output ONLY the subject line, nothing else.`
 
-  const res = await groq.chat.completions.create({
-    model: 'llama-3.1-8b-instant',
+  const res = await completeWithContent(groq, {
+    model: FAST_MODEL,
     messages: [{ role: 'user', content: prompt }],
     temperature: 0.8,
-    max_tokens: 50,
+    max_tokens: 2048,
   })
 
   return res.choices[0].message.content.trim().replace(/^["']|["']$/g, '')

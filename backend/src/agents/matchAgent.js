@@ -1,3 +1,5 @@
+import { FAST_MODEL } from '../config/llm.js'
+import { completeWithContent } from '../utils/llmCompletion.js'
 // src/agents/matchAgent.js
 import fs from 'fs'
 import pdfParse from 'pdf-parse'
@@ -18,8 +20,8 @@ const GROQ_WEIGHT = 0.70
 // Called once on resume upload. Returns structured JSON for dynamic keyword gen.
 export async function extractRoleProfile(resumeText) {
   try {
-    const response = await groq.chat.completions.create({
-      model: 'llama-3.1-8b-instant',
+    const response = await completeWithContent(groq, {
+      model: FAST_MODEL,
       messages: [{
         role: 'user',
         content: `You are a career analyst. Analyze this resume and extract the job search profile for this candidate.
@@ -41,7 +43,7 @@ Respond ONLY in this exact JSON format (no markdown, no extra text):
 }`
       }],
       temperature: 0.1,
-      max_tokens: 600,
+      max_tokens: 2048,
     })
 
     const text = response.choices[0].message.content.trim()
@@ -130,11 +132,11 @@ Analyze the fit and respond in this EXACT JSON format (no markdown, no extra tex
   "talkingPoint": "<one specific thing from their job description the candidate should mention in outreach>"
 }`
 
-  const response = await groq.chat.completions.create({
-    model: 'llama-3.1-8b-instant',
+  const response = await completeWithContent(groq, {
+    model: FAST_MODEL,
     messages: [{ role: 'user', content: prompt }],
     temperature: 0.2,
-    max_tokens: 500,
+    max_tokens: 2048,
   })
 
   try {
