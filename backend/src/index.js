@@ -2,7 +2,7 @@
 import 'dotenv/config'
 import express from 'express'
 import cors from 'cors'
-import { initDB } from './db/client.js'
+import { initDB, getDBHealth } from './db/client.js'
 import { startScheduler } from './agents/scheduler.js'
 import jobsRouter from './routes/jobs.js'
 import outreachRouter from './routes/outreach.js'
@@ -26,11 +26,15 @@ app.use(express.json({ limit: '2mb' }))
 app.use('/auth', authRouter)
 
 // Health check (public)
-app.get('/health', (_, res) => res.json({
-  status: 'ok',
-  timestamp: new Date().toISOString(),
-  message: '👻 GhostApply is hunting...'
-}))
+app.get('/health', async (_, res) => {
+  const health = await getDBHealth()
+  const ready = health.db === 'up' && health.vector === 'ready'
+  res.status(ready ? 200 : 503).json({
+    status: ready ? 'ok' : 'not_ready',
+    ...health,
+    timestamp: new Date().toISOString(),
+  })
+})
 
 // Protected routes — require valid JWT
 app.use('/api/jobs', requireAuth, jobsRouter)
@@ -64,7 +68,7 @@ async function start() {
       console.log(`   Health: http://localhost:${PORT}/health\n`)
     })
   } catch (err) {
-    console.error('Failed to start:', err)
+    console.error('Failed to start: check required environment variables and database availability')
     process.exit(1)
   }
 }

@@ -1,3 +1,5 @@
+import { buildPoolConfig } from '../utils/dbConfig.js'
+import { connectWithRetry } from '../utils/dbRetry.js'
 import { requireUserId } from '../utils/tenant.js'
 // src/db/client.js
 import { PrismaClient } from '@prisma/client'
@@ -6,35 +8,31 @@ import pg from 'pg'
 // Prisma client (for ORM queries) — reads DATABASE_URL from .env
 export const prisma = new PrismaClient()
 
-// Parse DATABASE_URL for the raw pg pool (needed for pgvector raw SQL)
-function buildPoolConfig() {
-  const url = process.env.DATABASE_URL
-  if (!url) {
-    throw new Error('DATABASE_URL environment variable is not set')
-  }
+// Raw pg pool uses the native URL parser and explicit TLS verification policy.
+const pool = new pg.Pool(buildPoolConfig(process.env.DATABASE_URL, process.env.DB_SSL_REJECT_UNAUTHORIZED))
+let dbReady = false
+let vectorReady = false
 
+pool.on('error', () => {
+  dbReady = false
+  console.warn('Database idle connection error')
+})
+
+export async function getDBHealth() {
   try {
-    const parsed = new URL(url)
-    return {
-      host: parsed.hostname,
-      port: parseInt(parsed.port, 10) || 5432,
-      database: parsed.pathname.replace(/^\//, ''),
-      user: parsed.username,
-      password: parsed.password,
-      ssl: parsed.searchParams.get('sslmode') === 'require' ? { rejectUnauthorized: false } : false,
-    }
+    await pool.query({ text: 'SELECT 1', query_timeout: 2000 })
+    dbReady = true
   } catch {
-    // Fallback: pass the raw URL string directly
-    return { connectionString: url }
+    dbReady = false
   }
+  return { db: dbReady ? 'up' : 'down', vector: dbReady && vectorReady ? 'ready' : 'not_ready' }
 }
-
-// Raw pg client (for vector operations - pgvector needs raw SQL)
-const pool = new pg.Pool(buildPoolConfig())
 
 // Run once on startup - enables pgvector extension and ensures embedding columns exist
 export async function initDB() {
-  const client = await pool.connect()
+  vectorReady = false
+  const client = await connectWithRetry(pool)
+  dbReady = true
   try {
     await client.query('CREATE EXTENSION IF NOT EXISTS vector')
     await client.query(`
@@ -94,7 +92,7 @@ export async function findMatchingJobs(resumeEmbedding, userId, limit = 20) {
   const client = await pool.connect()
   try {
     const result = await client.query(
-      `SELECT id, title, company, location, salary, url, source, posted_at,
+      `SELECT id, title, company, location, salary, url, source, postedat,
               1 - (embedding <=> $1::vector) AS similarity
        FROM jobs
        WHERE embedding IS NOT NULL
