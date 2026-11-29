@@ -1,3 +1,4 @@
+import { embedSavedResume } from '../utils/resumeEmbedding.js'
 import { jobWhere, requireUserId } from '../utils/tenant.js'
 import { parseLlmJson, profileSchema, fitSchema } from '../utils/llmJson.js'
 import { FAST_MODEL } from '../config/llm.js'
@@ -108,10 +109,13 @@ export async function processResume(pdfPath, userId) {
     }
   })
 
-  const embedding = await generateEmbedding(resumeText)
-  await saveResumeEmbedding(resume.id, embedding, userId)
-  console.log('  -> Resume embedded and saved')
-  return { resume, embedding, profile }
+  const result = await embedSavedResume({
+    text: resumeText,
+    clear: () => pool.query('UPDATE resumes SET embedding = NULL WHERE id = $1 AND userid = $2', [resume.id, userId]),
+    generate: generateEmbedding,
+    save: embedding => saveResumeEmbedding(resume.id, embedding, userId),
+  })
+  return { resume, profile, ...result }
 }
 
 async function analyzeWithGroq(resumeText, job) {

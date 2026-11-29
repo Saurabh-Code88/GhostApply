@@ -1,3 +1,4 @@
+import { EmbeddingError } from '../utils/embeddingErrors.js'
 import { buildPoolConfig } from '../utils/dbConfig.js'
 import { connectWithRetry } from '../utils/dbRetry.js'
 import { requireUserId } from '../utils/tenant.js'
@@ -60,13 +61,13 @@ export async function saveResumeEmbedding(resumeId, embedding, userId) {
   const client = await pool.connect()
   try {
     const embeddingStr = '[' + Array.from(embedding).join(',') + ']'
-    await client.query(
+    const result = await client.query(
       'UPDATE resumes SET embedding = $1::vector WHERE id = $2 AND userid = $3',
       [embeddingStr, resumeId, requireUserId(userId)]
     )
-    console.log('  ✅ Embedding saved for resume:', resumeId)
-  } catch (err) {
-    console.error('  ❌ Embedding save error:', err.message)
+    if (result.rowCount !== 1) throw new EmbeddingError('storage_failed')
+  } catch {
+    throw new EmbeddingError('storage_failed')
   } finally {
     client.release()
   }

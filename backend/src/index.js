@@ -47,7 +47,7 @@ function assertEnv() {
   if (!process.env.JWT_SECRET) missing.push('JWT_SECRET')
   if (process.env.NODE_ENV === 'production') {
     if (!process.env.GROQ_API_KEY) missing.push('GROQ_API_KEY')
-    if (!process.env.HUGGINGFACE_API_KEY) missing.push('HUGGINGFACE_API_KEY')
+    if (process.env.EMBEDDING_PROVIDER === 'huggingface' && !process.env.HUGGINGFACE_API_KEY) missing.push('HUGGINGFACE_API_KEY')
     if (process.env.JWT_SECRET === 'change-me-to-a-long-random-string') {
       missing.push('JWT_SECRET(real value)')
     }

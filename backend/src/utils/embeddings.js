@@ -1,3 +1,4 @@
+import { EmbeddingError, classifyEmbeddingError, reportEmbeddingError } from './embeddingErrors.js'
 // Local inference is the default. Hosted inference is an explicit opt-in.
 import axios from 'axios'
 import path from 'node:path'
@@ -15,7 +16,7 @@ export function embeddingCacheDir(environment = process.env) {
 export function validateEmbedding(values) {
   if ((!Array.isArray(values) && !ArrayBuffer.isView(values)) ||
       values.length !== 384 || !Array.from(values).every(value => typeof value === 'number' && Number.isFinite(value))) {
-    throw new Error('Embedding output must contain exactly 384 finite numbers')
+    throw new EmbeddingError('invalid_output')
   }
   return Array.from(values)
 }
@@ -25,6 +26,7 @@ export function createEmbeddingGenerator({
   loadTransformers = () => import('@huggingface/transformers'),
   post = (...args) => axios.post(...args),
   environment = process.env,
+  logger = console,
 } = {}) {
   let pipelinePromise = null
 
@@ -34,15 +36,15 @@ export function createEmbeddingGenerator({
         const { pipeline, env } = await loadTransformers()
         env.cacheDir = embeddingCacheDir(environment)
         return pipeline('feature-extraction', EMBEDDING_MODEL, { dtype: 'q8' })
-      }).catch(() => {
+      }).catch(error => {
         pipelinePromise = null
-        throw new Error('Local embedding model could not be loaded; check the installed package and model cache')
+        throw classifyEmbeddingError(error, 'model_load_failed')
       })
     }
     return pipelinePromise
   }
 
-  return async function generateEmbedding(text) {
+  async function generate(text) {
     const cleaned = text.replace(/\s+/g, ' ').trim().slice(0, 4000)
     const provider = environment.EMBEDDING_PROVIDER || 'local'
     if (provider === 'local') {
@@ -50,13 +52,23 @@ export function createEmbeddingGenerator({
       const output = await extractor(cleaned, { pooling: 'mean', normalize: true })
       return validateEmbedding(output?.data)
     }
-    if (provider !== 'huggingface') throw new Error('EMBEDDING_PROVIDER must be local or huggingface')
-    if (!environment.HUGGINGFACE_API_KEY) throw new Error('Hosted embeddings require HUGGINGFACE_API_KEY')
+    if (provider !== 'huggingface') throw new EmbeddingError('configuration')
+    if (!environment.HUGGINGFACE_API_KEY) throw new EmbeddingError('configuration')
     const response = await post(HF_API_URL,
       { inputs: cleaned, options: { wait_for_model: true } },
       { headers: { Authorization: `Bearer ${environment.HUGGINGFACE_API_KEY}`, 'Content-Type': 'application/json' }, timeout: 30000 })
     const values = Array.isArray(response.data?.[0]) ? response.data[0] : response.data
     return validateEmbedding(values)
+  }
+
+  return async function generateEmbedding(text) {
+    try {
+      const embedding = await generate(text)
+      logger.log(`Embedding succeeded: provider=${environment.EMBEDDING_PROVIDER || 'local'} dimensions=384`)
+      return embedding
+    } catch (error) {
+      throw reportEmbeddingError(classifyEmbeddingError(error), line => logger.warn(line))
+    }
   }
 }
 

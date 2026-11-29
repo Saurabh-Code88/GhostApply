@@ -22,7 +22,7 @@ function uploadResume(req, res, next) {
     if (!error) return next()
     await removeResumeUpload(req.file?.path)
     const status = error.code === 'LIMIT_FILE_SIZE' ? 413 : 400
-    res.status(status).json({ error: status === 413 ? 'Resume must be 5 MB or smaller' : 'Upload one PDF resume in the resume field' })
+    res.status(status).json({ embeddingReady: false, error: status === 413 ? 'Resume must be 5 MB or smaller' : 'Upload one PDF resume in the resume field' })
   })
 }
 
@@ -51,18 +51,21 @@ router.get('/resume', async (req, res) => {
 // ─── POST /api/jobs/resume/upload ─────────────────────────────────────────────
 router.post('/resume/upload', uploadResume, async (req, res) => {
   try {
-    if (!req.file) return res.status(400).json({ error: 'No file uploaded' })
+    if (!req.file) return res.status(400).json({ embeddingReady: false, error: 'No file uploaded' })
     if (!await verifyPdfFile(req.file.path)) {
-      return res.status(400).json({ error: 'Invalid PDF: missing %PDF- header' })
+      return res.status(400).json({ embeddingReady: false, error: 'Invalid PDF: missing %PDF- header' })
     }
     const result = await processResume(req.file.path, req.user.userId)
     res.json({
-      success: true,
+      success: result.embeddingReady,
+      resumeSaved: true,
+      embeddingReady: result.embeddingReady,
+      ...(result.embeddingReady ? {} : { error: result.embeddingError, embeddingErrorCategory: result.embeddingErrorCategory }),
       resumeId: result.resume.id,
       profile: result.profile,
     })
   } catch (err) {
-    res.status(err.code === 'P2025' ? 404 : (err.status || 500)).json({ error: err.code === 'P2025' ? 'Job not found' : err.message })
+    res.status(err.code === 'P2025' ? 404 : (err.status || 500)).json({ embeddingReady: false, error: err.code === 'P2025' ? 'Job not found' : err.message })
   } finally {
     await removeResumeUpload(req.file?.path)
   }
