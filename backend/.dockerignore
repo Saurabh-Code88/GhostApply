@@ -21,3 +21,6 @@ README.md
 # Keep the scoped runtime re-embedding CLI in the image.
 !src/scripts/
 !src/scripts/**
+
+# Temporary local LinkedIn diagnostic logs and screenshots
+.diagnostics

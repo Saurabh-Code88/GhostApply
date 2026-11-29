@@ -532,3 +532,51 @@ separate feature for multiple users; per-user outreach sessions are deferred.
 No live browser, database, model download, Docker build, Railway deployment,
 Groq scoring or frontend end-to-end run was performed. Offline mocks validate
 failure handling, not LinkedIn availability or selector compatibility today.
+
+
+### Temporary LinkedIn runtime diagnostics
+
+Enable only for a local diagnostic run. The dedicated command performs one
+keyword search, with the existing maximum of two navigation attempts; it does
+not connect to the database, fetch job descriptions, embed jobs or score them.
+It loads no private environment file. Existing Playwright browser installation
+and PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH settings still apply; no browser is
+downloaded by this command.
+
+```powershell
+Set-Location 'C:\Users\SAURABH PRAMANIK\Desktop\My Projects\ghostapplyV2\ghostapply\backend'
+$env:LINKEDIN_DEBUG = 'true'
+$env:PLAYWRIGHT_HEADLESS = 'false'
+npm run debug:linkedin -- "junior backend developer India"
+Get-ChildItem .diagnostics/linkedin | Sort-Object LastWriteTime -Descending
+Remove-Item Env:LINKEDIN_DEBUG
+Remove-Item Env:PLAYWRIGHT_HEADLESS
+```
+
+JSONL logs and failure PNGs are saved under backend/.diagnostics/linkedin and
+excluded from Git and both Docker build contexts. Screenshots are viewport-only
+with inputs, textareas and editable fields masked. Keep screenshots local and
+review them before sharing; a page image can contain site-provided personal
+information. Debug mode is strictly LINKEDIN_DEBUG=true, and performs no file
+writes, event subscriptions or diagnostic probes when disabled.
+
+Each log records UTC timestamps, sanitized main-frame destinations, main document
+HTTP statuses, HTTP redirect destinations and redirect origins. Query strings,
+fragments and URL userinfo are removed. Page state includes a sanitized title,
+job-card count, login wall/CAPTCHA/restriction booleans and probe availability;
+body text, cookies, request/response headers and credentials are never logged.
+Failure records include the exact wrapped Playwright operation and a sanitized
+stack (Playwright call-log payloads are excluded). Best-effort probes/screenshots
+have bounded timeouts; failure to collect evidence must not abort cleanup.
+
+The epoch guard previously fabricated an Execution-context-destroyed message
+when any main-frame transition occurred during a completed snapshot. That can
+include ordinary redirects; it is not proof that Playwright threw an exception.
+Its conservative discard/retry behavior remains unchanged, but it now reports
+reason navigation_epoch_changed, origin navigation_guard and operation
+navigation_epoch_comparison. Actual wrapped API failures report origin
+playwright_operation with their API name; restrictions report access_guard.
+The debug log retains the original operation exception if the access recheck
+subsequently identifies a restriction. Restrictions are not retried or bypassed.
+The existing observed counters alone cannot identify which case caused the live
+failure. Discovery is not claimed fixed; inspect runtime evidence first.

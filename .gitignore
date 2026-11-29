@@ -16,3 +16,6 @@ coverage/
 gmail_tokens/
 
 backend/.cache/
+
+# Temporary local LinkedIn diagnostic logs and screenshots
+backend/.diagnostics/

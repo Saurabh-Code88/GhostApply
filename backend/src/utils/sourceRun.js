@@ -4,6 +4,7 @@ export class SourceRestriction extends Error {
 
 export function sourceReason(error) {
   if (error?.code === 'SOURCE_RESTRICTED') return error.reason
+  if (error?.code === 'NAVIGATION_EPOCH_CHANGED') return 'navigation_epoch_changed'
   if (/timeout/i.test(error?.name || '') || /timeout|timed out/i.test(error?.message || '')) return 'timeout'
   if (/execution context was destroyed|cannot find context|frame was detached/i.test(error?.message || '')) return 'context_destroyed'
   if (/net::ERR_|ECONNRESET|ECONNREFUSED|ETIMEDOUT|ENOTFOUND/.test(`${error?.code} ${error?.message}`)) return 'network'
@@ -11,15 +12,15 @@ export function sourceReason(error) {
   return 'scraper_error'
 }
 
-export async function assertSourceAccess(page, response) {
+export async function assertSourceAccess(page, response, operation = (_name, execute) => execute()) {
   const status = response?.status?.()
   if ([401, 403, 429].includes(status)) throw new SourceRestriction(status === 429 ? 'rate_limited' : 'access_denied')
   if (status >= 500) { const error = new Error('Source server unavailable'); error.code = 'SOURCE_SERVER_ERROR'; throw error }
   const url = page.url()
   if (/\/(login|authwall|checkpoint|challenge)(?:[/?]|$)/i.test(url)) throw new SourceRestriction('login_wall')
-  const restricted = await page.locator('iframe[src*="captcha"]:visible, [class*="captcha"]:visible, form[action*="login"]:visible').first().isVisible() ||
+  const restricted = await operation('access.restrictionLocator.isVisible', () => page.locator('iframe[src*="captcha"]:visible, [class*="captcha"]:visible, form[action*="login"]:visible').first().isVisible()) ||
     /captcha|verify you are human|unusual traffic|access denied|security verification|sign in to continue|session (?:has )?expired/i.test(
-      await page.locator('body').innerText({ timeout: 5000 }))
+      await operation('access.body.innerText', () => page.locator('body').innerText({ timeout: 5000 })))
   if (restricted) throw new SourceRestriction('access_restricted')
 }
 
