@@ -41,7 +41,7 @@ export async function runFullPipeline(userId = 'default') {
     const matchResult = await runMatchAgent(userId, { jobIds: huntResult.jobIds })
 
     console.log('\nCHECK REPLIES\n' + '─'.repeat(40))
-    const replyResult = await checkForReplies()
+    const replyResult = await checkForReplies(userId)
 
     const duration = ((Date.now() - startTime) / 1000 / 60).toFixed(1)
     _lastRun = {

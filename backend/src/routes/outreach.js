@@ -1,3 +1,4 @@
+import { jobWhere } from '../utils/tenant.js'
 // src/routes/outreach.js
 import express from 'express'
 import { prisma } from '../db/client.js'
@@ -21,7 +22,7 @@ router.post('/linkedin/login', async (req, res) => {
     const result = await linkedInLogin({ email, password })
     res.json(result)
   } catch (err) {
-    res.status(500).json({ error: err.message })
+    res.status(err.code === 'P2025' ? 404 : (err.status || 500)).json({ error: err.code === 'P2025' ? 'Job not found' : err.message })
   }
 })
 
@@ -30,7 +31,7 @@ router.post('/linkedin/login', async (req, res) => {
 // Runs 4-layer founder enrichment + drafts cold message (does NOT send anything)
 router.post('/enrich/:jobId', async (req, res) => {
   try {
-    const job = await prisma.job.findUnique({ where: { id: req.params.jobId } })
+    const job = await prisma.job.findFirst({ where: jobWhere(req.user.userId, req.params.jobId) })
     if (!job) return res.status(404).json({ error: 'Job not found' })
 
     // Return immediately with a status — enrichment is async
@@ -72,7 +73,7 @@ router.post('/enrich/:jobId', async (req, res) => {
         })
 
         await prisma.job.update({
-          where: { id: job.id },
+          where: jobWhere(req.user.userId, job.id),
           data: {
             founderName: founderInfo.name,
             founderLinkedIn: founderInfo.linkedin,
@@ -89,15 +90,15 @@ router.post('/enrich/:jobId', async (req, res) => {
       }
     })()
   } catch (err) {
-    res.status(500).json({ error: err.message })
+    res.status(err.code === 'P2025' ? 404 : (err.status || 500)).json({ error: err.code === 'P2025' ? 'Job not found' : err.message })
   }
 })
 
 // ─── GET /api/outreach/enrich/:jobId/status — poll enrichment result ──────────
 router.get('/enrich/:jobId/status', async (req, res) => {
   try {
-    const job = await prisma.job.findUnique({
-      where: { id: req.params.jobId },
+    const job = await prisma.job.findFirst({
+      where: jobWhere(req.user.userId, req.params.jobId),
       select: {
         id: true,
         status: true,
@@ -114,7 +115,7 @@ router.get('/enrich/:jobId/status', async (req, res) => {
       ...job
     })
   } catch (err) {
-    res.status(500).json({ error: err.message })
+    res.status(err.code === 'P2025' ? 404 : (err.status || 500)).json({ error: err.code === 'P2025' ? 'Job not found' : err.message })
   }
 })
 
@@ -123,10 +124,10 @@ router.post('/send', async (req, res) => {
   try {
     const { jobId, channel = 'linkedin', founderEmail } = req.body
     if (!jobId) return res.status(400).json({ error: 'jobId required' })
-    const result = await sendOutreach({ jobId, channel, founderEmail })
+    const result = await sendOutreach({ userId: req.user.userId, jobId, channel, founderEmail })
     res.json(result)
   } catch (err) {
-    res.status(500).json({ error: err.message })
+    res.status(err.code === 'P2025' ? 404 : (err.status || 500)).json({ error: err.code === 'P2025' ? 'Job not found' : err.message })
   }
 })
 
@@ -135,19 +136,19 @@ router.post('/send-all', async (req, res) => {
   try {
     const { channel = 'linkedin' } = req.body
     res.json({ message: 'Sending all selected jobs...', channel })
-    sendAllApproved({ channel }).catch(console.error)
+    sendAllApproved({ userId: req.user.userId, channel }).catch(console.error)
   } catch (err) {
-    res.status(500).json({ error: err.message })
+    res.status(err.code === 'P2025' ? 404 : (err.status || 500)).json({ error: err.code === 'P2025' ? 'Job not found' : err.message })
   }
 })
 
 // ─── POST /api/outreach/check-replies ────────────────────────────────────────
 router.post('/check-replies', async (req, res) => {
   try {
-    const result = await checkForReplies()
+    const result = await checkForReplies(req.user.userId)
     res.json(result)
   } catch (err) {
-    res.status(500).json({ error: err.message })
+    res.status(err.code === 'P2025' ? 404 : (err.status || 500)).json({ error: err.code === 'P2025' ? 'Job not found' : err.message })
   }
 })
 
@@ -155,13 +156,14 @@ router.post('/check-replies', async (req, res) => {
 router.get('/logs', async (req, res) => {
   try {
     const logs = await prisma.outreachLog.findMany({
+      where: { job: { userId: req.user.userId } },
       include: { job: { select: { title: true, company: true, founderName: true } } },
       orderBy: { createdAt: 'desc' },
       take: 50
     })
     res.json(logs)
   } catch (err) {
-    res.status(500).json({ error: err.message })
+    res.status(err.code === 'P2025' ? 404 : (err.status || 500)).json({ error: err.code === 'P2025' ? 'Job not found' : err.message })
   }
 })
 
@@ -170,12 +172,12 @@ router.patch('/draft/:jobId', async (req, res) => {
   try {
     const { draftMessage } = req.body
     const job = await prisma.job.update({
-      where: { id: req.params.jobId },
+      where: jobWhere(req.user.userId, req.params.jobId),
       data: { draftMessage }
     })
     res.json({ success: true, job })
   } catch (err) {
-    res.status(500).json({ error: err.message })
+    res.status(err.code === 'P2025' ? 404 : (err.status || 500)).json({ error: err.code === 'P2025' ? 'Job not found' : err.message })
   }
 })
 

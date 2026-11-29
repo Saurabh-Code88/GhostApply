@@ -1,3 +1,4 @@
+import { jobWhere, requireUserId } from '../utils/tenant.js'
 import { parseLlmJson, profileSchema, fitSchema } from '../utils/llmJson.js'
 import { FAST_MODEL } from '../config/llm.js'
 import { completeWithContent } from '../utils/llmCompletion.js'
@@ -74,7 +75,8 @@ Respond ONLY in this exact JSON format (no markdown, no extra text):
   }
 }
 
-export async function processResume(pdfPath, userId = 'default') {
+export async function processResume(pdfPath, userId) {
+  requireUserId(userId)
   console.log('Processing resume...')
   const buffer = fs.readFileSync(pdfPath)
   const data = await pdfParse(buffer)
@@ -107,7 +109,7 @@ export async function processResume(pdfPath, userId = 'default') {
   })
 
   const embedding = await generateEmbedding(resumeText)
-  await saveResumeEmbedding(resume.id, embedding)
+  await saveResumeEmbedding(resume.id, embedding, userId)
   console.log('  -> Resume embedded and saved')
   return { resume, embedding, profile }
 }
@@ -292,13 +294,14 @@ function parseEmbedding(raw) {
   return null
 }
 
-export async function runMatchAgent(userId = 'default', options = {}) {
+export async function runMatchAgent(userId, options = {}) {
+  requireUserId(userId)
   console.log('\nGhostApply - MATCH AGENT starting...\n')
 
   const resume = await prisma.resume.findFirst({ where: { userId } })
   if (!resume) throw new Error('No resume found. Upload your resume first.')
 
-  const { rows } = await pool.query('SELECT embedding FROM resumes WHERE id = $1', [resume.id])
+  const { rows } = await pool.query('SELECT embedding FROM resumes WHERE id = $1 AND userid = $2', [resume.id, userId])
   const resumeEmbedding = parseEmbedding(rows[0]?.embedding)
 
   if (!resumeEmbedding || !resumeEmbedding.length) {
@@ -342,7 +345,7 @@ export async function runMatchAgent(userId = 'default', options = {}) {
       if (precheck.hardSkip || precheck.penalty >= 20) {
         const finalScore = 0
         await prisma.job.update({
-          where: { id: job.id },
+          where: jobWhere(userId, job.id),
           data: {
             status: 'SKIPPED',
             fitScore: finalScore,
@@ -360,7 +363,7 @@ export async function runMatchAgent(userId = 'default', options = {}) {
         continue
       }
 
-      const rawJobEmbedding = await getJobEmbedding(job.id)
+      const rawJobEmbedding = await getJobEmbedding(job.id, userId)
       let jobEmbedding = parseEmbedding(rawJobEmbedding)
 
       if (!jobEmbedding || !jobEmbedding.length) {
@@ -372,7 +375,7 @@ export async function runMatchAgent(userId = 'default', options = {}) {
         }
         console.log(`  -> Backfilling embedding: ${job.title} @ ${job.company}`)
         jobEmbedding = await generateEmbedding(embeddingText)
-        await saveJobEmbedding(job.id, jobEmbedding)
+        await saveJobEmbedding(job.id, jobEmbedding, userId)
       }
 
       const similarity = cosineSimilarity(resumeEmbedding, jobEmbedding)
@@ -381,7 +384,7 @@ export async function runMatchAgent(userId = 'default', options = {}) {
 
       if (isNaN(vectorScore) || vectorScore < MIN_VECTOR_SCORE_FOR_ANALYSIS) {
         await prisma.job.update({
-          where: { id: job.id },
+          where: jobWhere(userId, job.id),
           data: {
             status: 'SKIPPED',
             fitScore: 0,
@@ -418,7 +421,7 @@ export async function runMatchAgent(userId = 'default', options = {}) {
       const fitReason = buildFitReason({ analysis, vectorScore, calibration, usedGroq })
 
       await prisma.job.update({
-        where: { id: job.id },
+        where: jobWhere(userId, job.id),
         data: {
           fitScore: finalScore,
           fitReason: JSON.stringify(fitReason),
@@ -445,8 +448,8 @@ export async function runMatchAgent(userId = 'default', options = {}) {
   return { matched, skipped, matchedJobIds }
 }
 
-async function getJobEmbedding(jobId) {
-  const { rows } = await pool.query('SELECT embedding FROM jobs WHERE id = $1', [jobId])
+async function getJobEmbedding(jobId, userId) {
+  const { rows } = await pool.query('SELECT embedding FROM jobs WHERE id = $1 AND userid = $2', [jobId, requireUserId(userId)])
   return rows[0]?.embedding || null
 }
 

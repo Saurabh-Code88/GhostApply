@@ -1,3 +1,4 @@
+import { requireUserId } from '../utils/tenant.js'
 // src/middleware/requireAuth.js
 // JWT auth middleware — attach req.user to all protected routes
 
@@ -12,7 +13,7 @@ export function requireAuth(req, res, next) {
   const token = header.slice(7)
   try {
     const payload = jwt.verify(token, process.env.JWT_SECRET)
-    req.user = { userId: payload.userId, email: payload.email, name: payload.name }
+    req.user = { userId: requireUserId(payload.userId), email: payload.email, name: payload.name }
     next()
   } catch {
     return res.status(401).json({ error: 'Unauthorized — invalid or expired token' })

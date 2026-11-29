@@ -1,3 +1,4 @@
+import { requireUserId } from '../utils/tenant.js'
 // src/db/client.js
 import { PrismaClient } from '@prisma/client'
 import pg from 'pg'
@@ -56,13 +57,13 @@ export async function initDB() {
 }
 
 // Store embedding for a resume (uses ::vector cast for pgvector)
-export async function saveResumeEmbedding(resumeId, embedding) {
+export async function saveResumeEmbedding(resumeId, embedding, userId) {
   const client = await pool.connect()
   try {
     const embeddingStr = '[' + Array.from(embedding).join(',') + ']'
     await client.query(
-      'UPDATE resumes SET embedding = $1::vector WHERE id = $2',
-      [embeddingStr, resumeId]
+      'UPDATE resumes SET embedding = $1::vector WHERE id = $2 AND userid = $3',
+      [embeddingStr, resumeId, requireUserId(userId)]
     )
     console.log('  ✅ Embedding saved for resume:', resumeId)
   } catch (err) {
@@ -73,13 +74,13 @@ export async function saveResumeEmbedding(resumeId, embedding) {
 }
 
 // Store embedding for a job (uses ::vector cast for pgvector)
-export async function saveJobEmbedding(jobId, embedding) {
+export async function saveJobEmbedding(jobId, embedding, userId) {
   const client = await pool.connect()
   try {
     const embeddingStr = '[' + Array.from(embedding).join(',') + ']'
     await client.query(
-      'UPDATE jobs SET embedding = $1::vector WHERE id = $2',
-      [embeddingStr, jobId]
+      'UPDATE jobs SET embedding = $1::vector WHERE id = $2 AND userid = $3',
+      [embeddingStr, jobId, requireUserId(userId)]
     )
   } catch (err) {
     console.error('  ❌ Job embedding save error:', err.message)
@@ -89,7 +90,7 @@ export async function saveJobEmbedding(jobId, embedding) {
 }
 
 // Cosine similarity search — find jobs most similar to resume
-export async function findMatchingJobs(resumeEmbedding, limit = 20) {
+export async function findMatchingJobs(resumeEmbedding, userId, limit = 20) {
   const client = await pool.connect()
   try {
     const result = await client.query(
@@ -98,9 +99,10 @@ export async function findMatchingJobs(resumeEmbedding, limit = 20) {
        FROM jobs
        WHERE embedding IS NOT NULL
          AND status = 'PENDING'
+         AND userid = $3
        ORDER BY embedding <=> $1::vector
        LIMIT $2`,
-      [`[${resumeEmbedding.join(',')}]`, limit]
+      [`[${resumeEmbedding.join(',')}]`, limit, requireUserId(userId)]
     )
     return result.rows
   } finally {

@@ -1,3 +1,4 @@
+import { jobWhere } from '../utils/tenant.js'
 // src/routes/jobs.js
 import express from 'express'
 import multer from 'multer'
@@ -29,7 +30,7 @@ router.get('/resume', async (req, res) => {
       }
     })
   } catch (err) {
-    res.status(500).json({ error: err.message })
+    res.status(err.code === 'P2025' ? 404 : (err.status || 500)).json({ error: err.code === 'P2025' ? 'Job not found' : err.message })
   }
 })
 
@@ -44,7 +45,7 @@ router.post('/resume/upload', upload.single('resume'), async (req, res) => {
       profile: result.profile,
     })
   } catch (err) {
-    res.status(500).json({ error: err.message })
+    res.status(err.code === 'P2025' ? 404 : (err.status || 500)).json({ error: err.code === 'P2025' ? 'Job not found' : err.message })
   }
 })
 
@@ -66,7 +67,7 @@ router.patch('/resume', async (req, res) => {
 
     // Override roles with user-specified ones, keep AI-generated keywords
     const updatedResume = await prisma.resume.update({
-      where: { id: existing.id },
+      where: { id: existing.id, userId: req.user.userId },
       data: {
         targetRoles: JSON.stringify(targetRoles),
         targetSkills: JSON.stringify(profile.skills),
@@ -87,7 +88,7 @@ router.patch('/resume', async (req, res) => {
       }
     })
   } catch (err) {
-    res.status(500).json({ error: err.message })
+    res.status(err.code === 'P2025' ? 404 : (err.status || 500)).json({ error: err.code === 'P2025' ? 'Job not found' : err.message })
   }
 })
 
@@ -119,7 +120,7 @@ router.get('/', async (req, res) => {
 
     res.json({ jobs: parsed, total, page: parseInt(page), limit: parseInt(limit) })
   } catch (err) {
-    res.status(500).json({ error: err.message })
+    res.status(err.code === 'P2025' ? 404 : (err.status || 500)).json({ error: err.code === 'P2025' ? 'Job not found' : err.message })
   }
 })
 
@@ -137,7 +138,7 @@ router.get('/stats', async (req, res) => {
     ])
     res.json({ total, matched, selected, sent, replied, ghosted })
   } catch (err) {
-    res.status(500).json({ error: err.message })
+    res.status(err.code === 'P2025' ? 404 : (err.status || 500)).json({ error: err.code === 'P2025' ? 'Job not found' : err.message })
   }
 })
 
@@ -174,7 +175,7 @@ router.get('/stats/weekly', async (req, res) => {
 
     res.json(results)
   } catch (err) {
-    res.status(500).json({ error: err.message })
+    res.status(err.code === 'P2025' ? 404 : (err.status || 500)).json({ error: err.code === 'P2025' ? 'Job not found' : err.message })
   }
 })
 
@@ -183,7 +184,7 @@ router.patch('/:id', async (req, res) => {
   try {
     const { status, draftMessage } = req.body
     const job = await prisma.job.update({
-      where: { id: req.params.id },
+      where: jobWhere(req.user.userId, req.params.id),
       data: {
         ...(status && { status }),
         ...(draftMessage !== undefined && { draftMessage })
@@ -191,7 +192,7 @@ router.patch('/:id', async (req, res) => {
     })
     res.json(job)
   } catch (err) {
-    res.status(500).json({ error: err.message })
+    res.status(err.code === 'P2025' ? 404 : (err.status || 500)).json({ error: err.code === 'P2025' ? 'Job not found' : err.message })
   }
 })
 
@@ -206,7 +207,7 @@ router.post('/pipeline/run', async (req, res) => {
     res.json({ success: true, message: 'Pipeline started' })
     runFullPipeline(req.user.userId).catch(console.error)
   } catch (err) {
-    res.status(500).json({ error: err.message })
+    res.status(err.code === 'P2025' ? 404 : (err.status || 500)).json({ error: err.code === 'P2025' ? 'Job not found' : err.message })
   }
 })
 
@@ -219,7 +220,7 @@ router.post('/hunt', async (req, res) => {
     const keywords = resume?.searchKeywords ? JSON.parse(resume.searchKeywords) : null
     runHuntAgent({ keywords, userId: req.user.userId }).catch(console.error)
   } catch (err) {
-    res.status(500).json({ error: err.message })
+    res.status(err.code === 'P2025' ? 404 : (err.status || 500)).json({ error: err.code === 'P2025' ? 'Job not found' : err.message })
   }
 })
 
@@ -230,7 +231,7 @@ router.post('/match', async (req, res) => {
     res.json({ success: true, message: 'Match started' })
     runMatchAgent(req.user.userId).catch(console.error)
   } catch (err) {
-    res.status(500).json({ error: err.message })
+    res.status(err.code === 'P2025' ? 404 : (err.status || 500)).json({ error: err.code === 'P2025' ? 'Job not found' : err.message })
   }
 })
 
@@ -251,7 +252,7 @@ router.post('/startup-hunt', async (req, res) => {
     const skills = resume?.targetSkills ? JSON.parse(resume.targetSkills) : null
     runStartupHunt({ keywords, skills, userId: req.user.userId }).catch(console.error)
   } catch (err) {
-    res.status(500).json({ error: err.message })
+    res.status(err.code === 'P2025' ? 404 : (err.status || 500)).json({ error: err.code === 'P2025' ? 'Job not found' : err.message })
   }
 })
 

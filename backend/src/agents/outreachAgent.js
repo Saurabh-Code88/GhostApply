@@ -1,3 +1,4 @@
+import { jobWhere, logWhere, requireUserId, notFound } from '../utils/tenant.js'
 // src/agents/outreachAgent.js
 // 📬 OUTREACH AGENT — sends approved job outreach via Gmail + LinkedIn
 
@@ -7,9 +8,9 @@ import { send_linkedin_message } from '../mcp/linkedinTool.js'
 
 // ─── Send outreach for a single approved job ──────────────────────────────────
 
-export async function sendOutreach({ jobId, channel = 'linkedin', founderEmail = null }) {
-  const job = await prisma.job.findUnique({ where: { id: jobId } })
-  if (!job) throw new Error(`Job ${jobId} not found`)
+export async function sendOutreach({ userId, jobId, channel = 'linkedin', founderEmail = null }) {
+  const job = await prisma.job.findFirst({ where: jobWhere(userId, jobId) })
+  if (!job) throw notFound()
   if (!job.draftMessage) throw new Error(`No draft message for job ${jobId}`)
   if (job.status !== 'SELECTED') throw new Error(`Job must be SELECTED to send outreach`)
 
@@ -48,7 +49,8 @@ export async function sendOutreach({ jobId, channel = 'linkedin', founderEmail =
       to: resolvedEmail,
       subject,
       body: job.draftMessage,
-      jobId
+      jobId,
+      userId
     })
 
     // Save to outreach log
@@ -84,7 +86,7 @@ export async function sendOutreach({ jobId, channel = 'linkedin', founderEmail =
   // Update job status
   if (result?.success) {
     await prisma.job.update({
-      where: { id: jobId },
+      where: jobWhere(userId, jobId),
       data: { status: 'SENT' }
     })
     console.log(`  ✅ Outreach sent successfully`)
@@ -95,12 +97,14 @@ export async function sendOutreach({ jobId, channel = 'linkedin', founderEmail =
 
 // ─── Check for replies (runs daily) ──────────────────────────────────────────
 
-export async function checkForReplies() {
+export async function checkForReplies(userId) {
+  requireUserId(userId)
   console.log('\n🔍 Checking for replies...')
 
   // Get all sent outreach logs that have threadIds
   const sentLogs = await prisma.outreachLog.findMany({
     where: {
+      ...logWhere(userId),
       status: 'SENT',
       threadId: { not: null }
     },
@@ -113,7 +117,7 @@ export async function checkForReplies() {
   }
 
   const threadIds = sentLogs.map(l => l.threadId).filter(Boolean)
-  const replyResults = await check_replies({ threadIds })
+  const replyResults = await check_replies({ threadIds, userId })
 
   let repliedCount = 0
 
@@ -124,12 +128,12 @@ export async function checkForReplies() {
 
       // Update log + job status
       await prisma.outreachLog.update({
-        where: { id: log.id },
+        where: logWhere(userId, log.id),
         data: { status: 'REPLIED' }
       })
 
       await prisma.job.update({
-        where: { id: log.jobId },
+        where: jobWhere(userId, log.jobId),
         data: { status: 'REPLIED' }
       })
 
@@ -142,6 +146,7 @@ export async function checkForReplies() {
   const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
   await prisma.outreachLog.updateMany({
     where: {
+      ...logWhere(userId),
       status: 'SENT',
       sentAt: { lt: sevenDaysAgo }
     },
@@ -150,13 +155,13 @@ export async function checkForReplies() {
 
   // Also update job status for ghosted
   const ghostedLogs = await prisma.outreachLog.findMany({
-    where: { status: 'GHOSTED' },
+    where: { ...logWhere(userId), status: 'GHOSTED' },
     select: { jobId: true }
   })
 
   for (const log of ghostedLogs) {
     await prisma.job.update({
-      where: { id: log.jobId },
+      where: jobWhere(userId, log.jobId),
       data: { status: 'GHOSTED' }
     }).catch(() => {}) // ignore if already updated
   }
@@ -167,16 +172,17 @@ export async function checkForReplies() {
 
 // ─── Bulk send all approved jobs ──────────────────────────────────────────────
 
-export async function sendAllApproved({ channel = 'linkedin' }) {
+export async function sendAllApproved({ userId, channel = 'linkedin' }) {
+  requireUserId(userId)
   const selectedJobs = await prisma.job.findMany({
-    where: { status: 'SELECTED' }
+    where: { userId, status: 'SELECTED' }
   })
 
   console.log(`\n📬 Sending outreach for ${selectedJobs.length} selected jobs via ${channel}`)
 
   const results = []
   for (const job of selectedJobs) {
-    const result = await sendOutreach({ jobId: job.id, channel })
+    const result = await sendOutreach({ userId, jobId: job.id, channel })
     results.push({ jobId: job.id, company: job.company, ...result })
 
     // Delay between sends

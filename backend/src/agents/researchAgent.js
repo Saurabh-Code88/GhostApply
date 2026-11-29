@@ -1,3 +1,4 @@
+import { jobWhere, requireUserId } from '../utils/tenant.js'
 // src/agents/researchAgent.js
 // RESEARCH AGENT - enriches calibrated matches with founder info + drafts outreach
 
@@ -35,7 +36,8 @@ function isResearchWorthy(job) {
   return true
 }
 
-export async function runResearchAgent(userId = 'default', options = {}) {
+export async function runResearchAgent(userId, options = {}) {
+  requireUserId(userId)
   console.log('\nGhostApply - RESEARCH AGENT starting...\n')
 
   const hasScopedJobIds = Array.isArray(options.jobIds) && options.jobIds.length > 0
@@ -45,6 +47,7 @@ export async function runResearchAgent(userId = 'default', options = {}) {
 
   const matchedCandidates = await prisma.job.findMany({
     where: {
+      userId,
       status: 'MATCHED',
       draftMessage: null,
       fitScore: { gte: MIN_RESEARCH_SCORE },
@@ -108,7 +111,7 @@ export async function runResearchAgent(userId = 'default', options = {}) {
       })
 
       await prisma.job.update({
-        where: { id: job.id },
+        where: jobWhere(userId, job.id),
         data: {
           founderName: founderInfo.name,
           founderLinkedIn: founderInfo.linkedin,

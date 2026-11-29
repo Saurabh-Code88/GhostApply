@@ -679,7 +679,7 @@ async function saveStartupJobs(jobs, userId) {
       if (embeddingText.length > 50) {
         try {
           const embedding = await generateEmbedding(embeddingText)
-          await saveJobEmbedding(created.id, embedding)
+          await saveJobEmbedding(created.id, embedding, userId)
           console.log(`  ✅ Saved + embedded: ${job.title} @ ${job.company} [${job.source}]`)
         } catch (err) {
           console.log(`  ⚠️ Saved, embedding later: ${job.title} @ ${job.company} (${err.message})`)
