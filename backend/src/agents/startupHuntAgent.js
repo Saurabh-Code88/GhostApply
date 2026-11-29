@@ -1,3 +1,4 @@
+import { parseLlmJson, hiringSchema } from '../utils/llmJson.js'
 import { FAST_MODEL } from '../config/llm.js'
 import { completeWithContent } from '../utils/llmCompletion.js'
 // src/agents/startupHuntAgent.js
@@ -522,12 +523,8 @@ Respond with ONLY a JSON object (no explanation, no markdown):
       max_tokens: 2048,
     })
 
-    const raw = response.choices[0].message.content.trim()
-    // Extract JSON from response (handle potential markdown wrapping)
-    const jsonMatch = raw.match(/\{[\s\S]*\}/)
-    if (!jsonMatch) return null
-
-    const parsed = JSON.parse(jsonMatch[0])
+    const parsed = parseLlmJson(response.choices[0].message.content, hiringSchema)
+    if (!parsed) console.warn('Hiring-post parsing failed: invalid JSON or field types')
     return parsed
   } catch (err) {
     console.log(`  ⚠️ Groq post parsing failed: ${err.message}`)

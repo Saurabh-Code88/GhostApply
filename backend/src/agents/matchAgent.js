@@ -1,3 +1,4 @@
+import { parseLlmJson, profileSchema, fitSchema } from '../utils/llmJson.js'
 import { FAST_MODEL } from '../config/llm.js'
 import { completeWithContent } from '../utils/llmCompletion.js'
 // src/agents/matchAgent.js
@@ -47,8 +48,8 @@ Respond ONLY in this exact JSON format (no markdown, no extra text):
     })
 
     const text = response.choices[0].message.content.trim()
-    const json = text.match(/\{[\s\S]*\}/)?.[0] || text
-    const profile = JSON.parse(json)
+    const profile = parseLlmJson(text, profileSchema)
+    if (!profile) throw new Error('Invalid role profile JSON')
 
     // Validate and sanitize
     return {
@@ -139,19 +140,9 @@ Analyze the fit and respond in this EXACT JSON format (no markdown, no extra tex
     max_tokens: 2048,
   })
 
-  try {
-    const text = response.choices[0].message.content.trim()
-    const json = text.match(/\{[\s\S]*\}/)?.[0] || text
-    return JSON.parse(json)
-  } catch {
-    return {
-      score: 50,
-      matchedSkills: [],
-      missingSkills: [],
-      reason: 'Could not analyze fit.',
-      talkingPoint: ''
-    }
-  }
+  const analysis = parseLlmJson(response.choices[0].message.content, fitSchema)
+  if (!analysis) console.warn('scoring_failed: invalid fit analysis JSON; using vector score')
+  return analysis
 }
 
 function clampScore(score) {
@@ -413,9 +404,12 @@ export async function runMatchAgent(userId = 'default', options = {}) {
       try {
         const resumeForGroq = resume.content.slice(0, 3000)
         analysis = await analyzeWithGroq(resumeForGroq, job)
+        if (!analysis) throw new Error('scoring_failed: invalid fit analysis JSON')
         usedGroq = true
         console.log(`  -> Groq score ${analysis.score}: ${job.title} @ ${job.company}`)
       } catch (groqErr) {
+        analysis = { score: vectorScore, matchedSkills: [], missingSkills: [], talkingPoint: '' }
+        console.warn('scoring_failed: falling back to vector score')
         console.log(`  -> Groq failed, using vector only: ${groqErr.message}`)
       }
 
