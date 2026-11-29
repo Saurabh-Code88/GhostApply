@@ -46,6 +46,8 @@ services:
       GMAIL_REDIRECT_URI: ${GMAIL_REDIRECT_URI:-http://localhost:3001/auth/gmail/callback}
       GETPROSPECT_API_KEY: ${GETPROSPECT_API_KEY:-}
       FRONTEND_URL: ${FRONTEND_URL:-http://localhost}
+      LINKEDIN_ENABLED: ${LINKEDIN_ENABLED:-true}
+      INDEED_ENABLED: ${INDEED_ENABLED:-false}
       NODE_ENV: production
       PORT: 3001
       DATA_DIR: /app/data

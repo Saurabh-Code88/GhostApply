@@ -1,0 +1,14 @@
+**/node_modules
+**/.env
+**/.env.*
+!**/.env.example
+**/.git
+**/.cache
+**/data
+**/uploads
+**/dist
+**/*.log
+**/.linkedin_session.json
+**/.gmail_token.json
+**/gmail_tokens
+**/coverage

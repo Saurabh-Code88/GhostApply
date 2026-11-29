@@ -1516,11 +1516,33 @@ function HuntAndMatchScreen({ jobs, setJobs, stats, lastRun, pipelineRunning, re
   const [selectedJob, setSelectedJob] = useState(null);
   const [pipelineStarting, setPipelineStarting] = useState(false);
 
+  const [manualJob, setManualJob] = useState({ title: '', company: '', location: '', url: '', description: '' });
+  const [importBusy, setImportBusy] = useState(false);
+  const [importMessage, setImportMessage] = useState('');
+  const importJob = async event => {
+    event.preventDefault();
+    setImportBusy(true);
+    setImportMessage('');
+    try {
+      const result = await apiFetch('/api/jobs/import/linkedin', { method: 'POST', body: JSON.stringify(manualJob) });
+      setImportMessage(result.error || `${result.imported ? 'Imported' : 'Already stored'}. Matching: ${result.matching?.status || 'unavailable'}. Scored: ${result.matching?.jobsScored || 0}.`);
+      if (result.jobId) {
+        setManualJob({ title: '', company: '', location: '', url: '', description: '' });
+        setFilter('ALL');
+        if (onHunt) onHunt();
+      }
+    } catch { setImportMessage('Import request failed. Check the job list before retrying.'); }
+    finally { setImportBusy(false); }
+  };
+
   const handleRunPipeline = async () => {
     setPipelineStarting(true);
-    await apiFetch("/api/jobs/pipeline/run", { method: "POST" });
-    setTimeout(() => setPipelineStarting(false), 3000);
-    if (onHunt) onHunt();
+    try {
+      const result = await apiFetch("/api/jobs/pipeline/run", { method: "POST" });
+      if (result.error) setImportMessage(result.error);
+      if (onHunt) onHunt();
+    } catch { setImportMessage('Pipeline request failed. Check run status before retrying.'); }
+    finally { setTimeout(() => setPipelineStarting(false), 3000); }
   };
 
   const counts = ["ALL", "MATCHED", "SELECTED", "SENT", "SKIPPED"].reduce((acc, s) => {
@@ -1598,6 +1620,31 @@ function HuntAndMatchScreen({ jobs, setJobs, stats, lastRun, pipelineRunning, re
           </div>
         )}
       </div>
+
+      {lastRun?.sources && <div className="card" style={{ padding: 16, marginBottom: 16 }}>
+        {Object.entries(lastRun.sources).map(([name, source]) => <p key={name}>
+          {name}: {source.status}{source.reason ? ` (${source.reason})` : ''} ? {source.discovered || 0} discovered, {source.stored || 0} stored
+        </p>)}
+        <p>When LinkedIn requires sign-in or verification, use manual import below. Automation stops at access restrictions.</p>
+      </div>}
+      <form className="card" onSubmit={importJob} style={{ padding: 20, marginBottom: 20 }}>
+        <h3>Import a LinkedIn job manually</h3>
+        <p>Paste details you have access to and the original LinkedIn job URL. This does not open LinkedIn or use saved sessions.</p>
+        {['title', 'company', 'location', 'url'].map(name => <label key={name} style={{ display: 'block', marginTop: 10 }}>
+          {name === 'url' ? 'Original LinkedIn job URL' : name}
+          <input className="input" type={name === 'url' ? 'url' : 'text'} required={name !== 'location'}
+            maxLength={name === 'url' ? 2000 : name === 'location' ? 300 : 200}
+            value={manualJob[name]} onChange={event => setManualJob(value => ({ ...value, [name]: event.target.value }))} />
+        </label>)}
+        <label style={{ display: 'block', marginTop: 10 }}>Job description
+          <textarea className="input" required maxLength={20000} rows={5} value={manualJob.description}
+            onChange={event => setManualJob(value => ({ ...value, description: event.target.value }))} />
+        </label>
+        <button className="btn btn-primary" type="submit" disabled={importBusy || pipelineRunning} style={{ marginTop: 12 }}>
+          {importBusy ? 'Importing and matching?' : 'Import and match'}
+        </button>
+        {importMessage && <p role="status" style={{ marginTop: 12 }}>{importMessage}</p>}
+      </form>
 
       {/* Filter chips */}
       <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 16 }}>

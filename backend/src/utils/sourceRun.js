@@ -17,10 +17,9 @@ export async function assertSourceAccess(page, response) {
   if (status >= 500) { const error = new Error('Source server unavailable'); error.code = 'SOURCE_SERVER_ERROR'; throw error }
   const url = page.url()
   if (/\/(login|authwall|checkpoint|challenge)(?:[/?]|$)/i.test(url)) throw new SourceRestriction('login_wall')
-  const restricted = await page.evaluate(() => {
-    if (document.querySelector('iframe[src*="captcha"], [class*="captcha"], form[action*="login"]')) return true
-    return /captcha|verify you are human|unusual traffic|access denied|security verification|sign in to continue/i.test(document.body?.innerText || '')
-  })
+  const restricted = await page.locator('iframe[src*="captcha"]:visible, [class*="captcha"]:visible, form[action*="login"]:visible').first().isVisible() ||
+    /captcha|verify you are human|unusual traffic|access denied|security verification|sign in to continue|session (?:has )?expired/i.test(
+      await page.locator('body').innerText({ timeout: 5000 }))
   if (restricted) throw new SourceRestriction('access_restricted')
 }
 
@@ -51,12 +50,12 @@ export async function runSources(sources, { sleep = ms => new Promise(resolve =>
       } catch (error) {
         const partial = error.partialJobs || []
         const reason = sourceReason(error)
-        if (attempt === 1 && !partial.length && ['timeout', 'context_destroyed', 'network', 'server_error'].includes(reason)) {
+        if (attempt === 1 && !error.retryExhausted && !partial.length && ['timeout', 'context_destroyed', 'network', 'server_error'].includes(reason)) {
           await sleep(1000)
           continue
         }
         jobs.push(...partial)
-        results[name] = { status: error.code === 'SOURCE_RESTRICTED' ? 'skipped' : 'failed', reason, discovered: partial.length, attempts: attempt }
+        results[name] = { status: error.code === 'SOURCE_RESTRICTED' ? 'skipped' : 'failed', reason, discovered: partial.length, attempts: attempt, ...(error.diagnostic ? { diagnostic: error.diagnostic } : {}) }
         break
       }
     }

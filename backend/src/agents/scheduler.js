@@ -9,12 +9,13 @@ import { prisma } from '../db/client.js'
 
 let _lastRun = null
 let _pipelineRunning = false
+let _runOwner = null
 
 // Map of scheduleId → cron task, so we can stop/restart them on reload
 const _cronTasks = new Map()
 
-export function getLastRun() { return _lastRun }
-export function isPipelineRunning() { return _pipelineRunning }
+export function getLastRun(userId) { return _lastRun?.userId === userId ? _lastRun : null }
+export function isPipelineRunning(userId) { return _pipelineRunning && (!userId || _runOwner === userId) }
 
 async function getResumeKeywords(userId) {
   // Database errors propagate; malformed optional metadata can use defaults.
@@ -32,6 +33,7 @@ export async function runFullPipeline(userId) {
   pipelineUserId(userId)
   if (_pipelineRunning) throw new Error('Pipeline already running')
   _pipelineRunning = true
+  _runOwner = userId
   const startTime = Date.now()
   try {
     const result = await executePipeline(userId, {
@@ -39,11 +41,11 @@ export async function runFullPipeline(userId) {
       match: runMatchAgent,
       checkReplies: checkForReplies,
     })
-    _lastRun = { ...result, completedAt: new Date().toISOString(), duration: (Date.now() - startTime) / 60000,
+    _lastRun = { ...result, userId, completedAt: new Date().toISOString(), duration: (Date.now() - startTime) / 60000,
       scraped: result.jobsDiscovered, newSaved: result.jobsStored, matched: result.matching.matched, replied: result.replies?.replied }
     return _lastRun
   } catch (error) {
-    _lastRun = { ...error.summary, status: 'failed', completedAt: new Date().toISOString() }
+    _lastRun = { ...error.summary, userId, status: 'failed', completedAt: new Date().toISOString() }
     throw error
   } finally { _pipelineRunning = false }
 }

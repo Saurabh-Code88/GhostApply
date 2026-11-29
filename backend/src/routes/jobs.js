@@ -1,3 +1,4 @@
+import { importLinkedInJob } from '../utils/manualLinkedinImport.js'
 import { pdfFileFilter, verifyPdfFile, removeResumeUpload } from '../utils/pdfUpload.js'
 import { jobWhere } from '../utils/tenant.js'
 // src/routes/jobs.js
@@ -5,7 +6,7 @@ import express from 'express'
 import multer from 'multer'
 import { prisma } from '../db/client.js'
 import { processResume } from '../agents/matchAgent.js'
-import { runHuntAgent } from '../agents/huntAgent.js'
+import { runHuntAgent, saveJobs } from '../agents/huntAgent.js'
 import { runMatchAgent } from '../agents/matchAgent.js'
 import { runFullPipeline, getLastRun, isPipelineRunning } from '../agents/scheduler.js'
 import { runStartupHunt, isStartupHuntRunning, getStartupHuntLastRun } from '../agents/startupHuntAgent.js'
@@ -15,6 +16,17 @@ const upload = multer({
   dest: 'uploads/',
   limits: { fileSize: 5 * 1024 * 1024, files: 1 },
   fileFilter: pdfFileFilter,
+})
+
+// Authenticated manual fallback: never fetch the supplied URL or launch a browser.
+router.post('/import/linkedin', async (req, res) => {
+  try {
+    const result = await importLinkedInJob(req.body, req.user.userId, { prisma, saveJobs, match: runMatchAgent })
+    res.status(result.imported ? 201 : 200).json(result)
+  } catch (error) {
+    res.status(error.code === 'MANUAL_IMPORT_INVALID' ? error.status : 500).json({ error:
+      error.code === 'MANUAL_IMPORT_INVALID' ? error.message : 'Job import failed; check database readiness' })
+  }
 })
 
 function uploadResume(req, res, next) {
@@ -220,11 +232,12 @@ router.patch('/:id', async (req, res) => {
 
 // ─── GET /api/jobs/pipeline/status ───────────────────────────────────────────
 router.get('/pipeline/status', (req, res) => {
-  res.json({ running: isPipelineRunning(), lastRun: getLastRun() })
+  res.json({ running: isPipelineRunning(req.user.userId), lastRun: getLastRun(req.user.userId) })
 })
 
 // ─── POST /api/jobs/pipeline/run ─────────────────────────────────────────────
 router.post('/pipeline/run', async (req, res) => {
+  if (isPipelineRunning()) return res.status(409).json({ error: 'A pipeline is already running; retry when it completes' })
   try {
     res.json({ success: true, message: 'Pipeline started' })
     runFullPipeline(req.user.userId).catch(console.error)

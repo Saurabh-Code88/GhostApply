@@ -4,7 +4,7 @@
 
 [build]
 builder = "dockerfile"
-dockerfilePath = "backend/Dockerfile"
+dockerfilePath = "Dockerfile.railway"
 
 [deploy]
 startCommand = "npx prisma migrate deploy && node src/index.js"

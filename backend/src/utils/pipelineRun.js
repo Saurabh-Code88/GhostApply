@@ -26,7 +26,7 @@ export async function executePipeline(userId, { hunt, match, checkReplies, logge
   try { summary.replies = await checkReplies(userId) }
   catch { summary.replies = { status: 'failed' } }
   summary.status = sourcingFailure || matchingFailure ? 'failed' :
-    Object.values(summary.sources).some(source => ['failed', 'skipped'].includes(source.status)) || summary.matching.status === 'degraded' || summary.replies.status === 'failed' ? 'degraded' : 'success'
+    Object.values(summary.sources).some(source => (source.status === 'failed' || (source.status === 'skipped' && source.reason !== 'disabled'))) || summary.matching.status === 'degraded' || summary.replies.status === 'failed' ? 'degraded' : 'success'
   logger.log(JSON.stringify({ event: 'pipeline_summary', ...summary }))
   if (summary.status === 'failed') { const error = new Error('Pipeline completed with sourcing or matching failures'); error.summary = summary; throw error }
   return summary

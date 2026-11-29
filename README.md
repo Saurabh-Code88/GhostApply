@@ -123,16 +123,19 @@ curl -H "Authorization: Bearer $TOKEN" http://localhost:3001/auth/gmail
 Gmail token storage is still shared in this revision. Multi-user Gmail use must wait
 for the user-ID/token-path decision; no Connect Gmail button exists in this frontend.
 
-### 7. Connect LinkedIn (optional)
+### 7. LinkedIn discovery and manual fallback
 
-```bash
-# Run once to save session:
-node -e "
-import('./backend/src/mcp/linkedinTool.js').then(m =>
-  m.linkedInLogin({ email: 'you@gmail.com', password: 'yourpass' })
-)
-"
-```
+Discovery is anonymous and does not need LinkedIn credentials or saved cookies.
+In Hunt & Match, use **Import a LinkedIn job manually** when automated access is
+restricted. Paste the title, company, full description and original job-view URL.
+The server does not fetch this URL; it stores the job for the authenticated user
+and invokes the existing matching service. Upload your resume first.
+
+The legacy LinkedIn **outreach** login tool is separate from discovery. It stores
+one shared cookie file and is unsuitable for a multi-user deployment. Do not use
+that login endpoint or enable LinkedIn message sending in a multi-user MVP until
+sessions are isolated per user. Never upload or commit session files. This MVP
+adds no authentication session and does not attempt automated login.
 
 ### 8. Run pipeline
 
@@ -448,3 +451,84 @@ cooldown; avoid concurrent matching processes against the same quota/user.
 Offline regression tests mock sites, embeddings, Groq and databases. Live site
 selectors, model loading, database state and deployed behavior require separate
 manual validation. No schema migration or Gmail implementation changes are included.
+
+
+## LinkedIn discovery MVP validation
+
+The default source flags are `LINKEDIN_ENABLED=true` and `INDEED_ENABLED=false`.
+Set both false to run matching against existing jobs without sourcing; `npm run
+match -- <userId>` is the browser-free matching command. The scheduler, Hunt API,
+and full pipeline all use these flags. A disabled source is reported as skipped
+with reason `disabled`; it does not degrade an otherwise successful pipeline.
+
+From the backend directory (PowerShell):
+
+```powershell
+node --test test/*.test.js
+$env:LINKEDIN_ENABLED = 'true'
+$env:INDEED_ENABLED = 'false'
+# Intentionally contacts LinkedIn; run only during your manual live validation:
+npm run scrape:linkedin -- u_1700000000000_replace
+# Separately runs existing embedding/scoring services, without a browser:
+npm run match -- u_1700000000000_replace
+```
+
+Replace the example ID with your actual `u_<timestamp>_<random>` user ID.
+The isolated LinkedIn CLI always disables Indeed and honors LINKEDIN_ENABLED.
+Each keyword has at most two navigation attempts, with five bounded snapshots
+per attempt. The outer source wrapper does not multiply exhausted retries.
+Login/authwall/checkpoint/challenge redirects, visible CAPTCHA/login forms,
+access denial and HTTP 429 stop immediately. No proxy, CAPTCHA bypass, alternate
+source or shared account is used. A visible no-results indicator is distinct
+from a timeout or an unknown layout. Collected results survive later failures.
+`linkedin_source_failure` logs only phase, navigation count and safe reason;
+`hunt_summary` and `pipeline_summary` expose source outcomes and match results.
+Existing user-scoped deduplication, embeddings, vector scores, prefilters and
+Groq JSON validation remain unchanged. Matching retains the 50-job cap and at
+most two Groq attempts per eligible job (100 requests maximum per matching run).
+
+Open Hunt & Match, upload a resume, then import a job you can view. Check the
+import response and All jobs view; a stored job is not proof it was scored.
+The response includes matching status/counters, or an explicit stored-but-matching
+failure. Retry `npm run match -- <userId>` after correcting resume/embedding/DB
+readiness. Imports reuse the existing technical-role eligibility filters. URL
+tracking parameters are discarded; the original LinkedIn job ID is retained.
+Posting the same owned canonical URL reuses that record. The current globally
+unique Job.url can reject the same posting for a second user; import reports a
+conflict without revealing another user's record. Changing this uniqueness rule
+requires a separate schema decision and is not part of this MVP.
+
+### Navigation evidence and deployment limits
+
+At base commit `fc74fd3`, discovery suppressed the network-idle timeout and then
+used independent raw page evaluations for scrolling and extraction. Redirects
+can destroy their document context. That is a code-supported race, not proof of
+the specific runtime trigger: no failing trace, redirect history or live scrape
+was available during implementation. The discovery browser never loads the
+outreach session file, so an expired saved outreach session is not established
+as the cause. New safe phase/navigation diagnostics help narrow a live failure.
+
+The Docker runtime already uses Debian Node 20, installed system Chromium and
+headless Playwright by default, with no Windows executable path. Keep
+PLAYWRIGHT_HEADLESS unset or true on a server. Discovery uses fresh anonymous
+contexts and needs no cookie file or persistent authentication filesystem.
+Embedding downloads/cache still need outbound access on first use, writable
+DATA_DIR/models and enough RAM; persist that directory to avoid repeat downloads.
+
+Railway builds from the repository root using Dockerfile.railway; Compose keeps
+its backend-context Dockerfile. Both use the same Debian/Chromium/non-root
+runtime, migration/start command and /health check. Root and backend Docker
+ignore files exclude private environments, uploads, caches and session state.
+Set source flags, normal backend environment variables and FRONTEND_URL in
+Railway; configure frontend VITE_API_URL at build time. The deployed branch and
+service settings must be checked in Railway itself. Build/start still runs the
+existing migrations; none were run during this implementation.
+
+Deploy only one scheduler instance: schedules and pipeline locks are in memory.
+Run summaries are owner-filtered but only the most recent run is held per
+process. Restarts erase summaries; multiple replicas are not coordinated.
+Legacy LinkedIn outreach's shared cookies remain a blocker to enabling that
+separate feature for multiple users; per-user outreach sessions are deferred.
+No live browser, database, model download, Docker build, Railway deployment,
+Groq scoring or frontend end-to-end run was performed. Offline mocks validate
+failure handling, not LinkedIn availability or selector compatibility today.

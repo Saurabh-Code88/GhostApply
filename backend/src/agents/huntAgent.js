@@ -1,3 +1,4 @@
+import { discoverLinkedIn, sourceFlags } from '../utils/linkedinDiscovery.js'
 import { runSources, withSourcePage, assertSourceAccess, SourceRestriction, sourceReason } from '../utils/sourceRun.js'
 import { pipelineUserId } from '../utils/pipelineUser.js'
 // src/agents/huntAgent.js
@@ -470,71 +471,9 @@ async function scrapeIndeed(page, keywords = INDEED_SEARCH_KEYWORDS) {
   return jobs
 }
 
-// LinkedIn Scraper
+// LinkedIn discovery remains anonymous; never load a shared account session.
 async function scrapeLinkedIn(page, keywords = LINKEDIN_SEARCH_KEYWORDS) {
-  const jobs = []
-
-  try {
-    for (const keyword of keywords) {
-      console.log(`🔍 LinkedIn: searching "${keyword}"...`)
-      const encodedKeyword = encodeURIComponent(keyword)
-      const url = `https://www.linkedin.com/jobs/search/?keywords=${encodedKeyword}&location=India&f_TPR=r86400&f_E=1,2`
-
-      const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 20000 })
-      await assertSourceAccess(page, response)
-
-      await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {})
-      await page.waitForTimeout(2000)
-
-      for (let i = 0; i < 4; i++) {
-        await page.evaluate(() => window.scrollBy(0, 800))
-        await page.waitForTimeout(800)
-      }
-
-      await assertSourceAccess(page)
-      const extracted = await page.evaluate(() => {
-        const cards = document.querySelectorAll('.job-search-card')
-        return Array.from(cards).map(card => {
-          const titleEl = card.querySelector('.base-search-card__title')
-          const companyEl = card.querySelector('.base-search-card__subtitle')
-          const locationEl = card.querySelector('.job-search-card__location')
-          const linkEl = card.querySelector('a.base-card__full-link')
-          const timeEl = card.querySelector('time')
-
-          const cardText = card.innerText?.toLowerCase() || ''
-          const isClosed = cardText.includes('no longer accepting applications')
-
-          return {
-            title: titleEl?.innerText?.trim() || '',
-            company: companyEl?.innerText?.trim() || '',
-            location: locationEl?.innerText?.trim() || '',
-            url: linkEl?.href || '',
-            description: '',
-            postedAt: timeEl?.getAttribute('datetime') || null,
-            source: 'linkedin',
-            isClosed
-          }
-        }).filter(job =>
-          job.title
-          && job.url
-          && !job.isClosed
-          && !/\b(manager|lead|senior|principal|staff|architect|director|head)\b/i.test(job.title)
-        )
-      })
-
-      const relevantJobs = extracted
-        .filter(isRelevantTechJob)
-        .map(job => ({ ...job, url: normalizeLinkedInUrl(job.url) }))
-      jobs.push(...relevantJobs)
-      console.log(`  ↳ Found ${relevantJobs.length} jobs`)
-      await page.waitForTimeout(2000)
-    }
-
-    return jobs
-  } catch (error) {
-    error.partialJobs = jobs
-    throw error
-  }
+  return discoverLinkedIn(page, keywords, { relevant: isRelevantTechJob, normalize: normalizeLinkedInUrl })
 }
 
 // Fetch Full Job Description
@@ -544,8 +483,10 @@ async function fetchJobDescription(page, job) {
   try {
     const response = await page.goto(job.url, { waitUntil: 'domcontentloaded', timeout: 20000 })
     await assertSourceAccess(page, response)
-    await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {})
-    await page.waitForTimeout(1200)
+    if (job.source !== 'linkedin') {
+      await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {})
+      await page.waitForTimeout(1200)
+    }
 
     if (job.source === 'indeed') {
       const isClosed = await page.evaluate(() => {
@@ -586,25 +527,18 @@ async function fetchJobDescription(page, job) {
     }
 
     if (job.source === 'linkedin') {
-      const isClosed = await page.evaluate(() => {
-        const text = document.body.innerText.toLowerCase();
-        return text.includes('no longer accepting applications') ||
-               text.includes('job is closed') ||
-               text.includes('position is closed') ||
-               text.includes('no longer active') ||
-               !!document.querySelector('.artdeco-inline-feedback--error') ||
-               !!document.querySelector('.jobs-search-closed-banner');
-      });
-
-      if (isClosed) {
-        job.isClosed = true;
-        return '';
+      await assertSourceAccess(page)
+      const text = await page.locator('body').innerText({ timeout: 5000 })
+      if (/no longer accepting applications|job is closed|position is closed|no longer active/i.test(text) ||
+          await page.locator('.artdeco-inline-feedback--error, .jobs-search-closed-banner').first().isVisible()) {
+        job.isClosed = true
+        return ''
       }
-
-      return await page.$eval(
-        '.show-more-less-html__markup, .description__text',
-        el => el.innerText.trim()
-      ).catch(() => '')
+      const description = page.locator('.show-more-less-html__markup, .description__text').first()
+      await description.waitFor({ state: 'visible', timeout: 8000 })
+      const result = await description.innerText({ timeout: 8000 })
+      await assertSourceAccess(page)
+      return result.trim()
     }
   } catch (error) {
     if (error.code === 'SOURCE_RESTRICTED' || ['context_destroyed', 'network', 'timeout'].includes(sourceReason(error))) throw error
@@ -615,7 +549,7 @@ async function fetchJobDescription(page, job) {
 }
 
 // Save to DB
-async function saveJobs(jobs, userId) {
+export async function saveJobs(jobs, userId) {
   let saved = 0
   let skipped = 0
   const jobIds = []
@@ -698,10 +632,11 @@ async function saveJobs(jobs, userId) {
 export async function runHuntAgent(options = {}) {
   const userId = pipelineUserId(options.userId)
   const keywords = Array.isArray(options.keywords) && options.keywords.length ? options.keywords : null
+  const enabled = sourceFlags(process.env, options)
   const operations = {
-    indeed: () => withSourcePage(launchBrowser, page => scrapeIndeed(page, keywords || INDEED_SEARCH_KEYWORDS)),
-    linkedin: () => withSourcePage(launchBrowser, page => scrapeLinkedIn(page,
-      keywords ? keywords.map(value => value.includes('India') ? value : `${value} India`) : LINKEDIN_SEARCH_KEYWORDS)),
+    indeed: enabled.indeed ? () => withSourcePage(launchBrowser, page => scrapeIndeed(page, keywords || INDEED_SEARCH_KEYWORDS)) : null,
+    linkedin: enabled.linkedin ? () => withSourcePage(launchBrowser, page => scrapeLinkedIn(page,
+      keywords ? keywords.map(value => value.includes('India') ? value : `${value} India`) : LINKEDIN_SEARCH_KEYWORDS)) : null,
   }
   const result = await runSources(operations)
   const allJobs = result.jobs
@@ -719,18 +654,19 @@ export async function runHuntAgent(options = {}) {
     const urls = new Set(existing.map(job => job.url))
     const keys = new Set(existing.map(normalizeJobKey))
     const fresh = unique.filter(job => !urls.has(job.url) && !keys.has(normalizeJobKey(job)))
-    if (fresh.length) {
+    const restrictedSources = new Set(Object.entries(result.sources)
+      .filter(([, source]) => source.status === 'skipped' && source.reason !== 'disabled').map(([name]) => name))
+    if (fresh.some(job => shouldFetchDescription(job) && !restrictedSources.has(job.source))) {
       try {
         await withSourcePage(launchBrowser, async page => {
-          const restrictedSources = new Set()
           for (const job of fresh) {
             if (!shouldFetchDescription(job) || restrictedSources.has(job.source)) continue
             try { job.description = await fetchJobDescription(page, job) }
             catch (error) {
-              if (error.code !== 'SOURCE_RESTRICTED') throw error
-              restrictedSources.add(job.source)
-              result.sources[job.source].descriptionStatus = 'skipped'
-              result.sources[job.source].descriptionReason = error.reason
+              const source = result.sources[job.source]
+              source.descriptionStatus = error.code === 'SOURCE_RESTRICTED' ? 'skipped' : 'failed'
+              source.descriptionReason = sourceReason(error)
+              if (error.code === 'SOURCE_RESTRICTED') restrictedSources.add(job.source)
             }
           }
         })

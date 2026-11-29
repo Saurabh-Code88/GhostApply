@@ -12,7 +12,8 @@
     "scrape": "node src/scripts/scrape.js",
     "embed": "node src/scripts/match.js",
     "reembed": "node src/scripts/reembed.js",
-    "match": "node src/scripts/match.js"
+    "match": "node src/scripts/match.js",
+    "scrape:linkedin": "node src/scripts/linkedin.js"
   },
   "dependencies": {
     "@huggingface/transformers": "3.8.1",
