@@ -9,9 +9,10 @@
     "db:migrate": "prisma migrate deploy",
     "db:push": "prisma db push",
     "db:generate": "prisma generate",
-    "scrape": "node src/agents/huntAgent.js",
-    "embed": "node src/agents/matchAgent.js",
-    "reembed": "node src/scripts/reembed.js"
+    "scrape": "node src/scripts/scrape.js",
+    "embed": "node src/scripts/match.js",
+    "reembed": "node src/scripts/reembed.js",
+    "match": "node src/scripts/match.js"
   },
   "dependencies": {
     "@huggingface/transformers": "3.8.1",

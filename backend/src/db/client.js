@@ -78,12 +78,13 @@ export async function saveJobEmbedding(jobId, embedding, userId) {
   const client = await pool.connect()
   try {
     const embeddingStr = '[' + Array.from(embedding).join(',') + ']'
-    await client.query(
+    const result = await client.query(
       'UPDATE jobs SET embedding = $1::vector WHERE id = $2 AND userid = $3',
       [embeddingStr, jobId, requireUserId(userId)]
     )
-  } catch (err) {
-    console.error('  ❌ Job embedding save error:', err.message)
+    if (result.rowCount !== 1) throw new Error('Job embedding write failed')
+  } catch {
+    throw new Error('Job embedding persistence failed')
   } finally {
     client.release()
   }

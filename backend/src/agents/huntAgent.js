@@ -1,3 +1,5 @@
+import { runSources, withSourcePage, assertSourceAccess, SourceRestriction, sourceReason } from '../utils/sourceRun.js'
+import { pipelineUserId } from '../utils/pipelineUser.js'
 // src/agents/huntAgent.js
 // HUNT AGENT - scrapes Indeed + LinkedIn for fresh jobs daily
 
@@ -251,9 +253,7 @@ async function fetchSearchResults(query) {
         timeout: 10000,
       })
       allResults.push(...parseSearchResults(response.data, source.name))
-    } catch (err) {
-      console.log(`  ⚠️ ${source.name} fallback failed: ${err.message}`)
-    }
+    } catch { throw new Error('Search-index source request failed') }
   }
 
   return allResults
@@ -329,7 +329,8 @@ async function scrapeIndeed(page, keywords = INDEED_SEARCH_KEYWORDS) {
       const url = buildIndeedUrl(keyword, pageNumber)
 
       try {
-        await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 })
+        const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 })
+        await assertSourceAccess(page, response)
         await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {})
         await page.waitForTimeout(1800)
 
@@ -437,6 +438,7 @@ async function scrapeIndeed(page, keywords = INDEED_SEARCH_KEYWORDS) {
           return { blocked: false, jobs }
         })
 
+        if (scan.blocked) throw new SourceRestriction('access_restricted')
         const normalized = scan.jobs
           .map(job => ({
             ...job,
@@ -448,24 +450,17 @@ async function scrapeIndeed(page, keywords = INDEED_SEARCH_KEYWORDS) {
         jobs.push(...normalized)
         console.log(`  ↳ Found ${normalized.length} jobs`)
 
-        if ((scan.blocked || !normalized.length) && !usedFallback) {
+        if (!normalized.length && !usedFallback) {
           usedFallback = true
-          console.log('  ↳ Direct Indeed blocked/empty, trying search-index fallback...')
+          console.log('  ↳ Indeed returned no listings, checking existing search-index fallback...')
           const fallbackJobs = await scrapeIndeedFromSearchIndex(keyword)
           jobs.push(...fallbackJobs)
           console.log(`  ↳ Fallback found ${fallbackJobs.length} jobs`)
         }
 
-        if (scan.blocked) break
-      } catch (err) {
-        console.log(`  ⚠️ Indeed search failed for "${keyword}" page ${pageNumber}: ${err.message}`)
-
-        if (!usedFallback) {
-          usedFallback = true
-          const fallbackJobs = await scrapeIndeedFromSearchIndex(keyword)
-          jobs.push(...fallbackJobs)
-          console.log(`  ↳ Fallback found ${fallbackJobs.length} jobs`)
-        }
+      } catch (error) {
+        error.partialJobs = jobs
+        throw error
       }
 
       await page.waitForTimeout(1500)
@@ -479,70 +474,67 @@ async function scrapeIndeed(page, keywords = INDEED_SEARCH_KEYWORDS) {
 async function scrapeLinkedIn(page, keywords = LINKEDIN_SEARCH_KEYWORDS) {
   const jobs = []
 
-  for (const keyword of keywords) {
-    console.log(`🔍 LinkedIn: searching "${keyword}"...`)
-    const encodedKeyword = encodeURIComponent(keyword)
-    const url = `https://www.linkedin.com/jobs/search/?keywords=${encodedKeyword}&location=India&f_TPR=r86400&f_E=1,2`
+  try {
+    for (const keyword of keywords) {
+      console.log(`🔍 LinkedIn: searching "${keyword}"...`)
+      const encodedKeyword = encodeURIComponent(keyword)
+      const url = `https://www.linkedin.com/jobs/search/?keywords=${encodedKeyword}&location=India&f_TPR=r86400&f_E=1,2`
 
-    const loaded = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 20000 })
-      .then(() => true)
-      .catch(err => {
-        console.log(`  ⚠️ LinkedIn navigation failed for "${keyword}": ${err.message}`)
-        return false
+      const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 20000 })
+      await assertSourceAccess(page, response)
+
+      await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {})
+      await page.waitForTimeout(2000)
+
+      for (let i = 0; i < 4; i++) {
+        await page.evaluate(() => window.scrollBy(0, 800))
+        await page.waitForTimeout(800)
+      }
+
+      await assertSourceAccess(page)
+      const extracted = await page.evaluate(() => {
+        const cards = document.querySelectorAll('.job-search-card')
+        return Array.from(cards).map(card => {
+          const titleEl = card.querySelector('.base-search-card__title')
+          const companyEl = card.querySelector('.base-search-card__subtitle')
+          const locationEl = card.querySelector('.job-search-card__location')
+          const linkEl = card.querySelector('a.base-card__full-link')
+          const timeEl = card.querySelector('time')
+
+          const cardText = card.innerText?.toLowerCase() || ''
+          const isClosed = cardText.includes('no longer accepting applications')
+
+          return {
+            title: titleEl?.innerText?.trim() || '',
+            company: companyEl?.innerText?.trim() || '',
+            location: locationEl?.innerText?.trim() || '',
+            url: linkEl?.href || '',
+            description: '',
+            postedAt: timeEl?.getAttribute('datetime') || null,
+            source: 'linkedin',
+            isClosed
+          }
+        }).filter(job =>
+          job.title
+          && job.url
+          && !job.isClosed
+          && !/\b(manager|lead|senior|principal|staff|architect|director|head)\b/i.test(job.title)
+        )
       })
 
-    if (!loaded) {
-      await page.waitForTimeout(1000)
-      continue
+      const relevantJobs = extracted
+        .filter(isRelevantTechJob)
+        .map(job => ({ ...job, url: normalizeLinkedInUrl(job.url) }))
+      jobs.push(...relevantJobs)
+      console.log(`  ↳ Found ${relevantJobs.length} jobs`)
+      await page.waitForTimeout(2000)
     }
 
-    await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {})
-    await page.waitForTimeout(2000)
-
-    for (let i = 0; i < 4; i++) {
-      await page.evaluate(() => window.scrollBy(0, 800))
-      await page.waitForTimeout(800)
-    }
-
-    const extracted = await page.evaluate(() => {
-      const cards = document.querySelectorAll('.job-search-card')
-      return Array.from(cards).map(card => {
-        const titleEl = card.querySelector('.base-search-card__title')
-        const companyEl = card.querySelector('.base-search-card__subtitle')
-        const locationEl = card.querySelector('.job-search-card__location')
-        const linkEl = card.querySelector('a.base-card__full-link')
-        const timeEl = card.querySelector('time')
-
-        const cardText = card.innerText?.toLowerCase() || ''
-        const isClosed = cardText.includes('no longer accepting applications')
-
-        return {
-          title: titleEl?.innerText?.trim() || '',
-          company: companyEl?.innerText?.trim() || '',
-          location: locationEl?.innerText?.trim() || '',
-          url: linkEl?.href || '',
-          description: '',
-          postedAt: timeEl?.getAttribute('datetime') || null,
-          source: 'linkedin',
-          isClosed
-        }
-      }).filter(job =>
-        job.title
-        && job.url
-        && !job.isClosed
-        && !/\b(manager|lead|senior|principal|staff|architect|director|head)\b/i.test(job.title)
-      )
-    })
-
-    const relevantJobs = extracted
-      .filter(isRelevantTechJob)
-      .map(job => ({ ...job, url: normalizeLinkedInUrl(job.url) }))
-    jobs.push(...relevantJobs)
-    console.log(`  ↳ Found ${relevantJobs.length} jobs`)
-    await page.waitForTimeout(2000)
+    return jobs
+  } catch (error) {
+    error.partialJobs = jobs
+    throw error
   }
-
-  return jobs
 }
 
 // Fetch Full Job Description
@@ -550,7 +542,8 @@ async function fetchJobDescription(page, job) {
   if (!shouldFetchDescription(job)) return job.description
 
   try {
-    await page.goto(job.url, { waitUntil: 'domcontentloaded', timeout: 20000 })
+    const response = await page.goto(job.url, { waitUntil: 'domcontentloaded', timeout: 20000 })
+    await assertSourceAccess(page, response)
     await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {})
     await page.waitForTimeout(1200)
 
@@ -613,7 +606,8 @@ async function fetchJobDescription(page, job) {
         el => el.innerText.trim()
       ).catch(() => '')
     }
-  } catch {
+  } catch (error) {
+    if (error.code === 'SOURCE_RESTRICTED' || ['context_destroyed', 'network', 'timeout'].includes(sourceReason(error))) throw error
     console.log(`  ⚠️ Could not fetch description for ${job.url}`)
   }
 
@@ -625,6 +619,7 @@ async function saveJobs(jobs, userId) {
   let saved = 0
   let skipped = 0
   const jobIds = []
+  const storedBySource = {}
   const existingJobs = await prisma.job.findMany({
     where: { userId },
     select: { title: true, company: true, url: true }
@@ -668,6 +663,7 @@ async function saveJobs(jobs, userId) {
       })
 
       saved++
+      storedBySource[job.source] = (storedBySource[job.source] || 0) + 1
       jobIds.push(created.id)
       existingUrls.add(job.url)
       existingKeys.add(jobKey)
@@ -685,117 +681,72 @@ async function saveJobs(jobs, userId) {
       } else {
         console.log(`  📝 Saved (no description): ${job.title} @ ${job.company}`)
       }
-    } catch (err) {
-      console.error(`  ❌ Error saving ${job.url}:`, err.message)
+    } catch (error) {
+      if (error.code === 'P2002') { skipped++; continue }
+      const failure = new Error('Hunt database persistence failed')
+      failure.saved = saved
+      failure.jobIds = jobIds
+      throw failure
     }
   }
 
-  return { saved, skipped, jobIds }
+  return { saved, skipped, jobIds, storedBySource }
 }
 
 // Main Hunt Function
 // options.keywords: string[] from resume profile (optional — falls back to hardcoded)
 export async function runHuntAgent(options = {}) {
-  const resumeKeywords = Array.isArray(options.keywords) && options.keywords.length > 0
-    ? options.keywords
-    : null
-
-  const indeedKeywords = resumeKeywords || INDEED_SEARCH_KEYWORDS
-  const linkedinKeywords = resumeKeywords
-    ? resumeKeywords.map(k => k.includes('India') ? k : `${k} India`)
-    : LINKEDIN_SEARCH_KEYWORDS
-
-  if (resumeKeywords) {
-    console.log(`\n👻 GhostApply - HUNT AGENT starting (resume-based keywords)...\n`)
-    console.log(`  Using ${resumeKeywords.length} keywords from resume profile`)
-  } else {
-    console.log('\n👻 GhostApply - HUNT AGENT starting (default keywords)...\n')
+  const userId = pipelineUserId(options.userId)
+  const keywords = Array.isArray(options.keywords) && options.keywords.length ? options.keywords : null
+  const operations = {
+    indeed: () => withSourcePage(launchBrowser, page => scrapeIndeed(page, keywords || INDEED_SEARCH_KEYWORDS)),
+    linkedin: () => withSourcePage(launchBrowser, page => scrapeLinkedIn(page,
+      keywords ? keywords.map(value => value.includes('India') ? value : `${value} India`) : LINKEDIN_SEARCH_KEYWORDS)),
   }
-
-  const browser = await launchBrowser()
-
-  const context = await browser.newContext({
-    userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-    viewport: { width: 1366, height: 900 },
-    locale: 'en-IN',
-    timezoneId: 'Asia/Kolkata',
+  const result = await runSources(operations)
+  const allJobs = result.jobs
+  const relevantJobs = allJobs.filter(isRelevantTechJob)
+  const seen = new Set()
+  const unique = relevantJobs.filter(job => {
+    const key = normalizeJobKey(job)
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
   })
-
-  const page = await context.newPage()
-
   try {
-    const indeedJobs = await scrapeIndeed(page, indeedKeywords)
-    const linkedInJobs = await scrapeLinkedIn(page, linkedinKeywords)
-    const allJobs = [...indeedJobs, ...linkedInJobs]
-    const relevantJobs = allJobs.filter(isRelevantTechJob)
-
-    console.log(`\n📦 Total scraped: ${allJobs.length} jobs`)
-    console.log(`🧹 Relevant tech candidates: ${relevantJobs.length}`)
-    console.log('💾 Fetching descriptions and saving to database...\n')
-
-    const seenScrapeKeys = new Set()
-    const uniqueJobs = relevantJobs.filter(job => {
-      const key = normalizeJobKey(job)
-      if (seenScrapeKeys.has(key)) return false
-      seenScrapeKeys.add(key)
-      return true
-    })
-
-    // Pre-filter against DB to avoid fetching descriptions for jobs we already have
-    const existingJobs = await prisma.job.findMany({ select: { title: true, company: true, url: true } })
-    const existingUrls = new Set(existingJobs.map(j => j.url))
-    const existingKeys = new Set(existingJobs.map(normalizeJobKey))
-    
-    const newJobs = uniqueJobs.filter(job => {
-      return !existingUrls.has(job.url) && !existingKeys.has(normalizeJobKey(job))
-    })
-
-    const skippedCount = uniqueJobs.length - newJobs.length;
-    if (skippedCount > 0) {
-      console.log(`  ↳ Skipped ${skippedCount} jobs that already exist in database`)
+    // Keep the existing deduplication strategy, but never read another owner's jobs.
+    const existing = await prisma.job.findMany({ where: { userId }, select: { title: true, company: true, url: true } })
+    const urls = new Set(existing.map(job => job.url))
+    const keys = new Set(existing.map(normalizeJobKey))
+    const fresh = unique.filter(job => !urls.has(job.url) && !keys.has(normalizeJobKey(job)))
+    if (fresh.length) {
+      try {
+        await withSourcePage(launchBrowser, async page => {
+          const restrictedSources = new Set()
+          for (const job of fresh) {
+            if (!shouldFetchDescription(job) || restrictedSources.has(job.source)) continue
+            try { job.description = await fetchJobDescription(page, job) }
+            catch (error) {
+              if (error.code !== 'SOURCE_RESTRICTED') throw error
+              restrictedSources.add(job.source)
+              result.sources[job.source].descriptionStatus = 'skipped'
+              result.sources[job.source].descriptionReason = error.reason
+            }
+          }
+        })
+      } catch { console.warn('Description browser unavailable; storing collected job text') }
     }
-
-    if (newJobs.length > 0) {
-      console.log(`  ↳ Need to fetch full descriptions for ${newJobs.length} new jobs...`)
-    }
-
-    for (let i = 0; i < newJobs.length; i++) {
-      const job = newJobs[i];
-      if (shouldFetchDescription(job)) {
-        process.stdout.write(`    [${i + 1}/${newJobs.length}] Fetching ${job.company}... `)
-        job.description = await fetchJobDescription(page, job)
-        console.log('Done.')
-      }
-    }
-
-    // Filter out jobs that were closed/expired
-    const openNewJobs = newJobs.filter(j => !j.isClosed)
-    const closedCount = newJobs.length - openNewJobs.length
-    if (closedCount > 0) {
-      console.log(`  ↳ Filtered out ${closedCount} closed jobs (no longer accepting applications)`)
-    }
-
-    const { saved, skipped, jobIds } = await saveJobs(openNewJobs, options.userId)
-    // Add back the pre-filtered skipped count for the final log
-    console.log(`\n✅ Hunt complete: ${saved} new jobs saved, ${skipped + skippedCount + closedCount} already existed or were closed`)
-
-    return { saved, skipped: skipped + skippedCount, total: allJobs.length, relevant: relevantJobs.length, unique: uniqueJobs.length, jobIds }
-  } finally {
-    await browser.close()
+    const saved = await saveJobs(fresh.filter(job => !job.isClosed), userId)
+    for (const [name, source] of Object.entries(result.sources)) source.stored = saved.storedBySource[name] || 0
+    const summary = { ...saved, sources: result.sources, total: allJobs.length, relevant: relevantJobs.length, unique: unique.length }
+    console.log(JSON.stringify({ event: 'hunt_summary', ...summary }))
+    return summary
+  } catch (error) {
+    const failure = new Error('Hunt database operation failed')
+    failure.sources = result.sources
+    failure.total = allJobs.length
+    failure.saved = error.saved || 0
+    failure.jobIds = error.jobIds || []
+    throw failure
   }
-}
-
-// Run directly: node src/agents/huntAgent.js
-if (process.argv[1]?.includes('huntAgent')) {
-  import('dotenv/config').then(() => {
-    runHuntAgent()
-      .then(result => {
-        console.log('\n🎉 Done:', result)
-        process.exit(0)
-      })
-      .catch(err => {
-        console.error('💀 Hunt failed:', err)
-        process.exit(1)
-      })
-  })
 }

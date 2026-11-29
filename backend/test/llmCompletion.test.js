@@ -34,3 +34,10 @@ test('returns complete content without retry', async () => {
   await completeWithContent(groq, {})
   assert.equal(groq.budgets.length, 1)
 })
+
+test('request observer counts the bounded content retry', async () => {
+  let requests = 0
+  const groq = client([{ finish_reason: 'length', message: { content: '{' } }, { finish_reason: 'stop', message: { content: '{}' } }])
+  await completeWithContent(groq, {}, { onRequest: () => { requests++ } })
+  assert.equal(requests, 2)
+})

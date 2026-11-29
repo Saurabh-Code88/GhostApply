@@ -1,7 +1,8 @@
 // Uses request/response fields supported by the installed groq-sdk 0.5.0.
-export async function completeWithContent(groq, request) {
+export async function completeWithContent(groq, request, { onRequest = () => {} } = {}) {
   const budget = Math.max(2048, request.max_tokens || 0)
   for (let attempt = 0; attempt < 2; attempt++) {
+    onRequest()
     const response = await groq.chat.completions.create({
       ...request,
       max_tokens: budget * (attempt + 1),

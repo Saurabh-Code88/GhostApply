@@ -1,3 +1,5 @@
+import { executePipeline } from '../utils/pipelineRun.js'
+import { pipelineUserId } from '../utils/pipelineUser.js'
 // src/agents/scheduler.js
 import cron from 'node-cron'
 import { runHuntAgent } from './huntAgent.js'
@@ -15,56 +17,35 @@ export function getLastRun() { return _lastRun }
 export function isPipelineRunning() { return _pipelineRunning }
 
 async function getResumeKeywords(userId) {
-  try {
-    const resume = await prisma.resume.findFirst({ where: { userId } })
-    if (resume?.searchKeywords) return JSON.parse(resume.searchKeywords)
-  } catch { /* ignore */ }
+  // Database errors propagate; malformed optional metadata can use defaults.
+  const resume = await prisma.resume.findFirst({ where: { userId } })
+  if (resume?.searchKeywords) {
+    try {
+      const keywords = JSON.parse(resume.searchKeywords)
+      return Array.isArray(keywords) ? keywords.filter(value => typeof value === 'string') : null
+    } catch { console.warn('Stored search keywords are invalid; using source defaults') }
+  }
   return null
 }
 
-export async function runFullPipeline(userId = 'default') {
-  if (_pipelineRunning) return
+export async function runFullPipeline(userId) {
+  pipelineUserId(userId)
+  if (_pipelineRunning) throw new Error('Pipeline already running')
   _pipelineRunning = true
   const startTime = Date.now()
-  console.log('\n╔══════════════════════════════════════╗')
-  console.log('  ║   👻 GhostApply Pipeline Starting    |')
-  console.log(`  ║${new Date().toLocaleString('en-IN')} ║`)
-  console.log('  ╚══════════════════════════════════════╝\n')
-
   try {
-    const keywords = await getResumeKeywords(userId)
-
-    console.log('STEP 1/2 — HUNT\n' + '─'.repeat(40))
-    const huntResult = await runHuntAgent({ keywords, userId })
-
-    console.log('\nSTEP 2/2 — MATCH\n' + '─'.repeat(40))
-    const matchResult = await runMatchAgent(userId, { jobIds: huntResult.jobIds })
-
-    console.log('\nCHECK REPLIES\n' + '─'.repeat(40))
-    const replyResult = await checkForReplies(userId)
-
-    const duration = ((Date.now() - startTime) / 1000 / 60).toFixed(1)
-    _lastRun = {
-      completedAt: new Date().toISOString(),
-      duration: parseFloat(duration),
-      scraped: huntResult.total,
-      newSaved: huntResult.saved,
-      matched: matchResult.matched,
-      replied: replyResult.replied,
-    }
-
-    console.log('\n╔══════════════════════════════════════╗')
-    console.log('║        ✅ Pipeline Complete           ║')
-    console.log(`║  🔍 Scraped:  ${String(huntResult.total).padEnd(22)}║`)
-    console.log(`║  🎯 Matched:  ${String(matchResult.matched).padEnd(22)}║`)
-    console.log(`║  💬 Replied:  ${String(replyResult.replied).padEnd(22)}║`)
-    console.log(`║  ⏱️  Duration: ${String(duration + ' min').padEnd(22)}║`)
-    console.log('╚══════════════════════════════════════╝\n')
-  } catch (err) {
-    console.error('💀 Pipeline error:', err)
-  } finally {
-    _pipelineRunning = false
-  }
+    const result = await executePipeline(userId, {
+      hunt: async () => runHuntAgent({ keywords: await getResumeKeywords(userId), userId }),
+      match: runMatchAgent,
+      checkReplies: checkForReplies,
+    })
+    _lastRun = { ...result, completedAt: new Date().toISOString(), duration: (Date.now() - startTime) / 60000,
+      scraped: result.jobsDiscovered, newSaved: result.jobsStored, matched: result.matching.matched, replied: result.replies?.replied }
+    return _lastRun
+  } catch (error) {
+    _lastRun = { ...error.summary, status: 'failed', completedAt: new Date().toISOString() }
+    throw error
+  } finally { _pipelineRunning = false }
 }
 
 /**

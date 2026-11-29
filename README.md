@@ -396,3 +396,55 @@ If another provider overwrites vectors later, rerun with `--force`.
 
 No database schema is changed. The script does not recalculate stored fit scores;
 use the existing matching flow separately when you want to rescore jobs.
+
+## Resilient hunting and independent matching
+
+Indeed and LinkedIn run independently in separate browser lifecycles. A transient
+navigation/context/network/server failure may retry once. Login walls, CAPTCHAs,
+access denials and source rate limits stop that source without retry or bypass.
+Partial source results survive a later failure. Empty results are reported as
+`empty`; restrictions as `skipped`; scraper errors as `failed`.
+
+The pipeline always attempts matching after sourcing, including sourcing failures.
+Matching considers the owner's existing `PENDING` jobs, not only fresh hunt IDs,
+up to the existing 50-job batch limit (newest first, title/company deduplicated).
+Repeat matching to drain pending batches. Already scored or selected/sent jobs are
+not reset or rescored. A missing/invalid resume or job vector is repaired using the
+existing embedding provider. Repair failures remain explicit; job failures stay
+pending and cause a failed run instead of a false success.
+
+From the backend directory, use the actual app user ID:
+
+```powershell
+npm run match -- u_1700000000000_abc123
+npm run embed -- u_1700000000000_abc123  # Alias for independent matching
+npm run scrape -- u_1700000000000_abc123 # Sourcing only
+node --test test/*.test.js
+```
+
+The npm scripts replace the old argument-less direct agent entry points. Matching
+loads no scraper/browser modules, validates the user and resume, and closes Prisma
+and pg clients when complete. These commands write vectors/scores and may contact
+embedding/Groq services when run; they were not executed against live data here.
+
+JSON `hunt_summary`, `matching_summary` and `pipeline_summary` logs report source
+statuses, discovered/stored jobs, existing jobs considered, eligible/scored jobs,
+embedding repairs, vector-only fallbacks, scoring failures and the top ten scores.
+Only job title/company and scores appear in the top ten, never resume text/tokens.
+Role-filtered records have no fabricated score; low-vector filtered records retain
+the measured vector score. Weights, threshold 52, vector floors and JSON validation
+remain unchanged. Database errors propagate and CLI failures exit nonzero.
+
+Matching allows one active run per process, scores sequentially, and retains role
+and vector prefilters. It makes at most 50 Groq analyses, normally one request each,
+with one additional request only for empty/truncated content: **100 HTTP requests
+maximum per matching run**, excluding other concurrent application workflows.
+Groq SDK automatic retries are disabled for this client, with a 30-second request
+timeout and pacing between jobs. HTTP 429 stops further Groq analyses in the run
+and honors Retry-After (or a 60-second cooldown) in this process. Remaining jobs use
+real vector-only fallback. Separate server/CLI processes do not share this lock or
+cooldown; avoid concurrent matching processes against the same quota/user.
+
+Offline regression tests mock sites, embeddings, Groq and databases. Live site
+selectors, model loading, database state and deployed behavior require separate
+manual validation. No schema migration or Gmail implementation changes are included.
