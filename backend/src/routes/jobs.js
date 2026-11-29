@@ -1,3 +1,4 @@
+import { pdfFileFilter, verifyPdfFile, removeResumeUpload } from '../utils/pdfUpload.js'
 import { jobWhere } from '../utils/tenant.js'
 // src/routes/jobs.js
 import express from 'express'
@@ -10,7 +11,20 @@ import { runFullPipeline, getLastRun, isPipelineRunning } from '../agents/schedu
 import { runStartupHunt, isStartupHuntRunning, getStartupHuntLastRun } from '../agents/startupHuntAgent.js'
 
 const router = express.Router()
-const upload = multer({ dest: 'uploads/' })
+const upload = multer({
+  dest: 'uploads/',
+  limits: { fileSize: 5 * 1024 * 1024, files: 1 },
+  fileFilter: pdfFileFilter,
+})
+
+function uploadResume(req, res, next) {
+  upload.single('resume')(req, res, async error => {
+    if (!error) return next()
+    await removeResumeUpload(req.file?.path)
+    const status = error.code === 'LIMIT_FILE_SIZE' ? 413 : 400
+    res.status(status).json({ error: status === 413 ? 'Resume must be 5 MB or smaller' : 'Upload one PDF resume in the resume field' })
+  })
+}
 
 // ─── GET /api/jobs/resume ─────────────────────────────────────────────────────
 router.get('/resume', async (req, res) => {
@@ -35,9 +49,12 @@ router.get('/resume', async (req, res) => {
 })
 
 // ─── POST /api/jobs/resume/upload ─────────────────────────────────────────────
-router.post('/resume/upload', upload.single('resume'), async (req, res) => {
+router.post('/resume/upload', uploadResume, async (req, res) => {
   try {
     if (!req.file) return res.status(400).json({ error: 'No file uploaded' })
+    if (!await verifyPdfFile(req.file.path)) {
+      return res.status(400).json({ error: 'Invalid PDF: missing %PDF- header' })
+    }
     const result = await processResume(req.file.path, req.user.userId)
     res.json({
       success: true,
@@ -46,6 +63,8 @@ router.post('/resume/upload', upload.single('resume'), async (req, res) => {
     })
   } catch (err) {
     res.status(err.code === 'P2025' ? 404 : (err.status || 500)).json({ error: err.code === 'P2025' ? 'Job not found' : err.message })
+  } finally {
+    await removeResumeUpload(req.file?.path)
   }
 })
 
