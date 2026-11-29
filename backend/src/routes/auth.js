@@ -1,3 +1,4 @@
+import { verifyGmailState } from '../utils/gmailState.js'
 // src/routes/auth.js
 // Auth routes: user register/login/me/onboard/forgot-password + Gmail OAuth
 
@@ -223,10 +224,10 @@ router.patch('/onboard', requireAuth, async (req, res) => {
 })
 
 // ─── Gmail OAuth (unchanged) ──────────────────────────────────────────────────
-router.get('/gmail', (req, res) => {
+router.get('/gmail', requireAuth, (req, res) => {
   try {
-    const url = getAuthUrl()
-    res.redirect(url)
+    const url = getAuthUrl(req.user.userId)
+    res.json({ url })
   } catch (err) {
     res.status(500).send(`OAuth setup error: ${err.message}`)
   }
@@ -234,13 +235,18 @@ router.get('/gmail', (req, res) => {
 
 router.get('/gmail/callback', async (req, res) => {
   try {
-    const { code, error } = req.query
-    if (error) return res.status(400).send(`<html><body style="font-family:monospace;padding:40px;background:#080808;color:#ff4444"><h2>❌ Gmail auth failed</h2><p>${error}</p></body></html>`)
+    const { code, error, state } = req.query
+    try {
+      verifyGmailState(state, process.env.JWT_SECRET)
+    } catch {
+      return res.status(400).send('Missing, invalid or expired Gmail OAuth state')
+    }
+    if (error) return res.status(400).send('Gmail authorization was declined')
     if (!code) return res.status(400).send('Missing auth code')
     await exchangeCodeForTokens(code)
     res.send(`<html><body style="font-family:monospace;padding:40px;background:#080808;color:#00ff88"><h2>✅ Gmail connected!</h2><p>You can close this tab.</p><script>setTimeout(() => window.close(), 2000)</script></body></html>`)
-  } catch (err) {
-    res.status(500).send(`<html><body style="font-family:monospace;padding:40px;background:#080808;color:#ff4444"><h2>❌ Error</h2><p>${err.message}</p></body></html>`)
+  } catch {
+    res.status(500).send('Gmail connection failed')
   }
 })
 

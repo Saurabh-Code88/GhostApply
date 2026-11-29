@@ -13,6 +13,7 @@ export function requireAuth(req, res, next) {
   const token = header.slice(7)
   try {
     const payload = jwt.verify(token, process.env.JWT_SECRET)
+    if (payload.aud === 'ghostapply-gmail-oauth') throw new Error('OAuth state is not an access token')
     req.user = { userId: requireUserId(payload.userId), email: payload.email, name: payload.name }
     next()
   } catch {

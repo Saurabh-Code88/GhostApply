@@ -1,3 +1,4 @@
+import { createGmailState } from '../utils/gmailState.js'
 import { FAST_MODEL } from '../config/llm.js'
 import { completeWithContent } from '../utils/llmCompletion.js'
 // src/mcp/gmailTool.js
@@ -23,9 +24,10 @@ function getOAuthClient() {
 }
 
 // Generate auth URL — user visits this once to grant access
-export function getAuthUrl() {
+export function getAuthUrl(userId) {
   const oauth2Client = getOAuthClient()
   return oauth2Client.generateAuthUrl({
+    state: createGmailState(userId, process.env.JWT_SECRET),
     access_type: 'offline',
     scope: [
       'https://www.googleapis.com/auth/gmail.send',
