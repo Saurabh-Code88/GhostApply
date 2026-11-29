@@ -6,9 +6,9 @@ import { classifyEmbeddingError, reportEmbeddingError } from '../utils/embedding
 
 export const REEMBED_VERSION = 'Xenova/all-MiniLM-L6-v2:q8:mean:normalized:chars4000:v1'
 const usage = 'Usage: node src/scripts/reembed.js <userId> [--force] OR --all [--force]'
-
 export function validUserId(value) {
   return typeof value === 'string' && (/^c[a-z0-9]{24}$/.test(value) ||
+    /^u_[0-9]{10,16}_[a-z0-9]{4,12}$/.test(value) ||
     /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value) ||
     /^[1-9][0-9]*$/.test(value))
 }

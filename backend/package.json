@@ -14,6 +14,7 @@
     "reembed": "node src/scripts/reembed.js"
   },
   "dependencies": {
+    "@huggingface/transformers": "3.8.1",
     "@prisma/client": "^5.14.0",
     "axios": "^1.7.2",
     "bcryptjs": "^3.0.3",
@@ -31,8 +32,7 @@
     "pg": "^8.12.0",
     "pgvector": "^0.2.0",
     "playwright": "^1.45.0",
-    "prisma": "^5.14.0",
-    "@huggingface/transformers": "3.8.1"
+    "prisma": "^5.14.0"
   },
   "devDependencies": {
     "nodemon": "^3.1.4"
