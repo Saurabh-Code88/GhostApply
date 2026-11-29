@@ -15,3 +15,5 @@ scripts
 .git
 .gitignore
 README.md
+
+.cache

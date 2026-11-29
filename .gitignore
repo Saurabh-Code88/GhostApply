@@ -14,3 +14,5 @@ uploads/
 !backend/prisma/migrations/**/*.sql
 coverage/
 gmail_tokens/
+
+backend/.cache/

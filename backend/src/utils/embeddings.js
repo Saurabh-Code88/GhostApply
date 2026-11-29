@@ -1,45 +1,66 @@
-// src/utils/embeddings.js
+// Local inference is the default. Hosted inference is an explicit opt-in.
 import axios from 'axios'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-// Hugging Face free inference API
-// Model: sentence-transformers/all-MiniLM-L6-v2
-// - 384-dimensional vectors
-// - Fast, accurate, free-tier friendly
+export const EMBEDDING_MODEL = 'Xenova/all-MiniLM-L6-v2'
+const BACKEND_DIR = fileURLToPath(new URL('../../', import.meta.url))
 const HF_API_URL = 'https://router.huggingface.co/hf-inference/models/sentence-transformers/all-MiniLM-L6-v2/pipeline/feature-extraction'
-const HF_API_KEY = process.env.HUGGINGFACE_API_KEY
 
-// Generate embedding for any text
-export async function generateEmbedding(text) {
-  if (!HF_API_KEY) {
-    throw new Error('HUGGINGFACE_API_KEY environment variable is not set')
-  }
-
-  const cleaned = text.replace(/\s+/g, ' ').trim().slice(0, 4000)
-
-  console.log('  🔄 Calling HuggingFace API...')
-
-  const response = await axios.post(
-    HF_API_URL,
-    { inputs: cleaned, options: { wait_for_model: true } },
-    {
-      headers: {
-        Authorization: `Bearer ${HF_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      timeout: 30000,
-    }
-  )
-
-  const embedding = Array.isArray(response.data[0])
-    ? response.data[0]
-    : response.data
-
-  if (!Array.isArray(embedding) || !embedding.length) {
-    throw new Error('HuggingFace returned an invalid embedding payload')
-  }
-
-  return embedding.map(Number)
+export function embeddingCacheDir(environment = process.env) {
+  return path.resolve(environment.EMBEDDING_CACHE_DIR ||
+    (environment.DATA_DIR ? path.join(environment.DATA_DIR, 'models') : path.join(BACKEND_DIR, '.cache/models')))
 }
+
+export function validateEmbedding(values) {
+  if ((!Array.isArray(values) && !ArrayBuffer.isView(values)) ||
+      values.length !== 384 || !Array.from(values).every(value => typeof value === 'number' && Number.isFinite(value))) {
+    throw new Error('Embedding output must contain exactly 384 finite numbers')
+  }
+  return Array.from(values)
+}
+
+// Dependencies are injectable so tests never import ONNX or download a model.
+export function createEmbeddingGenerator({
+  loadTransformers = () => import('@huggingface/transformers'),
+  post = (...args) => axios.post(...args),
+  environment = process.env,
+} = {}) {
+  let pipelinePromise = null
+
+  function getPipeline() {
+    if (!pipelinePromise) {
+      pipelinePromise = Promise.resolve().then(async () => {
+        const { pipeline, env } = await loadTransformers()
+        env.cacheDir = embeddingCacheDir(environment)
+        return pipeline('feature-extraction', EMBEDDING_MODEL, { dtype: 'q8' })
+      }).catch(() => {
+        pipelinePromise = null
+        throw new Error('Local embedding model could not be loaded; check the installed package and model cache')
+      })
+    }
+    return pipelinePromise
+  }
+
+  return async function generateEmbedding(text) {
+    const cleaned = text.replace(/\s+/g, ' ').trim().slice(0, 4000)
+    const provider = environment.EMBEDDING_PROVIDER || 'local'
+    if (provider === 'local') {
+      const extractor = await getPipeline()
+      const output = await extractor(cleaned, { pooling: 'mean', normalize: true })
+      return validateEmbedding(output?.data)
+    }
+    if (provider !== 'huggingface') throw new Error('EMBEDDING_PROVIDER must be local or huggingface')
+    if (!environment.HUGGINGFACE_API_KEY) throw new Error('Hosted embeddings require HUGGINGFACE_API_KEY')
+    const response = await post(HF_API_URL,
+      { inputs: cleaned, options: { wait_for_model: true } },
+      { headers: { Authorization: `Bearer ${environment.HUGGINGFACE_API_KEY}`, 'Content-Type': 'application/json' }, timeout: 30000 })
+    const values = Array.isArray(response.data?.[0]) ? response.data[0] : response.data
+    return validateEmbedding(values)
+  }
+}
+
+export const generateEmbedding = createEmbeddingGenerator()
 
 // Compute cosine similarity between two vectors
 export function cosineSimilarity(vecA, vecB) {
