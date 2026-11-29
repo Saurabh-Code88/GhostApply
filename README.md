@@ -2,7 +2,7 @@
 
 > You sleep. It hunts.
 
-An **agentic job search engine** — every morning it scrapes Indeed + LinkedIn, scores each JD against your resume using RAG, researches the founder, drafts a personalized cold message, and tracks replies. You just approve and send.
+An **agentic job search engine** — on your configured schedules it scrapes Indeed + LinkedIn, scores each JD against your resume using RAG, researches the founder, drafts a personalized cold message, and tracks replies. You just approve and send.
 
 ---
 
@@ -34,7 +34,7 @@ An **agentic job search engine** — every morning it scrapes Indeed + LinkedIn,
 └─────────────────────────────────────────────────────┘
 ```
 
-## Pipeline (runs daily 6 AM IST)
+## Pipeline (user-defined schedules)
 
 ```
 Hunt → Match → Research → Draft → [You Approve] → Send → Track Replies
@@ -64,14 +64,16 @@ Hunt → Match → Research → Draft → [You Approve] → Send → Track Repli
 ### 1. Clone
 
 ```bash
-git clone https://github.com/yourusername/ghostapply
+git clone https://github.com/Saurabh-Code88/GhostApply.git ghostapply
 cd ghostapply
 ```
 
 ### 2. Start infra
 
 ```bash
-docker-compose up postgres redis -d
+# Choose POSTGRES_PASSWORD for new databases; match backend DATABASE_URL.
+# Existing volumes retain their existing credentials.
+docker compose up postgres redis -d
 ```
 
 ### 3. Backend setup
@@ -82,12 +84,15 @@ npm install
 npx playwright install chromium
 cp .env.example .env
 # Fill in your API keys in .env
-npx prisma migrate dev --name init
+npm run db:migrate
+# Existing databases without Prisma migration history need baseline review first.
 npx prisma generate
 npm run dev
 ```
 
 ### 4. Frontend setup
+
+In a separate terminal, from the repository root:
 
 ```bash
 cd frontend
@@ -98,18 +103,25 @@ npm run dev
 
 ### 5. Upload resume
 
+Register/sign in using the dashboard first. API examples below require your access token in `TOKEN`. Upload one PDF, at most 5 MB.
+
 ```bash
 curl -X POST http://localhost:3001/api/jobs/resume/upload \
+  -H "Authorization: Bearer $TOKEN" \
   -F "resume=@/path/to/resume.pdf"
 ```
 
 ### 6. Connect Gmail (optional)
 
+Authenticated initiation returns JSON containing the Google authorization URL:
+
 ```bash
-# Visit in browser:
-open http://localhost:3001/auth/gmail
-# Authorize → tokens saved automatically
+curl -H "Authorization: Bearer $TOKEN" http://localhost:3001/auth/gmail
+# Open the returned url in the browser; callback state expires in 10 minutes.
 ```
+
+Gmail token storage is still shared in this revision. Multi-user Gmail use must wait
+for the user-ID/token-path decision; no Connect Gmail button exists in this frontend.
 
 ### 7. Connect LinkedIn (optional)
 
@@ -126,7 +138,7 @@ import('./backend/src/mcp/linkedinTool.js').then(m =>
 
 ```bash
 # Manual trigger:
-curl -X POST http://localhost:3001/api/jobs/pipeline/run
+curl -X POST http://localhost:3001/api/jobs/pipeline/run -H "Authorization: Bearer $TOKEN"
 
 # Or use dashboard "▶ Run" button
 ```
@@ -139,8 +151,10 @@ curl -X POST http://localhost:3001/api/jobs/pipeline/run
 
 ```bash
 # From repo root — copy keys into a .env next to docker-compose.yml
-cp backend/.env.example .env
-# Set at least: GROQ_API_KEY, HUGGINGFACE_API_KEY, JWT_SECRET
+cp .env.example .env
+# Set at least: GROQ_API_KEY, HUGGINGFACE_API_KEY, JWT_SECRET, POSTGRES_PASSWORD
+# Use a URI-safe password (for example random hex); the backend URL uses it directly.
+# Existing Postgres volumes keep their existing password until explicitly rotated.
 
 docker compose up --build -d
 # App: http://localhost  |  API: http://localhost:3001/health
@@ -181,7 +195,10 @@ Or keep `VITE_API_URL` empty when nginx proxies `/api` and `/auth` (compose defa
 
 ## Environment Variables
 
-See `backend/.env.example`. Required for production:
+See `backend/.env.example`. Backend requires Node 20.x (matching the Dockerfile).
+Set `GROQ_MODEL_FAST` / `GROQ_MODEL_QUALITY` to override the model defaults.
+
+Required for production:
 
 ```env
 DATABASE_URL=postgresql://ghost:ghost123@127.0.0.1:5433/ghostapply
@@ -195,6 +212,10 @@ FRONTEND_URL=http://localhost:5173
 
 ## API Reference
 
+All `/api/*` routes require `Authorization: Bearer <access-token>`.
+`GET /auth/gmail` also requires authentication and returns `{ url }`.
+`GET /health` returns 200 only when the database and vector setup are ready; otherwise 503.
+
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/api/jobs` | List all jobs (filter by status, score) |
@@ -206,7 +227,7 @@ FRONTEND_URL=http://localhost:5173
 | POST | `/api/outreach/check-replies` | Check Gmail threads for replies |
 | GET | `/api/outreach/logs` | Full outreach history |
 | PATCH | `/api/outreach/draft/:jobId` | Update draft message |
-| GET | `/auth/gmail` | Start Gmail OAuth flow |
+| GET | `/auth/gmail` | Get Gmail OAuth URL (JWT required) |
 
 ---
 
@@ -269,4 +290,15 @@ ghostapply/
 
 ## The Pitch
 
-> "GhostApply is an agentic job search engine I built out of frustration — it scrapes Indeed and LinkedIn every morning, scores each JD against my resume using RAG and pgvector, researches the founder, and drafts a personalized cold message. I just approve and send. I used it to find this interview."
+> "GhostApply is an agentic job search engine I built out of frustration — it scrapes Indeed and LinkedIn on user-defined schedules, scores each JD against my resume using RAG and pgvector, researches the founder, and drafts a personalized cold message. I just approve and send. I used it to find this interview."
+
+### Database readiness and migrations
+
+The additional vector migration adds `vector(384)` columns idempotently. Runtime
+`initDB` keeps its DDL fallback for older installations. Database connection startup
+retries up to ten times; `/health` reports `db` and `vector` readiness. TLS certificate
+verification stays enabled unless `DB_SSL_REJECT_UNAUTHORIZED=false` is explicitly set
+for the raw pg pool. This flag does not configure Prisma TLS.
+
+Postgres and Redis published ports bind to loopback in Compose. Redis remains an
+infrastructure service but the current backend does not consume `REDIS_URL`.

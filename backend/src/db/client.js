@@ -46,9 +46,10 @@ export async function initDB() {
         END IF;
       END $$;
     `)
+    vectorReady = true
     console.log('✅ pgvector extension & embedding columns ready')
   } catch (err) {
-    console.warn('⚠️ pgvector init warning:', err.message)
+    console.warn('pgvector initialization failed; health will report not_ready')
   } finally {
     client.release()
   }

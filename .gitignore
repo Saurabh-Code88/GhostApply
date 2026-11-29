@@ -6,3 +6,11 @@ dist/
 uploads/
 *.log
 .DS_Store
+
+.env.*
+!.env.example
+*.sql
+!backend/query.sql
+!backend/prisma/migrations/**/*.sql
+coverage/
+gmail_tokens/
