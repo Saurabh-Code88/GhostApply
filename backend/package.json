@@ -10,7 +10,8 @@
     "db:push": "prisma db push",
     "db:generate": "prisma generate",
     "scrape": "node src/agents/huntAgent.js",
-    "embed": "node src/agents/matchAgent.js"
+    "embed": "node src/agents/matchAgent.js",
+    "reembed": "node src/scripts/reembed.js"
   },
   "dependencies": {
     "@prisma/client": "^5.14.0",
