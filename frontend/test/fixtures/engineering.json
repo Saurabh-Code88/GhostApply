@@ -1,0 +1,1500 @@
+{
+  "intent": {
+    "strict": {},
+    "preferences": {
+      "role": "frontend",
+      "skills": [
+        "React",
+        "TypeScript"
+      ]
+    },
+    "keywords": [
+      "react",
+      "reactjs",
+      "typescript",
+      "frontend",
+      "find",
+      "explain",
+      "which",
+      "qualifications",
+      "are",
+      "required",
+      "versus",
+      "preferred"
+    ],
+    "limit": 3,
+    "useResume": false,
+    "explicitFilters": {}
+  },
+  "jobs": [
+    {
+      "jobId": "fixture-engineering-1",
+      "title": "Principal UI Software Engineer",
+      "company": "Okta",
+      "location": "Bengaluru, India",
+      "applicationUrl": "https://www.okta.com/company/careers/opportunity/8229910?gh_jid=8229910",
+      "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7",
+      "experienceLevel": "senior",
+      "roleCategory": "software",
+      "employmentType": "unknown",
+      "locationEligibility": "india",
+      "eligibilityReview": {
+        "experience": "senior",
+        "minimumYears": 13,
+        "preferredYears": null,
+        "ambiguousYears": false,
+        "conflicting": false,
+        "geography": "india",
+        "remote": false,
+        "requiredExperienceKnown": true
+      },
+      "rrfScore": 0.03125763125763126,
+      "similarity": 0.5410734512981407,
+      "evidence": [
+        {
+          "chunkId": "b6b1dfa921b2a5953d678405cf31e32be58798ef2e23b2540d38eb79e2567d7e",
+          "jobId": "fixture-engineering-1",
+          "chunkIndex": 4,
+          "sectionLabel": "Job Duties and Responsibilities",
+          "text": "- Contribute to the evolution of our frontend architecture, ensuring its long-term scalability and maintainability.\n\n- Participate in code reviews, providing constructive feedback and ensuring code quality across the team.\n\n- Proactively identify and address technical debt, performance bottlenecks, and areas for improvement.\n\n- Stay up-to-date with the latest trends and technologies in frontend development, evaluating and recommending new tools and approaches.\n\n- Champion a culture of continuous improvement, innovation, and technical excellence within the team.\n\nMinimum Requirements:\n\n- 13+ years of professional experience in frontend development, with a strong focus on building complex web applications.\n\n- Deep expertise in React, including a strong understanding of its core principles, hooks, component lifecycle, and state management.\n\n- Proficiency in TypeScript, with a proven ability to leverage its features for robust and maintainable codebases.\n\n- Solid understanding of modern JavaScript (ES6+), HTML5, and CSS3.",
+          "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7",
+          "processingVersion": "rag-v1-04eaebe99a6b80b830b2efc5b526d84a1740e5d54ecc0d6d1c19ba7781f0cdfa",
+          "similarity": 0.5410734512981407,
+          "position": "1",
+          "keywordScore": 2.4,
+          "sourceId": "J1-C1"
+        },
+        {
+          "chunkId": "35f30b4f6e4de447f9bfa0e38bf2c8ad61ea2a12c9cb5b02ee4c6000dec2dc34",
+          "jobId": "fixture-engineering-1",
+          "chunkIndex": 3,
+          "sectionLabel": "Job Duties and Responsibilities",
+          "text": "Sign-in Widget, End User SSO Dashboard, and the Okta Browser Plugin.\n\nThe Engineer Opportunity\n\nWe seek an experienced web front-end engineer to join our First Party Apps Platform team. The ideal candidate has extensive experience in web development, building well-tested and maintainable software. The opportunity is an excellent chance to build software with high impact and usage. If you’re excited to work on something that millions of users will use on a daily basis, this is the opportunity for you.\n\nJob Duties and Responsibilities:\n\n- Lead the design and development of complex, high-performance features using React and TypeScript.\n\n- Collaborate closely with product managers, UI/UX designers, and backend engineers to translate requirements into robust and effective frontend solutions.\n\n- Write clean, modular, well-tested, and maintainable code, adhering to best practices and coding standards.\n\n- Optimize applications for speed, scalability, and responsiveness across various devices and browsers.\n\n- Contribute to the evolution of our frontend architecture, ensuring its long-term scalability and maintainability.",
+          "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7",
+          "processingVersion": "rag-v1-04eaebe99a6b80b830b2efc5b526d84a1740e5d54ecc0d6d1c19ba7781f0cdfa",
+          "similarity": 0.5239538792193178,
+          "position": "2",
+          "keywordScore": 2,
+          "sourceId": "J1-C2"
+        }
+      ]
+    },
+    {
+      "jobId": "fixture-engineering-2",
+      "title": "Tech Lead /Sr. Principal Engineer (L6)",
+      "company": "Twilio",
+      "location": "Remote - India",
+      "applicationUrl": "https://job-boards.greenhouse.io/twilio/jobs/7966928",
+      "documentHash": "b9ebd56f2493856f195647bde218563d3e0eed69a46ca8b7be6fa79222d2458e",
+      "experienceLevel": "senior",
+      "roleCategory": "software",
+      "employmentType": "unknown",
+      "locationEligibility": "india_remote",
+      "eligibilityReview": {
+        "experience": "senior",
+        "minimumYears": 12,
+        "preferredYears": null,
+        "ambiguousYears": false,
+        "conflicting": false,
+        "geography": "india_remote",
+        "remote": true,
+        "requiredExperienceKnown": true
+      },
+      "rrfScore": 0.03125,
+      "similarity": 0.4904037994868824,
+      "evidence": [
+        {
+          "chunkId": "6656b92d28ef05b5dd6d06e33f52c2fa304d0055b27020746d4a2e91ebd1b415",
+          "jobId": "fixture-engineering-2",
+          "chunkIndex": 4,
+          "sectionLabel": "In this role, you’ll",
+          "text": "ambiguity and rapidly pivot technical strategies in response to shifting requirements, user feedback, and fast-paced market dynamics.\n\nQualifications\n\nTwilio values diverse experiences from all kinds of industries, and we encourage everyone who meets the required qualifications to apply. If your career is just starting or hasn't followed a traditional path, don't let that stop you from considering Twilio. We are always looking for people who will bring something new to the table!\n\n*Required:\n\n- Bachelor’s degree in Computer Science, Engineering, or a related field, or equivalent experience.\n\n- 12+ years of professional software development experience.\n\n- Proficiency across modern programming languages such as JavaScript, Python, Java or Go with the ability to select the right tool for the job.\n\n- Experience building applications using front-end (React, Angular) and/or back-end (Node.js, Springboot) frameworks.\n\n- Data Architecture: Solid understanding of database technologies, including both SQL and NoSQL paradigms and when to select them.",
+          "documentHash": "b9ebd56f2493856f195647bde218563d3e0eed69a46ca8b7be6fa79222d2458e",
+          "processingVersion": "rag-v1-04eaebe99a6b80b830b2efc5b526d84a1740e5d54ecc0d6d1c19ba7781f0cdfa",
+          "similarity": 0.4904037994868824,
+          "position": "1",
+          "keywordScore": 2.4,
+          "sourceId": "J2-C1"
+        }
+      ]
+    },
+    {
+      "jobId": "fixture-engineering-3",
+      "title": "Staff Software Engineer",
+      "company": "Okta",
+      "location": "Bengaluru, India",
+      "applicationUrl": "https://www.okta.com/company/careers/opportunity/8071502?gh_jid=8071502",
+      "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b",
+      "experienceLevel": "senior",
+      "roleCategory": "software",
+      "employmentType": "unknown",
+      "locationEligibility": "india",
+      "eligibilityReview": {
+        "experience": "senior",
+        "minimumYears": 8,
+        "preferredYears": null,
+        "ambiguousYears": false,
+        "conflicting": false,
+        "geography": "india",
+        "remote": false,
+        "requiredExperienceKnown": true
+      },
+      "rrfScore": 0.03047794966520434,
+      "similarity": 0.5695548562869254,
+      "evidence": [
+        {
+          "chunkId": "4e1d7ad81d91970924bb3d8b8305012d126b7bebe1340b85368137cd51144734",
+          "jobId": "fixture-engineering-3",
+          "chunkIndex": 6,
+          "sectionLabel": "Minimum Requirements",
+          "text": "high-judgment technical decisions.\n\n- Proven ability to mentor senior engineers and influence technical direction across multiple teams.\n\nTechnical Qualifications:\n\n- Familiarity with modern frontend stacks, including JavaScript/TypeScript, frameworks like React, and tooling such as Webpack or Vite.\n\n- Solid understanding of modern JavaScript (ES6+), HTML5, and CSS3.\n\n- Familiarity with server-side languages such as Java or C#.\n\n- Familiarity with testing frameworks (e.g., Jest, React Testing Library, Playwright) and a commitment to writing comprehensive tests.\n\n- Understanding of web security principles, secure coding practices, and accessibility standards (WCAG).\n\n- Knowledge of IAM protocols (e.g., OAuth, OIDC, SAML) and identity management concepts is a strong plus.\n\n- Knowledge of cybersecurity principles and secure coding practice is a strong plus\n\nEducation:\n\n- Bachelor’s degree in Computer Science or equivalent experience\n\n- 8+ years of software development experience, with at least 5 years of experience designing and building enterprise grade software",
+          "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b",
+          "processingVersion": "rag-v1-04eaebe99a6b80b830b2efc5b526d84a1740e5d54ecc0d6d1c19ba7781f0cdfa",
+          "similarity": 0.5393830082594339,
+          "position": "2",
+          "keywordScore": 1.6,
+          "sourceId": "J3-C1"
+        },
+        {
+          "chunkId": "8fe86bd05784fd7f748dace57b617e1f0c5463e7a1fb192a08aa44f7cd98e52f",
+          "jobId": "fixture-engineering-3",
+          "chunkIndex": 5,
+          "sectionLabel": "About the role",
+          "text": "- Write clean, modular, well-tested, and maintainable code, adhering to best practices and coding standards.\n\n- Proactively identify and address technical debt, performance bottlenecks, and areas for improvement.\n\nMinimum Requirements:\n\n- 8+ years of software development experience, with at least 5 years focused on designing and building complex, enterprise-grade web applications.\n\n- Demonstrated experience as a technical leader, with a proven track record of architecting and delivering large-scale, high-impact software projects.\n\n- Deep mastery of the modern frontend ecosystem, including expert-level knowledge of React and TypeScript, with a nuanced understanding of state management, component architecture, and performance optimization.\n\n- Exceptional problem-solving skills and the ability to navigate ambiguity and make high-judgment technical decisions.\n\n- Proven ability to mentor senior engineers and influence technical direction across multiple teams.\n\nTechnical Qualifications:",
+          "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b",
+          "processingVersion": "rag-v1-04eaebe99a6b80b830b2efc5b526d84a1740e5d54ecc0d6d1c19ba7781f0cdfa",
+          "similarity": 0.5695548562869254,
+          "position": "1",
+          "keywordScore": 2,
+          "sourceId": "J3-C2"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "J1-C1",
+      "retrievalSession": "a61b460e-8b7b-4126-bd10-86ac140def72",
+      "jobId": "fixture-engineering-1",
+      "chunkId": "b6b1dfa921b2a5953d678405cf31e32be58798ef2e23b2540d38eb79e2567d7e",
+      "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7",
+      "applicationUrl": "https://www.okta.com/company/careers/opportunity/8229910?gh_jid=8229910",
+      "title": "Principal UI Software Engineer",
+      "company": "Okta"
+    },
+    {
+      "sourceId": "J1-C2",
+      "retrievalSession": "a61b460e-8b7b-4126-bd10-86ac140def72",
+      "jobId": "fixture-engineering-1",
+      "chunkId": "35f30b4f6e4de447f9bfa0e38bf2c8ad61ea2a12c9cb5b02ee4c6000dec2dc34",
+      "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7",
+      "applicationUrl": "https://www.okta.com/company/careers/opportunity/8229910?gh_jid=8229910",
+      "title": "Principal UI Software Engineer",
+      "company": "Okta"
+    },
+    {
+      "sourceId": "J2-C1",
+      "retrievalSession": "a61b460e-8b7b-4126-bd10-86ac140def72",
+      "jobId": "fixture-engineering-2",
+      "chunkId": "6656b92d28ef05b5dd6d06e33f52c2fa304d0055b27020746d4a2e91ebd1b415",
+      "documentHash": "b9ebd56f2493856f195647bde218563d3e0eed69a46ca8b7be6fa79222d2458e",
+      "applicationUrl": "https://job-boards.greenhouse.io/twilio/jobs/7966928",
+      "title": "Tech Lead /Sr. Principal Engineer (L6)",
+      "company": "Twilio"
+    },
+    {
+      "sourceId": "J3-C1",
+      "retrievalSession": "a61b460e-8b7b-4126-bd10-86ac140def72",
+      "jobId": "fixture-engineering-3",
+      "chunkId": "4e1d7ad81d91970924bb3d8b8305012d126b7bebe1340b85368137cd51144734",
+      "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b",
+      "applicationUrl": "https://www.okta.com/company/careers/opportunity/8071502?gh_jid=8071502",
+      "title": "Staff Software Engineer",
+      "company": "Okta"
+    },
+    {
+      "sourceId": "J3-C2",
+      "retrievalSession": "a61b460e-8b7b-4126-bd10-86ac140def72",
+      "jobId": "fixture-engineering-3",
+      "chunkId": "8fe86bd05784fd7f748dace57b617e1f0c5463e7a1fb192a08aa44f7cd98e52f",
+      "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b",
+      "applicationUrl": "https://www.okta.com/company/careers/opportunity/8071502?gh_jid=8071502",
+      "title": "Staff Software Engineer",
+      "company": "Okta"
+    }
+  ],
+  "retrieval": {
+    "sessionId": "a61b460e-8b7b-4126-bd10-86ac140def72",
+    "mode": "hybrid",
+    "degradedReason": null,
+    "metadataCandidates": 240,
+    "eligibleCandidates": 240,
+    "vectorCandidateChunks": 60,
+    "keywordCandidateChunks": 60,
+    "ranking": {
+      "candidateChunksPerMethod": 60,
+      "chunksPerCandidateJob": 2,
+      "rrfK": 60,
+      "vectorWeight": 1,
+      "keywordWeight": 1,
+      "resumeWeight": 0.25,
+      "maxJobs": 10,
+      "chunksPerResult": 2
+    },
+    "elapsedMs": 1430
+  },
+  "generation": {
+    "status": "generated",
+    "output": {
+      "origin": "ai_selection",
+      "label": "AI-selected evidence; factual wording and classifications rendered by the server",
+      "qualificationEvidence": [
+        {
+          "text": "Contribute to the evolution of our frontend architecture, ensuring its long-term scalability and maintainability.",
+          "classification": "unknown",
+          "skills": [],
+          "evidenceId": "J1-C1-E1",
+          "sourceId": "J1-C1",
+          "sourceIds": [
+            "J1-C1"
+          ],
+          "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+          "jobId": "fixture-engineering-1",
+          "chunkId": "b6b1dfa921b2a5953d678405cf31e32be58798ef2e23b2540d38eb79e2567d7e",
+          "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7"
+        },
+        {
+          "text": "Participate in code reviews, providing constructive feedback and ensuring code quality across the team.",
+          "classification": "unknown",
+          "skills": [],
+          "evidenceId": "J1-C1-E2",
+          "sourceId": "J1-C1",
+          "sourceIds": [
+            "J1-C1"
+          ],
+          "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+          "jobId": "fixture-engineering-1",
+          "chunkId": "b6b1dfa921b2a5953d678405cf31e32be58798ef2e23b2540d38eb79e2567d7e",
+          "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7"
+        },
+        {
+          "text": "Proactively identify and address technical debt, performance bottlenecks, and areas for improvement.",
+          "classification": "unknown",
+          "skills": [],
+          "evidenceId": "J1-C1-E3",
+          "sourceId": "J1-C1",
+          "sourceIds": [
+            "J1-C1"
+          ],
+          "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+          "jobId": "fixture-engineering-1",
+          "chunkId": "b6b1dfa921b2a5953d678405cf31e32be58798ef2e23b2540d38eb79e2567d7e",
+          "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7"
+        },
+        {
+          "text": "Stay up-to-date with the latest trends and technologies in frontend development, evaluating and recommending new tools and approaches.",
+          "classification": "unknown",
+          "skills": [],
+          "evidenceId": "J1-C1-E4",
+          "sourceId": "J1-C1",
+          "sourceIds": [
+            "J1-C1"
+          ],
+          "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+          "jobId": "fixture-engineering-1",
+          "chunkId": "b6b1dfa921b2a5953d678405cf31e32be58798ef2e23b2540d38eb79e2567d7e",
+          "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7"
+        },
+        {
+          "text": "Champion a culture of continuous improvement, innovation, and technical excellence within the team.",
+          "classification": "unknown",
+          "skills": [],
+          "evidenceId": "J1-C1-E5",
+          "sourceId": "J1-C1",
+          "sourceIds": [
+            "J1-C1"
+          ],
+          "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+          "jobId": "fixture-engineering-1",
+          "chunkId": "b6b1dfa921b2a5953d678405cf31e32be58798ef2e23b2540d38eb79e2567d7e",
+          "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7"
+        },
+        {
+          "text": "Minimum Requirements:",
+          "classification": "required",
+          "skills": [],
+          "evidenceId": "J1-C1-E6",
+          "sourceId": "J1-C1",
+          "sourceIds": [
+            "J1-C1"
+          ],
+          "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+          "jobId": "fixture-engineering-1",
+          "chunkId": "b6b1dfa921b2a5953d678405cf31e32be58798ef2e23b2540d38eb79e2567d7e",
+          "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7"
+        },
+        {
+          "text": "13+ years of professional experience in frontend development, with a strong focus on building complex web applications.",
+          "classification": "unknown",
+          "skills": [],
+          "evidenceId": "J1-C1-E7",
+          "sourceId": "J1-C1",
+          "sourceIds": [
+            "J1-C1"
+          ],
+          "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+          "jobId": "fixture-engineering-1",
+          "chunkId": "b6b1dfa921b2a5953d678405cf31e32be58798ef2e23b2540d38eb79e2567d7e",
+          "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7"
+        },
+        {
+          "text": "Deep expertise in React, including a strong understanding of its core principles, hooks, component lifecycle, and state management.",
+          "classification": "unknown",
+          "skills": [
+            "React"
+          ],
+          "evidenceId": "J1-C1-E8",
+          "sourceId": "J1-C1",
+          "sourceIds": [
+            "J1-C1"
+          ],
+          "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+          "jobId": "fixture-engineering-1",
+          "chunkId": "b6b1dfa921b2a5953d678405cf31e32be58798ef2e23b2540d38eb79e2567d7e",
+          "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7"
+        },
+        {
+          "text": "Proficiency in TypeScript, with a proven ability to leverage its features for robust and maintainable codebases.",
+          "classification": "unknown",
+          "skills": [
+            "TypeScript"
+          ],
+          "evidenceId": "J1-C1-E9",
+          "sourceId": "J1-C1",
+          "sourceIds": [
+            "J1-C1"
+          ],
+          "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+          "jobId": "fixture-engineering-1",
+          "chunkId": "b6b1dfa921b2a5953d678405cf31e32be58798ef2e23b2540d38eb79e2567d7e",
+          "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7"
+        },
+        {
+          "text": "Solid understanding of modern JavaScript (ES6+), HTML5, and CSS3.",
+          "classification": "unknown",
+          "skills": [
+            "JavaScript"
+          ],
+          "evidenceId": "J1-C1-E10",
+          "sourceId": "J1-C1",
+          "sourceIds": [
+            "J1-C1"
+          ],
+          "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+          "jobId": "fixture-engineering-1",
+          "chunkId": "b6b1dfa921b2a5953d678405cf31e32be58798ef2e23b2540d38eb79e2567d7e",
+          "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7"
+        },
+        {
+          "text": "Required:",
+          "classification": "required",
+          "skills": [],
+          "evidenceId": "J2-C1-E5",
+          "sourceId": "J2-C1",
+          "sourceIds": [
+            "J2-C1"
+          ],
+          "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+          "jobId": "fixture-engineering-2",
+          "chunkId": "6656b92d28ef05b5dd6d06e33f52c2fa304d0055b27020746d4a2e91ebd1b415",
+          "documentHash": "b9ebd56f2493856f195647bde218563d3e0eed69a46ca8b7be6fa79222d2458e"
+        },
+        {
+          "text": "Bachelor’s degree in Computer Science, Engineering, or a related field, or equivalent experience.",
+          "classification": "unknown",
+          "skills": [],
+          "evidenceId": "J2-C1-E6",
+          "sourceId": "J2-C1",
+          "sourceIds": [
+            "J2-C1"
+          ],
+          "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+          "jobId": "fixture-engineering-2",
+          "chunkId": "6656b92d28ef05b5dd6d06e33f52c2fa304d0055b27020746d4a2e91ebd1b415",
+          "documentHash": "b9ebd56f2493856f195647bde218563d3e0eed69a46ca8b7be6fa79222d2458e"
+        },
+        {
+          "text": "12+ years of professional software development experience.",
+          "classification": "unknown",
+          "skills": [],
+          "evidenceId": "J2-C1-E7",
+          "sourceId": "J2-C1",
+          "sourceIds": [
+            "J2-C1"
+          ],
+          "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+          "jobId": "fixture-engineering-2",
+          "chunkId": "6656b92d28ef05b5dd6d06e33f52c2fa304d0055b27020746d4a2e91ebd1b415",
+          "documentHash": "b9ebd56f2493856f195647bde218563d3e0eed69a46ca8b7be6fa79222d2458e"
+        },
+        {
+          "text": "Proficiency across modern programming languages such as JavaScript, Python, Java or Go with the ability to select the right tool for the job.",
+          "classification": "unknown",
+          "skills": [
+            "JavaScript",
+            "Python",
+            "Java"
+          ],
+          "evidenceId": "J2-C1-E8",
+          "sourceId": "J2-C1",
+          "sourceIds": [
+            "J2-C1"
+          ],
+          "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+          "jobId": "fixture-engineering-2",
+          "chunkId": "6656b92d28ef05b5dd6d06e33f52c2fa304d0055b27020746d4a2e91ebd1b415",
+          "documentHash": "b9ebd56f2493856f195647bde218563d3e0eed69a46ca8b7be6fa79222d2458e"
+        },
+        {
+          "text": "Experience building applications using front-end (React, Angular) and/or back-end (Node.js, Springboot) frameworks.",
+          "classification": "unknown",
+          "skills": [
+            "Node.js",
+            "React"
+          ],
+          "evidenceId": "J2-C1-E9",
+          "sourceId": "J2-C1",
+          "sourceIds": [
+            "J2-C1"
+          ],
+          "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+          "jobId": "fixture-engineering-2",
+          "chunkId": "6656b92d28ef05b5dd6d06e33f52c2fa304d0055b27020746d4a2e91ebd1b415",
+          "documentHash": "b9ebd56f2493856f195647bde218563d3e0eed69a46ca8b7be6fa79222d2458e"
+        },
+        {
+          "text": "Data Architecture: Solid understanding of database technologies, including both SQL and NoSQL paradigms and when to select them.",
+          "classification": "unknown",
+          "skills": [
+            "SQL"
+          ],
+          "evidenceId": "J2-C1-E10",
+          "sourceId": "J2-C1",
+          "sourceIds": [
+            "J2-C1"
+          ],
+          "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+          "jobId": "fixture-engineering-2",
+          "chunkId": "6656b92d28ef05b5dd6d06e33f52c2fa304d0055b27020746d4a2e91ebd1b415",
+          "documentHash": "b9ebd56f2493856f195647bde218563d3e0eed69a46ca8b7be6fa79222d2458e"
+        },
+        {
+          "text": "Minimum Requirements:",
+          "classification": "required",
+          "skills": [],
+          "evidenceId": "J3-C2-E3",
+          "sourceId": "J3-C2",
+          "sourceIds": [
+            "J3-C2"
+          ],
+          "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+          "jobId": "fixture-engineering-3",
+          "chunkId": "8fe86bd05784fd7f748dace57b617e1f0c5463e7a1fb192a08aa44f7cd98e52f",
+          "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b"
+        },
+        {
+          "text": "8+ years of software development experience, with at least 5 years focused on designing and building complex, enterprise-grade web applications.",
+          "classification": "unknown",
+          "skills": [],
+          "evidenceId": "J3-C2-E4",
+          "sourceId": "J3-C2",
+          "sourceIds": [
+            "J3-C2"
+          ],
+          "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+          "jobId": "fixture-engineering-3",
+          "chunkId": "8fe86bd05784fd7f748dace57b617e1f0c5463e7a1fb192a08aa44f7cd98e52f",
+          "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b"
+        },
+        {
+          "text": "Demonstrated experience as a technical leader, with a proven track record of architecting and delivering large-scale, high-impact software projects.",
+          "classification": "unknown",
+          "skills": [],
+          "evidenceId": "J3-C2-E5",
+          "sourceId": "J3-C2",
+          "sourceIds": [
+            "J3-C2"
+          ],
+          "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+          "jobId": "fixture-engineering-3",
+          "chunkId": "8fe86bd05784fd7f748dace57b617e1f0c5463e7a1fb192a08aa44f7cd98e52f",
+          "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b"
+        },
+        {
+          "text": "Deep mastery of the modern frontend ecosystem, including expert-level knowledge of React and TypeScript, with a nuanced understanding of state management, component architecture, and performance optimization.",
+          "classification": "unknown",
+          "skills": [
+            "React",
+            "TypeScript"
+          ],
+          "evidenceId": "J3-C2-E6",
+          "sourceId": "J3-C2",
+          "sourceIds": [
+            "J3-C2"
+          ],
+          "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+          "jobId": "fixture-engineering-3",
+          "chunkId": "8fe86bd05784fd7f748dace57b617e1f0c5463e7a1fb192a08aa44f7cd98e52f",
+          "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b"
+        },
+        {
+          "text": "Exceptional problem-solving skills and the ability to navigate ambiguity and make high-judgment technical decisions.",
+          "classification": "unknown",
+          "skills": [],
+          "evidenceId": "J3-C2-E7",
+          "sourceId": "J3-C2",
+          "sourceIds": [
+            "J3-C2"
+          ],
+          "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+          "jobId": "fixture-engineering-3",
+          "chunkId": "8fe86bd05784fd7f748dace57b617e1f0c5463e7a1fb192a08aa44f7cd98e52f",
+          "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b"
+        },
+        {
+          "text": "Proven ability to mentor senior engineers and influence technical direction across multiple teams.",
+          "classification": "unknown",
+          "skills": [],
+          "evidenceId": "J3-C2-E8",
+          "sourceId": "J3-C2",
+          "sourceIds": [
+            "J3-C2"
+          ],
+          "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+          "jobId": "fixture-engineering-3",
+          "chunkId": "8fe86bd05784fd7f748dace57b617e1f0c5463e7a1fb192a08aa44f7cd98e52f",
+          "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b"
+        }
+      ],
+      "matchedSkills": [
+        {
+          "jobId": "fixture-engineering-1",
+          "skill": "React",
+          "sourceIds": [
+            "J1-C1"
+          ],
+          "basis": "query_relevance"
+        },
+        {
+          "jobId": "fixture-engineering-1",
+          "skill": "TypeScript",
+          "sourceIds": [
+            "J1-C1"
+          ],
+          "basis": "query_relevance"
+        },
+        {
+          "jobId": "fixture-engineering-2",
+          "skill": "React",
+          "sourceIds": [
+            "J2-C1"
+          ],
+          "basis": "query_relevance"
+        },
+        {
+          "jobId": "fixture-engineering-3",
+          "skill": "React",
+          "sourceIds": [
+            "J3-C2"
+          ],
+          "basis": "query_relevance"
+        },
+        {
+          "jobId": "fixture-engineering-3",
+          "skill": "TypeScript",
+          "sourceIds": [
+            "J3-C2"
+          ],
+          "basis": "query_relevance"
+        }
+      ],
+      "missingSkills": [],
+      "limitations": [
+        "Exact source clauses; classification is conservative and may be uncertain. Selected passages may omit qualifications.",
+        "Query relevance is not candidate proficiency. Not evidenced in a selected resume does not mean a skill is absent.",
+        "Source identity and classification checks are bounded; they do not prove every possible natural-language interpretation."
+      ],
+      "answer": "AI selected 3 jobs from current retrieved evidence. Qualifications below quote each employer separately; candidate eligibility has not been established.",
+      "recommendations": [
+        {
+          "jobId": "fixture-engineering-1",
+          "evidenceIds": [
+            "J1-C1-E1",
+            "J1-C1-E2",
+            "J1-C1-E3",
+            "J1-C1-E4",
+            "J1-C1-E5",
+            "J1-C1-E6",
+            "J1-C1-E7",
+            "J1-C1-E8",
+            "J1-C1-E9",
+            "J1-C1-E10"
+          ],
+          "concernEvidenceIds": [],
+          "sourceIds": [
+            "J1-C1"
+          ]
+        },
+        {
+          "jobId": "fixture-engineering-2",
+          "evidenceIds": [
+            "J2-C1-E5",
+            "J2-C1-E6",
+            "J2-C1-E7",
+            "J2-C1-E8",
+            "J2-C1-E9",
+            "J2-C1-E10"
+          ],
+          "concernEvidenceIds": [],
+          "sourceIds": [
+            "J2-C1"
+          ]
+        },
+        {
+          "jobId": "fixture-engineering-3",
+          "evidenceIds": [
+            "J3-C2-E3",
+            "J3-C2-E4",
+            "J3-C2-E5",
+            "J3-C2-E6",
+            "J3-C2-E7",
+            "J3-C2-E8"
+          ],
+          "concernEvidenceIds": [],
+          "sourceIds": [
+            "J3-C2"
+          ]
+        }
+      ],
+      "eligibilityConcerns": [],
+      "citations": [
+        "J1-C1",
+        "J2-C1",
+        "J3-C2"
+      ],
+      "validation": {
+        "status": "accepted",
+        "mode": "evidence_selection",
+        "modelProseAccepted": false
+      }
+    },
+    "contextCharacters": 9945,
+    "contextSources": 5,
+    "citationVerification": "identity, ownership, current document and retrieval-session allowlist; not full semantic claim verification"
+  },
+  "answer": "AI selected 3 jobs from current retrieved evidence. Qualifications below quote each employer separately; candidate eligibility has not been established.",
+  "evidenceSummary": {
+    "origin": "retrieval",
+    "label": "Source-backed retrieval evidence; not an AI-authored qualification summary",
+    "qualificationEvidence": [
+      {
+        "text": "Contribute to the evolution of our frontend architecture, ensuring its long-term scalability and maintainability.",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J1-C1-E1",
+        "sourceId": "J1-C1",
+        "sourceIds": [
+          "J1-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-1",
+        "chunkId": "b6b1dfa921b2a5953d678405cf31e32be58798ef2e23b2540d38eb79e2567d7e",
+        "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7"
+      },
+      {
+        "text": "Participate in code reviews, providing constructive feedback and ensuring code quality across the team.",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J1-C1-E2",
+        "sourceId": "J1-C1",
+        "sourceIds": [
+          "J1-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-1",
+        "chunkId": "b6b1dfa921b2a5953d678405cf31e32be58798ef2e23b2540d38eb79e2567d7e",
+        "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7"
+      },
+      {
+        "text": "Proactively identify and address technical debt, performance bottlenecks, and areas for improvement.",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J1-C1-E3",
+        "sourceId": "J1-C1",
+        "sourceIds": [
+          "J1-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-1",
+        "chunkId": "b6b1dfa921b2a5953d678405cf31e32be58798ef2e23b2540d38eb79e2567d7e",
+        "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7"
+      },
+      {
+        "text": "Stay up-to-date with the latest trends and technologies in frontend development, evaluating and recommending new tools and approaches.",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J1-C1-E4",
+        "sourceId": "J1-C1",
+        "sourceIds": [
+          "J1-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-1",
+        "chunkId": "b6b1dfa921b2a5953d678405cf31e32be58798ef2e23b2540d38eb79e2567d7e",
+        "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7"
+      },
+      {
+        "text": "Champion a culture of continuous improvement, innovation, and technical excellence within the team.",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J1-C1-E5",
+        "sourceId": "J1-C1",
+        "sourceIds": [
+          "J1-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-1",
+        "chunkId": "b6b1dfa921b2a5953d678405cf31e32be58798ef2e23b2540d38eb79e2567d7e",
+        "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7"
+      },
+      {
+        "text": "Minimum Requirements:",
+        "classification": "required",
+        "skills": [],
+        "evidenceId": "J1-C1-E6",
+        "sourceId": "J1-C1",
+        "sourceIds": [
+          "J1-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-1",
+        "chunkId": "b6b1dfa921b2a5953d678405cf31e32be58798ef2e23b2540d38eb79e2567d7e",
+        "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7"
+      },
+      {
+        "text": "13+ years of professional experience in frontend development, with a strong focus on building complex web applications.",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J1-C1-E7",
+        "sourceId": "J1-C1",
+        "sourceIds": [
+          "J1-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-1",
+        "chunkId": "b6b1dfa921b2a5953d678405cf31e32be58798ef2e23b2540d38eb79e2567d7e",
+        "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7"
+      },
+      {
+        "text": "Deep expertise in React, including a strong understanding of its core principles, hooks, component lifecycle, and state management.",
+        "classification": "unknown",
+        "skills": [
+          "React"
+        ],
+        "evidenceId": "J1-C1-E8",
+        "sourceId": "J1-C1",
+        "sourceIds": [
+          "J1-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-1",
+        "chunkId": "b6b1dfa921b2a5953d678405cf31e32be58798ef2e23b2540d38eb79e2567d7e",
+        "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7"
+      },
+      {
+        "text": "Proficiency in TypeScript, with a proven ability to leverage its features for robust and maintainable codebases.",
+        "classification": "unknown",
+        "skills": [
+          "TypeScript"
+        ],
+        "evidenceId": "J1-C1-E9",
+        "sourceId": "J1-C1",
+        "sourceIds": [
+          "J1-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-1",
+        "chunkId": "b6b1dfa921b2a5953d678405cf31e32be58798ef2e23b2540d38eb79e2567d7e",
+        "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7"
+      },
+      {
+        "text": "Solid understanding of modern JavaScript (ES6+), HTML5, and CSS3.",
+        "classification": "unknown",
+        "skills": [
+          "JavaScript"
+        ],
+        "evidenceId": "J1-C1-E10",
+        "sourceId": "J1-C1",
+        "sourceIds": [
+          "J1-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-1",
+        "chunkId": "b6b1dfa921b2a5953d678405cf31e32be58798ef2e23b2540d38eb79e2567d7e",
+        "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7"
+      },
+      {
+        "text": "Sign-in Widget, End User SSO Dashboard, and the Okta Browser Plugin.",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J1-C2-E1",
+        "sourceId": "J1-C2",
+        "sourceIds": [
+          "J1-C2"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-1",
+        "chunkId": "35f30b4f6e4de447f9bfa0e38bf2c8ad61ea2a12c9cb5b02ee4c6000dec2dc34",
+        "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7"
+      },
+      {
+        "text": "The Engineer Opportunity",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J1-C2-E2",
+        "sourceId": "J1-C2",
+        "sourceIds": [
+          "J1-C2"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-1",
+        "chunkId": "35f30b4f6e4de447f9bfa0e38bf2c8ad61ea2a12c9cb5b02ee4c6000dec2dc34",
+        "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7"
+      },
+      {
+        "text": "We seek an experienced web front-end engineer to join our First Party Apps Platform team. The ideal candidate has extensive experience in web development, building well-tested and maintainable software. The opportunity is an excellent chance to build software with high impact and usage. If you’re excited to work on something that millions of users will use on a daily basis, this is the opportunity for you.",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J1-C2-E3",
+        "sourceId": "J1-C2",
+        "sourceIds": [
+          "J1-C2"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-1",
+        "chunkId": "35f30b4f6e4de447f9bfa0e38bf2c8ad61ea2a12c9cb5b02ee4c6000dec2dc34",
+        "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7"
+      },
+      {
+        "text": "Job Duties and Responsibilities:",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J1-C2-E4",
+        "sourceId": "J1-C2",
+        "sourceIds": [
+          "J1-C2"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-1",
+        "chunkId": "35f30b4f6e4de447f9bfa0e38bf2c8ad61ea2a12c9cb5b02ee4c6000dec2dc34",
+        "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7"
+      },
+      {
+        "text": "Lead the design and development of complex, high-performance features using React and TypeScript.",
+        "classification": "unknown",
+        "skills": [
+          "React",
+          "TypeScript"
+        ],
+        "evidenceId": "J1-C2-E5",
+        "sourceId": "J1-C2",
+        "sourceIds": [
+          "J1-C2"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-1",
+        "chunkId": "35f30b4f6e4de447f9bfa0e38bf2c8ad61ea2a12c9cb5b02ee4c6000dec2dc34",
+        "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7"
+      },
+      {
+        "text": "Collaborate closely with product managers, UI/UX designers, and backend engineers to translate requirements into robust and effective frontend solutions.",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J1-C2-E6",
+        "sourceId": "J1-C2",
+        "sourceIds": [
+          "J1-C2"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-1",
+        "chunkId": "35f30b4f6e4de447f9bfa0e38bf2c8ad61ea2a12c9cb5b02ee4c6000dec2dc34",
+        "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7"
+      },
+      {
+        "text": "Write clean, modular, well-tested, and maintainable code, adhering to best practices and coding standards.",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J1-C2-E7",
+        "sourceId": "J1-C2",
+        "sourceIds": [
+          "J1-C2"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-1",
+        "chunkId": "35f30b4f6e4de447f9bfa0e38bf2c8ad61ea2a12c9cb5b02ee4c6000dec2dc34",
+        "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7"
+      },
+      {
+        "text": "Optimize applications for speed, scalability, and responsiveness across various devices and browsers.",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J1-C2-E8",
+        "sourceId": "J1-C2",
+        "sourceIds": [
+          "J1-C2"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-1",
+        "chunkId": "35f30b4f6e4de447f9bfa0e38bf2c8ad61ea2a12c9cb5b02ee4c6000dec2dc34",
+        "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7"
+      },
+      {
+        "text": "Contribute to the evolution of our frontend architecture, ensuring its long-term scalability and maintainability.",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J1-C2-E9",
+        "sourceId": "J1-C2",
+        "sourceIds": [
+          "J1-C2"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-1",
+        "chunkId": "35f30b4f6e4de447f9bfa0e38bf2c8ad61ea2a12c9cb5b02ee4c6000dec2dc34",
+        "documentHash": "19ae7938428158f20c1d00f286e25768a2736b3bea668df4d7bd49b306715de7"
+      },
+      {
+        "text": "ambiguity and rapidly pivot technical strategies in response to shifting requirements, user feedback, and fast-paced market dynamics.",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J2-C1-E1",
+        "sourceId": "J2-C1",
+        "sourceIds": [
+          "J2-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-2",
+        "chunkId": "6656b92d28ef05b5dd6d06e33f52c2fa304d0055b27020746d4a2e91ebd1b415",
+        "documentHash": "b9ebd56f2493856f195647bde218563d3e0eed69a46ca8b7be6fa79222d2458e"
+      },
+      {
+        "text": "Qualifications",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J2-C1-E2",
+        "sourceId": "J2-C1",
+        "sourceIds": [
+          "J2-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-2",
+        "chunkId": "6656b92d28ef05b5dd6d06e33f52c2fa304d0055b27020746d4a2e91ebd1b415",
+        "documentHash": "b9ebd56f2493856f195647bde218563d3e0eed69a46ca8b7be6fa79222d2458e"
+      },
+      {
+        "text": "Twilio values diverse experiences from all kinds of industries,",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J2-C1-E3",
+        "sourceId": "J2-C1",
+        "sourceIds": [
+          "J2-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-2",
+        "chunkId": "6656b92d28ef05b5dd6d06e33f52c2fa304d0055b27020746d4a2e91ebd1b415",
+        "documentHash": "b9ebd56f2493856f195647bde218563d3e0eed69a46ca8b7be6fa79222d2458e"
+      },
+      {
+        "text": "we encourage everyone who meets the required qualifications to apply. If your career is just starting or hasn't followed a traditional path, don't let that stop you from considering Twilio. We are always looking for people who will bring something new to the table!",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J2-C1-E4",
+        "sourceId": "J2-C1",
+        "sourceIds": [
+          "J2-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-2",
+        "chunkId": "6656b92d28ef05b5dd6d06e33f52c2fa304d0055b27020746d4a2e91ebd1b415",
+        "documentHash": "b9ebd56f2493856f195647bde218563d3e0eed69a46ca8b7be6fa79222d2458e"
+      },
+      {
+        "text": "Required:",
+        "classification": "required",
+        "skills": [],
+        "evidenceId": "J2-C1-E5",
+        "sourceId": "J2-C1",
+        "sourceIds": [
+          "J2-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-2",
+        "chunkId": "6656b92d28ef05b5dd6d06e33f52c2fa304d0055b27020746d4a2e91ebd1b415",
+        "documentHash": "b9ebd56f2493856f195647bde218563d3e0eed69a46ca8b7be6fa79222d2458e"
+      },
+      {
+        "text": "Bachelor’s degree in Computer Science, Engineering, or a related field, or equivalent experience.",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J2-C1-E6",
+        "sourceId": "J2-C1",
+        "sourceIds": [
+          "J2-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-2",
+        "chunkId": "6656b92d28ef05b5dd6d06e33f52c2fa304d0055b27020746d4a2e91ebd1b415",
+        "documentHash": "b9ebd56f2493856f195647bde218563d3e0eed69a46ca8b7be6fa79222d2458e"
+      },
+      {
+        "text": "12+ years of professional software development experience.",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J2-C1-E7",
+        "sourceId": "J2-C1",
+        "sourceIds": [
+          "J2-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-2",
+        "chunkId": "6656b92d28ef05b5dd6d06e33f52c2fa304d0055b27020746d4a2e91ebd1b415",
+        "documentHash": "b9ebd56f2493856f195647bde218563d3e0eed69a46ca8b7be6fa79222d2458e"
+      },
+      {
+        "text": "Proficiency across modern programming languages such as JavaScript, Python, Java or Go with the ability to select the right tool for the job.",
+        "classification": "unknown",
+        "skills": [
+          "JavaScript",
+          "Python",
+          "Java"
+        ],
+        "evidenceId": "J2-C1-E8",
+        "sourceId": "J2-C1",
+        "sourceIds": [
+          "J2-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-2",
+        "chunkId": "6656b92d28ef05b5dd6d06e33f52c2fa304d0055b27020746d4a2e91ebd1b415",
+        "documentHash": "b9ebd56f2493856f195647bde218563d3e0eed69a46ca8b7be6fa79222d2458e"
+      },
+      {
+        "text": "Experience building applications using front-end (React, Angular) and/or back-end (Node.js, Springboot) frameworks.",
+        "classification": "unknown",
+        "skills": [
+          "Node.js",
+          "React"
+        ],
+        "evidenceId": "J2-C1-E9",
+        "sourceId": "J2-C1",
+        "sourceIds": [
+          "J2-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-2",
+        "chunkId": "6656b92d28ef05b5dd6d06e33f52c2fa304d0055b27020746d4a2e91ebd1b415",
+        "documentHash": "b9ebd56f2493856f195647bde218563d3e0eed69a46ca8b7be6fa79222d2458e"
+      },
+      {
+        "text": "Data Architecture: Solid understanding of database technologies, including both SQL and NoSQL paradigms and when to select them.",
+        "classification": "unknown",
+        "skills": [
+          "SQL"
+        ],
+        "evidenceId": "J2-C1-E10",
+        "sourceId": "J2-C1",
+        "sourceIds": [
+          "J2-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-2",
+        "chunkId": "6656b92d28ef05b5dd6d06e33f52c2fa304d0055b27020746d4a2e91ebd1b415",
+        "documentHash": "b9ebd56f2493856f195647bde218563d3e0eed69a46ca8b7be6fa79222d2458e"
+      },
+      {
+        "text": "high-judgment technical decisions.",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J3-C1-E1",
+        "sourceId": "J3-C1",
+        "sourceIds": [
+          "J3-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-3",
+        "chunkId": "4e1d7ad81d91970924bb3d8b8305012d126b7bebe1340b85368137cd51144734",
+        "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b"
+      },
+      {
+        "text": "Proven ability to mentor senior engineers and influence technical direction across multiple teams.",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J3-C1-E2",
+        "sourceId": "J3-C1",
+        "sourceIds": [
+          "J3-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-3",
+        "chunkId": "4e1d7ad81d91970924bb3d8b8305012d126b7bebe1340b85368137cd51144734",
+        "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b"
+      },
+      {
+        "text": "Technical Qualifications:",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J3-C1-E3",
+        "sourceId": "J3-C1",
+        "sourceIds": [
+          "J3-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-3",
+        "chunkId": "4e1d7ad81d91970924bb3d8b8305012d126b7bebe1340b85368137cd51144734",
+        "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b"
+      },
+      {
+        "text": "Familiarity with modern frontend stacks, including JavaScript/TypeScript, frameworks like React, and tooling such as Webpack or Vite.",
+        "classification": "unknown",
+        "skills": [
+          "React",
+          "TypeScript",
+          "JavaScript"
+        ],
+        "evidenceId": "J3-C1-E4",
+        "sourceId": "J3-C1",
+        "sourceIds": [
+          "J3-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-3",
+        "chunkId": "4e1d7ad81d91970924bb3d8b8305012d126b7bebe1340b85368137cd51144734",
+        "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b"
+      },
+      {
+        "text": "Solid understanding of modern JavaScript (ES6+), HTML5, and CSS3.",
+        "classification": "unknown",
+        "skills": [
+          "JavaScript"
+        ],
+        "evidenceId": "J3-C1-E5",
+        "sourceId": "J3-C1",
+        "sourceIds": [
+          "J3-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-3",
+        "chunkId": "4e1d7ad81d91970924bb3d8b8305012d126b7bebe1340b85368137cd51144734",
+        "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b"
+      },
+      {
+        "text": "Familiarity with server-side languages such as Java or C#.",
+        "classification": "unknown",
+        "skills": [
+          "C#",
+          "Java"
+        ],
+        "evidenceId": "J3-C1-E6",
+        "sourceId": "J3-C1",
+        "sourceIds": [
+          "J3-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-3",
+        "chunkId": "4e1d7ad81d91970924bb3d8b8305012d126b7bebe1340b85368137cd51144734",
+        "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b"
+      },
+      {
+        "text": "Familiarity with testing frameworks (e.g., Jest, React Testing Library, Playwright) and a commitment to writing comprehensive tests.",
+        "classification": "unknown",
+        "skills": [
+          "React"
+        ],
+        "evidenceId": "J3-C1-E7",
+        "sourceId": "J3-C1",
+        "sourceIds": [
+          "J3-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-3",
+        "chunkId": "4e1d7ad81d91970924bb3d8b8305012d126b7bebe1340b85368137cd51144734",
+        "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b"
+      },
+      {
+        "text": "Understanding of web security principles, secure coding practices, and accessibility standards (WCAG).",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J3-C1-E8",
+        "sourceId": "J3-C1",
+        "sourceIds": [
+          "J3-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-3",
+        "chunkId": "4e1d7ad81d91970924bb3d8b8305012d126b7bebe1340b85368137cd51144734",
+        "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b"
+      },
+      {
+        "text": "Knowledge of IAM protocols (e.g., OAuth, OIDC, SAML) and identity management concepts is a strong plus.",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J3-C1-E9",
+        "sourceId": "J3-C1",
+        "sourceIds": [
+          "J3-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-3",
+        "chunkId": "4e1d7ad81d91970924bb3d8b8305012d126b7bebe1340b85368137cd51144734",
+        "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b"
+      },
+      {
+        "text": "Knowledge of cybersecurity principles and secure coding practice is a strong plus",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J3-C1-E10",
+        "sourceId": "J3-C1",
+        "sourceIds": [
+          "J3-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-3",
+        "chunkId": "4e1d7ad81d91970924bb3d8b8305012d126b7bebe1340b85368137cd51144734",
+        "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b"
+      },
+      {
+        "text": "Education:",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J3-C1-E11",
+        "sourceId": "J3-C1",
+        "sourceIds": [
+          "J3-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-3",
+        "chunkId": "4e1d7ad81d91970924bb3d8b8305012d126b7bebe1340b85368137cd51144734",
+        "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b"
+      },
+      {
+        "text": "Bachelor’s degree in Computer Science or equivalent experience",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J3-C1-E12",
+        "sourceId": "J3-C1",
+        "sourceIds": [
+          "J3-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-3",
+        "chunkId": "4e1d7ad81d91970924bb3d8b8305012d126b7bebe1340b85368137cd51144734",
+        "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b"
+      },
+      {
+        "text": "8+ years of software development experience, with at least 5 years of experience designing and building enterprise grade software",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J3-C1-E13",
+        "sourceId": "J3-C1",
+        "sourceIds": [
+          "J3-C1"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-3",
+        "chunkId": "4e1d7ad81d91970924bb3d8b8305012d126b7bebe1340b85368137cd51144734",
+        "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b"
+      },
+      {
+        "text": "Write clean, modular, well-tested, and maintainable code, adhering to best practices and coding standards.",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J3-C2-E1",
+        "sourceId": "J3-C2",
+        "sourceIds": [
+          "J3-C2"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-3",
+        "chunkId": "8fe86bd05784fd7f748dace57b617e1f0c5463e7a1fb192a08aa44f7cd98e52f",
+        "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b"
+      },
+      {
+        "text": "Proactively identify and address technical debt, performance bottlenecks, and areas for improvement.",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J3-C2-E2",
+        "sourceId": "J3-C2",
+        "sourceIds": [
+          "J3-C2"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-3",
+        "chunkId": "8fe86bd05784fd7f748dace57b617e1f0c5463e7a1fb192a08aa44f7cd98e52f",
+        "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b"
+      },
+      {
+        "text": "Minimum Requirements:",
+        "classification": "required",
+        "skills": [],
+        "evidenceId": "J3-C2-E3",
+        "sourceId": "J3-C2",
+        "sourceIds": [
+          "J3-C2"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-3",
+        "chunkId": "8fe86bd05784fd7f748dace57b617e1f0c5463e7a1fb192a08aa44f7cd98e52f",
+        "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b"
+      },
+      {
+        "text": "8+ years of software development experience, with at least 5 years focused on designing and building complex, enterprise-grade web applications.",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J3-C2-E4",
+        "sourceId": "J3-C2",
+        "sourceIds": [
+          "J3-C2"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-3",
+        "chunkId": "8fe86bd05784fd7f748dace57b617e1f0c5463e7a1fb192a08aa44f7cd98e52f",
+        "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b"
+      },
+      {
+        "text": "Demonstrated experience as a technical leader, with a proven track record of architecting and delivering large-scale, high-impact software projects.",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J3-C2-E5",
+        "sourceId": "J3-C2",
+        "sourceIds": [
+          "J3-C2"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-3",
+        "chunkId": "8fe86bd05784fd7f748dace57b617e1f0c5463e7a1fb192a08aa44f7cd98e52f",
+        "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b"
+      },
+      {
+        "text": "Deep mastery of the modern frontend ecosystem, including expert-level knowledge of React and TypeScript, with a nuanced understanding of state management, component architecture, and performance optimization.",
+        "classification": "unknown",
+        "skills": [
+          "React",
+          "TypeScript"
+        ],
+        "evidenceId": "J3-C2-E6",
+        "sourceId": "J3-C2",
+        "sourceIds": [
+          "J3-C2"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-3",
+        "chunkId": "8fe86bd05784fd7f748dace57b617e1f0c5463e7a1fb192a08aa44f7cd98e52f",
+        "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b"
+      },
+      {
+        "text": "Exceptional problem-solving skills and the ability to navigate ambiguity and make high-judgment technical decisions.",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J3-C2-E7",
+        "sourceId": "J3-C2",
+        "sourceIds": [
+          "J3-C2"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-3",
+        "chunkId": "8fe86bd05784fd7f748dace57b617e1f0c5463e7a1fb192a08aa44f7cd98e52f",
+        "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b"
+      },
+      {
+        "text": "Proven ability to mentor senior engineers and influence technical direction across multiple teams.",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J3-C2-E8",
+        "sourceId": "J3-C2",
+        "sourceIds": [
+          "J3-C2"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-3",
+        "chunkId": "8fe86bd05784fd7f748dace57b617e1f0c5463e7a1fb192a08aa44f7cd98e52f",
+        "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b"
+      },
+      {
+        "text": "Technical Qualifications:",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J3-C2-E9",
+        "sourceId": "J3-C2",
+        "sourceIds": [
+          "J3-C2"
+        ],
+        "session": "a61b460e-8b7b-4126-bd10-86ac140def72",
+        "jobId": "fixture-engineering-3",
+        "chunkId": "8fe86bd05784fd7f748dace57b617e1f0c5463e7a1fb192a08aa44f7cd98e52f",
+        "documentHash": "6b218b94ab5ea87c7b169782b3a226266484d09d00ef7e93ddfc20cbbc57e33b"
+      }
+    ],
+    "matchedSkills": [
+      {
+        "jobId": "fixture-engineering-1",
+        "skill": "React",
+        "sourceIds": [
+          "J1-C1",
+          "J1-C2"
+        ],
+        "basis": "query_relevance"
+      },
+      {
+        "jobId": "fixture-engineering-1",
+        "skill": "TypeScript",
+        "sourceIds": [
+          "J1-C1",
+          "J1-C2"
+        ],
+        "basis": "query_relevance"
+      },
+      {
+        "jobId": "fixture-engineering-2",
+        "skill": "React",
+        "sourceIds": [
+          "J2-C1"
+        ],
+        "basis": "query_relevance"
+      },
+      {
+        "jobId": "fixture-engineering-3",
+        "skill": "React",
+        "sourceIds": [
+          "J3-C1",
+          "J3-C2"
+        ],
+        "basis": "query_relevance"
+      },
+      {
+        "jobId": "fixture-engineering-3",
+        "skill": "TypeScript",
+        "sourceIds": [
+          "J3-C1",
+          "J3-C2"
+        ],
+        "basis": "query_relevance"
+      }
+    ],
+    "missingSkills": [],
+    "limitations": [
+      "Exact source clauses; classification is conservative and may be uncertain. Selected passages may omit qualifications.",
+      "Query relevance is not candidate proficiency. Not evidenced in a selected resume does not mean a skill is absent."
+    ]
+  },
+  "fixtureNote": "Recorded public employer evidence from Session 04E. UI fixture only; not a live generation."
+}

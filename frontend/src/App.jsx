@@ -1,14 +1,30 @@
 import { useCallback, useEffect, useState } from 'react'
 import { apiRequest } from './api.js'
 import AuthForm from './components/AuthForm.jsx'
-import JobsPanel from './components/JobsPanel.jsx'
-import AskPanel from './components/AskPanel.jsx'
-import ResumePanel from './components/ResumePanel.jsx'
+import JobsWorkspace from './components/JobsWorkspace.jsx'
+import AskWorkspace from './components/AskWorkspace.jsx'
+import ResumeWorkspace from './components/ResumeWorkspace.jsx'
+import AppShell from './components/AppShell.jsx'
+import Overview from './components/Overview.jsx'
+import {LoadingState} from './components/ui.jsx'
+import {useFetchJobs,useResource} from './hooks.js'
+
+function Workspace({session,onLogout}){
+ const [view,setView]=useState('overview'),[revision,setRevision]=useState(0),[askSeed,setAskSeed]=useState(null)
+ const refresh=useCallback(()=>setRevision(x=>x+1),[])
+ const stats=useResource('/api/jobs/stats',session.token,onLogout,revision),knowledge=useResource('/api/rag/status',session.token,onLogout,revision)
+ const fetcher=useFetchJobs(session.token,onLogout,refresh)
+ return <AppShell view={view} onNavigate={setView} user={session.user} onLogout={onLogout}>
+  {view==='overview'&&<Overview stats={stats} knowledge={knowledge} fetcher={fetcher} onNavigate={setView} onRefresh={refresh}/>}
+  {view==='jobs'&&<JobsWorkspace token={session.token} onUnauthorized={onLogout} revision={revision} fetcher={fetcher} onAsk={seed=>{setAskSeed(seed);setView('ask')}}/>}
+  {view==='ask'&&<AskWorkspace token={session.token} onUnauthorized={onLogout} knowledge={knowledge} initial={askSeed}/>}
+  {view==='resume'&&<ResumeWorkspace token={session.token} onUnauthorized={onLogout}/>}
+ </AppShell>
+}
 
 export default function App() {
-  const [askOpen,setAskOpen]=useState(false)
-  const [session, setSession] = useState(null), [loading, setLoading] = useState(true), [resumeOpen, setResumeOpen] = useState(false)
-  const logout = useCallback(() => { sessionStorage.removeItem('ga_v3_token'); setSession(null); setResumeOpen(false); setAskOpen(false) }, [])
+  const [session, setSession] = useState(null), [loading, setLoading] = useState(true)
+  const logout = useCallback(() => { sessionStorage.removeItem('ga_v3_token'); setSession(null) }, [])
   useEffect(() => {
     // v2 localStorage tokens are not read or reused; v3 requires issuer/audience-bound tokens.
     const token = sessionStorage.getItem('ga_v3_token'), controller = new AbortController()
@@ -18,14 +34,7 @@ export default function App() {
     }).finally(() => { if (!controller.signal.aborted) setLoading(false) })
     return () => controller.abort()
   }, [logout])
-  if (loading) return <main><p role="status">Loading...</p></main>
+  if (loading) return <main className="boot-screen"><LoadingState label="Restoring your session"/></main>
   if (!session) return <AuthForm onLogin={result => { sessionStorage.setItem('ga_v3_token', result.token); setSession(result) }} />
-  return <main key={session.user.id}>
-    <header><h1>GhostApply</h1><span>{session.user.name || session.user.email}</span>
-      <button className="secondary" onClick={()=>setAskOpen(value=>!value)}>{askOpen?'Jobs dashboard':'Search / Ask AI'}</button>
-      <button className="secondary" onClick={() => setResumeOpen(value => !value)}>{resumeOpen ? 'Close resume' : 'Optional resume'}</button>
-      <button className="secondary" onClick={logout}>Sign out</button></header>
-    {resumeOpen && <ResumePanel token={session.token} onUnauthorized={logout} />}
-    {askOpen?<AskPanel token={session.token} onUnauthorized={logout} />:<JobsPanel token={session.token} onUnauthorized={logout} />}
-  </main>
+  return <Workspace key={session.user.id} session={session} onLogout={logout}/>
 }

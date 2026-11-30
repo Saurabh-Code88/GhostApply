@@ -1,0 +1,1020 @@
+{
+  "intent": {
+    "strict": {
+      "employmentType": "internship",
+      "locationEligibility": "india"
+    },
+    "preferences": {
+      "role": null,
+      "skills": []
+    },
+    "keywords": [
+      "which",
+      "are",
+      "available",
+      "my",
+      "current",
+      "database",
+      "explain",
+      "required",
+      "preferred",
+      "qualifications",
+      "separately",
+      "citations"
+    ],
+    "limit": 3,
+    "useResume": false,
+    "explicitFilters": {}
+  },
+  "jobs": [
+    {
+      "jobId": "fixture-internships-1",
+      "title": "Software Engineer (CPD) - Winter Intern",
+      "company": "Rubrik",
+      "location": "Bangalore",
+      "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537",
+      "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a",
+      "experienceLevel": "internship",
+      "roleCategory": "software",
+      "employmentType": "internship",
+      "locationEligibility": "india",
+      "eligibilityReview": {
+        "experience": "internship",
+        "minimumYears": null,
+        "preferredYears": null,
+        "ambiguousYears": false,
+        "conflicting": false,
+        "geography": "india",
+        "remote": false,
+        "requiredExperienceKnown": true
+      },
+      "rrfScore": 0.03252247488101534,
+      "similarity": 0.5976424093799142,
+      "evidence": [
+        {
+          "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+          "jobId": "fixture-internships-1",
+          "chunkIndex": 1,
+          "sectionLabel": "Responsibilities",
+          "text": "improve the software.\n\n- Manage individual project priorities, deadlines, and deliverables with your technical expertise.\n\nAbout You\n\nInterns are self-starters, driven, and can manage themselves. Bottom line, if you have a limitless drive and like to win, we want to talk to you - come make history!\n\n- Bachelor’s or Master’s degree, preferably in Computer Science\n\n- Proficiency in one or more general-purpose object-oriented programming languages like Java, C/C++, Scala, Python\n\nMinimum eligibility criteria\n\n- CGPA 8 and above\n\n- 2027 graduates of Circuital branches only\n\n- Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)\n\nJoin Us in Securing and Accelerating the World's AI Transformation",
+          "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a",
+          "processingVersion": "rag-v1-04eaebe99a6b80b830b2efc5b526d84a1740e5d54ecc0d6d1c19ba7781f0cdfa",
+          "similarity": 0.5976424093799142,
+          "position": "1",
+          "keywordScore": 0.8,
+          "sourceId": "J1-C1"
+        },
+        {
+          "chunkId": "09d021c1f8dc51472f5a9e37c498850cf44f067b5fdbae2f24584d740a884d88",
+          "jobId": "fixture-internships-1",
+          "chunkIndex": 0,
+          "sectionLabel": "Responsibilities",
+          "text": "ABOUT THE JOB\n\nWe are looking for a Software Engineer - Intern to join our Continuous Product Development (CPD) team in Bangalore. We believe in giving engineers responsibility, not tasks. Our goal is to motivate and challenge people to do their best work. To do that, we have a very fluid structure and give people the flexibility to work on projects that they enjoy the most. This develops more capable engineers and keeps everyone engaged and happy.\n\nAbout CPD\n\nCPD stands for Continuous Product Development. CPD-SWE is the part of the engineering org that focuses on E2E ownership of established products.\n\nResponsibilities\n\n- Identify and solve bottlenecks within our software stack by\n\n- Design, develop, test, deploy, maintain, and improve the software.\n\n- Manage individual project priorities, deadlines, and deliverables with your technical expertise.\n\nAbout You",
+          "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a",
+          "processingVersion": "rag-v1-04eaebe99a6b80b830b2efc5b526d84a1740e5d54ecc0d6d1c19ba7781f0cdfa",
+          "similarity": 0.43562974758503126,
+          "position": "2",
+          "sourceId": "J1-C2"
+        }
+      ]
+    },
+    {
+      "jobId": "fixture-internships-2",
+      "title": "Software Engineer (UI) - Winter Intern",
+      "company": "Rubrik",
+      "location": "Bangalore",
+      "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+      "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197",
+      "experienceLevel": "internship",
+      "roleCategory": "software",
+      "employmentType": "internship",
+      "locationEligibility": "india",
+      "eligibilityReview": {
+        "experience": "internship",
+        "minimumYears": null,
+        "preferredYears": null,
+        "ambiguousYears": false,
+        "conflicting": false,
+        "geography": "india",
+        "remote": false,
+        "requiredExperienceKnown": true
+      },
+      "rrfScore": 0.03252247488101534,
+      "similarity": 0.5263103246688993,
+      "evidence": [
+        {
+          "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+          "jobId": "fixture-internships-2",
+          "chunkIndex": 2,
+          "sectionLabel": "Requirements",
+          "text": "development and leveraging AI-assisted development workflows to ship high-quality code faster.\n\nGood to have:\n\n- Proficiency in developing and debugging in front-end technologies such as JavaScript, TypeScript, React, and GraphQL.\n\n- Fluency in HTML, CSS, and related web technologies.\n\n- Basic fluency in modern AI developer tools and prompt engineering, with an enthusiasm for integrating AI into day-to-day UI development.\n\nMinimum eligibility criteria\n\n- CGPA 8 and above\n\n- 2027 graduates of Circuital branches only\n\n- Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197",
+          "processingVersion": "rag-v1-04eaebe99a6b80b830b2efc5b526d84a1740e5d54ecc0d6d1c19ba7781f0cdfa",
+          "similarity": 0.5263103246688993,
+          "position": "1",
+          "sourceId": "J2-C1"
+        },
+        {
+          "chunkId": "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997",
+          "jobId": "fixture-internships-2",
+          "chunkIndex": 1,
+          "sectionLabel": "Requirements",
+          "text": "our Co-founder Soham Mazumdar - Intelligent Data Management Across Clouds\n\nRole: Software Engineer Intern - Core UI\n\nJoin our dynamic Core UI Engineering team to solve immense technical challenges and build award winning UI. Members of this team work on multiple product lines, build state of the art UI Infrastructure, focus on peak performance & AI-driven automation, and enhance our visualization portfolio & design library using TypeScript, React and GraphQL. As an intern, you will have the opportunity to contribute to various projects, learning and growing alongside world-class engineers while heavily leveraging AI coding assistants and automated testing tools in your daily development lifecycle.\n\nRequirements:\n\n- Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field\n\n- Strong foundation in Computer Science fundamentals, including data structures, algorithms, and software design principles\n\n- Passionate about learning new technologies and tools, with a keen interest in front-end development and leveraging AI-assisted development workflows to ship high-quality code faster.\n\nGood to have:",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197",
+          "processingVersion": "rag-v1-04eaebe99a6b80b830b2efc5b526d84a1740e5d54ecc0d6d1c19ba7781f0cdfa",
+          "keywordScore": 0.8,
+          "position": "1",
+          "similarity": null,
+          "sourceId": "J2-C2"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "J1-C1",
+      "retrievalSession": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+      "jobId": "fixture-internships-1",
+      "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+      "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a",
+      "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537",
+      "title": "Software Engineer (CPD) - Winter Intern",
+      "company": "Rubrik"
+    },
+    {
+      "sourceId": "J1-C2",
+      "retrievalSession": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+      "jobId": "fixture-internships-1",
+      "chunkId": "09d021c1f8dc51472f5a9e37c498850cf44f067b5fdbae2f24584d740a884d88",
+      "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a",
+      "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537",
+      "title": "Software Engineer (CPD) - Winter Intern",
+      "company": "Rubrik"
+    },
+    {
+      "sourceId": "J2-C1",
+      "retrievalSession": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+      "jobId": "fixture-internships-2",
+      "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+      "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197",
+      "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+      "title": "Software Engineer (UI) - Winter Intern",
+      "company": "Rubrik"
+    },
+    {
+      "sourceId": "J2-C2",
+      "retrievalSession": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+      "jobId": "fixture-internships-2",
+      "chunkId": "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997",
+      "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197",
+      "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+      "title": "Software Engineer (UI) - Winter Intern",
+      "company": "Rubrik"
+    }
+  ],
+  "retrieval": {
+    "sessionId": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+    "mode": "hybrid",
+    "degradedReason": null,
+    "metadataCandidates": 240,
+    "eligibleCandidates": 2,
+    "vectorCandidateChunks": 4,
+    "keywordCandidateChunks": 3,
+    "ranking": {
+      "candidateChunksPerMethod": 60,
+      "chunksPerCandidateJob": 2,
+      "rrfK": 60,
+      "vectorWeight": 1,
+      "keywordWeight": 1,
+      "resumeWeight": 0.25,
+      "maxJobs": 10,
+      "chunksPerResult": 2
+    },
+    "elapsedMs": 903
+  },
+  "generation": {
+    "status": "generated",
+    "output": {
+      "origin": "ai_selection",
+      "label": "AI-selected evidence; factual wording and classifications rendered by the server",
+      "qualificationEvidence": [
+        {
+          "text": "Bachelor’s or Master’s degree, preferably in Computer Science",
+          "classification": "preferred",
+          "skills": [],
+          "evidenceId": "J1-C1-E4",
+          "sourceId": "J1-C1",
+          "sourceIds": [
+            "J1-C1"
+          ],
+          "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+          "jobId": "fixture-internships-1",
+          "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+          "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a"
+        },
+        {
+          "text": "Proficiency in one or more general-purpose object-oriented programming languages like Java, C/C++, Scala, Python",
+          "classification": "unknown",
+          "skills": [
+            "Python",
+            "C++",
+            "Java"
+          ],
+          "evidenceId": "J1-C1-E5",
+          "sourceId": "J1-C1",
+          "sourceIds": [
+            "J1-C1"
+          ],
+          "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+          "jobId": "fixture-internships-1",
+          "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+          "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a"
+        },
+        {
+          "text": "CGPA 8 and above",
+          "classification": "required",
+          "skills": [],
+          "evidenceId": "J1-C1-E6",
+          "sourceId": "J1-C1",
+          "sourceIds": [
+            "J1-C1"
+          ],
+          "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+          "jobId": "fixture-internships-1",
+          "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+          "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a"
+        },
+        {
+          "text": "2027 graduates of Circuital branches only",
+          "classification": "required",
+          "skills": [],
+          "evidenceId": "J1-C1-E7",
+          "sourceId": "J1-C1",
+          "sourceIds": [
+            "J1-C1"
+          ],
+          "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+          "jobId": "fixture-internships-1",
+          "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+          "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a"
+        },
+        {
+          "text": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+          "classification": "required",
+          "skills": [],
+          "evidenceId": "J1-C1-E8",
+          "sourceId": "J1-C1",
+          "sourceIds": [
+            "J1-C1"
+          ],
+          "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+          "jobId": "fixture-internships-1",
+          "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+          "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a"
+        },
+        {
+          "text": "Proficiency in developing and debugging in front-end technologies such as JavaScript, TypeScript, React, and GraphQL.",
+          "classification": "preferred",
+          "skills": [
+            "React",
+            "TypeScript",
+            "JavaScript"
+          ],
+          "evidenceId": "J2-C1-E2",
+          "sourceId": "J2-C1",
+          "sourceIds": [
+            "J2-C1"
+          ],
+          "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+          "jobId": "fixture-internships-2",
+          "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197"
+        },
+        {
+          "text": "Fluency in HTML, CSS, and related web technologies.",
+          "classification": "preferred",
+          "skills": [],
+          "evidenceId": "J2-C1-E3",
+          "sourceId": "J2-C1",
+          "sourceIds": [
+            "J2-C1"
+          ],
+          "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+          "jobId": "fixture-internships-2",
+          "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197"
+        },
+        {
+          "text": "Basic fluency in modern AI developer tools and prompt engineering, with an enthusiasm for integrating AI into day-to-day UI development.",
+          "classification": "preferred",
+          "skills": [],
+          "evidenceId": "J2-C1-E4",
+          "sourceId": "J2-C1",
+          "sourceIds": [
+            "J2-C1"
+          ],
+          "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+          "jobId": "fixture-internships-2",
+          "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197"
+        },
+        {
+          "text": "CGPA 8 and above",
+          "classification": "required",
+          "skills": [],
+          "evidenceId": "J2-C1-E5",
+          "sourceId": "J2-C1",
+          "sourceIds": [
+            "J2-C1"
+          ],
+          "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+          "jobId": "fixture-internships-2",
+          "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197"
+        },
+        {
+          "text": "2027 graduates of Circuital branches only",
+          "classification": "required",
+          "skills": [],
+          "evidenceId": "J2-C1-E6",
+          "sourceId": "J2-C1",
+          "sourceIds": [
+            "J2-C1"
+          ],
+          "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+          "jobId": "fixture-internships-2",
+          "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197"
+        },
+        {
+          "text": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+          "classification": "required",
+          "skills": [],
+          "evidenceId": "J2-C1-E7",
+          "sourceId": "J2-C1",
+          "sourceIds": [
+            "J2-C1"
+          ],
+          "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+          "jobId": "fixture-internships-2",
+          "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197"
+        },
+        {
+          "text": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+          "classification": "required",
+          "skills": [],
+          "evidenceId": "J2-C2-E5",
+          "sourceId": "J2-C2",
+          "sourceIds": [
+            "J2-C2"
+          ],
+          "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+          "jobId": "fixture-internships-2",
+          "chunkId": "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197"
+        },
+        {
+          "text": "Strong foundation in Computer Science fundamentals, including data structures, algorithms, and software design principles",
+          "classification": "required",
+          "skills": [],
+          "evidenceId": "J2-C2-E6",
+          "sourceId": "J2-C2",
+          "sourceIds": [
+            "J2-C2"
+          ],
+          "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+          "jobId": "fixture-internships-2",
+          "chunkId": "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197"
+        },
+        {
+          "text": "Passionate about learning new technologies and tools, with a keen interest in front-end development and leveraging AI-assisted development workflows to ship high-quality code faster.",
+          "classification": "required",
+          "skills": [],
+          "evidenceId": "J2-C2-E7",
+          "sourceId": "J2-C2",
+          "sourceIds": [
+            "J2-C2"
+          ],
+          "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+          "jobId": "fixture-internships-2",
+          "chunkId": "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197"
+        }
+      ],
+      "matchedSkills": [],
+      "missingSkills": [],
+      "limitations": [
+        "Exact source clauses; classification is conservative and may be uncertain. Selected passages may omit qualifications.",
+        "Query relevance is not candidate proficiency. Not evidenced in a selected resume does not mean a skill is absent.",
+        "Source identity and classification checks are bounded; they do not prove every possible natural-language interpretation."
+      ],
+      "answer": "AI selected 2 jobs from current retrieved evidence. Qualifications below quote each employer separately; candidate eligibility has not been established.",
+      "recommendations": [
+        {
+          "jobId": "fixture-internships-1",
+          "evidenceIds": [
+            "J1-C1-E4",
+            "J1-C1-E5",
+            "J1-C1-E6",
+            "J1-C1-E7",
+            "J1-C1-E8"
+          ],
+          "concernEvidenceIds": [
+            "J1-C1-E6",
+            "J1-C1-E7",
+            "J1-C1-E8"
+          ],
+          "sourceIds": [
+            "J1-C1"
+          ]
+        },
+        {
+          "jobId": "fixture-internships-2",
+          "evidenceIds": [
+            "J2-C1-E2",
+            "J2-C1-E3",
+            "J2-C1-E4",
+            "J2-C1-E5",
+            "J2-C1-E6",
+            "J2-C1-E7",
+            "J2-C2-E5",
+            "J2-C2-E6",
+            "J2-C2-E7"
+          ],
+          "concernEvidenceIds": [
+            "J2-C1-E5",
+            "J2-C1-E6",
+            "J2-C1-E7",
+            "J2-C2-E5",
+            "J2-C2-E6",
+            "J2-C2-E7"
+          ],
+          "sourceIds": [
+            "J2-C1",
+            "J2-C2"
+          ]
+        }
+      ],
+      "eligibilityConcerns": [
+        {
+          "text": "CGPA 8 and above",
+          "classification": "required",
+          "skills": [],
+          "evidenceId": "J1-C1-E6",
+          "sourceId": "J1-C1",
+          "sourceIds": [
+            "J1-C1"
+          ],
+          "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+          "jobId": "fixture-internships-1",
+          "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+          "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a"
+        },
+        {
+          "text": "2027 graduates of Circuital branches only",
+          "classification": "required",
+          "skills": [],
+          "evidenceId": "J1-C1-E7",
+          "sourceId": "J1-C1",
+          "sourceIds": [
+            "J1-C1"
+          ],
+          "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+          "jobId": "fixture-internships-1",
+          "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+          "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a"
+        },
+        {
+          "text": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+          "classification": "required",
+          "skills": [],
+          "evidenceId": "J1-C1-E8",
+          "sourceId": "J1-C1",
+          "sourceIds": [
+            "J1-C1"
+          ],
+          "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+          "jobId": "fixture-internships-1",
+          "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+          "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a"
+        },
+        {
+          "text": "CGPA 8 and above",
+          "classification": "required",
+          "skills": [],
+          "evidenceId": "J2-C1-E5",
+          "sourceId": "J2-C1",
+          "sourceIds": [
+            "J2-C1"
+          ],
+          "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+          "jobId": "fixture-internships-2",
+          "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197"
+        },
+        {
+          "text": "2027 graduates of Circuital branches only",
+          "classification": "required",
+          "skills": [],
+          "evidenceId": "J2-C1-E6",
+          "sourceId": "J2-C1",
+          "sourceIds": [
+            "J2-C1"
+          ],
+          "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+          "jobId": "fixture-internships-2",
+          "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197"
+        },
+        {
+          "text": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+          "classification": "required",
+          "skills": [],
+          "evidenceId": "J2-C1-E7",
+          "sourceId": "J2-C1",
+          "sourceIds": [
+            "J2-C1"
+          ],
+          "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+          "jobId": "fixture-internships-2",
+          "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197"
+        },
+        {
+          "text": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+          "classification": "required",
+          "skills": [],
+          "evidenceId": "J2-C2-E5",
+          "sourceId": "J2-C2",
+          "sourceIds": [
+            "J2-C2"
+          ],
+          "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+          "jobId": "fixture-internships-2",
+          "chunkId": "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197"
+        },
+        {
+          "text": "Strong foundation in Computer Science fundamentals, including data structures, algorithms, and software design principles",
+          "classification": "required",
+          "skills": [],
+          "evidenceId": "J2-C2-E6",
+          "sourceId": "J2-C2",
+          "sourceIds": [
+            "J2-C2"
+          ],
+          "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+          "jobId": "fixture-internships-2",
+          "chunkId": "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197"
+        },
+        {
+          "text": "Passionate about learning new technologies and tools, with a keen interest in front-end development and leveraging AI-assisted development workflows to ship high-quality code faster.",
+          "classification": "required",
+          "skills": [],
+          "evidenceId": "J2-C2-E7",
+          "sourceId": "J2-C2",
+          "sourceIds": [
+            "J2-C2"
+          ],
+          "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+          "jobId": "fixture-internships-2",
+          "chunkId": "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197"
+        }
+      ],
+      "citations": [
+        "J1-C1",
+        "J2-C1",
+        "J2-C2"
+      ],
+      "validation": {
+        "status": "accepted",
+        "mode": "evidence_selection",
+        "modelProseAccepted": false
+      }
+    },
+    "contextCharacters": 6153,
+    "contextSources": 4,
+    "citationVerification": "identity, ownership, current document and retrieval-session allowlist; not full semantic claim verification"
+  },
+  "answer": "AI selected 2 jobs from current retrieved evidence. Qualifications below quote each employer separately; candidate eligibility has not been established.",
+  "evidenceSummary": {
+    "origin": "retrieval",
+    "label": "Source-backed retrieval evidence; not an AI-authored qualification summary",
+    "qualificationEvidence": [
+      {
+        "text": "improve the software.",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J1-C1-E1",
+        "sourceId": "J1-C1",
+        "sourceIds": [
+          "J1-C1"
+        ],
+        "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+        "jobId": "fixture-internships-1",
+        "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+        "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a"
+      },
+      {
+        "text": "Manage individual project priorities, deadlines, and deliverables with your technical expertise.",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J1-C1-E2",
+        "sourceId": "J1-C1",
+        "sourceIds": [
+          "J1-C1"
+        ],
+        "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+        "jobId": "fixture-internships-1",
+        "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+        "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a"
+      },
+      {
+        "text": "Interns are self-starters, driven, and can manage themselves. Bottom line, if you have a limitless drive and like to win, we want to talk to you - come make history!",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J1-C1-E3",
+        "sourceId": "J1-C1",
+        "sourceIds": [
+          "J1-C1"
+        ],
+        "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+        "jobId": "fixture-internships-1",
+        "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+        "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a"
+      },
+      {
+        "text": "Bachelor’s or Master’s degree, preferably in Computer Science",
+        "classification": "preferred",
+        "skills": [],
+        "evidenceId": "J1-C1-E4",
+        "sourceId": "J1-C1",
+        "sourceIds": [
+          "J1-C1"
+        ],
+        "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+        "jobId": "fixture-internships-1",
+        "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+        "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a"
+      },
+      {
+        "text": "Proficiency in one or more general-purpose object-oriented programming languages like Java, C/C++, Scala, Python",
+        "classification": "unknown",
+        "skills": [
+          "Python",
+          "C++",
+          "Java"
+        ],
+        "evidenceId": "J1-C1-E5",
+        "sourceId": "J1-C1",
+        "sourceIds": [
+          "J1-C1"
+        ],
+        "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+        "jobId": "fixture-internships-1",
+        "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+        "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a"
+      },
+      {
+        "text": "CGPA 8 and above",
+        "classification": "required",
+        "skills": [],
+        "evidenceId": "J1-C1-E6",
+        "sourceId": "J1-C1",
+        "sourceIds": [
+          "J1-C1"
+        ],
+        "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+        "jobId": "fixture-internships-1",
+        "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+        "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a"
+      },
+      {
+        "text": "2027 graduates of Circuital branches only",
+        "classification": "required",
+        "skills": [],
+        "evidenceId": "J1-C1-E7",
+        "sourceId": "J1-C1",
+        "sourceIds": [
+          "J1-C1"
+        ],
+        "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+        "jobId": "fixture-internships-1",
+        "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+        "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a"
+      },
+      {
+        "text": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+        "classification": "required",
+        "skills": [],
+        "evidenceId": "J1-C1-E8",
+        "sourceId": "J1-C1",
+        "sourceIds": [
+          "J1-C1"
+        ],
+        "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+        "jobId": "fixture-internships-1",
+        "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+        "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a"
+      },
+      {
+        "text": "We are looking for a Software Engineer - Intern to join our Continuous Product Development (CPD) team in Bangalore. We believe in giving engineers responsibility, not tasks. Our goal is to motivate and challenge people to do their best work. To do that, we have a very fluid structure and give people the flexibility to work on projects that they enjoy the most. This develops more capable engineers and keeps everyone engaged and happy.",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J1-C2-E1",
+        "sourceId": "J1-C2",
+        "sourceIds": [
+          "J1-C2"
+        ],
+        "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+        "jobId": "fixture-internships-1",
+        "chunkId": "09d021c1f8dc51472f5a9e37c498850cf44f067b5fdbae2f24584d740a884d88",
+        "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a"
+      },
+      {
+        "text": "About CPD",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J1-C2-E2",
+        "sourceId": "J1-C2",
+        "sourceIds": [
+          "J1-C2"
+        ],
+        "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+        "jobId": "fixture-internships-1",
+        "chunkId": "09d021c1f8dc51472f5a9e37c498850cf44f067b5fdbae2f24584d740a884d88",
+        "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a"
+      },
+      {
+        "text": "CPD stands for Continuous Product Development. CPD-SWE is the part of the engineering org that focuses on E2E ownership of established products.",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J1-C2-E3",
+        "sourceId": "J1-C2",
+        "sourceIds": [
+          "J1-C2"
+        ],
+        "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+        "jobId": "fixture-internships-1",
+        "chunkId": "09d021c1f8dc51472f5a9e37c498850cf44f067b5fdbae2f24584d740a884d88",
+        "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a"
+      },
+      {
+        "text": "Identify and solve bottlenecks within our software stack by",
+        "classification": "responsibility",
+        "skills": [],
+        "evidenceId": "J1-C2-E4",
+        "sourceId": "J1-C2",
+        "sourceIds": [
+          "J1-C2"
+        ],
+        "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+        "jobId": "fixture-internships-1",
+        "chunkId": "09d021c1f8dc51472f5a9e37c498850cf44f067b5fdbae2f24584d740a884d88",
+        "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a"
+      },
+      {
+        "text": "Design, develop, test, deploy, maintain, and improve the software.",
+        "classification": "responsibility",
+        "skills": [],
+        "evidenceId": "J1-C2-E5",
+        "sourceId": "J1-C2",
+        "sourceIds": [
+          "J1-C2"
+        ],
+        "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+        "jobId": "fixture-internships-1",
+        "chunkId": "09d021c1f8dc51472f5a9e37c498850cf44f067b5fdbae2f24584d740a884d88",
+        "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a"
+      },
+      {
+        "text": "Manage individual project priorities, deadlines, and deliverables with your technical expertise.",
+        "classification": "responsibility",
+        "skills": [],
+        "evidenceId": "J1-C2-E6",
+        "sourceId": "J1-C2",
+        "sourceIds": [
+          "J1-C2"
+        ],
+        "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+        "jobId": "fixture-internships-1",
+        "chunkId": "09d021c1f8dc51472f5a9e37c498850cf44f067b5fdbae2f24584d740a884d88",
+        "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a"
+      },
+      {
+        "text": "development and leveraging AI-assisted development workflows to ship high-quality code faster.",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J2-C1-E1",
+        "sourceId": "J2-C1",
+        "sourceIds": [
+          "J2-C1"
+        ],
+        "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+        "jobId": "fixture-internships-2",
+        "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+        "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197"
+      },
+      {
+        "text": "Proficiency in developing and debugging in front-end technologies such as JavaScript, TypeScript, React, and GraphQL.",
+        "classification": "preferred",
+        "skills": [
+          "React",
+          "TypeScript",
+          "JavaScript"
+        ],
+        "evidenceId": "J2-C1-E2",
+        "sourceId": "J2-C1",
+        "sourceIds": [
+          "J2-C1"
+        ],
+        "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+        "jobId": "fixture-internships-2",
+        "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+        "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197"
+      },
+      {
+        "text": "Fluency in HTML, CSS, and related web technologies.",
+        "classification": "preferred",
+        "skills": [],
+        "evidenceId": "J2-C1-E3",
+        "sourceId": "J2-C1",
+        "sourceIds": [
+          "J2-C1"
+        ],
+        "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+        "jobId": "fixture-internships-2",
+        "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+        "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197"
+      },
+      {
+        "text": "Basic fluency in modern AI developer tools and prompt engineering, with an enthusiasm for integrating AI into day-to-day UI development.",
+        "classification": "preferred",
+        "skills": [],
+        "evidenceId": "J2-C1-E4",
+        "sourceId": "J2-C1",
+        "sourceIds": [
+          "J2-C1"
+        ],
+        "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+        "jobId": "fixture-internships-2",
+        "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+        "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197"
+      },
+      {
+        "text": "CGPA 8 and above",
+        "classification": "required",
+        "skills": [],
+        "evidenceId": "J2-C1-E5",
+        "sourceId": "J2-C1",
+        "sourceIds": [
+          "J2-C1"
+        ],
+        "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+        "jobId": "fixture-internships-2",
+        "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+        "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197"
+      },
+      {
+        "text": "2027 graduates of Circuital branches only",
+        "classification": "required",
+        "skills": [],
+        "evidenceId": "J2-C1-E6",
+        "sourceId": "J2-C1",
+        "sourceIds": [
+          "J2-C1"
+        ],
+        "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+        "jobId": "fixture-internships-2",
+        "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+        "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197"
+      },
+      {
+        "text": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+        "classification": "required",
+        "skills": [],
+        "evidenceId": "J2-C1-E7",
+        "sourceId": "J2-C1",
+        "sourceIds": [
+          "J2-C1"
+        ],
+        "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+        "jobId": "fixture-internships-2",
+        "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+        "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197"
+      },
+      {
+        "text": "our Co-founder Soham Mazumdar - Intelligent Data Management Across Clouds",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J2-C2-E1",
+        "sourceId": "J2-C2",
+        "sourceIds": [
+          "J2-C2"
+        ],
+        "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+        "jobId": "fixture-internships-2",
+        "chunkId": "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997",
+        "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197"
+      },
+      {
+        "text": "Role: Software Engineer Intern - Core UI",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J2-C2-E2",
+        "sourceId": "J2-C2",
+        "sourceIds": [
+          "J2-C2"
+        ],
+        "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+        "jobId": "fixture-internships-2",
+        "chunkId": "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997",
+        "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197"
+      },
+      {
+        "text": "Join our dynamic Core UI Engineering team to solve immense technical challenges and build award winning UI. Members of this team work on multiple product lines, build state of the art UI Infrastructure, focus on peak performance & AI-driven automation, and enhance our visualization portfolio & design library using TypeScript, React and GraphQL. As an intern, you will have the opportunity to contribute to various projects, learning and growing alongside world-class engineers",
+        "classification": "unknown",
+        "skills": [
+          "React",
+          "TypeScript"
+        ],
+        "evidenceId": "J2-C2-E3",
+        "sourceId": "J2-C2",
+        "sourceIds": [
+          "J2-C2"
+        ],
+        "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+        "jobId": "fixture-internships-2",
+        "chunkId": "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997",
+        "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197"
+      },
+      {
+        "text": "heavily leveraging AI coding assistants and automated testing tools in your daily development lifecycle.",
+        "classification": "unknown",
+        "skills": [],
+        "evidenceId": "J2-C2-E4",
+        "sourceId": "J2-C2",
+        "sourceIds": [
+          "J2-C2"
+        ],
+        "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+        "jobId": "fixture-internships-2",
+        "chunkId": "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997",
+        "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197"
+      },
+      {
+        "text": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+        "classification": "required",
+        "skills": [],
+        "evidenceId": "J2-C2-E5",
+        "sourceId": "J2-C2",
+        "sourceIds": [
+          "J2-C2"
+        ],
+        "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+        "jobId": "fixture-internships-2",
+        "chunkId": "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997",
+        "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197"
+      },
+      {
+        "text": "Strong foundation in Computer Science fundamentals, including data structures, algorithms, and software design principles",
+        "classification": "required",
+        "skills": [],
+        "evidenceId": "J2-C2-E6",
+        "sourceId": "J2-C2",
+        "sourceIds": [
+          "J2-C2"
+        ],
+        "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+        "jobId": "fixture-internships-2",
+        "chunkId": "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997",
+        "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197"
+      },
+      {
+        "text": "Passionate about learning new technologies and tools, with a keen interest in front-end development and leveraging AI-assisted development workflows to ship high-quality code faster.",
+        "classification": "required",
+        "skills": [],
+        "evidenceId": "J2-C2-E7",
+        "sourceId": "J2-C2",
+        "sourceIds": [
+          "J2-C2"
+        ],
+        "session": "2092b41c-b578-4e27-87d8-e9d50ea7145a",
+        "jobId": "fixture-internships-2",
+        "chunkId": "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997",
+        "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197"
+      }
+    ],
+    "matchedSkills": [],
+    "missingSkills": [],
+    "limitations": [
+      "Exact source clauses; classification is conservative and may be uncertain. Selected passages may omit qualifications.",
+      "Query relevance is not candidate proficiency. Not evidenced in a selected resume does not mean a skill is absent."
+    ]
+  },
+  "fixtureNote": "Recorded public employer evidence from Session 04E. UI fixture only; not a live generation."
+}

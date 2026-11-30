@@ -1,0 +1,11 @@
+import {SourceLink} from './SourcePanel.jsx'
+import {isEvidenceStatement} from '../presentation.js'
+export default function QualificationEvidence({summary,jobId,sources,concerns=[]}){
+ const rows=(summary?.qualificationEvidence||[]).filter(r=>r.jobId===jobId&&isEvidenceStatement(r.text)),skills=summary?.matchedSkills||[],missing=(summary?.missingSkills||[]).filter(s=>s.jobId===jobId)
+ function evidenceRow(record,index){return <li key={record.evidenceId||index}><span>{record.text}</span><span className="source-links">{record.sourceIds.map(id=><SourceLink key={id} id={id} sources={sources}/>)}</span></li>}
+ return <div className="qualification-sections">{[['required','Required qualifications'],['preferred','Preferred qualifications'],['responsibility','Role responsibilities'],['unknown','Other evidence · status uncertain']].map(([kind,label])=>{const facts=[...new Map(rows.filter(r=>r.classification===kind).map(r=>[r.text,r])).values()];return facts.length>0&&<section className={'qualification-group '+kind} key={kind}><h4><span/>{label}</h4><ul>{facts.slice(0,4).map(evidenceRow)}</ul>{facts.length>4&&<details className="show-more"><summary>Show {facts.length-4} more passages</summary><ul>{facts.slice(4).map(evidenceRow)}</ul></details>}</section>})}
+ {['query_relevance','resume_evidence'].map(basis=>{const matches=skills.filter(s=>s.jobId===jobId&&s.basis===basis);return matches.length>0&&<section className="skill-overlap" key={basis}><h4>{basis==='query_relevance'?'Relevant to your question':'Evidenced in your selected resume'}</h4><div className="skill-chips">{matches.map(s=><span className="badge accent" key={s.skill}>{s.skill}</span>)}</div><p className="caption">{basis==='query_relevance'?'Question overlap is not demonstrated candidate proficiency.':'Selected resume evidence is not independent verification of proficiency.'}</p></section>})}
+ {missing.length>0&&<section className="skill-overlap"><h4>Requirements not evidenced in your resume</h4><p>{missing.map(s=>s.skill).join(', ')}</p><p className="caption">Not found in selected evidence; this does not prove you lack these skills.</p></section>}
+ {concerns.length>0&&<details className="eligibility-concerns"><summary>Eligibility details from the source ({concerns.length})</summary><ul>{concerns.map(evidenceRow)}</ul></details>}
+ </div>
+}
