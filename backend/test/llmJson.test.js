@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { parseLlmJson, fitSchema, profileSchema, hiringSchema } from '../src/utils/llmJson.js'
+import { parseLlmJson, fitSchema, profileSchema } from '../src/utils/llmJson.js'
 
 const fit = { score: 72, matchedSkills: ['Node.js'], missingSkills: [], reason: 'Good fit', talkingPoint: 'API' }
 
@@ -25,8 +25,6 @@ test('rejects missing and wrong field types or scores outside range', () => {
     assert.equal(parseLlmJson(JSON.stringify(value), fitSchema), null)
   }
 })
-test('validates profile and hiring schemas', () => {
+test('validates retained profile schema', () => {
   assert.ok(parseLlmJson(JSON.stringify({ roles: [], skills: [], experienceLevel: 'fresher', searchKeywords: [] }), profileSchema))
-  assert.equal(parseLlmJson('{"isHiring":"true"}', hiringSchema), null)
-  assert.ok(parseLlmJson(JSON.stringify({ isHiring: true, confidence: 'high', roleMentioned: '', companyName: '', location: '', keyRequirements: '', description: '' }), hiringSchema))
 })

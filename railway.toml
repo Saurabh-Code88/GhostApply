@@ -1,14 +1,10 @@
-# Railway: deploy the backend service from this repo root.
-# Attach a Postgres plugin with pgvector (or use image pgvector/pgvector:pg16).
-# Set the env vars listed in backend/.env.example (JWT_SECRET required).
-
 [build]
 builder = "dockerfile"
 dockerfilePath = "Dockerfile.railway"
-
 [deploy]
-startCommand = "npx prisma migrate deploy && node src/index.js"
+# Migrations are an explicit, separately reviewed operation, never automatic startup work.
+startCommand = "node src/index.js"
 healthcheckPath = "/health"
-healthcheckTimeout = 100
+healthcheckTimeout = 150
 restartPolicyType = "on_failure"
 restartPolicyMaxRetries = 3

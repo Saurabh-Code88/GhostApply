@@ -29,31 +29,23 @@ export async function getDBHealth() {
   return { db: dbReady ? 'up' : 'down', vector: dbReady && vectorReady ? 'ready' : 'not_ready' }
 }
 
-// Run once on startup - enables pgvector extension and ensures embedding columns exist
+// Read-only readiness check. Schema changes belong to reviewed Prisma migrations.
 export async function initDB() {
   vectorReady = false
   const client = await connectWithRetry(pool)
   dbReady = true
   try {
-    await client.query('CREATE EXTENSION IF NOT EXISTS vector')
-    await client.query(`
-      DO $$
-      BEGIN
-        IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'resumes' AND column_name = 'embedding') THEN
-          ALTER TABLE resumes ADD COLUMN embedding vector(384);
-        END IF;
-        IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'jobs' AND column_name = 'embedding') THEN
-          ALTER TABLE jobs ADD COLUMN embedding vector(384);
-        END IF;
-      END $$;
-    `)
-    vectorReady = true
-    console.log('✅ pgvector extension & embedding columns ready')
-  } catch (err) {
-    console.warn('pgvector initialization failed; health will report not_ready')
-  } finally {
-    client.release()
-  }
+    const { rows } = await client.query(`SELECT
+      EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'vector') AS extension,
+      (SELECT count(*) = 2 FROM pg_attribute a JOIN pg_class c ON c.oid = a.attrelid
+        JOIN pg_namespace n ON n.oid = c.relnamespace
+        WHERE n.nspname = 'public' AND c.relname IN ('jobs', 'resumes')
+          AND a.attname = 'embedding' AND NOT a.attisdropped
+          AND format_type(a.atttypid, a.atttypmod) = 'vector(384)') AS columns`)
+    vectorReady = rows[0]?.extension === true && rows[0]?.columns === true
+    if (!vectorReady) console.warn('Vector schema is not ready; review and apply migrations separately')
+  } catch { console.warn('Vector schema check failed; health will report not_ready') }
+  finally { client.release() }
 }
 
 // Store embedding for a resume (uses ::vector cast for pgvector)

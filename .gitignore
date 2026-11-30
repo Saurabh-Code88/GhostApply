@@ -19,3 +19,6 @@ backend/.cache/
 
 # Temporary local LinkedIn diagnostic logs and screenshots
 backend/.diagnostics/
+
+# Persistent local runtime data (never version user documents/model state)
+data/

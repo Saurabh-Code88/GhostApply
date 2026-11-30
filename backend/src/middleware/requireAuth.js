@@ -1,22 +1,23 @@
-import { requireUserId } from '../utils/tenant.js'
-// src/middleware/requireAuth.js
-// JWT auth middleware — attach req.user to all protected routes
-
 import jwt from 'jsonwebtoken'
+import { requireUserId } from '../utils/tenant.js'
+import { tokenOptions } from '../services/auth.js'
+import { HttpError } from '../utils/httpError.js'
 
-export function requireAuth(req, res, next) {
-  const header = req.headers.authorization
-  if (!header || !header.startsWith('Bearer ')) {
-    return res.status(401).json({ error: 'Unauthorized — no token' })
-  }
-
-  const token = header.slice(7)
-  try {
-    const payload = jwt.verify(token, process.env.JWT_SECRET)
-    if (payload.aud === 'ghostapply-gmail-oauth') throw new Error('OAuth state is not an access token')
-    req.user = { userId: requireUserId(payload.userId), email: payload.email, name: payload.name }
-    next()
-  } catch {
-    return res.status(401).json({ error: 'Unauthorized — invalid or expired token' })
+export function createRequireAuth(prisma, secret) {
+  return async (req, res, next) => {
+    let payload
+    try {
+      const header = req.headers.authorization
+      if (typeof header !== 'string' || !header.startsWith('Bearer ')) throw new Error('Missing token')
+      payload = jwt.verify(header.slice(7), secret, tokenOptions)
+      if (!Number.isInteger(payload.exp) || payload.sub !== payload.userId || !payload.jti) throw new Error('Invalid access token')
+      requireUserId(payload.userId)
+    } catch { return next(new HttpError(401, 'UNAUTHORIZED', 'Sign in with a valid access token')) }
+    try {
+      const user = await prisma.user.findUnique({ where: { id: payload.userId }, select: { id: true, email: true, name: true, location: true } })
+      if (!user || user.id !== payload.userId) return next(new HttpError(401, 'UNAUTHORIZED', 'Sign in with a valid access token'))
+      req.user = { userId: user.id }; req.account = user
+      next()
+    } catch { next(new HttpError(503, 'DATABASE_UNAVAILABLE', 'Account service is temporarily unavailable')) }
   }
 }

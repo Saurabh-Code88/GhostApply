@@ -1,46 +1,36 @@
 {
   "name": "ghostapply-backend",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "type": "module",
   "scripts": {
     "dev": "nodemon src/index.js",
     "start": "node src/index.js",
-    "start:prod": "npx prisma migrate deploy && node src/index.js",
+    "start:prod": "node src/index.js",
+    "test": "node --test test/*.test.js",
     "db:migrate": "prisma migrate deploy",
-    "db:push": "prisma db push",
     "db:generate": "prisma generate",
-    "scrape": "node src/scripts/scrape.js",
-    "embed": "node src/scripts/match.js",
-    "reembed": "node src/scripts/reembed.js",
     "match": "node src/scripts/match.js",
-    "scrape:linkedin": "node src/scripts/linkedin.js",
-    "debug:linkedin": "node src/scripts/linkedinDebug.js"
+    "reembed": "node src/scripts/reembed.js"
   },
   "dependencies": {
     "@huggingface/transformers": "3.8.1",
     "@prisma/client": "^5.14.0",
     "axios": "^1.7.2",
     "bcryptjs": "^3.0.3",
-    "bull": "^4.12.9",
-    "cheerio": "^1.0.0",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
-    "googleapis": "^140.0.0",
     "groq-sdk": "^0.5.0",
     "jsonwebtoken": "^9.0.3",
     "multer": "^1.4.5-lts.1",
-    "node-cron": "^3.0.3",
     "pdf-parse": "^1.1.1",
     "pg": "^8.12.0",
-    "pgvector": "^0.2.0",
-    "playwright": "^1.45.0",
     "prisma": "^5.14.0"
   },
   "devDependencies": {
     "nodemon": "^3.1.4"
   },
   "engines": {
-    "node": "20.x"
+    "node": "24.x"
   }
 }

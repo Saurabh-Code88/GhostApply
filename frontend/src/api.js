@@ -1,0 +1,22 @@
+const base = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
+export class ApiError extends Error {
+  constructor(status, code, message) { super(message); this.status = status; this.code = code }
+}
+export async function apiRequest(path, { token, signal, body, ...options } = {}) {
+  const headers = { ...(body && !(body instanceof FormData) ? { 'Content-Type': 'application/json' } : {}),
+    ...(token ? { Authorization: `Bearer ${token}` } : {}), ...options.headers }
+  const response = await fetch(`${base}${path}`, { ...options, signal, headers,
+    ...(body !== undefined ? { body: body instanceof FormData ? body : JSON.stringify(body) } : {}) })
+  let data
+  try { data = await response.json() }
+  catch (error) {
+    if (error.name === 'AbortError') throw error
+    throw new ApiError(response.status, 'INVALID_RESPONSE', 'Server returned an invalid response')
+  }
+  if (!response.ok) throw new ApiError(response.status, data.error?.code || 'REQUEST_FAILED', data.error?.message || 'Request could not be completed')
+  return data
+}
+export function applicationUrl(value) {
+  try { const url = new URL(value); return ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password ? url.href : null }
+  catch { return null }
+}

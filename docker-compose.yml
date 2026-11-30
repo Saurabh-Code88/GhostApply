@@ -5,7 +5,7 @@ services:
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-ghostapply}
       POSTGRES_USER: ${POSTGRES_USER:-ghost}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dev-only-change-me}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
     ports:
       - "127.0.0.1:5433:5432"
     volumes:
@@ -15,65 +15,30 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
-
-  redis:
-    image: redis:7-alpine
-    restart: unless-stopped
-    ports:
-      - "127.0.0.1:6379:6379"
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 5s
-      timeout: 3s
-      retries: 5
-
   backend:
     build: ./backend
     restart: unless-stopped
     ports:
-      - "3001:3001"
+      - "127.0.0.1:3001:3001"
     environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER:-ghost}:${POSTGRES_PASSWORD:-dev-only-change-me}@postgres:5432/${POSTGRES_DB:-ghostapply}
-      GROQ_API_KEY: ${GROQ_API_KEY}
-      GROQ_MODEL_FAST: ${GROQ_MODEL_FAST:-openai/gpt-oss-20b}
-      GROQ_MODEL_QUALITY: ${GROQ_MODEL_QUALITY:-openai/gpt-oss-120b}
-      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-local}
-      EMBEDDING_CACHE_DIR: ${EMBEDDING_CACHE_DIR:-/app/data/models}
-      HUGGINGFACE_API_KEY: ${HUGGINGFACE_API_KEY:-}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-ghost}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-ghostapply}
       JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
-      GMAIL_CLIENT_ID: ${GMAIL_CLIENT_ID:-}
-      GMAIL_CLIENT_SECRET: ${GMAIL_CLIENT_SECRET:-}
-      GMAIL_REDIRECT_URI: ${GMAIL_REDIRECT_URI:-http://localhost:3001/auth/gmail/callback}
-      GETPROSPECT_API_KEY: ${GETPROSPECT_API_KEY:-}
       FRONTEND_URL: ${FRONTEND_URL:-http://localhost}
-      LINKEDIN_ENABLED: ${LINKEDIN_ENABLED:-true}
-      INDEED_ENABLED: ${INDEED_ENABLED:-false}
       NODE_ENV: production
       PORT: 3001
       DATA_DIR: /app/data
+      TRUST_PROXY: 1
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL_FAST: ${GROQ_MODEL_FAST:-openai/gpt-oss-20b}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-local}
+      EMBEDDING_CACHE_DIR: /app/data/models
       DB_SSL_REJECT_UNAUTHORIZED: ${DB_SSL_REJECT_UNAUTHORIZED:-true}
-      PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH: /usr/bin/chromium
     depends_on:
       postgres:
-        condition: service_healthy
-      redis:
         condition: service_healthy
     volumes:
       - backend_data:/app/data
       - backend_uploads:/app/uploads
-    healthcheck:
-      test:
-        [
-          "CMD",
-          "node",
-          "-e",
-          "fetch('http://127.0.0.1:3001/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
-        ]
-      interval: 30s
-      timeout: 5s
-      retries: 3
-      start_period: 40s
-
   frontend:
     build:
       context: ./frontend
@@ -85,7 +50,6 @@ services:
     depends_on:
       backend:
         condition: service_healthy
-
 volumes:
   pgdata:
   backend_data:

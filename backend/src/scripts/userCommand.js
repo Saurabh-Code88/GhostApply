@@ -21,9 +21,10 @@ export async function loadCommandServices(mode) {
   const database = await import('../db/client.js')
   try {
     // Match mode has no dependency on huntAgent, scheduler, Gmail or browser modules.
-    const service = mode === 'match' ? await import('../agents/matchAgent.js') : await import('../agents/huntAgent.js')
+    if (mode !== 'match') throw new Error('Unsupported command mode')
+    const service = await import('../services/matching.js')
     return { prisma: database.prisma, pool: database.default,
-      run: userId => mode === 'match' ? service.runMatchAgent(userId) : service.runHuntAgent({ userId, linkedinOnly: mode === 'linkedin' }) }
+      run: userId => service.runMatchAgent(userId) }
   } catch {
     await Promise.allSettled([database.prisma.$disconnect(), database.default.end()])
     throw new Error('Could not load command services')

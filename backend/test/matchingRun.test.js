@@ -109,18 +109,6 @@ test('role prefilter avoids embeddings and LLM calls without inventing a score',
 test('invalid IDs fail before any database query', async () => {
   await assert.rejects(runMatching('invalid', {}, {}), /valid user ID/)
 })
-test('combined pipeline scores existing jobs after both real source boundaries fail', async () => {
-  const { runSources } = await import('../src/utils/sourceRun.js')
-  const { executePipeline } = await import('../src/utils/pipelineRun.js')
-  const f = fixture({ count: 2 })
-  const sources = await runSources({ indeed: async () => { throw new Error('failed') }, linkedin: async () => { throw new Error('failed') } })
-  const result = await executePipeline(userId, { hunt: async () => ({ sources: sources.sources, total: 0, saved: 0 }),
-    match: (id, options) => runMatching(id, options, f.dependencies), checkReplies: async () => ({}), logger: { log() {} } })
-  assert.equal(result.matching.jobsScored, 2)
-  assert.equal(result.matching.existingJobsConsidered, 2)
-  assert.equal(result.status, 'degraded')
-})
-
 test('low vector prefilter preserves the measured score and avoids Groq', async () => {
   const resumeVector = Array(384).fill(0), jobVector = Array(384).fill(0)
   resumeVector[0] = 1

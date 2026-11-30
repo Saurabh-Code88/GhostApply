@@ -1,76 +1,35 @@
-// src/index.js
-import 'dotenv/config'
-import express from 'express'
-import cors from 'cors'
-import { initDB, getDBHealth } from './db/client.js'
-import { startScheduler } from './agents/scheduler.js'
-import jobsRouter from './routes/jobs.js'
-import outreachRouter from './routes/outreach.js'
-import authRouter from './routes/auth.js'
-import scheduleRouter from './routes/schedule.js'
-import { requireAuth } from './middleware/requireAuth.js'
+import { pathToFileURL } from 'node:url'
+import { createApp } from './app.js'
+import { runtimeConfig } from './config/runtime.js'
 
-const app = express()
-const PORT = process.env.PORT || 3001
-
-// Required behind Railway / reverse proxies
-app.set('trust proxy', 1)
-
-app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:5173',
-  credentials: true,
-}))
-app.use(express.json({ limit: '2mb' }))
-
-// Public routes (no auth needed)
-app.use('/auth', authRouter)
-
-// Health check (public)
-app.get('/health', async (_, res) => {
-  const health = await getDBHealth()
-  const ready = health.db === 'up' && health.vector === 'ready'
-  res.status(ready ? 200 : 503).json({
-    status: ready ? 'ok' : 'not_ready',
-    ...health,
-    timestamp: new Date().toISOString(),
-  })
-})
-
-// Protected routes — require valid JWT
-app.use('/api/jobs', requireAuth, jobsRouter)
-app.use('/api/outreach', requireAuth, outreachRouter)
-app.use('/api/schedules', requireAuth, scheduleRouter)
-
-function assertEnv() {
-  const missing = []
-  if (!process.env.DATABASE_URL) missing.push('DATABASE_URL')
-  if (!process.env.JWT_SECRET) missing.push('JWT_SECRET')
-  if (process.env.NODE_ENV === 'production') {
-    if (!process.env.GROQ_API_KEY) missing.push('GROQ_API_KEY')
-    if (process.env.EMBEDDING_PROVIDER === 'huggingface' && !process.env.HUGGINGFACE_API_KEY) missing.push('HUGGINGFACE_API_KEY')
-    if (process.env.JWT_SECRET === 'change-me-to-a-long-random-string') {
-      missing.push('JWT_SECRET(real value)')
-    }
-  }
-  if (missing.length) {
-    throw new Error(`Missing required env: ${missing.join(', ')}`)
-  }
-}
-
-// Startup
-async function start() {
+export async function startServer({ env = process.env, loadDatabase = () => import('./db/client.js') } = {}) {
+  const config = runtimeConfig(env)
+  if (!env.DATABASE_URL) throw new Error('DATABASE_URL is required')
+  const database = await loadDatabase()
   try {
-    assertEnv()
-    await initDB()
-    startScheduler()
-    app.listen(PORT, () => {
-      console.log(`\n👻 GhostApply backend running on http://localhost:${PORT}`)
-      console.log(`   Health: http://localhost:${PORT}/health\n`)
+    await database.initDB()
+    const app = createApp({ ...database, pool: database.default, env })
+    const server = await new Promise((resolve, reject) => {
+      const http = app.listen(config.port, '0.0.0.0', () => resolve(http))
+      http.once('error', reject)
     })
-  } catch (err) {
-    console.error('Failed to start: check required environment variables and database availability')
-    process.exit(1)
+    const close = async () => {
+      await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()))
+      await Promise.all([database.prisma.$disconnect(), database.default.end()])
+    }
+    return { server, close }
+  } catch (error) {
+    await Promise.allSettled([database.prisma.$disconnect(), database.default.end()])
+    throw error
   }
 }
-
-start()
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  // Runtime configuration is loaded only for the executable entry point, never
+  // as an import side effect in offline tests or basic service modules.
+  import('dotenv/config').then(() => startServer()).then(({ close }) => {
+    console.log('GhostApply v3 backend listening')
+    let closing = false
+    const stop = () => { if (!closing) { closing = true; close().then(() => { process.exitCode = 0 }).catch(() => { process.exitCode = 1 }) } }
+    process.once('SIGINT', stop); process.once('SIGTERM', stop)
+  }).catch(() => { console.error('Startup failed: check database availability and required configuration'); process.exitCode = 1 })
+}

@@ -49,12 +49,3 @@ export const fitSchema = {
   reason: string,
   talkingPoint: string,
 }
-export const hiringSchema = {
-  isHiring: value => typeof value === 'boolean',
-  confidence: value => ['high', 'medium', 'low'].includes(value),
-  roleMentioned: string,
-  companyName: string,
-  location: string,
-  keyRequirements: string,
-  description: string,
-}

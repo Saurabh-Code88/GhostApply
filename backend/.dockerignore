@@ -1,26 +1,12 @@
 node_modules
-npm-debug.log
 .env
 .env.*
 !.env.example
 uploads
 data
+.cache
+.diagnostics
 *.log
+.git
 .gmail_token.json
 .linkedin_session.json
-check-db.js
-clear-jobs.js
-fix-db.js
-scripts
-.git
-.gitignore
-README.md
-
-.cache
-
-# Keep the scoped runtime re-embedding CLI in the image.
-!src/scripts/
-!src/scripts/**
-
-# Temporary local LinkedIn diagnostic logs and screenshots
-.diagnostics

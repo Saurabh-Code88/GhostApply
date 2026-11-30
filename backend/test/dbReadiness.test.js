@@ -19,8 +19,8 @@ function loadClient(pool) {
   return context.api
 }
 
-test('health becomes ready only after vector DDL succeeds', async () => {
-  const pool = { on() {}, query: async () => ({}), connect: async () => ({ query: async () => ({}), release() {} }) }
+test('health becomes ready only after read-only vector schema verification succeeds', async () => {
+  const pool = { on() {}, query: async () => ({}), connect: async () => ({ query: async sql => { assert.ok(sql.trim().startsWith('SELECT')); return { rows: [{ extension: true, columns: true }] } }, release() {} }) }
   const api = loadClient(pool)
   assert.equal((await api.getDBHealth()).vector, 'not_ready')
   await api.initDB()
@@ -30,7 +30,7 @@ test('health becomes ready only after vector DDL succeeds', async () => {
   assert.equal(health.db, 'down')
   assert.equal(health.vector, 'not_ready')
 })
-test('vector failure leaves health not_ready and releases the client', async () => {
+test('vector inspection failure leaves health not_ready and releases the client', async () => {
   let released = false
   const api = loadClient({ on() {}, query: async () => ({}), connect: async () => ({
     query: async () => { throw new Error('extension permission denied') },

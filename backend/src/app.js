@@ -1,0 +1,38 @@
+import express from 'express'
+import cors from 'cors'
+import { createAuthRouter } from './routes/auth.js'
+import { createJobsRouter } from './routes/jobs.js'
+import { createResumesRouter } from './routes/resumes.js'
+import { createRequireAuth } from './middleware/requireAuth.js'
+import { securityHeaders, rateLimit } from './middleware/security.js'
+import { runtimeConfig } from './config/runtime.js'
+import { HttpError, errorHandler, asyncRoute } from './utils/httpError.js'
+import { createResumeService } from './services/resume.js'
+import { createLlmService } from './services/llm.js'
+import { fileURLToPath } from 'node:url'
+
+export function createApp({ prisma, pool, getDBHealth, saveResumeEmbedding, env = process.env,
+  resumeService, profile, authLimits, uploadDirectory = fileURLToPath(new URL('../uploads/', import.meta.url)) }) {
+  const config = runtimeConfig(env), app = express()
+  app.disable('x-powered-by'); app.set('trust proxy', config.trustProxy)
+  app.use(securityHeaders)
+  app.use((req, res, next) => {
+    if (req.headers.origin && !config.origins.includes(req.headers.origin)) return next(new HttpError(403, 'ORIGIN_DENIED', 'Origin is not allowed'))
+    next()
+  })
+  app.use(cors({ origin: config.origins, credentials: false, allowedHeaders: ['Authorization', 'Content-Type'], methods: ['GET', 'POST'] }))
+  app.use(rateLimit({ maximum: 120, windowMs: 60000 }))
+  app.use(express.json({ limit: '64kb' }))
+  const requireAuth = createRequireAuth(prisma, config.secret)
+  app.get('/health', asyncRoute(async (req, res) => {
+    const health = await getDBHealth()
+    res.status(health.db === 'up' && health.vector === 'ready' ? 200 : 503).json({ ...health })
+  }))
+  app.use('/auth', createAuthRouter(prisma, config.secret, requireAuth, authLimits))
+  app.use('/api/jobs', requireAuth, createJobsRouter(prisma))
+  app.use('/api/resumes', requireAuth, rateLimit({ maximum: 10 }), createResumesRouter({ prisma,
+    resumes: resumeService || createResumeService({ prisma, pool, saveResumeEmbedding }), profile: profile || createLlmService({ environment: env }).profile, uploadDirectory }))
+  app.use((req, res, next) => next(new HttpError(404, 'NOT_FOUND', 'Endpoint not found')))
+  app.use(errorHandler)
+  return app
+}
