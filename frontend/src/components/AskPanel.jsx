@@ -39,9 +39,13 @@ export default function AskPanel({token,onUnauthorized}) {
       {result.generation.status==='rate_limited'&&<p>AI rate limit reached. Retry after {result.generation.retryAfterSeconds} seconds. Real search results remain available.</p>}
       {result.answer&&<article className="card"><h3>{output?'Grounded AI response':'Search response'}</h3><p className="description">{result.answer}</p>{output&&<p>Citations: {output.citations.map(id=><a key={id} href={'#source-'+id} style={{marginRight:8}}>{id}</a>)}</p>}</article>}
       {output&&<div className="card"><h3>Evidence-based recommendations</h3>{output.recommendations.map(item=><p key={item.jobId}>{result.jobs.find(j=>j.jobId===item.jobId)?.title}: {item.explanation} [{item.sourceIds.join(', ')}]</p>)}
-        <p>Matched technologies: {output.matchedSkills.map(s=>s.skill).join(', ')||'None claimed'}.</p>
-        <p>Not evidenced in selected resume: {output.missingSkills.map(s=>s.skill).join(', ')||'None claimed'}.</p>
-        {output.eligibilityConcerns.map((c,i)=><p key={i}>{c.text} [{c.sourceIds.join(', ')}]</p>)}
+        {[['required','Required qualifications'],['preferred','Preferred qualifications'],['responsibility','Responsibilities / mentioned technologies'],['unknown','Other mentioned technologies / uncertain qualifications']].map(([kind,label])=>{
+          const facts=(output.qualificationEvidence||[]).filter(f=>f.classification===kind)
+          return facts.length>0&&<section key={kind}><h4>{label}</h4>{facts.map((f,i)=><p key={i}>{result.jobs.find(j=>j.jobId===f.jobId)?.title}: {f.text} {f.sourceIds.map(id=><a key={id} href={'#source-'+id}>[{id}] </a>)}</p>)}</section>
+        })}
+        {output.matchedSkills.length>0&&<section><h4>Query-relevant or resume-evidenced skills</h4>{output.matchedSkills.map((s,i)=><p key={i}>{result.jobs.find(j=>j.jobId===s.jobId)?.title}: {s.skill} — {s.basis==='query_relevance'?'Query relevance; candidate proficiency not established':'Evidenced in selected resume; not independently verified'} [{s.sourceIds.join(', ')}]</p>)}</section>}
+        {output.missingSkills.length>0&&<section><h4>Requirements not evidenced in the resume</h4>{output.missingSkills.map((s,i)=><p key={i}>{result.jobs.find(j=>j.jobId===s.jobId)?.title}: {s.skill} [{s.sourceIds.join(', ')}]</p>)}</section>}
+        {output.eligibilityConcerns.length>0&&<section><h4>Eligibility concerns — source excerpts</h4>{output.eligibilityConcerns.map((c,i)=><p key={i}>{result.jobs.find(j=>j.jobId===c.jobId)?.title}: {c.text} [{c.sourceIds.join(', ')}]</p>)}</section>}
         {output.limitations.map((text,i)=><p key={i}>{text}</p>)}
       </div>}
       {!result.jobs.length&&<p>No eligible indexed results for the current constraints. Broader alternatives have not been substituted.</p>}

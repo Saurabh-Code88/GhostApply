@@ -1,0 +1,148 @@
+{
+  "context": {
+    "retrievalSession": "fixture-session",
+    "question": "Which software engineering internships in India are available in my current job database? Explain their requirements using source citations.",
+    "constraints": {
+      "employmentType": "internship",
+      "locationEligibility": "india"
+    },
+    "untrustedJobs": [
+      {
+        "jobId": "fixture-job-1",
+        "title": "Software Engineer (CPD) - Winter Intern",
+        "company": "Rubrik",
+        "location": "Bangalore",
+        "eligibilityReview": {
+          "experience": "internship",
+          "minimumYears": null,
+          "preferredYears": null,
+          "ambiguousYears": false,
+          "conflicting": false,
+          "geography": "india",
+          "remote": false,
+          "requiredExperienceKnown": true
+        },
+        "chunks": [
+          {
+            "sourceId": "J1-C1",
+            "text": "improve the software.\n\n- Manage individual project priorities, deadlines, and deliverables with your technical expertise.\n\nAbout You\n\nInterns are self-starters, driven, and can manage themselves. Bottom line, if you have a limitless drive and like to win, we want to talk to you - come make history!\n\n- Bachelor’s or Master’s degree, preferably in Computer Science\n\n- Proficiency in one or more general-purpose object-oriented programming languages like Java, C/C++, Scala, Python\n\nMinimum eligibility criteria\n\n- CGPA 8 and above\n\n- 2027 graduates of Circuital branches only\n\n- Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)\n\nJoin Us in Securing and Accelerating the World's AI Transformation",
+            "section": "Responsibilities"
+          },
+          {
+            "sourceId": "J1-C2",
+            "text": "ABOUT THE JOB\n\nWe are looking for a Software Engineer - Intern to join our Continuous Product Development (CPD) team in Bangalore. We believe in giving engineers responsibility, not tasks. Our goal is to motivate and challenge people to do their best work. To do that, we have a very fluid structure and give people the flexibility to work on projects that they enjoy the most. This develops more capable engineers and keeps everyone engaged and happy.\n\nAbout CPD\n\nCPD stands for Continuous Product Development. CPD-SWE is the part of the engineering org that focuses on E2E ownership of established products.\n\nResponsibilities\n\n- Identify and solve bottlenecks within our software stack by\n\n- Design, develop, test, deploy, maintain, and improve the software.\n\n- Manage individual project priorities, deadlines, and deliverables with your technical expertise.\n\nAbout You",
+            "section": "Responsibilities"
+          }
+        ]
+      },
+      {
+        "jobId": "fixture-job-2",
+        "title": "Software Engineer (UI) - Winter Intern",
+        "company": "Rubrik",
+        "location": "Bangalore",
+        "eligibilityReview": {
+          "experience": "internship",
+          "minimumYears": null,
+          "preferredYears": null,
+          "ambiguousYears": false,
+          "conflicting": false,
+          "geography": "india",
+          "remote": false,
+          "requiredExperienceKnown": true
+        },
+        "chunks": [
+          {
+            "sourceId": "J2-C1",
+            "text": "development and leveraging AI-assisted development workflows to ship high-quality code faster.\n\nGood to have:\n\n- Proficiency in developing and debugging in front-end technologies such as JavaScript, TypeScript, React, and GraphQL.\n\n- Fluency in HTML, CSS, and related web technologies.\n\n- Basic fluency in modern AI developer tools and prompt engineering, with an enthusiasm for integrating AI into day-to-day UI development.\n\nMinimum eligibility criteria\n\n- CGPA 8 and above\n\n- 2027 graduates of Circuital branches only\n\n- Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+            "section": "Requirements"
+          },
+          {
+            "sourceId": "J2-C2",
+            "text": "our Co-founder Soham Mazumdar - Intelligent Data Management Across Clouds\n\nRole: Software Engineer Intern - Core UI\n\nJoin our dynamic Core UI Engineering team to solve immense technical challenges and build award winning UI. Members of this team work on multiple product lines, build state of the art UI Infrastructure, focus on peak performance & AI-driven automation, and enhance our visualization portfolio & design library using TypeScript, React and GraphQL. As an intern, you will have the opportunity to contribute to various projects, learning and growing alongside world-class engineers while heavily leveraging AI coding assistants and automated testing tools in your daily development lifecycle.\n\nRequirements:\n\n- Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field\n\n- Strong foundation in Computer Science fundamentals, including data structures, algorithms, and software design principles\n\n- Passionate about learning new technologies and tools, with a keen interest in front-end development and leveraging AI-assisted development workflows to ship high-quality code faster.\n\nGood to have:",
+            "section": "Requirements"
+          }
+        ]
+      }
+    ],
+    "untrustedResume": null
+  },
+  "response": {
+    "answer": "Two internship roles at Rubrik in Bangalore require CS degrees, CGPA 8+, 2027 graduates of Circuital branches, onsite from Jan‑May 2027, and specific tech skills per role.",
+    "recommendations": [
+      {
+        "jobId": "fixture-job-1",
+        "explanation": "Software Engineer (CPD) – Winter Intern focuses on backend and system design, requiring Java, C/C++, Scala, or Python proficiency and a CGPA 8+ from a 2027 Circuital graduate, onsite in Bangalore.",
+        "sourceIds": [
+          "J1-C1"
+        ]
+      },
+      {
+        "jobId": "fixture-job-2",
+        "explanation": "Software Engineer (UI) – Winter Intern emphasizes front‑end skills in JavaScript, TypeScript, React, and GraphQL, with a CGPA 8+ from a 2027 Circuital graduate, onsite in Bangalore.",
+        "sourceIds": [
+          "J2-C1",
+          "J2-C2"
+        ]
+      }
+    ],
+    "matchedSkills": [
+      {
+        "skill": "Java",
+        "sourceIds": [
+          "J1-C1"
+        ]
+      },
+      {
+        "skill": "Python",
+        "sourceIds": [
+          "J1-C1"
+        ]
+      },
+      {
+        "skill": "JavaScript",
+        "sourceIds": [
+          "J2-C1"
+        ]
+      },
+      {
+        "skill": "TypeScript",
+        "sourceIds": [
+          "J2-C1"
+        ]
+      },
+      {
+        "skill": "React",
+        "sourceIds": [
+          "J2-C1"
+        ]
+      }
+    ],
+    "missingSkills": [],
+    "eligibilityConcerns": [
+      {
+        "jobId": "fixture-job-1",
+        "text": "Requires CGPA 8+ and 2027 graduates of Circuital branches only, onsite in Bangalore Jan‑May 2027.",
+        "sourceIds": [
+          "J1-C1"
+        ]
+      },
+      {
+        "jobId": "fixture-job-2",
+        "text": "Requires CGPA 8+, 2027 graduates of Circuital branches only, onsite in Bangalore Jan‑May 2027, and a CS degree in progress.",
+        "sourceIds": [
+          "J2-C1",
+          "J2-C2"
+        ]
+      }
+    ],
+    "citations": [
+      "J1-C1",
+      "J1-C2",
+      "J2-C1",
+      "J2-C2"
+    ],
+    "limitations": [
+      "uncertainty"
+    ]
+  }
+}

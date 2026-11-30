@@ -54,7 +54,12 @@ export function createHybridRag({pool,config=ragConfig(),environment=process.env
    result.generation={...generation,contextCharacters:context.characters,contextSources:context.allowlist.size,citationVerification:'identity, ownership, current document and retrieval-session allowlist; not full semantic claim verification'}
    if(generation.status==='generated'){
     result.answer=generation.output.answer
-    result.generation.output={...generation.output,limitations:[...generation.output.limitations.slice(0,7),'Citation identities are verified; generated claims still require checking against the supplied evidence.']}
+    const qualificationEvidence=[]
+    for(const source of context.allowlist.values())for(const fact of source.facts){
+     if(!fact.skills.length&&!/degree|bachelor|master|cgpa|graduate|years?|onsite|remote|available/i.test(fact.text))continue
+     if(!qualificationEvidence.some(f=>f.jobId===source.jobId&&f.text===fact.text))qualificationEvidence.push({jobId:source.jobId,text:fact.text,classification:fact.classification,sourceIds:[source.sourceId]})
+    }
+    result.generation.output={...generation.output,qualificationEvidence:qualificationEvidence.slice(0,40),limitations:['Summaries use exact source clauses; uncertain classifications remain uncertain. Selected passages may omit qualifications.','Query relevance is not candidate proficiency; resume evidence is not independent verification.','Citation identities are verified; deterministic checks do not prove every possible natural-language claim.']}
    }else result.answer='Search results are available, but AI generation is unavailable or could not be safely validated. Review the evidence and original job pages.'
    return publicResult(result)
   })}
