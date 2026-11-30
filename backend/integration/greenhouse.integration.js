@@ -79,6 +79,7 @@ try {
   release(); await firstLock
   checks.push('Independent service/database connection rejects overlapping same-owner fetch')
 
+  await pool.query(await migration('20261201000000_rag_document_chunks'))
   // Isolated CLI cwd/schema prevent Prisma from discovering the repository private .env.
   const scratch = await mkdtemp(join(tmpdir(),'ghostapply-s02-prisma-'))
   await symlink(join(backend,'node_modules'),join(scratch,'node_modules'),'junction')

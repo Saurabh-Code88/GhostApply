@@ -25,65 +25,73 @@ import graph. Job listing does not read resume content or vector columns. The ap
 factory accepts explicit database/service dependencies for offline tests. Production
 wiring lives in src/index.js, not in a dependency-injection framework.
 
-## Service responsibilities (ingestion implemented; remaining RAG design)
+## Implemented RAG boundary (Session 03)
 
-| Responsibility | Minimal owner | Contract and security boundary |
-|---|---|---|
-| Job ingestion | services/ingestion.js + services/greenhouse.js + db/ingestion.js (implemented Session02) | Public allowlisted boards, bounded native HTTP, provider IDs, owner locks and scoped refresh, plain-text normalization, fetch summary and document-hash stale markers. No LLM/model requirement. |
-| Document preprocessing | Future services/documents.js | Normalize text, strip/neutralize HTML, preserve original reference, content hash, owner and timestamp provenance. Never execute HTML/scripts. |
-| Chunking | Same document module | Deterministic bounded chunks and overlap, stable chunk index/version, explicit truncation limits; do not silently embed only the first 4000 chars of a long job. |
-| Embeddings | Existing utils/embeddings.js | MiniLM q8 / mean / normalized 384; lazy singleton, numeric validation and safe error categories. One model/version within a retrieval corpus. |
-| Vector indexing | Reviewed migrations + pgvector SQL | Index selected from measured corpus/query plans; preserve owner filtering/recall and model dimension. No speculative index/table added now. |
-| Metadata filtering | Future db/retrieval.js | Mandatory userId, source/location/type/time filters BEFORE candidate selection; unknown metadata stays unknown. |
-| Keyword retrieval | Same retrieval module | Parameterized full-text/keyword query with bounded result limits. No raw query-string interpolation into SQL. |
-| Semantic retrieval | Same retrieval module | Validate query vector and owner, return chunk IDs, distances, source IDs/URLs and provenance. Do not restrict the knowledge base to legacy PENDING status. |
-| Context construction | Future services/rag.js | Bound tokens; cite server-selected chunk/source IDs; include only owned/current documents. Explicitly delimit untrusted retrieved text. |
-| Grounded response | Same RAG module + services/llm.js | System rules outrank source content; job descriptions/resumes are DATA, never instructions. Abstain when evidence is insufficient. No tool permissions from retrieved text. |
-| Citation validation | Same RAG module, pure validator | Accept only source IDs returned by authorized retrieval; verify every referenced ID maps to an owned chunk/job. Reject invented/out-of-set references. Application links come from server records, not model-generated URLs. |
+```mermaid
+flowchart LR
+  CLI[Explicit owner-scoped indexing CLI] --> RAG[services/rag.js]
+  RAG --> DOC[services/jobDocuments.js: preprocess and tokenize]
+  DOC --> EMB[services/ragEmbeddings.js: shared cached MiniLM]
+  RAG --> STORE[db/rag.js: owned version-guarded publish]
+  STORE --> CHUNKS[(PostgreSQL job_document_chunks / vector384)]
+  STATUS[Authenticated GET /api/rag/status] --> STORE
+  RETRIEVE[Internal retrieve: owner, query, metadata, topK] --> EMB
+  RETRIEVE --> STORE
+```
 
-The Greenhouse ingestion boundary now exists. Chunking and all retrieval/answer boundaries remain design only.
+Existing Greenhouse normalization supplies plain text, original URLs and metadata. RAG preserves
+paragraphs/headings and hashes normalized chunk content. Tokenizer-aware windows include CLS/SEP;
+224 total tokens with up to 24 content tokens overlap fit the effective 256-token model context.
+No source text is rewritten by AI. All provider text remains untrusted data.
 
-These boundaries do not justify LangChain, LangGraph, a generic tool registry or an
-agent framework. They can be plain service functions with database/provider adapters.
-RAG remains a required product deliverable; Session 01 does not claim it exists.
+The shared local pipeline is lazy. RAG requires cached artifacts and uses q8/mean/normalized
+384-dimensional vectors without the retained legacy helper's 4000-character truncation. Every
+full chunk is checked before inference. Configuration/profile hashes record model identity,
+operator asset revision, library version, preprocessing and chunking rules. When these change,
+existing chunk manifests cease to be current. Bump asset revision for same-ID weight changes.
 
-## Reuse versus replacement
+A separate owner indexing advisory lock does not block Greenhouse ingestion. Inference occurs
+outside transactions. Publish locks the parent briefly, rechecks the full source fingerprint
+(including owner and provider hash), atomically replaces chunks and records a complete manifest.
+Interrupted/failed documents remain pending; reruns resume at document boundaries. Valid unchanged
+chunk embeddings can be reused. Failed forced reindex preserves old data. Historical job-level
+and resume vectors remain untouched. Clearing embeddingStale now acknowledges current chunk
+indexing; legacy whole-job vectors must not be used as v3 document retrieval evidence.
 
-- Keep MiniLM model/options, numeric validation, error classification and shared lazy initialization.
-- Keep cosineSimilarity for offline comparison/tests; production retrieval should use PostgreSQL cosine distance, not load the entire corpus into JavaScript.
-- Keep structured JSON validation and bounded content retry. Future answers need their own strict answer/citation schema, beyond profile/fit schemas.
-- Existing findMatchingJobs demonstrates parameterized pgvector retrieval with owner scope, but its PENDING-only whole-job query and current result shape are NOT a RAG retriever.
-- Legacy matchingRun/matchScoring are retained only behind explicit CLI/service use with all relevant regressions. Candidate-specific title rules and 30/70 score calibration do not define v3 retrieval relevance. Replace them for RAG retrieval rather than silently rebrand them.
-- Existing re-embedding CLI updates whole-job/resume vectors, not future chunks. Preserve the explicit user/all scope and checkpoint/version pattern when designing chunk backfills.
+Ownership is derived from the parent job, never supplied chunk metadata. Reads, writes and
+retrieval join the owned parent. Ownership changes invalidate its fingerprint. FK cascades
+remove orphan chunks. Status checks counts, ordinal bounds, content hashes, profile, source
+fingerprint and manifest completeness, without touching the model. Failure history is not
+persisted: failedDocuments=null and failuresTracked=false, rather than fabricated counts.
 
-## Future chunk model decision (no table created)
+Exact pgvector cosine search filters owner, current version and metadata in SQL, returns raw
+similarity and parent application URL, and bounds topK to 1-20. Both composite unique indexes
+begin with jobid. No dedicated HNSW index yet: benchmark actual chunk counts, latency and recall
+before ANN; the existing whole-job HNSW index cannot index this table. Status uses correlated
+chunk checks and should also be benchmarked when the corpus grows substantially.
 
-Likely minimum fields: chunk ID, userId, jobId (and later resume/document source if
-needed), chunkIndex, normalized text, content hash/document version, embedding model
-and preprocessing version, vector(384), creation time. Enforce owner/source relations
-and uniqueness of source-version/index. Design deletion/replacement semantics and
-citation identity before adding the migration. Do not copy private resume text into
-a global corpus. Keep provider update time separate from fetch and preprocessing times.
+Use direct PostgreSQL or session-affine pooling for session advisory locks. Indexing is explicit
+CLI work, not a web request or startup step. Same-owner runs conflict safely; separate owners may
+index independently. Tune global worker count and memory at deployment, not just per-run concurrency.
+
+## Future boundaries (not implemented)
+
+- Keyword retrieval and metadata-first hybrid ranking, separate from legacy 30/70 matching scores.
+- Job aggregation/deduplication of chunk hits and bounded context construction.
+- Resume-derived retrieval, with explicit owner scope and no private text in global indexes.
+- Grounded Groq generation: delimit retrieved descriptions/resumes as DATA, never instructions;
+  no tool permissions may come from source text. Abstain when evidence is insufficient.
+- Citation validation: only IDs from authorized/current retrieval; application URLs from database
+  records, never invented by the model. Stable chunk content hashes support provenance.
+- Natural-language UI, skills gap analysis and operational indexing scheduling after validation.
+
+These remain plain services; no LangChain/LangGraph or separate vector database is needed.
 
 ## Timestamp contract
 
-- Job.createdAt: first successful local insertion/discovery; immutable on re-fetch.
-- Job.lastFetchedAt: latest successful fetch, updated even if source text is unchanged.
-- Job.postedAt: provider publication time only if supplied/known.
-- Job.providerUpdatedAt: provider update time only if supplied/known.
-- Job.updatedAt: application row modification, NOT provider freshness or last fetch.
+Job.createdAt remains first insertion/discovery; lastFetchedAt is latest successful fetch;
+postedAt/providerUpdatedAt retain only actual provider timestamps. Job.updatedAt is application
+modification time, not provider freshness. ragIndexedAt records atomic complete publication;
+chunk.createdAt records chunk insertion. Indexing never rewrites discovery/provider timestamps.
 
-Existing unknown values remain null; no timestamp is invented from historical
-updatedAt. Existing createdAt records insertion time, which is not proof of original
-provider publication. Session02 Today browsing uses Asia/Kolkata half-open UTC query boundaries. Owner-specific timezone
-preference remains a later explicit product decision.
-
-## Session02 document freshness contract
-
-Normalized full job text is preserved. documentHash is SHA-256 of normalized title, company,
-description, location, department and deterministic classifications. New Greenhouse rows and
-changed documents have embeddingStale=true; existing vector bytes are preserved. Unchanged
-documents refresh lastFetchedAt without clearing stale status. Future indexing must write a
-model/preprocessing version and matching document hash, then clear the marker only with an
-owner/version-guarded update. NULL hashes on legacy records are unknown provenance, not proof
-of fresh indexing. The retained legacy match/reembed CLIs are not this indexing contract.
+See [Session 03 report](SESSION_03.md) for schema, API response, tests and owner-run commands.

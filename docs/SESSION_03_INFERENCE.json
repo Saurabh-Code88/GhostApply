@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-11-30T12:58:31.486Z",
+  "mode": "actual cached-only inference on synthetic public test text",
+  "node": "v24.11.1",
+  "model": "Xenova/all-MiniLM-L6-v2",
+  "dtype": "q8",
+  "dimension": 384,
+  "tokenizerMaximum": 512,
+  "effectiveContext": 256,
+  "chunkTokens": 224,
+  "overlapTokens": 24,
+  "chunks": 5,
+  "maxObservedChunkTokens": 224,
+  "vectorNorms": [
+    1.0000000542778607,
+    1.000000115884449
+  ],
+  "querySimilarities": [
+    0.7064422865394981,
+    0.003853103645737677
+  ],
+  "durationMs": 2183,
+  "rssMB": 151,
+  "networkRequests": 0
+}

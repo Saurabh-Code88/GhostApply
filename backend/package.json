@@ -12,7 +12,8 @@
     "match": "node src/scripts/match.js",
     "reembed": "node src/scripts/reembed.js",
     "verify:greenhouse": "node src/scripts/verifyGreenhouse.js",
-    "test:integration": "node integration/greenhouse.integration.js --disposable-session02"
+    "test:integration": "node integration/greenhouse.integration.js --disposable-session02",
+    "rag:index": "node src/scripts/ragIndex.js"
   },
   "dependencies": {
     "@huggingface/transformers": "3.8.1",

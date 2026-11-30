@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-11-30T12:58:27.287Z",
+  "node": "v24.11.1",
+  "postgres": "16.13 (Debian 16.13-1.pgdg12+1)",
+  "pgvector": "0.8.2",
+  "checks": [
+    "Additive migration preserves pre-existing source fields, job/resume vectors and timestamps; missing migration yields structured 503",
+    "Synthetic unit-vector SQL integration: scoped indexing, dry-run, unchanged skip, exact cosine, original URL, top-K validation and cross-user exclusion",
+    "Manual source edit invalidates chunks even without provider hash update; failed inference preserves old chunks; rerun resumes",
+    "Database constraints reject duplicate parent ordinals, orphan chunks and zero/non-normalized vectors",
+    "Concurrent-source and owner guards, stale-marker reuse, processing-version invalidation, transactional rollback and incomplete-manifest repair",
+    "Independent connections enforce same-owner indexing lock and release it after completion",
+    "Actual cached MiniLM q8 inference persisted 384-dimensional vectors and retrieved owner-scoped chunks using PostgreSQL cosine distance; zero network",
+    "Prisma migration diff reports no difference between prepared migrations and schema",
+    "Authenticated real HTTP status is accurate and owner scoped; ownership transfer invalidates old provenance and exposes no stale chunks",
+    "Prisma validate, isolated client generation and migration/schema diff pass with all five migrations"
+  ]
+}

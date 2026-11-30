@@ -84,6 +84,11 @@ model Job {
   createdAt       DateTime  @default(now()) @map("createdat")
   updatedAt       DateTime  @updatedAt @map("updatedat")
   outreachLogs    OutreachLog[]
+  documentChunks JobDocumentChunk[]
+  ragIndexedHash String? @map("ragindexedhash")
+  ragIndexedVersion String? @map("ragindexedversion")
+  ragChunkCount Int? @map("ragchunkcount")
+  ragIndexedAt DateTime? @map("ragindexedat")
 
   @@unique([userId, source, boardToken, providerJobId], map: "jobs_owner_provider_key")
   @@index([userId, source, createdAt], map: "jobs_owner_source_created_idx")
@@ -143,4 +148,23 @@ model Schedule {
   updatedAt   DateTime  @updatedAt      @map("updatedat")
 
   @@map("schedules")
+}
+model JobDocumentChunk {
+  id String @id
+  jobId String @map("jobid")
+  job Job @relation(fields: [jobId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  chunkIndex Int @map("chunkindex")
+  sectionLabel String? @map("sectionlabel")
+  content String
+  contentHash String @map("contenthash")
+  documentHash String @map("documenthash")
+  embeddingModel String @map("embeddingmodel")
+  processingVersion String @map("processingversion")
+  tokenCount Int @map("tokencount")
+  embedding Unsupported("vector(384)")
+  createdAt DateTime @default(now()) @map("createdat")
+
+  @@unique([jobId, chunkIndex], map: "job_document_chunks_jobid_chunkindex_key")
+  @@unique([jobId, contentHash], map: "job_document_chunks_jobid_contenthash_key")
+  @@map("job_document_chunks")
 }

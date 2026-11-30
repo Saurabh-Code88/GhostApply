@@ -30,12 +30,12 @@ export function createEmbeddingGenerator({
 } = {}) {
   let pipelinePromise = null
 
-  function getPipeline() {
+  function getPipeline({ localOnly = false } = {}) {
     if (!pipelinePromise) {
       pipelinePromise = Promise.resolve().then(async () => {
         const { pipeline, env } = await loadTransformers()
         env.cacheDir = embeddingCacheDir(environment)
-        return pipeline('feature-extraction', EMBEDDING_MODEL, { dtype: 'q8' })
+        return pipeline('feature-extraction', EMBEDDING_MODEL, { dtype: 'q8', ...(localOnly ? { local_files_only: true } : {}) })
       }).catch(error => {
         pipelinePromise = null
         throw classifyEmbeddingError(error, 'model_load_failed')
@@ -61,7 +61,7 @@ export function createEmbeddingGenerator({
     return validateEmbedding(values)
   }
 
-  return async function generateEmbedding(text) {
+  const generateEmbedding = async function generateEmbedding(text) {
     try {
       const embedding = await generate(text)
       logger.log(`Embedding succeeded: provider=${environment.EMBEDDING_PROVIDER || 'local'} dimensions=384`)
@@ -70,6 +70,8 @@ export function createEmbeddingGenerator({
       throw reportEmbeddingError(classifyEmbeddingError(error), line => logger.warn(line))
     }
   }
+  generateEmbedding.getLocalPipeline = getPipeline
+  return generateEmbedding
 }
 
 export const generateEmbedding = createEmbeddingGenerator()

@@ -2,7 +2,7 @@
 
 GhostApply is being rebuilt as a job discovery and retrieval-augmented recommendation platform.
 RAG, natural-language queries and grounded job citations are core product requirements.
-**Session 02 adds Greenhouse ingestion and the functional dashboard. RAG remains required, but chunking/retrieval/grounded answers are not implemented yet.**
+**Session 03 adds incremental document chunk indexing, authenticated knowledge-base status and internal semantic retrieval. Conversational answers and hybrid retrieval remain future work.**
 
 ## What works in this branch
 
@@ -12,6 +12,7 @@ RAG, natural-language queries and grounded job citations are core product requir
 - Dashboard statistics, Fetch Jobs, search/metadata filters and default Fetched Today in Asia/Kolkata.
 - Optional PDF text upload with atomic invalidation of previous vectors. Upload does not call AI.
 - Explicit local embedding generation and optional Groq profile extraction with structured 503 failures.
+- Explicit owner-scoped RAG indexing with cached MiniLM, versioned chunks and PostgreSQL cosine retrieval.
 - Retained offline-tested vector/matching utilities and scoped re-embedding CLI.
 - Modular React screens with no legacy polling, outreach or scraper calls.
 
@@ -24,7 +25,7 @@ are removed from this branch. The full v2 implementation is preserved locally at
 
 Use supported Node **24.x**; this session was tested on 24.11.1. PostgreSQL must
 support pgvector. Existing Prisma migration history must be reviewed before any
-migration deployment. Session 01 and Session 02 SQL migrations were validated against a disposable database only; neither was applied to your existing database.
+migration deployment. The owner reports Session 01/02 migrations are applied locally. Session 03 migration is prepared and validated only in a disposable database; review and back up before applying it.
 
 Private environment files are neither replaced nor committed. The new examples
 are templates only. Set DATABASE_URL, JWT_SECRET (at least 32 bytes of strong random
@@ -88,6 +89,7 @@ for non-local production frontend origins.
 | GET | /api/jobs/stats | Owned Greenhouse counts and persisted last-success timestamp |
 | GET | /api/jobs | Owned jobs; page/limit/q/source/location/today/roleCategory/experienceLevel/employmentType/locationEligibility; limit <=100 |
 | GET | /api/jobs/:id | Owned job detail, otherwise 404 |
+| GET | /api/rag/status | Owned knowledge-base counts; no model initialization |
 | GET | /api/resumes | Owned metadata only |
 | POST | /api/resumes/upload | One PDF <=5 MB; extract/store text without AI |
 | POST | /api/resumes/embed | Explicit local/selected embedding provider |
@@ -123,18 +125,19 @@ cache to avoid repeated downloads. Inference retains more RAM than the approxima
 embedding option remains supported only when selected and configured; it is never
 an automatic fallback. Compose defaults to local embeddings.
 
-Node 24.11.1 + Prisma 5.14.0 generation/native queries, both prepared migrations, pgvector and authenticated APIs passed disposable PostgreSQL integration checks in Session 02. Container production builds, model inference, browser UI verification and public deployment remain unverified. No free hosting allowance is assumed.
+Node 24.11.1 + Prisma 5.14.0 generation/native queries, all five migrations, pgvector and authenticated status passed disposable PostgreSQL integration checks. Cached-only real MiniLM inference and SQL retrieval passed on synthetic fixture text. Container production builds and public deployment remain unverified. No free hosting allowance is assumed.
 
 ## Architecture and next sessions
 
-See [Session 02 implementation record](docs/SESSION_02.md),
+See [Session 03 implementation record](docs/SESSION_03.md),
+[Session 02 implementation record](docs/SESSION_02.md),
 [verified board counts](docs/SESSION_02_GREENHOUSE_VERIFICATION.json),
 [Session 01 implementation record](docs/SESSION_01.md),
 [removal review](docs/SESSION_01_REMOVALS.md), and
 [RAG service boundaries](docs/RAG_ARCHITECTURE.md).
 
 Session 02 completed isolated migration validation and tenant-scoped Greenhouse ingestion.
-Session 03 should implement independently versioned document chunking/indexing with stale-vector exclusion, followed by filtered keyword/vector retrieval,
+Session 03 implements independently versioned document chunking/indexing with stale-vector exclusion and internal exact semantic retrieval. Session 04 should add filtered keyword/vector retrieval,
 context construction, grounded Groq responses and citation validation. Whole-job
 v2 similarity scoring is retained as an optional regression-tested utility; it is
 not described as an implemented RAG system.
@@ -149,7 +152,7 @@ as entry-level or guaranteed India eligibility. Senior roles are retained for ex
 
 Provider failures do not discard other boards. Identical documents refresh last-fetched time
 without changing first discovery or IDs; changed documents set embeddingStale while preserving
-vector bytes. Future RAG indexing must require the current document hash and a non-stale vector.
+vector bytes. RAG indexing publishes a current source fingerprint and chunk manifest before clearing the stale marker. It preserves historical whole-job vector bytes; those vectors are not the RAG retrieval corpus.
 Legacy match/reembed CLIs are not the v3 indexing workflow and do not clear this new marker.
 No source is deleted merely because it disappears from the next response; availability reconciliation
 is a later explicit design decision.
@@ -163,3 +166,35 @@ The dedicated integration script requires the separately created disposable pgve
 on localhost:55439. It creates uniquely named fixture databases only in that container and
 refuses all other connection targets. See the Session 02 report for exact Docker/PowerShell
 steps; never point an integration test at an existing user database.
+
+## RAG indexing (explicit, after migration review)
+
+See [safe PowerShell workflow and migration details](docs/SESSION_03.md). From backend:
+
+```powershell
+npm run rag:index -- u_1700000000000_example --dry-run --limit 10
+# Substitute your actual user ID. The following writes chunks for that owner only:
+npm run rag:index -- u_1700000000000_example --limit 10
+```
+
+Rerun to resume remaining documents; unchanged complete documents are skipped. `--force`
+regenerates selected documents and preserves their old chunks if inference fails. Limits are
+1-500 documents (default 25), four texts per batch, one inference at a time by default.
+There is no all-users mode and no automatic background indexing.
+
+RAG uses **local cached** Xenova/all-MiniLM-L6-v2 q8, mean pooling and normalized
+384-dimensional vectors even if the legacy EMBEDDING_PROVIDER is set to huggingface.
+Populate the configured cache separately: RAG never downloads missing assets. Authentication,
+browsing, ingestion and GET /api/rag/status do not initialize the model. Missing RAG migration
+returns structured 503 from status while existing job browsing continues.
+
+Chunks target 224 tokens **including special tokens**, with at most 24 content tokens of
+overlap, below the model's effective 256-token sentence-transformer context. Full documents
+are processed; the legacy 4000-character helper is not used for RAG chunks. Configuration
+and processing versions invalidate incompatible chunks. Change RAG_EMBEDDING_VERSION when
+replacing cached model/tokenizer assets under the same identifier; immutable assets are recommended.
+
+The cached inference smoke test measured 151 MB process RSS (not peak memory or a
+production guarantee). The roughly 23 MB quantized weights stay loaded in RAM. Persist the
+cache and leave memory headroom; bound concurrency before increasing it. Chunk vectors add
+roughly 1.5 KB raw vector storage per chunk, plus text, indexes and row overhead.
