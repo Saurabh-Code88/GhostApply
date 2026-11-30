@@ -10,7 +10,9 @@
     "db:migrate": "prisma migrate deploy",
     "db:generate": "prisma generate",
     "match": "node src/scripts/match.js",
-    "reembed": "node src/scripts/reembed.js"
+    "reembed": "node src/scripts/reembed.js",
+    "verify:greenhouse": "node src/scripts/verifyGreenhouse.js",
+    "test:integration": "node integration/greenhouse.integration.js --disposable-session02"
   },
   "dependencies": {
     "@huggingface/transformers": "3.8.1",
@@ -25,7 +27,9 @@
     "multer": "^1.4.5-lts.1",
     "pdf-parse": "^1.1.1",
     "pg": "^8.12.0",
-    "prisma": "^5.14.0"
+    "prisma": "^5.14.0",
+    "htmlparser2": "10.1.0",
+    "entities": "4.5.0"
   },
   "devDependencies": {
     "nodemon": "^3.1.4"

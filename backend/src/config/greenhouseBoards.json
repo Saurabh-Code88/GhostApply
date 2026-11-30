@@ -1,0 +1,86 @@
+[
+  {
+    "name": "Rubrik",
+    "token": "rubrik",
+    "enabled": true,
+    "website": "https://www.rubrik.com"
+  },
+  {
+    "name": "Zscaler",
+    "token": "zscaler",
+    "enabled": true,
+    "website": "https://www.zscaler.com"
+  },
+  {
+    "name": "Druva",
+    "token": "druva",
+    "enabled": true,
+    "website": "https://www.druva.com"
+  },
+  {
+    "name": "Harness",
+    "token": "harnessinc",
+    "enabled": true,
+    "website": "https://www.harness.io"
+  },
+  {
+    "name": "Databricks",
+    "token": "databricks",
+    "enabled": true,
+    "website": "https://www.databricks.com"
+  },
+  {
+    "name": "Twilio",
+    "token": "twilio",
+    "enabled": true,
+    "website": "https://www.twilio.com"
+  },
+  {
+    "name": "Okta",
+    "token": "okta",
+    "enabled": true,
+    "website": "https://www.okta.com"
+  },
+  {
+    "name": "Coinbase",
+    "token": "coinbase",
+    "enabled": true,
+    "website": "https://www.coinbase.com"
+  },
+  {
+    "name": "Stripe",
+    "token": "stripe",
+    "enabled": true,
+    "website": "https://stripe.com"
+  },
+  {
+    "name": "Datadog",
+    "token": "datadog",
+    "enabled": true,
+    "website": "https://www.datadoghq.com"
+  },
+  {
+    "name": "Elastic",
+    "token": "elastic",
+    "enabled": true,
+    "website": "https://www.elastic.co"
+  },
+  {
+    "name": "Cloudflare",
+    "token": "cloudflare",
+    "enabled": true,
+    "website": "https://www.cloudflare.com"
+  },
+  {
+    "name": "GitLab",
+    "token": "gitlab",
+    "enabled": true,
+    "website": "https://about.gitlab.com"
+  },
+  {
+    "name": "Fivetran",
+    "token": "fivetran",
+    "enabled": true,
+    "website": "https://www.fivetran.com"
+  }
+]

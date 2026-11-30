@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-11-30T11:55:56.616Z",
+  "node": "v24.11.1",
+  "prisma": "5.14.0",
+  "postgres": "16.13 (Debian 16.13-1.pgdg12+1)",
+  "pgvector": "0.8.2",
+  "checks": [
+    "Session01 migration preserves representative jobs, IDs, resume content and vector bytes",
+    "Composite URL index permits separate owners and rejects same-owner duplicates; partial index preserves NULL-owner uniqueness",
+    "Session02 additive migration preserves all legacy values and outreach history",
+    "Real pgvector persistence: owner-scoped dedup, cross-user same URL, stable ID/discovery and unchanged vectors with explicit stale marker",
+    "Independent service/database connection rejects overlapping same-owner fetch",
+    "Prisma migration diff reports no difference between prepared migrations and schema",
+    "Real HTTP fetch/store/refresh path works without AI, using an offline provider fixture and real DB",
+    "Node24 Prisma schema validation/generation/native query and real authenticated listing/statistics pass"
+  ]
+}

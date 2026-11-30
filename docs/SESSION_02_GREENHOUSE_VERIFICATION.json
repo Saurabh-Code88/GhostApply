@@ -1,0 +1,159 @@
+{
+  "verifiedAt": "2026-11-30T11:54:28.158Z",
+  "companies": [
+    {
+      "company": "Rubrik",
+      "token": "rubrik",
+      "status": "success",
+      "httpStatus": 200,
+      "retrieved": 237,
+      "valid": 237,
+      "relevant": 19,
+      "indiaExplicit": 19,
+      "unknownLocation": 0
+    },
+    {
+      "company": "Zscaler",
+      "token": "zscaler",
+      "status": "success",
+      "httpStatus": 200,
+      "retrieved": 384,
+      "valid": 384,
+      "relevant": 49,
+      "indiaExplicit": 49,
+      "unknownLocation": 0
+    },
+    {
+      "company": "Druva",
+      "token": "druva",
+      "status": "success",
+      "httpStatus": 200,
+      "retrieved": 23,
+      "valid": 23,
+      "relevant": 8,
+      "indiaExplicit": 8,
+      "unknownLocation": 0
+    },
+    {
+      "company": "Harness",
+      "token": "harnessinc",
+      "status": "success",
+      "httpStatus": 200,
+      "retrieved": 68,
+      "valid": 68,
+      "relevant": 13,
+      "indiaExplicit": 9,
+      "unknownLocation": 4
+    },
+    {
+      "company": "Databricks",
+      "token": "databricks",
+      "status": "success",
+      "httpStatus": 200,
+      "retrieved": 892,
+      "valid": 892,
+      "relevant": 34,
+      "indiaExplicit": 30,
+      "unknownLocation": 4
+    },
+    {
+      "company": "Twilio",
+      "token": "twilio",
+      "status": "success",
+      "httpStatus": 200,
+      "retrieved": 113,
+      "valid": 113,
+      "relevant": 6,
+      "indiaExplicit": 5,
+      "unknownLocation": 1
+    },
+    {
+      "company": "Okta",
+      "token": "okta",
+      "status": "success",
+      "httpStatus": 200,
+      "retrieved": 357,
+      "valid": 357,
+      "relevant": 63,
+      "indiaExplicit": 63,
+      "unknownLocation": 0
+    },
+    {
+      "company": "Coinbase",
+      "token": "coinbase",
+      "status": "success",
+      "httpStatus": 200,
+      "retrieved": 257,
+      "valid": 257,
+      "relevant": 6,
+      "indiaExplicit": 6,
+      "unknownLocation": 0
+    },
+    {
+      "company": "Stripe",
+      "token": "stripe",
+      "status": "success",
+      "httpStatus": 200,
+      "retrieved": 771,
+      "valid": 771,
+      "relevant": 6,
+      "indiaExplicit": 4,
+      "unknownLocation": 2
+    },
+    {
+      "company": "Datadog",
+      "token": "datadog",
+      "status": "success",
+      "httpStatus": 200,
+      "retrieved": 390,
+      "valid": 390,
+      "relevant": 0,
+      "indiaExplicit": 0,
+      "unknownLocation": 0
+    },
+    {
+      "company": "Elastic",
+      "token": "elastic",
+      "status": "success",
+      "httpStatus": 200,
+      "retrieved": 373,
+      "valid": 373,
+      "relevant": 1,
+      "indiaExplicit": 1,
+      "unknownLocation": 0
+    },
+    {
+      "company": "Cloudflare",
+      "token": "cloudflare",
+      "status": "success",
+      "httpStatus": 200,
+      "retrieved": 539,
+      "valid": 539,
+      "relevant": 4,
+      "indiaExplicit": 4,
+      "unknownLocation": 0
+    },
+    {
+      "company": "GitLab",
+      "token": "gitlab",
+      "status": "success",
+      "httpStatus": 200,
+      "retrieved": 243,
+      "valid": 243,
+      "relevant": 14,
+      "indiaExplicit": 13,
+      "unknownLocation": 1
+    },
+    {
+      "company": "Fivetran",
+      "token": "fivetran",
+      "status": "success",
+      "httpStatus": 200,
+      "retrieved": 200,
+      "valid": 200,
+      "relevant": 17,
+      "indiaExplicit": 17,
+      "unknownLocation": 0
+    }
+  ]
+}

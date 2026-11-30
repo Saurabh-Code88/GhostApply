@@ -8,11 +8,12 @@ import { securityHeaders, rateLimit } from './middleware/security.js'
 import { runtimeConfig } from './config/runtime.js'
 import { HttpError, errorHandler, asyncRoute } from './utils/httpError.js'
 import { createResumeService } from './services/resume.js'
+import { createIngestionService } from './services/ingestion.js'
 import { createLlmService } from './services/llm.js'
 import { fileURLToPath } from 'node:url'
 
 export function createApp({ prisma, pool, getDBHealth, saveResumeEmbedding, env = process.env,
-  resumeService, profile, authLimits, uploadDirectory = fileURLToPath(new URL('../uploads/', import.meta.url)) }) {
+  resumeService, profile, authLimits, ingestion, fetchLimits, uploadDirectory = fileURLToPath(new URL('../uploads/', import.meta.url)) }) {
   const config = runtimeConfig(env), app = express()
   app.disable('x-powered-by'); app.set('trust proxy', config.trustProxy)
   app.use(securityHeaders)
@@ -29,7 +30,7 @@ export function createApp({ prisma, pool, getDBHealth, saveResumeEmbedding, env 
     res.status(health.db === 'up' && health.vector === 'ready' ? 200 : 503).json({ ...health })
   }))
   app.use('/auth', createAuthRouter(prisma, config.secret, requireAuth, authLimits))
-  app.use('/api/jobs', requireAuth, createJobsRouter(prisma))
+  app.use('/api/jobs', requireAuth, createJobsRouter(prisma, { ingestion: ingestion || createIngestionService({ pool, environment: env }), fetchLimits }))
   app.use('/api/resumes', requireAuth, rateLimit({ maximum: 10 }), createResumesRouter({ prisma,
     resumes: resumeService || createResumeService({ prisma, pool, saveResumeEmbedding }), profile: profile || createLlmService({ environment: env }).profile, uploadDirectory }))
   app.use((req, res, next) => next(new HttpError(404, 'NOT_FOUND', 'Endpoint not found')))

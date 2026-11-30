@@ -13,7 +13,7 @@ export async function apiRequest(path, { token, signal, body, ...options } = {})
     if (error.name === 'AbortError') throw error
     throw new ApiError(response.status, 'INVALID_RESPONSE', 'Server returned an invalid response')
   }
-  if (!response.ok) throw new ApiError(response.status, data.error?.code || 'REQUEST_FAILED', data.error?.message || 'Request could not be completed')
+  if (!response.ok) { const error = new ApiError(response.status, data.error?.code || 'REQUEST_FAILED', data.error?.message || (data.summary ? 'Greenhouse fetch failed; see company results' : 'Request could not be completed')); error.summary = data.summary; throw error }
   return data
 }
 export function applicationUrl(value) {

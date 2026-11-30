@@ -2,18 +2,20 @@
 
 GhostApply is being rebuilt as a job discovery and retrieval-augmented recommendation platform.
 RAG, natural-language queries and grounded job citations are core product requirements.
-**Session 01 implements the foundation, not Greenhouse ingestion or the RAG pipeline.**
+**Session 02 adds Greenhouse ingestion and the functional dashboard. RAG remains required, but chunking/retrieval/grounded answers are not implemented yet.**
 
 ## What works in this branch
 
 - Registration/sign-in with purpose-bound one-hour JWTs, bounded authentication rate limits and safe errors.
-- Owner-scoped, paginated job browsing, basic search and a first-discovered-today UTC filter.
+- Public Greenhouse discovery from 14 verified configurable boards; native fetch, three-request concurrency and independent board failures.
+- Owner-scoped ingestion with stable provider identity, URL deduplication and complete normalized plain-text descriptions.
+- Dashboard statistics, Fetch Jobs, search/metadata filters and default Fetched Today in Asia/Kolkata.
 - Optional PDF text upload with atomic invalidation of previous vectors. Upload does not call AI.
 - Explicit local embedding generation and optional Groq profile extraction with structured 503 failures.
 - Retained offline-tested vector/matching utilities and scoped re-embedding CLI.
 - Modular React screens with no legacy polling, outreach or scraper calls.
 
-No fetch button, generated recommendations or fabricated scores are presented.
+No generated recommendations or fabricated scores are presented. Fetch Jobs calls public Greenhouse boards only, with no AI dependency.
 LinkedIn/Indeed/Wellfound, messaging, Gmail, research, schedules and legacy pipelines
 are removed from this branch. The full v2 implementation is preserved locally at
 `archive/ghostapply-v2` (`cd0f2cb`). Historical database models/tables remain intact.
@@ -22,7 +24,7 @@ are removed from this branch. The full v2 implementation is preserved locally at
 
 Use supported Node **24.x**; this session was tested on 24.11.1. PostgreSQL must
 support pgvector. Existing Prisma migration history must be reviewed before any
-migration deployment. No migrations were applied during Session 01.
+migration deployment. Session 01 and Session 02 SQL migrations were validated against a disposable database only; neither was applied to your existing database.
 
 Private environment files are neither replaced nor committed. The new examples
 are templates only. Set DATABASE_URL, JWT_SECRET (at least 32 bytes of strong random
@@ -37,7 +39,7 @@ Self-service recovery is intentionally unavailable until a verified mechanism is
 ### Dependency refresh (owner-run)
 
 No dependencies were installed during implementation. The manifests and lockfiles
-were updated offline. Existing node_modules may still contain removed packages;
+were updated offline; htmlparser2 10.1.0 and entities 4.5.0 are now declared for robust HTML/text decoding. Existing node_modules may still contain removed packages;
 refresh them when ready:
 
 ```powershell
@@ -82,7 +84,9 @@ for non-local production frontend origins.
 | POST | /auth/register | Uniform 202 response for new/existing addresses; then sign in |
 | POST | /auth/login | JWT and safe account details |
 | GET | /auth/me | Current authenticated account |
-| GET | /api/jobs | Owned jobs; page/limit/q/source/location/today; limit <=100 |
+| POST | /api/jobs/fetch | Fetch configured boards for current owner; two runs/15min; partial summaries |
+| GET | /api/jobs/stats | Owned Greenhouse counts and persisted last-success timestamp |
+| GET | /api/jobs | Owned jobs; page/limit/q/source/location/today/roleCategory/experienceLevel/employmentType/locationEligibility; limit <=100 |
 | GET | /api/jobs/:id | Owned job detail, otherwise 404 |
 | GET | /api/resumes | Owned metadata only |
 | POST | /api/resumes/upload | One PDF <=5 MB; extract/store text without AI |
@@ -90,7 +94,7 @@ for non-local production frontend origins.
 | POST | /api/resumes/profile | Explicit Groq profile extraction; 503 when unavailable |
 
 All /api endpoints require a valid JWT and current user. The job API exposes no
-legacy research/contact fields or mutation endpoint. Errors have shape
+legacy research/contact fields. Only configured public-board fetching creates/refreshes jobs. Errors have shape
 `{ "error": { "code": "...", "message": "..." } }`.
 
 Authentication has per-IP and hashed-account limits; all requests have a global
@@ -119,20 +123,43 @@ cache to avoid repeated downloads. Inference retains more RAM than the approxima
 embedding option remains supported only when selected and configured; it is never
 an automatic fallback. Compose defaults to local embeddings.
 
-Container builds, real PostgreSQL/Prisma execution, model inference and public
-deployment were not validated in Session 01. Prisma 5.14 is retained; compatibility
-with the new generated client/native engine on the Node 24 deployment target must
-be verified against an isolated test database. No free hosting allowance is assumed.
+Node 24.11.1 + Prisma 5.14.0 generation/native queries, both prepared migrations, pgvector and authenticated APIs passed disposable PostgreSQL integration checks in Session 02. Container production builds, model inference, browser UI verification and public deployment remain unverified. No free hosting allowance is assumed.
 
 ## Architecture and next sessions
 
-See [Session 01 implementation record](docs/SESSION_01.md),
+See [Session 02 implementation record](docs/SESSION_02.md),
+[verified board counts](docs/SESSION_02_GREENHOUSE_VERIFICATION.json),
+[Session 01 implementation record](docs/SESSION_01.md),
 [removal review](docs/SESSION_01_REMOVALS.md), and
 [RAG service boundaries](docs/RAG_ARCHITECTURE.md).
 
-Session 02 should validate the prepared migration against an isolated database,
-then introduce bounded, tenant-scoped Greenhouse ingestion and timestamp provenance.
-Subsequent sessions must implement document chunks, filtered keyword/vector retrieval,
+Session 02 completed isolated migration validation and tenant-scoped Greenhouse ingestion.
+Session 03 should implement independently versioned document chunking/indexing with stale-vector exclusion, followed by filtered keyword/vector retrieval,
 context construction, grounded Groq responses and citation validation. Whole-job
 v2 similarity scoring is retained as an optional regression-tested utility; it is
 not described as an implemented RAG system.
+
+## Greenhouse workflow and verification
+
+Sign in, use **Fetch Jobs**, then browse **Fetched Today (IST)** or **All Jobs**. The default
+watchlist is backend/src/config/greenhouseBoards.json; GREENHOUSE_BOARDS can select a
+comma-separated subset of configured enabled tokens. No credentials are required for public
+board GETs. Location/experience labels are transparent heuristics; unknown is never presented
+as entry-level or guaranteed India eligibility. Senior roles are retained for explicit filtering.
+
+Provider failures do not discard other boards. Identical documents refresh last-fetched time
+without changing first discovery or IDs; changed documents set embeddingStale while preserving
+vector bytes. Future RAG indexing must require the current document hash and a non-stale vector.
+Legacy match/reembed CLIs are not the v3 indexing workflow and do not clear this new marker.
+No source is deleted merely because it disappears from the next response; availability reconciliation
+is a later explicit design decision.
+
+```powershell
+# Backend: public GET verification only; does not load private .env or access a database.
+npm run verify:greenhouse
+```
+
+The dedicated integration script requires the separately created disposable pgvector container
+on localhost:55439. It creates uniquely named fixture databases only in that container and
+refuses all other connection targets. See the Session 02 report for exact Docker/PowerShell
+steps; never point an integration test at an existing user database.

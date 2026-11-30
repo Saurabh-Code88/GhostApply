@@ -28,6 +28,7 @@ services:
       PORT: 3001
       DATA_DIR: /app/data
       TRUST_PROXY: 1
+      GREENHOUSE_BOARDS: ${GREENHOUSE_BOARDS:-}
       GROQ_API_KEY: ${GROQ_API_KEY:-}
       GROQ_MODEL_FAST: ${GROQ_MODEL_FAST:-openai/gpt-oss-20b}
       EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-local}

@@ -97,13 +97,13 @@ test('job browsing without resume, embeddings or AI remains tenant-scoped', asyn
   assert.equal((await f.request('/api/jobs/b')).status, 404)
   const own = await f.request('/api/jobs/b', { token: accessToken(bob, secret) }); assert.equal(own.status, 200)
 })
-test('pagination and filters validate input, cap query size and use first-discovery UTC bounds', async t => {
+test('pagination and filters validate input, cap query size and use first-discovery IST bounds', async t => {
   const f = await serve(t)
   for (const query of ['limit=999', 'page=-1', 'today=maybe', 'q[x]=bad', 'unknown=true']) assert.equal((await f.request(`/api/jobs?${query}`)).status, 400)
   assert.equal((await f.request('/api/jobs?today=true&q=Developer&location=India&source=greenhouse')).status, 200)
   const where = f.reads[0].where
   assert.equal(where.userId, alice); assert.equal(where.source, 'greenhouse')
-  assert.equal(where.createdAt.lt - where.createdAt.gte, 86400000); assert.equal(where.createdAt.gte.getUTCHours(), 0)
+  assert.equal(where.createdAt.lt - where.createdAt.gte, 86400000); assert.equal(where.createdAt.gte.getUTCHours(), 18); assert.equal(where.createdAt.gte.getUTCMinutes(), 30)
 })
 test('all removed routes and recovery variants are inaccessible, with no writes', async t => {
   const f = await serve(t)
