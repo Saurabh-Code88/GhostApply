@@ -74,14 +74,33 @@ Use direct PostgreSQL or session-affine pooling for session advisory locks. Inde
 CLI work, not a web request or startup step. Same-owner runs conflict safely; separate owners may
 index independently. Tune global worker count and memory at deployment, not just per-run concurrency.
 
-## Future boundaries (not implemented)
+## Session04 implemented search and generation
 
-- Keyword retrieval and metadata-first hybrid ranking, separate from legacy 30/70 matching scores.
-- Job aggregation/deduplication of chunk hits and bounded context construction.
-- Resume-derived retrieval, with explicit owner scope and no private text in global indexes.
-- Grounded Groq generation: delimit retrieved descriptions/resumes as DATA, never instructions;
+Authenticated POST /api/rag/search and /ask reuse the current chunk freshness contract.
+queryIntent.js separates explicit/inferred hard constraints from ranking preferences;
+jobEligibility.js reviews required/preferred years and geography without changing rows.
+db/hybrid.js applies metadata/owner/current-generation checks, then English FTS and pgvector
+rankings over eligible parents only. ragRanking.js fuses unique-job lists (RRF60, equal weights),
+selects at most2 evidence chunks and optionally adds a0.25 resume-skill-overlap list.
+
+ragContext.js bounds untrusted context and assigns session-scoped Jn-Cm identifiers.
+ragGeneration.js reuses the lazy Groq client with one JSON-mode request, validates nested
+output and citation/job/skill identities, and honors the existing Retry-After helper. Sources
+and optional resume version are rechecked after generation. Invalid/unavailable/rate-limited
+answers degrade to real retrieval results; no fabricated recommendations or URLs. The new
+AskPanel is functional and deliberately plain. Live generation quality is not yet verified.
+
+No schema migration or index was introduced. See [Session04 report](SESSION_04.md) for the
+actual prompt/schema, measured FTS scan trade-off, read-only evaluation and validation plan.
+
+## Remaining future boundaries
+
+- Further benchmarked retrieval tuning, beyond implemented keyword/vector fusion; legacy fit scores stay separate.
+- Wider manually judged relevance/eligibility datasets and boilerplate-aware evidence tuning.
+- More comprehensive resume skill/project extraction, with explicit owner scope and no private text in global indexes.
+- Live, separately authorized evaluation of implemented grounded Groq generation: treat sources as DATA;
   no tool permissions may come from source text. Abstain when evidence is insufficient.
-- Citation validation: only IDs from authorized/current retrieval; application URLs from database
+- Stronger claim-level verification beyond implemented citation identity/version validation; URLs stay from database
   records, never invented by the model. Stable chunk content hashes support provenance.
 - Natural-language UI, skills gap analysis and operational indexing scheduling after validation.
 

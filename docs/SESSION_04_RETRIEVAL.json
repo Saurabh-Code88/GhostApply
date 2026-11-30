@@ -1,0 +1,1184 @@
+{
+  "checkedAt": "2026-11-30T15:56:27.554Z",
+  "mode": "actual cached MiniLM + live existing corpus; all DB connections default read-only; NO Groq or resume content",
+  "before": {
+    "jobs": 530,
+    "chunks": 1875,
+    "resumes": 3,
+    "jobEmbeddings": 270,
+    "resumeEmbeddings": 1,
+    "jobFingerprint": "700120615e5c43b4e3d6498f4f4e937d",
+    "chunkFingerprint": "cc56fdba1340ac6ed15a26bd6b3552a1"
+  },
+  "after": {
+    "jobs": 530,
+    "chunks": 1875,
+    "resumes": 3,
+    "jobEmbeddings": 270,
+    "resumeEmbeddings": 1,
+    "jobFingerprint": "700120615e5c43b4e3d6498f4f4e937d",
+    "chunkFingerprint": "cc56fdba1340ac6ed15a26bd6b3552a1"
+  },
+  "evaluations": [
+    {
+      "query": "Junior backend developer using Node.js and PostgreSQL.",
+      "constraints": {
+        "experienceLevel": "junior",
+        "maxExperienceYears": 2,
+        "roleCategory": "backend"
+      },
+      "dimensions": {
+        "technicalRelevance": "not human-labeled; literal technology evidence reported per hit",
+        "roleRelevance": "not human-labeled; titles and stored categories reported",
+        "experienceSuitability": "deterministic conservative requirement checks; not guaranteed eligibility",
+        "geographicEligibility": "deterministic explicit location/remote checks; uncertainty preserved",
+        "evidenceQuality": "literal excerpts for manual review; no invented human labels"
+      },
+      "dense": {
+        "distinctJobs": 5,
+        "results": [
+          {
+            "jobId": "775747cc-6e99-4c72-b47c-2e4576069507",
+            "title": "Senior Software Engineer - Full Stack",
+            "similarity": 0.6299142771806031
+          },
+          {
+            "jobId": "023e5d5e-844d-4847-959f-17d2bf17023b",
+            "title": "Principal Software Engineer - PAM",
+            "similarity": 0.6270685241189912
+          },
+          {
+            "jobId": "26618360-fccb-4f3b-9de2-d7fd7072d0fc",
+            "title": "Staff Software Engineer - Full Stack",
+            "similarity": 0.5866399860334381
+          },
+          {
+            "jobId": "d4c79c1e-cc11-4c3f-8c4b-5a801a041b34",
+            "title": "Staff Engineer - Fullstack",
+            "similarity": 0.5860853225766798
+          },
+          {
+            "jobId": "955f287f-3640-4935-99d1-4ee12fbda0ef",
+            "title": "Staff Full-Stack Engineer",
+            "similarity": 0.5463641503995903
+          }
+        ],
+        "experienceConstraintViolations": 5,
+        "geographyConstraintViolations": 0
+      },
+      "hybrid": {
+        "distinctJobs": 0,
+        "mode": "hybrid",
+        "elapsedMs": 207,
+        "experienceConstraintViolations": 0,
+        "geographyConstraintViolations": 0,
+        "results": []
+      }
+    },
+    {
+      "query": "Software engineering internships in India.",
+      "constraints": {
+        "employmentType": "internship",
+        "locationEligibility": "india"
+      },
+      "dimensions": {
+        "technicalRelevance": "not human-labeled; literal technology evidence reported per hit",
+        "roleRelevance": "not human-labeled; titles and stored categories reported",
+        "experienceSuitability": "deterministic conservative requirement checks; not guaranteed eligibility",
+        "geographicEligibility": "deterministic explicit location/remote checks; uncertainty preserved",
+        "evidenceQuality": "literal excerpts for manual review; no invented human labels"
+      },
+      "dense": {
+        "distinctJobs": 4,
+        "results": [
+          {
+            "jobId": "275e22a9-a748-4901-bd1e-87843fa25670",
+            "title": "Software Engineer (CPD) - Winter Intern",
+            "similarity": 0.6626683078606052
+          },
+          {
+            "jobId": "9f2a9ab8-3b30-429d-9663-6e2e9809bc9e",
+            "title": "Software Engineer (UI) - Winter Intern",
+            "similarity": 0.6044663537820926
+          },
+          {
+            "jobId": "9f2a9ab8-3b30-429d-9663-6e2e9809bc9e",
+            "title": "Software Engineer (UI) - Winter Intern",
+            "similarity": 0.5465941643844558
+          },
+          {
+            "jobId": "9071fe79-556f-4fba-94b4-1022c5a82a62",
+            "title": "Principal Software Engineer- CD",
+            "similarity": 0.5460384380256027
+          },
+          {
+            "jobId": "a73cfecf-1518-4dd0-aba2-9a7f74df987c",
+            "title": "Senior Solutions Architect, APJC (Developer Platform) - India Market",
+            "similarity": 0.5324899476790553
+          }
+        ],
+        "experienceConstraintViolations": 2,
+        "geographyConstraintViolations": 0
+      },
+      "hybrid": {
+        "distinctJobs": 2,
+        "mode": "hybrid",
+        "elapsedMs": 4143,
+        "experienceConstraintViolations": 0,
+        "geographyConstraintViolations": 0,
+        "results": [
+          {
+            "jobId": "275e22a9-a748-4901-bd1e-87843fa25670",
+            "title": "Software Engineer (CPD) - Winter Intern",
+            "company": "Rubrik",
+            "location": "Bangalore",
+            "roleCategory": "software",
+            "review": {
+              "experience": "internship",
+              "minimumYears": null,
+              "preferredYears": null,
+              "ambiguousYears": false,
+              "conflicting": false,
+              "geography": "india",
+              "remote": false,
+              "requiredExperienceKnown": true
+            },
+            "similarity": 0.6626683078606052,
+            "rrfScore": 0.01639344262295082,
+            "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537",
+            "evidence": [
+              {
+                "sourceId": "J1-C1",
+                "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+                "sectionLabel": "Responsibilities",
+                "text": "improve the software.\n\n- Manage individual project priorities, deadlines, and deliverables with your technical expertise.\n\nAbout You\n\nInterns are self-starters, driven, and can manage themselves. Bottom line, if you have a limitless drive and like to win, we want to talk to you - come make history!\n\n- Bachelor’s or Master’s degree, preferably in Computer Science\n\n- Proficiency in one or more general-purpose object-oriented programming languages like Java, C/C++, Scala, Python\n\nMinimum eligibility criteria\n\n- CGPA 8 and above\n\n- 2027 graduates of Circuital branches only\n\n- Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)\n\nJoin Us in Securing and Accelerating the World's AI Transformation",
+                "technologyCues": [
+                  "Python",
+                  "C++",
+                  "Java"
+                ]
+              },
+              {
+                "sourceId": "J1-C2",
+                "chunkId": "09d021c1f8dc51472f5a9e37c498850cf44f067b5fdbae2f24584d740a884d88",
+                "sectionLabel": "Responsibilities",
+                "text": "ABOUT THE JOB\n\nWe are looking for a Software Engineer - Intern to join our Continuous Product Development (CPD) team in Bangalore. We believe in giving engineers responsibility, not tasks. Our goal is to motivate and challenge people to do their best work. To do that, we have a very fluid structure and give people the flexibility to work on projects that they enjoy the most. This develops more capable engineers and keeps everyone engaged and happy.\n\nAbout CPD\n\nCPD stands for Continuous Product Development. CPD-SWE is the part of the engineering org that focuses on E2E ownership of established products.\n\nResponsibilities\n\n- Identify and solve bottlenecks within our software stack by\n\n- Design, develop, test, deploy, maintain, and improve the software.\n\n- Manage individual project priorities, deadlines, and deliverables with your technical expertise.\n\nAbout You",
+                "technologyCues": []
+              }
+            ]
+          },
+          {
+            "jobId": "9f2a9ab8-3b30-429d-9663-6e2e9809bc9e",
+            "title": "Software Engineer (UI) - Winter Intern",
+            "company": "Rubrik",
+            "location": "Bangalore",
+            "roleCategory": "software",
+            "review": {
+              "experience": "internship",
+              "minimumYears": null,
+              "preferredYears": null,
+              "ambiguousYears": false,
+              "conflicting": false,
+              "geography": "india",
+              "remote": false,
+              "requiredExperienceKnown": true
+            },
+            "similarity": 0.6044663537820926,
+            "rrfScore": 0.016129032258064516,
+            "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+            "evidence": [
+              {
+                "sourceId": "J2-C1",
+                "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+                "sectionLabel": "Requirements",
+                "text": "development and leveraging AI-assisted development workflows to ship high-quality code faster.\n\nGood to have:\n\n- Proficiency in developing and debugging in front-end technologies such as JavaScript, TypeScript, React, and GraphQL.\n\n- Fluency in HTML, CSS, and related web technologies.\n\n- Basic fluency in modern AI developer tools and prompt engineering, with an enthusiasm for integrating AI into day-to-day UI development.\n\nMinimum eligibility criteria\n\n- CGPA 8 and above\n\n- 2027 graduates of Circuital branches only\n\n- Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+                "technologyCues": [
+                  "React",
+                  "TypeScript",
+                  "JavaScript"
+                ]
+              },
+              {
+                "sourceId": "J2-C2",
+                "chunkId": "07b6e78307a234e7c14b813a15374cbc69b0fd8f0c223fb0b6f8f400b74450c1",
+                "sectionLabel": "Good to have",
+                "text": "- Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)\n\nAt Rubrik, innovation starts with you. We embrace an AI-first engineering culture, using AI across our SDLC for rapid prototyping, code reviews, and automated testing so engineers can focus on high-leverage architectural problems. We encourage every engineer to explore new ideas, with many transforming into key components of our product lineup. Whether you are a newly graduated student or a seasoned engineer, your ideas are respected and valued equally.\n\nOur Bangalore office serves as a parallel innovation hub to our Palo Alto operations, crucial in tackling strategically significant product challenges.\n\nOur Software Engineers are self-starters, driven and can manage themselves. We believe in giving engineers responsibility, not tasks. Our goal is to motivate and challenge you to do your best work.\n\nJoin us on our mission to innovate and transform data management, and become part of a team that values transparency, excellence and growth.\n\nJoin Us in Securing and Accelerating the World's AI Transformation",
+                "technologyCues": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "query": "Entry-level Python developer.",
+      "constraints": {
+        "experienceLevel": "entry_level",
+        "maxExperienceYears": 0
+      },
+      "dimensions": {
+        "technicalRelevance": "not human-labeled; literal technology evidence reported per hit",
+        "roleRelevance": "not human-labeled; titles and stored categories reported",
+        "experienceSuitability": "deterministic conservative requirement checks; not guaranteed eligibility",
+        "geographicEligibility": "deterministic explicit location/remote checks; uncertainty preserved",
+        "evidenceQuality": "literal excerpts for manual review; no invented human labels"
+      },
+      "dense": {
+        "distinctJobs": 5,
+        "results": [
+          {
+            "jobId": "75484e9b-632c-4399-a816-e199cb26f109",
+            "title": "Manager, Software Engineering",
+            "similarity": 0.6104317802962962
+          },
+          {
+            "jobId": "d054dccf-3646-4a43-a8d2-cdb2907378cd",
+            "title": "Staff Software Engineer, dbt core",
+            "similarity": 0.6097864588649767
+          },
+          {
+            "jobId": "83db9f91-d583-41b6-b4b9-2c14e5cbe695",
+            "title": "Senior Software Engineer",
+            "similarity": 0.6000879764609334
+          },
+          {
+            "jobId": "989b606f-c3f7-4439-801f-e1341eaf3ed1",
+            "title": "Senior Software Engineer, Developer Productivity",
+            "similarity": 0.5894684088863881
+          },
+          {
+            "jobId": "f3598f7c-7153-48e4-9c4a-394bbf579b71",
+            "title": "Staff Software Engineer, Full Stack",
+            "similarity": 0.5880083721888685
+          }
+        ],
+        "experienceConstraintViolations": 5,
+        "geographyConstraintViolations": 0
+      },
+      "hybrid": {
+        "distinctJobs": 0,
+        "mode": "hybrid",
+        "elapsedMs": 1152,
+        "experienceConstraintViolations": 0,
+        "geographyConstraintViolations": 0,
+        "results": []
+      }
+    },
+    {
+      "query": "React and TypeScript frontend engineering.",
+      "constraints": {},
+      "dimensions": {
+        "technicalRelevance": "not human-labeled; literal technology evidence reported per hit",
+        "roleRelevance": "not human-labeled; titles and stored categories reported",
+        "experienceSuitability": "deterministic conservative requirement checks; not guaranteed eligibility",
+        "geographicEligibility": "deterministic explicit location/remote checks; uncertainty preserved",
+        "evidenceQuality": "literal excerpts for manual review; no invented human labels"
+      },
+      "dense": {
+        "distinctJobs": 4,
+        "results": [
+          {
+            "jobId": "d89545a3-2f66-48d2-8107-fc5372a69b16",
+            "title": "Principal UI Software Engineer",
+            "similarity": 0.69391641202081
+          },
+          {
+            "jobId": "d89545a3-2f66-48d2-8107-fc5372a69b16",
+            "title": "Principal UI Software Engineer",
+            "similarity": 0.5903182342174618
+          },
+          {
+            "jobId": "ecf2505d-49f8-45da-9e4d-9ff06995f413",
+            "title": "Staff Software Engineer - Full Stack",
+            "similarity": 0.5399883294133508
+          },
+          {
+            "jobId": "1745f36d-c785-4ad9-b9d7-a84f68b9a932",
+            "title": "Senior Software Engineer",
+            "similarity": 0.48923799459712025
+          },
+          {
+            "jobId": "8704a22e-0c40-4d7b-9782-383d088e265c",
+            "title": "Staff Software Engineer",
+            "similarity": 0.47313503071427965
+          }
+        ],
+        "experienceConstraintViolations": 0,
+        "geographyConstraintViolations": 0
+      },
+      "hybrid": {
+        "distinctJobs": 5,
+        "mode": "hybrid",
+        "elapsedMs": 4355,
+        "experienceConstraintViolations": 0,
+        "geographyConstraintViolations": 0,
+        "results": [
+          {
+            "jobId": "d89545a3-2f66-48d2-8107-fc5372a69b16",
+            "title": "Principal UI Software Engineer",
+            "company": "Okta",
+            "location": "Bengaluru, India",
+            "roleCategory": "software",
+            "review": {
+              "experience": "senior",
+              "minimumYears": 13,
+              "preferredYears": null,
+              "ambiguousYears": false,
+              "conflicting": false,
+              "geography": "india",
+              "remote": false,
+              "requiredExperienceKnown": true
+            },
+            "similarity": 0.69391641202081,
+            "rrfScore": 0.03278688524590164,
+            "applicationUrl": "https://www.okta.com/company/careers/opportunity/8229910?gh_jid=8229910",
+            "evidence": [
+              {
+                "sourceId": "J1-C1",
+                "chunkId": "b6b1dfa921b2a5953d678405cf31e32be58798ef2e23b2540d38eb79e2567d7e",
+                "sectionLabel": "Job Duties and Responsibilities",
+                "text": "- Contribute to the evolution of our frontend architecture, ensuring its long-term scalability and maintainability.\n\n- Participate in code reviews, providing constructive feedback and ensuring code quality across the team.\n\n- Proactively identify and address technical debt, performance bottlenecks, and areas for improvement.\n\n- Stay up-to-date with the latest trends and technologies in frontend development, evaluating and recommending new tools and approaches.\n\n- Champion a culture of continuous improvement, innovation, and technical excellence within the team.\n\nMinimum Requirements:\n\n- 13+ years of professional experience in frontend development, with a strong focus on building complex web applications.\n\n- Deep expertise in React, including a strong understanding of its core principles, hooks, component lifecycle, and state management.\n\n- Proficiency in TypeScript, with a proven ability to leverage its features for robust and maintainable codebases.\n\n- Solid understanding of modern JavaScript (ES6+), HTML5, and CSS3.",
+                "technologyCues": [
+                  "React",
+                  "TypeScript",
+                  "JavaScript"
+                ]
+              },
+              {
+                "sourceId": "J1-C2",
+                "chunkId": "35f30b4f6e4de447f9bfa0e38bf2c8ad61ea2a12c9cb5b02ee4c6000dec2dc34",
+                "sectionLabel": "Job Duties and Responsibilities",
+                "text": "Sign-in Widget, End User SSO Dashboard, and the Okta Browser Plugin.\n\nThe Engineer Opportunity\n\nWe seek an experienced web front-end engineer to join our First Party Apps Platform team. The ideal candidate has extensive experience in web development, building well-tested and maintainable software. The opportunity is an excellent chance to build software with high impact and usage. If you’re excited to work on something that millions of users will use on a daily basis, this is the opportunity for you.\n\nJob Duties and Responsibilities:\n\n- Lead the design and development of complex, high-performance features using React and TypeScript.\n\n- Collaborate closely with product managers, UI/UX designers, and backend engineers to translate requirements into robust and effective frontend solutions.\n\n- Write clean, modular, well-tested, and maintainable code, adhering to best practices and coding standards.\n\n- Optimize applications for speed, scalability, and responsiveness across various devices and browsers.\n\n- Contribute to the evolution of our frontend architecture, ensuring its long-term scalability and maintainability.",
+                "technologyCues": [
+                  "React",
+                  "TypeScript"
+                ]
+              }
+            ]
+          },
+          {
+            "jobId": "8704a22e-0c40-4d7b-9782-383d088e265c",
+            "title": "Staff Software Engineer",
+            "company": "Okta",
+            "location": "Bengaluru, India",
+            "roleCategory": "software",
+            "review": {
+              "experience": "senior",
+              "minimumYears": 8,
+              "preferredYears": null,
+              "ambiguousYears": false,
+              "conflicting": false,
+              "geography": "india",
+              "remote": false,
+              "requiredExperienceKnown": true
+            },
+            "similarity": 0.47313503071427965,
+            "rrfScore": 0.030776515151515152,
+            "applicationUrl": "https://www.okta.com/company/careers/opportunity/8071502?gh_jid=8071502",
+            "evidence": [
+              {
+                "sourceId": "J2-C1",
+                "chunkId": "4e1d7ad81d91970924bb3d8b8305012d126b7bebe1340b85368137cd51144734",
+                "sectionLabel": "Minimum Requirements",
+                "text": "high-judgment technical decisions.\n\n- Proven ability to mentor senior engineers and influence technical direction across multiple teams.\n\nTechnical Qualifications:\n\n- Familiarity with modern frontend stacks, including JavaScript/TypeScript, frameworks like React, and tooling such as Webpack or Vite.\n\n- Solid understanding of modern JavaScript (ES6+), HTML5, and CSS3.\n\n- Familiarity with server-side languages such as Java or C#.\n\n- Familiarity with testing frameworks (e.g., Jest, React Testing Library, Playwright) and a commitment to writing comprehensive tests.\n\n- Understanding of web security principles, secure coding practices, and accessibility standards (WCAG).\n\n- Knowledge of IAM protocols (e.g., OAuth, OIDC, SAML) and identity management concepts is a strong plus.\n\n- Knowledge of cybersecurity principles and secure coding practice is a strong plus\n\nEducation:\n\n- Bachelor’s degree in Computer Science or equivalent experience\n\n- 8+ years of software development experience, with at least 5 years of experience designing and building enterprise grade software",
+                "technologyCues": [
+                  "React",
+                  "TypeScript",
+                  "JavaScript",
+                  "C#",
+                  "Java"
+                ]
+              },
+              {
+                "sourceId": "J2-C2",
+                "chunkId": "8fe86bd05784fd7f748dace57b617e1f0c5463e7a1fb192a08aa44f7cd98e52f",
+                "sectionLabel": "About the role",
+                "text": "- Write clean, modular, well-tested, and maintainable code, adhering to best practices and coding standards.\n\n- Proactively identify and address technical debt, performance bottlenecks, and areas for improvement.\n\nMinimum Requirements:\n\n- 8+ years of software development experience, with at least 5 years focused on designing and building complex, enterprise-grade web applications.\n\n- Demonstrated experience as a technical leader, with a proven track record of architecting and delivering large-scale, high-impact software projects.\n\n- Deep mastery of the modern frontend ecosystem, including expert-level knowledge of React and TypeScript, with a nuanced understanding of state management, component architecture, and performance optimization.\n\n- Exceptional problem-solving skills and the ability to navigate ambiguity and make high-judgment technical decisions.\n\n- Proven ability to mentor senior engineers and influence technical direction across multiple teams.\n\nTechnical Qualifications:",
+                "technologyCues": [
+                  "React",
+                  "TypeScript"
+                ]
+              }
+            ]
+          },
+          {
+            "jobId": "ecf2505d-49f8-45da-9e4d-9ff06995f413",
+            "title": "Staff Software Engineer - Full Stack",
+            "company": "Okta",
+            "location": "Bengaluru, India",
+            "roleCategory": "full_stack",
+            "review": {
+              "experience": "senior",
+              "minimumYears": 8,
+              "preferredYears": null,
+              "ambiguousYears": false,
+              "conflicting": false,
+              "geography": "india",
+              "remote": false,
+              "requiredExperienceKnown": true
+            },
+            "similarity": 0.5399883294133508,
+            "rrfScore": 0.030621785881252923,
+            "applicationUrl": "https://www.okta.com/company/careers/opportunity/8236508?gh_jid=8236508",
+            "evidence": [
+              {
+                "sourceId": "J3-C1",
+                "chunkId": "bd371a51d00b2add998aea2195bcb645c5fcf55c9884c2d442bc6ecac72ce278",
+                "sectionLabel": "Required Knowledge, Skills, and Abilities",
+                "text": "command of relational databases (MySQL) and caching strategies (Redis or similar) at scale.\n\n- API & Framework Design: Experience designing shared libraries/frameworks consumed by multiple teams (e.g., provisioning adapters, client-session abstractions) — not just single-service APIs.\n\n- Operational Leadership: Track record of driving incident response, RCAs, and systemic reliability improvements for production systems with many integration points.\n\n- Problem Solving & Ownership: Comfortable owning ambiguous, cross-cutting technical problems and driving them to resolution with minimal supervision.\n\n- Decent Frontend Experience: While the role is backend-dominant, you should be comfortable building and modifying UI in React and JSP well enough to review/guide frontend changes and step in to build features\n\nNice to Haves:",
+                "technologyCues": [
+                  "React"
+                ]
+              },
+              {
+                "sourceId": "J3-C2",
+                "chunkId": "eff6c2c45c0e8800c130d34481cbd4200b23b5426f2d57583d9f9887003ba330",
+                "sectionLabel": "Required Knowledge, Skills, and Abilities",
+                "text": "React and JSP well enough to review/guide frontend changes and step in to build features\n\nNice to Haves:\n\n- Deep experience with identity/IAM standards (SCIM, SAML, OAuth, OIDC) or directory services (AD, LDAP) across many simultaneous integrations.\n\n- Integration & Auth Protocols: Strong working knowledge of REST/SOAP integration patterns and authentication/federation standards (OAuth2, SAML, WS-Federation), including supporting legacy protocols alongside modern ones.\n\n- Experience designing multi-tenant SaaS architectures and/or specialized compliance environments (FedRAMP/GCC-High).\n\n- Experience with message brokers/queueing systems (Kafka) for large-scale asynchronous processing.\n\n- A track record of leading architectural consolidation efforts (reducing duplicated per-integration code into shared frameworks).\n\nEducation:\n\nB.E./M.S. in Computer Science, Software Engineering, or related field, or equivalent practical experience.\n\n#LI-Hybrid\n\nP25923_3564223",
+                "technologyCues": [
+                  "React"
+                ]
+              }
+            ]
+          },
+          {
+            "jobId": "8a26150b-2cf4-40d9-918c-1d3440ce8df8",
+            "title": "Senior Software Engineer, Customer Dev Tools (Auth0)",
+            "company": "Okta",
+            "location": "Bengaluru, India",
+            "roleCategory": "software",
+            "review": {
+              "experience": "senior",
+              "minimumYears": 5,
+              "preferredYears": null,
+              "ambiguousYears": false,
+              "conflicting": false,
+              "geography": "india",
+              "remote": false,
+              "requiredExperienceKnown": true
+            },
+            "similarity": 0.4666983842793223,
+            "rrfScore": 0.030309988518943745,
+            "applicationUrl": "https://www.okta.com/company/careers/opportunity/8113501?gh_jid=8113501",
+            "evidence": [
+              {
+                "sourceId": "J4-C1",
+                "chunkId": "59def3b7c1e5d1d67c870610b29233f2c2d10c53c7a3a4586a3f469ffb9eedd1",
+                "sectionLabel": "You will be",
+                "text": "the developer community and share technical expertise at conferences and other technology events.\n\nYou'd be a great fit if you:\n\n- Have 5+ years of professional experience with JavaScript and TypeScript, including Node.js development, backend systems, and API specifications.\n\n- Have built and maintained libraries, production-grade CLIs, SDKs, or other tools consumed by developers, with hands-on open-source experience.\n\n- Have strong knowledge of the JavaScript ecosystem, including frontend and backend development and JavaScript testing frameworks.\n\n- Have working knowledge of JavaScript frameworks such as React, Vue, Angular, or Next.js.\n\n- Have shipped and maintained production applications.\n\n- Have a strong understanding of writing, testing, maintaining, debugging, and supporting software.\n\n- Can structure APIs, code, documentation, and examples to be clear and discoverable for both developers and AI agents.",
+                "technologyCues": [
+                  "Node.js",
+                  "React",
+                  "TypeScript",
+                  "JavaScript"
+                ]
+              },
+              {
+                "sourceId": "J4-C2",
+                "chunkId": "30b8e54f08c3d755f761ace3859a61dd201d521d70a1a33689f3932b7ce4657b",
+                "sectionLabel": "Job Description",
+                "text": "successfully. You will work primarily with JavaScript and TypeScript across browser and Node.js environments.\n\nJob Description:\n\nYou understand developers and care deeply about their experience. You know how to design intuitive APIs, libraries, CLIs, SDKs, documentation, and examples that help developers integrate a product quickly, correctly, and securely.\n\nIn this role, you will build and maintain developer-facing software for Auth0, including SDKs, libraries, CLI tooling, Quickstarts, code samples, and implementation guidance. You will work closely with engineering, product, documentation, support, developer relations, and community teams to identify and remove friction from the developer journey.\n\nThis is primarily a software engineering role, with meaningful opportunities to engage directly with developers, understand their feedback, and represent their needs across Auth0.\n\nYou will be:",
+                "technologyCues": [
+                  "Node.js",
+                  "TypeScript",
+                  "JavaScript"
+                ]
+              }
+            ]
+          },
+          {
+            "jobId": "3fa98cf2-828d-43b1-9f14-991e2a3a8f4d",
+            "title": "Senior Fullstack Engineer (Java Heavy + Front End)",
+            "company": "Okta",
+            "location": "Bengaluru",
+            "roleCategory": "frontend",
+            "review": {
+              "experience": "senior",
+              "minimumYears": 5,
+              "preferredYears": null,
+              "ambiguousYears": false,
+              "conflicting": false,
+              "geography": "india",
+              "remote": false,
+              "requiredExperienceKnown": true
+            },
+            "similarity": 0.450810345959086,
+            "rrfScore": 0.029386529386529386,
+            "applicationUrl": "https://www.okta.com/company/careers/opportunity/8239244?gh_jid=8239244",
+            "evidence": [
+              {
+                "sourceId": "J5-C1",
+                "chunkId": "2645d6ff39901015c81dc86c8edd5c2f4cfc5f1bd3cf8d7da6c686bc8fd567d9",
+                "sectionLabel": null,
+                "text": "frontend experience in React and JSP to build and extend the screens that surface integration configuration to customers\n\nJob Duties and Responsibilities\n\n- Feature Execution: Drive technical design and implementation of integration features — new app connectors, provisioning/sync capabilities, authentication flows — primarily in backend Java services, extending into React/JSP configuration screens.\n\n- Build and maintain REST/SOAP API clients, OAuth2/SAML authentication handlers , and vendor-specific exception/error-mapping layers for third-party SaaS and enterprise applications.\n\n- Implement and extend user/group provisioning adapters built on shared contracts and scheduled sync/import jobs that keep identity data consistent between Okta and external systems.\n\n- Resilience at Scale: Apply retry/backoff, rate-limiting, and pagination strategies to handle vendor API quirks, throttling, and intermittent failures gracefully across the dozens of concurrently supported integrations.\n\n- Security & Compliance: Ensure credential/secret handling, token exchange, and audit logging for provisioning operations meet Okta's security and compliance standards.",
+                "technologyCues": [
+                  "React",
+                  "Java"
+                ]
+              },
+              {
+                "sourceId": "J5-C2",
+                "chunkId": "823f2aef2f4f9f2c7bcfcc7b77affc8594e2021aeef1a32f143ce14a699dd883",
+                "sectionLabel": null,
+                "text": "- Problem Solving & Ownership: Ability to break down ambiguous integration requirements and independently drive a feature from design to production.\n\n- Decent Frontend Experience: While the role is backend-dominant, you should be comfortable building and modifying UI in React and JSP — well enough to independently deliver the frontend without relying on a dedicated frontend engineer.\n\nNice to Haves\n\n- Experience with identity/IAM standards (SCIM, SAML, OAuth, OIDC) or directory services (AD, LDAP).\n\n-Integration & Auth Protocols: Working knowledge of REST/SOAP API integration patterns and authentication standards such as OAuth2, SAML, or WS-Federation.\n\n- Exposure to legacy protocol support (SOAP-based provisioning services) alongside modern REST/OAuth integrations.\n\n- Familiarity with multi-tenant SaaS architectures or specialized compliance environments (e.g., FedRAMP/GCC-High).\n\n- Experience with message brokers/queueing systems (Kafka) for asynchronous processing.",
+                "technologyCues": [
+                  "React"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "query": "AI and machine learning engineer.",
+      "constraints": {},
+      "dimensions": {
+        "technicalRelevance": "not human-labeled; literal technology evidence reported per hit",
+        "roleRelevance": "not human-labeled; titles and stored categories reported",
+        "experienceSuitability": "deterministic conservative requirement checks; not guaranteed eligibility",
+        "geographicEligibility": "deterministic explicit location/remote checks; uncertainty preserved",
+        "evidenceQuality": "literal excerpts for manual review; no invented human labels"
+      },
+      "dense": {
+        "distinctJobs": 5,
+        "results": [
+          {
+            "jobId": "9fac6d8e-a14c-4466-90b6-cea02bc54274",
+            "title": "Staff Software Development Engineer (Browser Dev + Android)",
+            "similarity": 0.6628805000448614
+          },
+          {
+            "jobId": "08ed0d5b-4bed-4f7f-9b66-ad264a1e8427",
+            "title": "Senior Staff Software Development Engineer",
+            "similarity": 0.610461817924764
+          },
+          {
+            "jobId": "dbce6b59-5820-4426-abde-5138864b5da3",
+            "title": "Principal Machine Learning Engineer",
+            "similarity": 0.609997676611228
+          },
+          {
+            "jobId": "1a8b7421-a739-40ee-a213-1c43f99845df",
+            "title": "Senior Software Development Engineer",
+            "similarity": 0.6063720926351326
+          },
+          {
+            "jobId": "948b6961-6eab-44aa-a2c9-c172d5411278",
+            "title": "Principal Engineer",
+            "similarity": 0.5975302101653784
+          }
+        ],
+        "experienceConstraintViolations": 0,
+        "geographyConstraintViolations": 0
+      },
+      "hybrid": {
+        "distinctJobs": 5,
+        "mode": "hybrid",
+        "elapsedMs": 3715,
+        "experienceConstraintViolations": 0,
+        "geographyConstraintViolations": 0,
+        "results": [
+          {
+            "jobId": "dbce6b59-5820-4426-abde-5138864b5da3",
+            "title": "Principal Machine Learning Engineer",
+            "company": "Zscaler",
+            "location": "Bangalore, IND",
+            "roleCategory": "ai_ml",
+            "review": {
+              "experience": "senior",
+              "minimumYears": null,
+              "preferredYears": null,
+              "ambiguousYears": true,
+              "conflicting": false,
+              "geography": "india",
+              "remote": false,
+              "requiredExperienceKnown": true
+            },
+            "similarity": 0.609997676611228,
+            "rrfScore": 0.032266458495966696,
+            "applicationUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5267225007",
+            "evidence": [
+              {
+                "sourceId": "J1-C1",
+                "chunkId": "72651feedc8601617c0cff356104c2a3aef709f0f3f32e8437d233386f796fc5",
+                "sectionLabel": null,
+                "text": "towards the challenges because you are laser-focused on finding the solution, knowing that solving the hard problems delivers the biggest impact\n\n- You are a high-trust collaborator. You are ambitious for the team, not just yourself. You embrace our challenge culture by giving and receiving ongoing feedback—knowing that candor delivered with clarity and respect is the truest form of teamwork and the fastest way to earn trust\n\n- You are a learner. You have a true growth mindset and are obsessed with your own development, actively seeking feedback to become a better partner and a stronger teammate. You love what you do and you do it with purpose\n\nWhat We’re Looking for (Minimum Qualifications)\n\n- Foundational understanding of AI/ML technologies and experience leveraging, securing, or positioning AI-driven solutions to optimize outcomes within your functional domain\n\n- 12+ years of proven success as a Machine Learning Engineer or Data Scientist, leading high-impact projects that leverage ML/AI to solve real-world business problems at scale",
+                "technologyCues": []
+              },
+              {
+                "sourceId": "J1-C2",
+                "chunkId": "876f53057177bdbf7503d1042419e752b720f875a9fb00aff4f89059a2cb2c73",
+                "sectionLabel": null,
+                "text": "Ready to make an impact at the company pioneering security transformation in the AI era? Join us at Zscaler.\n\nRole\n\nWe are looking for a Principal Machine Learning Engineer to join our team. This is a hybrid role based in Bangalore, reporting to the Director, Software Development Engineering in the Exposure Management & Security Operations department\n\nIn this role, you will be responsible for leading the development and implementation of advanced machine learning models, mentoring junior team members, and driving strategic AI and data science initiatives. You will have a deep understanding of various stages of an end-to-end Machine Learning project and will be capable of translating business problems into data-driven solutions\n\nWhat you’ll do (Role Expectations)\n\n- Architect, implement, and evaluate advanced machine learning models and innovative technical solutions directly aligned with strategic business objectives\n\n- Guide and support data science team members through hands-on project direction, technical best practices, and structured professional development\n\n- Partner with cross-functional teams to define project roadmaps and translate complex technical concepts into actionable insights that drive data-informed decision-making",
+                "technologyCues": []
+              }
+            ]
+          },
+          {
+            "jobId": "fcb88fec-d5c9-4e4b-9128-72b6046a15f7",
+            "title": "Senior Machine Learning Engineer",
+            "company": "Coinbase",
+            "location": "Remote - India",
+            "roleCategory": "ai_ml",
+            "review": {
+              "experience": "senior",
+              "minimumYears": 5,
+              "preferredYears": null,
+              "ambiguousYears": false,
+              "conflicting": false,
+              "geography": "india_remote",
+              "remote": true,
+              "requiredExperienceKnown": true
+            },
+            "similarity": 0.5929450635346827,
+            "rrfScore": 0.030776515151515152,
+            "applicationUrl": "https://www.coinbase.com/careers/positions/7739592?gh_jid=7739592",
+            "evidence": [
+              {
+                "sourceId": "J2-C1",
+                "chunkId": "7642fc49d3f5fec0992fe23ce3f7d1657db1ae0b67dbb49d9309365898c7b714",
+                "sectionLabel": "What you'll do",
+                "text": "- Establish best practices for system design, coding standards, and AI/ML development workflows across the team.\n\n- Mentor engineers on architectural integrity and modern AI/ML patterns, raising the technical bar for the broader team.\n\n- Conduct design reviews to ensure every feature meets Coinbase's standards for security, scalability, and performance.\n\nRequired Skills and Experience:\n\n- 5+ years of professional experience in machine learning and software engineering, with a track record of shipping production-grade ML services at scale.\n\n- Hands-on expertise building with modern AI architectures (LLMs, deep learning) and the generative AI ecosystem, including frameworks such as LangGraph, LangSmith, Google ADK, Vertex AI, or AWS Bedrock.\n\n- Deep proficiency in Python with demonstrated ability to write clean, maintainable, highly-tested production code.\n\n- Specialized knowledge in at least one domain: NLP, information retrieval, computer vision, or advanced statistical modeling.",
+                "technologyCues": [
+                  "Python",
+                  "AWS"
+                ]
+              },
+              {
+                "sourceId": "J2-C2",
+                "chunkId": "191f0a3577257660e4f2bf7075a2ad2823d64f79ede3b5bd26df1fe283cbdf8e",
+                "sectionLabel": null,
+                "text": "is a remote-first, but not remote-only company. Expect to get together quarterly for in-person working sessions\n\nThe CX Intelligence team is part of Coinbase’s Enterprise Applications and Architecture org and builds the customer-facing and internal CX experiences that connect the Help Center, chatbots (CBCB), and agent workflows. The team owns the multi-agent platform which powers coinbase chat, Help Center and agent tooling surfaces, partnering closely with Conversation Design, CX, and other Engg teams to deliver secure, compliant, and scalable AI-powered support. Our work provides the trusted and accurate automated and agent-assisted experiences—helping customers get answers faster while enabling human agents to resolve cases more effectively.\n\nWe are hiring an IC5 Machine Learning Engineer to drive the evolution of our conversational ecosystem by building a seamless hybrid vendor-internal chatbot experience. You will lead the design and implementation of a sophisticated unified orchestration layer that coordinates interactions between vendor AI, internal multi-agent systems, and human participants.",
+                "technologyCues": []
+              }
+            ]
+          },
+          {
+            "jobId": "6d862417-26d6-4cc2-9213-050cb84ff3cf",
+            "title": "Senior ML & AI Technical Solutions Engineer",
+            "company": "Databricks",
+            "location": "Bengaluru, India",
+            "roleCategory": "ai_ml",
+            "review": {
+              "experience": "senior",
+              "minimumYears": 8,
+              "preferredYears": null,
+              "ambiguousYears": false,
+              "conflicting": false,
+              "geography": "india",
+              "remote": false,
+              "requiredExperienceKnown": true
+            },
+            "similarity": 0.5709257297052639,
+            "rrfScore": 0.02878726010616578,
+            "applicationUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=7845325002",
+            "evidence": [
+              {
+                "sourceId": "J3-C1",
+                "chunkId": "41b271d99d4c7105221c46bb5cbad49b80783e43a548d1efe5ac190a2e378f1c",
+                "sectionLabel": null,
+                "text": "by teaching our AI systems new skills, which will be used internally and externally by customers and partners.\n\nWhat We Look For\n\n8+ years of experience designing, building, and scaling Data, Machine Learning, and AI systems on-premises and in the cloud using Python, Scala, and Java in production environments, with expertise in Machine Learning and/or generative AI. Experience with cloud platforms (AWS, Azure, or GCP); familiarity with Databricks is a plus. Proficient in data engineering necessary for orchestrating end-to-end machine learning training pipelines, ideally with experience processing large datasets with Apache Spark.\n\n- SME knowledge in feature engineering, ML frameworks, model training, model monitoring, drift detection, and retraining strategies. Proficient in working with algorithms and deep learning, along with NLP techniques.\n\n- Prior experience building, designing or troubleshooting LLM-based Generative AI applications. Familiarity with agentic frameworks (e.g., LangChain, LangGraph etc).",
+                "technologyCues": [
+                  "Python",
+                  "Java",
+                  "AWS"
+                ]
+              },
+              {
+                "sourceId": "J3-C2",
+                "chunkId": "cf7c30e6bf7cf729c4b9438081f893f516030d254ba76683026a2930e8f70a32",
+                "sectionLabel": null,
+                "text": "AI applications. Familiarity with agentic frameworks (e.g., LangChain, LangGraph etc). Expertise in context orchestration, including prompt design, memory management, retrieval systems, vector embeddings, semantic search, and tool integrations.\n\n- Comprehensive Knowledge of MLOps and LLMOps with expertise in model evaluation, scoring, ranking, optimisation, training, validation, and packaging.\n\n- Experience developing agent skills, plugins, and debugging with native AI capabilities is a plus.\n\n- Prior support or customer-facing experience is not required for this role, but the ability and desire to develop excellent customer service skills are.\n\n- Prior experience in Data Scientist, ML Engineer, or AI Engineer roles is highly valued.\n\n- Bachelor’s or Master’s degree in Computer Science, Engineering, or related field (or equivalent experience). Professional certifications are good to have.\n\nAbout Databricks",
+                "technologyCues": []
+              }
+            ]
+          },
+          {
+            "jobId": "3a71f8a6-dbe0-4dbd-b28e-1a11fc255c22",
+            "title": "Machine Learning Engineer",
+            "company": "Coinbase",
+            "location": "Remote - India",
+            "roleCategory": "ai_ml",
+            "review": {
+              "experience": "junior",
+              "minimumYears": 2,
+              "preferredYears": null,
+              "ambiguousYears": false,
+              "conflicting": false,
+              "geography": "india_remote",
+              "remote": true,
+              "requiredExperienceKnown": true
+            },
+            "similarity": 0.5917704859874483,
+            "rrfScore": 0.02862400327131466,
+            "applicationUrl": "https://www.coinbase.com/careers/positions/7985187?gh_jid=7985187",
+            "evidence": [
+              {
+                "sourceId": "J4-C1",
+                "chunkId": "b98a81371dd6bf409c2b152ec74a7bfda62dc9c0f691accbfa2ea7021c745d6b",
+                "sectionLabel": "What you'll do",
+                "text": "reviews and help ensure features meet Coinbase standards for security, compliance, and performance.\n\nRequired Skills and Experience:\n\n-\n\n2+ years of professional experience in machine learning and software engineering, with experience shipping production-grade ML services.\n\n-\n\nHands-on experience building with modern AI architectures such as LLMs and deep learning, and familiarity with tools such as LangGraph, LangSmith, Google ADK, Vertex AI, or AWS Bedrock.\n\n-\n\nStrong proficiency in Python and the ability to write clean, maintainable, well-tested production code.\n\n-\n\nWorking knowledge in at least one domain such as NLP, information retrieval, computer vision, or statistical modeling.\n\n-\n\nAbility to write technical design documents and communicate ML system designs clearly to cross-functional stakeholders.\n\n-",
+                "technologyCues": [
+                  "Python",
+                  "AWS"
+                ]
+              },
+              {
+                "sourceId": "J4-C2",
+                "chunkId": "7ce998274242014199655b34bb973e113a85e2afaaa2ba891aa371be8ae5da6d",
+                "sectionLabel": "What you'll do",
+                "text": "of a unified orchestration layer that coordinates interactions between vendor AI, internal multi-agent systems, and human participants. This role is ideal for someone who enjoys solving complex ML systems problems, building reliable handoff logic across LLM frameworks, and shipping AI-enabled products that are measurable and scalable.\n\nWhat you'll do:\n\n-\n\nBuild and improve the orchestration layer that manages state transitions, context sharing, and intent routing across vendor and internal LLM frameworks in a distributed conversational environment.\n\n-\n\nDevelop production-grade Python services that bridge advanced AI and ML capabilities with reliable customer-facing products.\n\n-\n\nDrive well-scoped ML projects from design through delivery, balancing technical trade-offs and collaborating across teams.\n\n-\n\nContribute to system design, coding standards, and AI/ML development best practices across the team.\n\n-\n\nPartner with engineers and cross-functional stakeholders to build secure, scalable, and high-performing AI-enabled experiences.\n\n-\n\nParticipate in design reviews and help ensure features meet Coinbase standards for security, compliance, and performance.\n\nRequired Skills and Experience:\n\n-",
+                "technologyCues": [
+                  "Python"
+                ]
+              }
+            ]
+          },
+          {
+            "jobId": "cefff167-6d57-4aea-9aae-898e8d6d2c86",
+            "title": "Applied AI Engineer, Enterprise AI",
+            "company": "GitLab",
+            "location": "Bangalore, India",
+            "roleCategory": "ai_ml",
+            "review": {
+              "experience": "unknown",
+              "minimumYears": null,
+              "preferredYears": null,
+              "ambiguousYears": false,
+              "conflicting": false,
+              "geography": "india",
+              "remote": false,
+              "requiredExperienceKnown": false
+            },
+            "similarity": 0.582825899124162,
+            "rrfScore": 0.02817460317460317,
+            "applicationUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8940982002",
+            "evidence": [
+              {
+                "sourceId": "J5-C1",
+                "chunkId": "609aa0299fd03bf6ebd33a998abeebde1b8ce102c8ed34b04cb7869909ebcaa6",
+                "sectionLabel": "What you'll do",
+                "text": "You can build working solutions end-to-end, write clean and maintainable code, and debug effectively. Whether your skills were honed in a traditional engineering role, through building automations, or shipping side projects, what matters is that you can deliver production-quality work independently.AI & LLM Technical Depth - Strong proficiency in at least one modern scripting language (Python, JavaScript/TypeScript, or similar) and a solid understanding of REST APIs, GraphQL, and integration patterns. Practical, hands-on experience with modern AI technologies, specifically:",
+                "technologyCues": [
+                  "TypeScript",
+                  "JavaScript",
+                  "Python"
+                ]
+              },
+              {
+                "sourceId": "J5-C2",
+                "chunkId": "4331d5096ebdb9dcb65456fc66c56667c0df8044df8b4ba58194e1c00ea40e53",
+                "sectionLabel": "What you'll do",
+                "text": "You don't need to be the one leading the diagnosis yet, but you should be eager to learn and contribute.\n\n- Business System Awareness - Familiarity with the landscape of enterprise business systems: CRM (Salesforce), marketing automation (Marketo), support platforms (Zendesk), integration and orchestration tools (Workato), AI platforms (Relevance AI), and enterprise search and knowledge tools (Glean). You don't need deep experience with all of these, but you should understand what they do, be willing to learn how they fit together, and be ready to build with and across them.\n\n- Cross-Functional Communication - Comfortable having conversations with stakeholders across diverse domains, willing to invest in understanding their unique needs, and able to translate between technical and business language.\n\n- Ownership Mindset - Track record of taking scoped initiatives from design through delivery. Comfortable operating with some ambiguity, and knows when to push forward independently versus when to ask for guidance.\n\n- Product Mindset - Ability to scope MVPs, prioritize ruthlessly, and deliver iteratively.",
+                "technologyCues": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "query": "DevOps engineer with Docker and Kubernetes.",
+      "constraints": {},
+      "dimensions": {
+        "technicalRelevance": "not human-labeled; literal technology evidence reported per hit",
+        "roleRelevance": "not human-labeled; titles and stored categories reported",
+        "experienceSuitability": "deterministic conservative requirement checks; not guaranteed eligibility",
+        "geographicEligibility": "deterministic explicit location/remote checks; uncertainty preserved",
+        "evidenceQuality": "literal excerpts for manual review; no invented human labels"
+      },
+      "dense": {
+        "distinctJobs": 5,
+        "results": [
+          {
+            "jobId": "a86e0d51-9e87-4ee1-9531-ebd83d18a64d",
+            "title": "Senior Devops Engineer - Customer Engineering Team",
+            "similarity": 0.6936667926708904
+          },
+          {
+            "jobId": "0426928f-3ecd-4c0a-9283-58ad5733e986",
+            "title": "Sr. Staff Software Development Engineer - Cloud Devops",
+            "similarity": 0.6788793195296187
+          },
+          {
+            "jobId": "9e9f66f5-c87c-488c-a8a9-3886cd56f61e",
+            "title": "Staff Software Engineer",
+            "similarity": 0.6769579630569393
+          },
+          {
+            "jobId": "da05d0ae-5d63-4f48-bc04-4928f36c1c97",
+            "title": "Staff/Senior Software Engineer - Cloud Platform Engineering",
+            "similarity": 0.6618340418536801
+          },
+          {
+            "jobId": "2c3c33c3-c184-4c0b-8778-0163d139d741",
+            "title": "Staff Software Engineer, Platform & Infrastructure",
+            "similarity": 0.6521375373643392
+          }
+        ],
+        "experienceConstraintViolations": 0,
+        "geographyConstraintViolations": 0
+      },
+      "hybrid": {
+        "distinctJobs": 5,
+        "mode": "hybrid",
+        "elapsedMs": 2970,
+        "experienceConstraintViolations": 0,
+        "geographyConstraintViolations": 0,
+        "results": [
+          {
+            "jobId": "0426928f-3ecd-4c0a-9283-58ad5733e986",
+            "title": "Sr. Staff Software Development Engineer - Cloud Devops",
+            "company": "Zscaler",
+            "location": "Bangalore, IND",
+            "roleCategory": "devops",
+            "review": {
+              "experience": "senior",
+              "minimumYears": 10,
+              "preferredYears": null,
+              "ambiguousYears": false,
+              "conflicting": false,
+              "geography": "india",
+              "remote": false,
+              "requiredExperienceKnown": true
+            },
+            "similarity": 0.6788793195296187,
+            "rrfScore": 0.03200204813108039,
+            "applicationUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5279058007",
+            "evidence": [
+              {
+                "sourceId": "J1-C1",
+                "chunkId": "e1073a3c82ae8ec5c83c70172716ebbc0a6e26c0e8ba588cb6447a47b816b9ba",
+                "sectionLabel": null,
+                "text": "for cloud-based products, overseeing deployments, production support, on-call escalations, and incident resolution\n\n- Architect, manage, and optimize resilient container-based architectures utilizing AWS EKS, Kubernetes, and automated cloud infrastructure solutions\n\n- Scale end-to-end observability, monitoring, and alerting frameworks across distributed systems to proactively detect anomalies and accelerate remediation\n\n- Champion troubleshooting initiatives for high-severity challenges spanning distributed platforms, networking, Kubernetes clusters, and deployment pipelines\n\n- Advance DevOps practices by designing and standardizing GitLab CI/CD pipelines, runners, release workflows, and automation frameworks\n\nWho You Are (Success Profile)",
+                "technologyCues": [
+                  "Kubernetes",
+                  "AWS"
+                ]
+              },
+              {
+                "sourceId": "J1-C2",
+                "chunkId": "815ffbd0796c472a812a06788a02f9cabbb1b37a95a42f5a0b07d5c38794d7f6",
+                "sectionLabel": null,
+                "text": "Ready to make an impact at the company pioneering security transformation in the AI era? Join us at Zscaler.\n\nRole\n\nWe are looking for a Senior Staff DevOps engineer reporting to the Senior Manager in the Engineering department. This role is crucial to our Engineering team, which has built the world’s largest cloud security platform and continues to expand its global footprint and services. You will own mission-critical functions including deployments, production operations, observability, monitoring and alerting, incident management, automation, and platform reliability. In this role, you will serve as a premier technical leader troubleshooting complex distributed systems, optimizing AWS environments, and advancing modern GitLab-based CI/CD practices to maximize system resiliency and engineering velocity.\n\nWhat you’ll do (Role Expectations)\n\n- Lead operational ownership for cloud-based products, overseeing deployments, production support, on-call escalations, and incident resolution",
+                "technologyCues": [
+                  "AWS"
+                ]
+              }
+            ]
+          },
+          {
+            "jobId": "a86e0d51-9e87-4ee1-9531-ebd83d18a64d",
+            "title": "Senior Devops Engineer - Customer Engineering Team",
+            "company": "Harness",
+            "location": "Bengaluru, Karnataka, India",
+            "roleCategory": "devops",
+            "review": {
+              "experience": "senior",
+              "minimumYears": 3,
+              "preferredYears": null,
+              "ambiguousYears": false,
+              "conflicting": false,
+              "geography": "india",
+              "remote": false,
+              "requiredExperienceKnown": true
+            },
+            "similarity": 0.6936667926708904,
+            "rrfScore": 0.03177805800756621,
+            "applicationUrl": "https://www.harness.io/company/jobs/apply?gh_jid=5047997007&gh_jid=5047997007",
+            "evidence": [
+              {
+                "sourceId": "J2-C1",
+                "chunkId": "3abbd9488eafc418777a3ddb0c20e83ef27c8c8a00facfee8a0adb668b9a6bd9",
+                "sectionLabel": "Site Reliability Engineering (SRE)",
+                "text": "- Perform capacity planning and demand forecasting to ensure system scalability and performance.\n\nAutomation & CI/CD:\n\n- Deploy, manage, and scale applications using Kubernetes (K8s).\n\n- Utilize Helm for packaging, deploying, and managing applications on Kubernetes.\n\n- Design and implement continuous integration and continuous deployment (CI/CD) pipelines to automate the delivery of applications and infrastructure.\n\n- Develop automation scripts and tools to streamline operations and improve efficiency.\n\nSecurity & Compliance:\n\n- Ensure cloud infrastructure and applications meet security and compliance standards.\n\n- Implement security best practices and perform regular security audits and assessments.\n\nCollaboration & Mentorship:\n\n- Collaborate with cross-functional teams including developers, product managers, and operations to deliver high-quality solutions.\n\n- Mentor and guide junior engineers, sharing best practices and fostering a culture of continuous improvement.\n\nAbout You\n\nTechnical Expertise:",
+                "technologyCues": [
+                  "Kubernetes"
+                ]
+              },
+              {
+                "sourceId": "J2-C2",
+                "chunkId": "df8564ddb9f758ff0510d34b4ba76668f21e3e8e052ebae4d9d77ee444cfe462",
+                "sectionLabel": "Collaboration & Mentorship",
+                "text": "- Mentor and guide junior engineers, sharing best practices and fostering a culture of continuous improvement.\n\nAbout You\n\nTechnical Expertise:\n\n- Bachelor’s degree in Computer Science, Engineering, or a related field, or equivalent experience.\n\n- 3+ years of experience in cloud engineering, site reliability engineering, or related roles.\n\n- Strong experience with cloud platforms (AWS, GCP, Azure) and cloud-native services.\n\n- Proficiency in infrastructure-as-code tools (Terraform), Helm package manager and configuration management tools (Ansible, Chef, Puppet)\n\n- Experience with AI-OPS\n\nSRE Practices:\n\n- Experience with SRE principles, including error budgets, SLIs, SLOs, and incident management.\n\n- Strong knowledge of monitoring and observability tools (Prometheus, Grafana, GCM).\n\nAutomation & DevOps:\n\n- Expertise in building and managing CI/CD pipelines using tools like Jenkins, GitLab CI, CircleCI or Harness",
+                "technologyCues": [
+                  "AWS"
+                ]
+              }
+            ]
+          },
+          {
+            "jobId": "c0d4c960-e7bb-4d80-b63f-20aaa926a53d",
+            "title": "Staff SRE for K8s Platform Team (AWS, Kubernetes, Platform Creation, Helm, Karpenter, Istio)",
+            "company": "Okta",
+            "location": "Bengaluru, India",
+            "roleCategory": "devops",
+            "review": {
+              "experience": "senior",
+              "minimumYears": 8,
+              "preferredYears": null,
+              "ambiguousYears": false,
+              "conflicting": false,
+              "geography": "india",
+              "remote": false,
+              "requiredExperienceKnown": true
+            },
+            "similarity": 0.6376912161936551,
+            "rrfScore": 0.03131881575727918,
+            "applicationUrl": "https://www.okta.com/company/careers/opportunity/8102369?gh_jid=8102369",
+            "evidence": [
+              {
+                "sourceId": "J3-C1",
+                "chunkId": "9348895451ed06676c54ed4a6060ec837d562b0006eb26f4a98f2d9c0da5ff3f",
+                "sectionLabel": "Required Qualifications",
+                "text": "and alerting tools such as Prometheus, Grafana, CloudWatch, and ELK Stack.\n\nPreferred Qualifications:\n\n- Experience with multi-region cloud environments.\n\n- Understanding of security best practices for cloud platforms and Kubernetes (e.g., role-based access control (RBAC), encryption, and compliance frameworks).\n\n- Familiarity with Docker and containerization principles.\n\n- Bachelor’s degree in Computer Science, Engineering, or related field (or equivalent professional experience).\n\n- Certifications (Preferred): CKA (Certified Kubernetes Administrator), CKAD (Certified Kubernetes Application Developer), or AWS Certified DevOps Engineer are highly desirable.\n\n#LI_Hybrid\n\nP24488_3510130\n\nThe Okta Experience\n\n- Supporting Your Well-Being\n\n- Driving Social Impact\n\n- Developing Talent and Fostering Connection + Community",
+                "technologyCues": [
+                  "Docker",
+                  "Kubernetes",
+                  "AWS"
+                ]
+              },
+              {
+                "sourceId": "J3-C2",
+                "chunkId": "35ba4d463bdf8bf86c04b697fbc43df1ef22888b52bfbbf81cd59c96440534be",
+                "sectionLabel": "Key Responsibilities",
+                "text": "for Kubernetes platform setup, operational procedures, and best practices. Promote knowledge sharing across teams.\n\nRequired Qualifications:\n\n- 5+ years of experience with Kubernetes/ K8s, Helm,Karpenter,Istio;\n\n- 8+ years of Experience with infrastructure-as-code tools like Terraform, Chef or Ansible\n\n- 8+ years of Experience with serverless computing (AWS Lambda, API Gateway) and microservices architecture.\n\n- Proven experience with AWS (EKS, ECS, RDS, S3, CloudFormation, IAM, etc.) and solid understanding of cloud-native architectures.\n\n- Strong expertise in Kubernetes platform creation, management, and optimisation (e.g., setting up highly available clusters, networking, and storage).\n\n- Hands-on experience with Helm for Kubernetes application deployment and management.\n\n- Practical experience with Karpenter for dynamic scaling of Kubernetes clusters and optimising resource usage.",
+                "technologyCues": [
+                  "Kubernetes",
+                  "AWS"
+                ]
+              }
+            ]
+          },
+          {
+            "jobId": "ef4a5114-a8b4-44b8-b594-b74f99f59e7f",
+            "title": "Forward Deployed Engineer - DevOps/SRE",
+            "company": "Harness",
+            "location": "U.S. (Remote)",
+            "roleCategory": "devops",
+            "review": {
+              "experience": "senior",
+              "minimumYears": 7,
+              "preferredYears": null,
+              "ambiguousYears": false,
+              "conflicting": false,
+              "geography": "other",
+              "remote": true,
+              "requiredExperienceKnown": true
+            },
+            "similarity": 0.640029630659273,
+            "rrfScore": 0.030303030303030304,
+            "applicationUrl": "https://www.harness.io/company/jobs/apply?gh_jid=5266036007&gh_jid=5266036007",
+            "evidence": [
+              {
+                "sourceId": "J4-C1",
+                "chunkId": "86f9e19dfcadc1d3259f296007fe9e461a304434e7602b3b69783e390fe5609a",
+                "sectionLabel": "- 5+ years of experience with some multiple of the following solutions preferred",
+                "text": "& Orchestration: Kubernetes, Helm, Kustomize, OpenShift, PCF\n\n- CI/CD & DevOps: Jenkins, GitHub Actions, GitLab CI, Harness Pipelines, Jira, ServiceNow.\n\n- Languages & Scripting: Python, Bash, YAML, Go (a plus).\n\n- Application Security: SAST, DAST, SCA, IAST, SBOM generation, API security testing, pen testing fundamentals, SIEM (Splunk, Datadog), SOAR platforms.\n\n- Prior experience in security engineering and architecture, application security, API and AI security, development, DevOps, SecOps, or web security is preferred.\n\n- Ability to quickly learn, understand, and work with new emerging technologies and solutions in the AI, DevOps, Cloud and Security space.\n\n- Exceptional interpersonal, communication, and relationship-building skills, with a proven ability to manage complex customer relationships and communicate business and technical value to all levels of management.",
+                "technologyCues": [
+                  "Python",
+                  "Kubernetes"
+                ]
+              },
+              {
+                "sourceId": "J4-C2",
+                "chunkId": "d910b174c4248c93e61d6d747c6a8959df37d366f3b2d73cf06e7c5ae98d1d92",
+                "sectionLabel": "About the role",
+                "text": "- Participate in Harness Community forums and help build reference architectures, best-practice guides, and enablement content\n\nAbout you\n\n- 7+ years of experience in software engineering, solutions architecture, technical consulting, security engineering, or technical account management within the software or technology industry.\n\n- 5+ years of experience with some multiple of the following solutions preferred:\n\n- Cloud & Infrastructure: AWS, GCP, Azure, Terraform, CloudFormation, Linux\n\n- Containers & Orchestration: Kubernetes, Helm, Kustomize, OpenShift, PCF",
+                "technologyCues": [
+                  "Kubernetes",
+                  "AWS"
+                ]
+              }
+            ]
+          },
+          {
+            "jobId": "4956c2e0-06a1-4e5e-9e70-585345a88c20",
+            "title": "Senior Site Reliability Engineer - Kubernetes & AWS",
+            "company": "Okta",
+            "location": "Bengaluru",
+            "roleCategory": "devops",
+            "review": {
+              "experience": "senior",
+              "minimumYears": 3,
+              "preferredYears": null,
+              "ambiguousYears": false,
+              "conflicting": false,
+              "geography": "india",
+              "remote": false,
+              "requiredExperienceKnown": true
+            },
+            "similarity": 0.6262406628606739,
+            "rrfScore": 0.030117753623188408,
+            "applicationUrl": "https://www.okta.com/company/careers/opportunity/8255907?gh_jid=8255907",
+            "evidence": [
+              {
+                "sourceId": "J5-C1",
+                "chunkId": "374bb7b741b3bf9689a9649d982d66aaab55b8700b90896fc4d8db018589cd6c",
+                "sectionLabel": "What You’ll Bring to the Role",
+                "text": "- Strong communication and problem-solving skills, with demonstrated success leading cross-team projects and mentoring peers.\n\nExperience:\n\n- 5+ years in SRE, DevOps, or Infrastructure Engineering roles.\n\n- 3–5 years of experience with Kubernetes (EKS/GKE) and related ecosystem tools (Helm, Karpenter, etc.) in production.\n\n- 3–5 years of experience with AWS and GCP.\n\n- 3–5 years using Terraform to manage multi-cloud infrastructure.\n\n- 5+ years of coding experience in Python, Go, or similar languages.\n\n- Proven track record leading high-impact projects, specifically migration projects (ECS → EKS/GKE) and enabling microservice architectures.\n\n- Experience implementing SLOs/SLIs, performing root cause analyses, and improving operational resilience.\n\n- Prior work in SaaS or high-scale, cloud-native environments is a strong plus.\n\n- Strong Linux and security fundamentals.\n\n- Bachelor’s degree in Computer Science or equivalent hands-on experience.\n\n#LI_Hybrid.",
+                "technologyCues": [
+                  "Python",
+                  "Kubernetes",
+                  "AWS"
+                ]
+              },
+              {
+                "sourceId": "J5-C2",
+                "chunkId": "2467949864529dc119e766eb73e4a0e5b6878bad51fda9521efc6067460a6844",
+                "sectionLabel": null,
+                "text": "all in on this mission. If you are too, let's talk.\n\nWhat You’ll Be Doing\n\n- Design, build, and operate highly scalable, reliable, and secure infrastructure powering our production systems across AWS and GCP.\n\n- Lead major reliability and modernization initiatives, including container platform migrations (e.g., ECS to EKS/GKE) and microservice enablement across multi-cloud environments.\n\n- Serve as a technical authority in Kubernetes (EKS and GKE), cloud infrastructure (AWS and GCP), and modern CI/CD practices (GitOps, automation pipelines).\n\n- Partner with development teams to architect and enable microservice-based applications, ensuring production readiness, scalability, and observability.\n\n- Implement and manage infrastructure as code (Terraform, Ansible) to automate provisioning, scaling, and configuration management across multiple cloud providers.",
+                "technologyCues": [
+                  "Kubernetes",
+                  "AWS"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "query": "Graduate software engineering opportunities.",
+      "constraints": {
+        "experienceLevel": "entry_level",
+        "maxExperienceYears": 0
+      },
+      "dimensions": {
+        "technicalRelevance": "not human-labeled; literal technology evidence reported per hit",
+        "roleRelevance": "not human-labeled; titles and stored categories reported",
+        "experienceSuitability": "deterministic conservative requirement checks; not guaranteed eligibility",
+        "geographicEligibility": "deterministic explicit location/remote checks; uncertainty preserved",
+        "evidenceQuality": "literal excerpts for manual review; no invented human labels"
+      },
+      "dense": {
+        "distinctJobs": 5,
+        "results": [
+          {
+            "jobId": "15870945-be4d-47bf-8b8e-a46e5a2b7310",
+            "title": "Architect, Software Development",
+            "similarity": 0.5680294699827337
+          },
+          {
+            "jobId": "275e22a9-a748-4901-bd1e-87843fa25670",
+            "title": "Software Engineer (CPD) - Winter Intern",
+            "similarity": 0.5631586186199765
+          },
+          {
+            "jobId": "7913c461-bbd0-4ca3-9265-18cf25e146f2",
+            "title": "Staff Software Engineer",
+            "similarity": 0.5400682926585274
+          },
+          {
+            "jobId": "0ab48be6-276a-47f4-9bcb-2dbbe1b28fd9",
+            "title": "Senior Software Engineer in Test",
+            "similarity": 0.5357138482587103
+          },
+          {
+            "jobId": "f62ab02f-6555-47a2-8711-67ec437281c5",
+            "title": "Principal Software Engineer",
+            "similarity": 0.5349238757586001
+          }
+        ],
+        "experienceConstraintViolations": 5,
+        "geographyConstraintViolations": 0
+      },
+      "hybrid": {
+        "distinctJobs": 0,
+        "mode": "hybrid",
+        "elapsedMs": 787,
+        "experienceConstraintViolations": 0,
+        "geographyConstraintViolations": 0,
+        "results": []
+      }
+    },
+    {
+      "query": "Backend roles requiring minimal professional experience.",
+      "constraints": {
+        "experienceLevel": "entry_level",
+        "maxExperienceYears": 0,
+        "roleCategory": "backend"
+      },
+      "dimensions": {
+        "technicalRelevance": "not human-labeled; literal technology evidence reported per hit",
+        "roleRelevance": "not human-labeled; titles and stored categories reported",
+        "experienceSuitability": "deterministic conservative requirement checks; not guaranteed eligibility",
+        "geographicEligibility": "deterministic explicit location/remote checks; uncertainty preserved",
+        "evidenceQuality": "literal excerpts for manual review; no invented human labels"
+      },
+      "dense": {
+        "distinctJobs": 5,
+        "results": [
+          {
+            "jobId": "f47368a0-507b-41f9-afde-849644796b8a",
+            "title": "Staff Software Engineer, Identity Administration (Full Stack)",
+            "similarity": 0.5446482412494693
+          },
+          {
+            "jobId": "d054dccf-3646-4a43-a8d2-cdb2907378cd",
+            "title": "Staff Software Engineer, dbt core",
+            "similarity": 0.5388184075491487
+          },
+          {
+            "jobId": "2ab5d00c-6c75-4d41-8c44-1c31c0ed5ce7",
+            "title": "Staff Software Engineer",
+            "similarity": 0.5342181165749512
+          },
+          {
+            "jobId": "603edb8f-a258-4663-8947-481ce4e0ef51",
+            "title": "Staff Software Engineer, Security Foundations",
+            "similarity": 0.5238271014999575
+          },
+          {
+            "jobId": "342788bf-1072-469a-8586-de6a840a77c6",
+            "title": "Senior Backend Engineer, India",
+            "similarity": 0.5226183845173582
+          }
+        ],
+        "experienceConstraintViolations": 5,
+        "geographyConstraintViolations": 0
+      },
+      "hybrid": {
+        "distinctJobs": 0,
+        "mode": "hybrid",
+        "elapsedMs": 95,
+        "experienceConstraintViolations": 0,
+        "geographyConstraintViolations": 0,
+        "results": []
+      }
+    }
+  ],
+  "classifierReview": {
+    "corpus": 240,
+    "experienceDisagreements": [
+      {
+        "jobId": "9a6274d6-1cb9-4803-87ea-dc3d16b377fc",
+        "title": "Demo Engineering Developer",
+        "stored": "unknown",
+        "review": {
+          "experience": "senior",
+          "minimumYears": 5,
+          "preferredYears": null,
+          "ambiguousYears": false,
+          "conflicting": false,
+          "geography": "india",
+          "remote": false,
+          "requiredExperienceKnown": true
+        }
+      }
+    ]
+  },
+  "otherUsersTested": 3,
+  "otherOwnerResults": 0,
+  "keywordPlan": {
+    "planningMs": 0.57,
+    "executionMs": 1189.484,
+    "actualRows": 170,
+    "indexDecision": "No GIN migration: measured current small corpus; repeat benchmark before growth"
+  },
+  "rssMB": 239.953125,
+  "maxRssMB": 239.95703125,
+  "networkRequests": 0,
+  "liveGroqRequests": 0
+}

@@ -9,6 +9,7 @@ import { runtimeConfig } from './config/runtime.js'
 import { HttpError, errorHandler, asyncRoute } from './utils/httpError.js'
 import { createResumeService } from './services/resume.js'
 import { createIngestionService } from './services/ingestion.js'
+import { createHybridRag } from './services/hybridRag.js'
 import { createRagService } from './services/rag.js'
 import { createRagRouter } from './routes/rag.js'
 import { ragConfig } from './config/rag.js'
@@ -16,7 +17,7 @@ import { createLlmService } from './services/llm.js'
 import { fileURLToPath } from 'node:url'
 
 export function createApp({ prisma, pool, getDBHealth, saveResumeEmbedding, env = process.env,
-  resumeService, profile, authLimits, ingestion, fetchLimits, ragService, uploadDirectory = fileURLToPath(new URL('../uploads/', import.meta.url)) }) {
+  resumeService, profile, authLimits, ingestion, fetchLimits, ragService, ragSearchService, ragLimits, uploadDirectory = fileURLToPath(new URL('../uploads/', import.meta.url)) }) {
   const config = runtimeConfig(env), app = express()
   app.disable('x-powered-by'); app.set('trust proxy', config.trustProxy)
   app.use(securityHeaders)
@@ -34,14 +35,20 @@ export function createApp({ prisma, pool, getDBHealth, saveResumeEmbedding, env 
   }))
   app.use('/auth', createAuthRouter(prisma, config.secret, requireAuth, authLimits))
   app.use('/api/jobs', requireAuth, createJobsRouter(prisma, { ingestion: ingestion || createIngestionService({ pool, environment: env }), fetchLimits }))
-  let rag
-  app.use('/api/rag', requireAuth, createRagRouter(ragService || { status: async userId => {
+  let rag, hybrid
+  const llm=createLlmService({environment:env})
+  const search=()=>{
+    try { return hybrid ||= ragSearchService || createHybridRag({pool,config:ragConfig(env),environment:env,getClient:llm.getClient}) }
+    catch { throw new HttpError(503,'RAG_CONFIGURATION_INVALID','Knowledge base configuration is invalid') }
+  }
+  app.use('/api/rag', requireAuth, createRagRouter({ search:(...args)=>search().search(...args),ask:(...args)=>search().ask(...args),status:async userId=>{
+    if(ragService)return ragService.status(userId)
     try { rag ||= createRagService({ pool, config: ragConfig(env) }) }
     catch { throw new HttpError(503, 'RAG_CONFIGURATION_INVALID', 'Knowledge base configuration is invalid') }
     return rag.status(userId)
-  } }))
+  } },ragLimits))
   app.use('/api/resumes', requireAuth, rateLimit({ maximum: 10 }), createResumesRouter({ prisma,
-    resumes: resumeService || createResumeService({ prisma, pool, saveResumeEmbedding }), profile: profile || createLlmService({ environment: env }).profile, uploadDirectory }))
+    resumes: resumeService || createResumeService({ prisma, pool, saveResumeEmbedding }), profile: profile || llm.profile, uploadDirectory }))
   app.use((req, res, next) => next(new HttpError(404, 'NOT_FOUND', 'Endpoint not found')))
   app.use(errorHandler)
   return app

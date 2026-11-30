@@ -7,12 +7,12 @@ import { validateUnitVector } from '../services/ragEmbeddings.js'
 // This also catches a manual text edit that forgot to update documenthash/embeddingstale.
 export const sourceFingerprint = `encode(sha256(convert_to(jsonb_build_array(j.id,j.userid,j.title,j.company,j.description,j.location,
   j.department,j.employmenttype,j.rolecategory,j.experiencelevel,j.locationeligibility,j.documenthash)::text,'UTF8')),'hex')`
-const validChunk = `c.documenthash=j.ragindexedhash AND c.processingversion=$2 AND c.embeddingmodel=$3
+export const validChunk = `c.documenthash=j.ragindexedhash AND c.processingversion=$2 AND c.embeddingmodel=$3
   AND c.chunkindex>=0 AND c.chunkindex<j.ragchunkcount AND c.contenthash=encode(sha256(convert_to(c.content,'UTF8')),'hex')`
 const manifest = `j.ragindexedhash=${sourceFingerprint} AND j.ragindexedversion=$2 AND j.ragchunkcount>0
   AND (SELECT count(*) FROM public.job_document_chunks c WHERE c.jobid=j.id) = j.ragchunkcount
   AND (SELECT count(*) FROM public.job_document_chunks c WHERE c.jobid=j.id AND ${validChunk}) = j.ragchunkcount`
-const ready = `coalesce((${manifest} AND NOT j.embeddingstale),false)`
+export const ready = `coalesce((${manifest} AND NOT j.embeddingstale),false)`
 const args = (owner, config) => [requireUserId(owner), config.processingVersion, config.model]
 function scoped(db, owner, config) {
   const values = args(owner, config)

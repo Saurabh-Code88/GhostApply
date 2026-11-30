@@ -1,0 +1,13 @@
+{
+  "checkedAt": "2026-11-30T15:56:31.885Z",
+  "mode": "isolated disposable database; explicitly synthetic unit-vector embeddings and mocked auth/LLM adapters",
+  "postgres": "16.13 (Debian 16.13-1.pgdg12+1)",
+  "checks": [
+    "Real SQL metadata-first eligibility excludes senior, foreign and cross-user jobs before ranking; empty entry-level search calls no Groq",
+    "Real PostgreSQL English FTS with punctuation folding finds C++, C#, Node.js, React.js, PostgreSQL and TypeScript; no fabricated semantic scores in keyword-only mode",
+    "Actual source mutation excludes stale chunks and citation references; owner-scoped verification and job aggregation remain correct",
+    "Real resume read is owner scoped and optional; no legacy resume embedding is required or overwritten",
+    "Complete real-SQL retrieval/context -> MOCKED single Groq JSON response -> validated citations and fresh source recheck succeeds; unsupported citations degrade to real search results",
+    "Actual authenticated Express HTTP -> hybrid service -> PostgreSQL retrieval succeeds with fixture account, no model or provider network calls"
+  ]
+}

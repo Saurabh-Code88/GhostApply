@@ -2,7 +2,7 @@
 
 GhostApply is being rebuilt as a job discovery and retrieval-augmented recommendation platform.
 RAG, natural-language queries and grounded job citations are core product requirements.
-**Session 03 adds incremental document chunk indexing, authenticated knowledge-base status and internal semantic retrieval. Conversational answers and hybrid retrieval remain future work.**
+**Session 04 adds authenticated hybrid job search, conservative eligibility checks, job aggregation and citation-validated optional Groq answers. Generation is covered by mocked tests; live Groq validation remains separately authorized work.**
 
 ## What works in this branch
 
@@ -12,6 +12,8 @@ RAG, natural-language queries and grounded job citations are core product requir
 - Dashboard statistics, Fetch Jobs, search/metadata filters and default Fetched Today in Asia/Kolkata.
 - Optional PDF text upload with atomic invalidation of previous vectors. Upload does not call AI.
 - Explicit local embedding generation and optional Groq profile extraction with structured 503 failures.
+- Minimal Search / Ask AI panel with explicit resume personalization and verified source links.
+- Metadata-first English full-text + vector retrieval, reciprocal rank fusion and unique vacancies.
 - Explicit owner-scoped RAG indexing with cached MiniLM, versioned chunks and PostgreSQL cosine retrieval.
 - Retained offline-tested vector/matching utilities and scoped re-embedding CLI.
 - Modular React screens with no legacy polling, outreach or scraper calls.
@@ -90,6 +92,8 @@ for non-local production frontend origins.
 | GET | /api/jobs | Owned jobs; page/limit/q/source/location/today/roleCategory/experienceLevel/employmentType/locationEligibility; limit <=100 |
 | GET | /api/jobs/:id | Owned job detail, otherwise 404 |
 | GET | /api/rag/status | Owned knowledge-base counts; no model initialization |
+| POST | /api/rag/search | Owned unique jobs, evidence, hybrid/keyword-only status; no LLM |
+| POST | /api/rag/ask | Explicit optional grounded generation; safe retrieval-only fallback |
 | GET | /api/resumes | Owned metadata only |
 | POST | /api/resumes/upload | One PDF <=5 MB; extract/store text without AI |
 | POST | /api/resumes/embed | Explicit local/selected embedding provider |
@@ -129,7 +133,8 @@ Node 24.11.1 + Prisma 5.14.0 generation/native queries, all five migrations, pgv
 
 ## Architecture and next sessions
 
-See [Session 03 implementation record](docs/SESSION_03.md),
+See [Session 04 implementation and validation report](docs/SESSION_04.md),
+[Session 03 implementation record](docs/SESSION_03.md),
 [Session 02 implementation record](docs/SESSION_02.md),
 [verified board counts](docs/SESSION_02_GREENHOUSE_VERIFICATION.json),
 [Session 01 implementation record](docs/SESSION_01.md),
@@ -137,8 +142,8 @@ See [Session 03 implementation record](docs/SESSION_03.md),
 [RAG service boundaries](docs/RAG_ARCHITECTURE.md).
 
 Session 02 completed isolated migration validation and tenant-scoped Greenhouse ingestion.
-Session 03 implements independently versioned document chunking/indexing with stale-vector exclusion and internal exact semantic retrieval. Session 04 should add filtered keyword/vector retrieval,
-context construction, grounded Groq responses and citation validation. Whole-job
+Session 03 implements independently versioned document chunking/indexing with stale-vector exclusion and internal exact semantic retrieval. Session 04 adds filtered keyword/vector retrieval,
+context construction, optional grounded Groq responses and citation validation. Actual Groq availability/output quality is not yet live-tested; see the bounded validation plan before making requests. Whole-job
 v2 similarity scoring is retained as an optional regression-tested utility; it is
 not described as an implemented RAG system.
 
@@ -198,3 +203,37 @@ The cached inference smoke test measured 151 MB process RSS (not peak memory or 
 production guarantee). The roughly 23 MB quantized weights stay loaded in RAM. Persist the
 cache and leave memory headroom; bound concurrency before increasing it. Chunk vectors add
 roughly 1.5 KB raw vector storage per chunk, plus text, indexes and row overhead.
+
+## Hybrid search and Ask AI
+
+Sign in and select **Search / Ask AI**. Search calls no LLM. Experience/location/role filters
+are explicit constraints; query parsing is deterministic. Early-career role queries cannot
+silently substitute senior or unrelated-role jobs. An empty eligible corpus is a truthful result.
+Explicit frontend filters override inferred constraints. Unknown experience/geography remains
+uncertain. Stored metadata has not been bulk reclassified.
+
+Search returns distinct jobs with at most two supporting chunks. It combines PostgreSQL English
+full-text (with technology punctuation folding) and current pgvector cosine candidates using
+RRF k=60, equal vector/keyword weights. Optional resume skill overlap adds a0.25-weight ranking
+list; it does not invent experience or change employer requirements. Model failure degrades to
+labelled keyword-only results with null unavailable cosine scores. No new migration/dependency
+is required. Review [measured retrieval evidence](docs/SESSION_04_RETRIEVAL.json) and the report
+for latency/index trade-offs and limitations; ranking scores are not hiring probabilities.
+
+**Ask AI** is an explicit external Groq operation, using the existing model configuration.
+It makes at most one bounded request (zero on no results/missing configuration/cooldown), with
+no automatic retries. Missing credentials,429, invalid JSON/citations or changed sources preserve
+real retrieval results. Questions, jobs and selected resume passages are untrusted data, not
+instructions. Citation identity/ownership/version checks do not prove every generated claim.
+
+No full resume embedding or historical vector rewrite is performed by search. Resume contact
+emails/URLs/phone patterns are removed from selected project/experience statements; this is
+not a certified anonymizer. Keep resume personalization off when that evidence should not be
+sent to Groq. No prompt, private resume content, key or token is logged by these services.
+
+Resource controls are deliberately small: one expensive RAG operation per backend process,
+no waiting queue, six requests/owner/minute, questions<=800 characters, at most1000 scoped jobs,
+60 chunk candidates/method, at most10 result jobs,2 evidence chunks/job,16000 context characters,
+2048 output tokens,30-second Groq timeout and8-second SQL statement limits. Native local
+inference is input-bounded but cannot be forcibly cancelled in-process. Benchmark memory and
+latency before multiple replicas; the in-memory rate limit/gate is not cluster-wide.
