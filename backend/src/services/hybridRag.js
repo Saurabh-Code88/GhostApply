@@ -10,6 +10,7 @@ import { eligible,reviewEligibility } from './jobEligibility.js'
 import { fuseJobs,RETRIEVAL_LIMITS } from './ragRanking.js'
 import { buildContext,resumeEvidence } from './ragContext.js'
 import { createGroundedGenerator } from './ragGeneration.js'
+import { renderEvidence } from './evidenceSelection.js'
 let active=0
 // Shared across service instances in this process; fail fast rather than queue CPU/Groq work.
 export async function ragWork(work){if(active>=1)throw new HttpError(503,'RAG_BUSY','Another AI search is active; retry shortly');active++;try{return await work()}finally{active--}}
@@ -38,28 +39,26 @@ export function createHybridRag({pool,config=ragConfig(),environment=process.env
   await verify(result)
   result.retrieval.elapsedMs=Math.round(performance.now()-started)
   if(!result.jobs.length){result.answer=jobs.length?'No current indexed evidence matched this query. Try different terms or review explicit filters.':'No current indexed vacancies satisfy these constraints. Unknown eligibility is not treated as a suitable match.';result.generation={status:'not_needed',reason:'NO_RESULTS'}}
-  return {result,resume}
+  const context=buildContext(result,resume)
+  result.evidenceSummary=renderEvidence([...context.evidence.values()],intent,resume)
+  return {result,resume,context}
  }
  function publicResult(result){const {owner,...safe}=result;return safe}
  return {
   search(owner,input){understandQuery(input);return gate(async()=>publicResult((await retrieve(owner,input)).result))},
   ask(owner,input){understandQuery(input);return gate(async()=>{
-   const {result,resume}=await retrieve(owner,input)
+   const {result,resume,context}=await retrieve(owner,input)
    if(!result.jobs.length)return publicResult(result)
-   const context=buildContext(result,resume)
    if(!context.allowlist.size){result.generation={status:'unavailable',reason:'CONTEXT_LIMIT'};return publicResult(result)}
    const generation=await generator(context,result.intent)
    const sourceChanged=await verify(result),resumeChanged=resume&&!(await store.resumeCurrent(owner,resume.id,resume.updatedAt))
+   const currentContext=buildContext(result,resumeChanged?null:resume)
+   result.evidenceSummary=renderEvidence([...currentContext.evidence.values()],result.intent,resumeChanged?null:resume)
    if(sourceChanged||resumeChanged){if(resumeChanged)result.resumeSummary={used:false,reason:'RESUME_CHANGED_DURING_REQUEST'};result.generation={status:'source_changed',reason:'SOURCES_CHANGED_DURING_GENERATION'};result.answer='Sources changed during this request. Showing only revalidated search results; retry the question.';return publicResult(result)}
    result.generation={...generation,contextCharacters:context.characters,contextSources:context.allowlist.size,citationVerification:'identity, ownership, current document and retrieval-session allowlist; not full semantic claim verification'}
    if(generation.status==='generated'){
     result.answer=generation.output.answer
-    const qualificationEvidence=[]
-    for(const source of context.allowlist.values())for(const fact of source.facts){
-     if(!fact.skills.length&&!/degree|bachelor|master|cgpa|graduate|years?|onsite|remote|available/i.test(fact.text))continue
-     if(!qualificationEvidence.some(f=>f.jobId===source.jobId&&f.text===fact.text))qualificationEvidence.push({jobId:source.jobId,text:fact.text,classification:fact.classification,sourceIds:[source.sourceId]})
-    }
-    result.generation.output={...generation.output,qualificationEvidence:qualificationEvidence.slice(0,40),limitations:['Summaries use exact source clauses; uncertain classifications remain uncertain. Selected passages may omit qualifications.','Query relevance is not candidate proficiency; resume evidence is not independent verification.','Citation identities are verified; deterministic checks do not prove every possible natural-language claim.']}
+    result.generation.output={...generation.output,limitations:[...(generation.output.limitations||[]),'Source identity and classification checks are bounded; they do not prove every possible natural-language interpretation.']}
    }else result.answer='Search results are available, but AI generation is unavailable or could not be safely validated. Review the evidence and original job pages.'
    return publicResult(result)
   })}

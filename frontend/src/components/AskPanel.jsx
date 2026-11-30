@@ -15,6 +15,7 @@ export default function AskPanel({token,onUnauthorized}) {
   }
   const filter=(key,value)=>setFilters(current=>{const next={...current};if(value)next[key]=value;else delete next[key];return next})
   const output=result?.generation?.output
+  const summary=output||result?.evidenceSummary
   return <section className="ask-panel" aria-label="Ask AI">
     <h2>Search and Ask AI</h2>
     <p>Search current indexed Greenhouse jobs. Experience and location constraints are enforced conservatively; unknown eligibility is not a suitable match.</p>
@@ -37,16 +38,18 @@ export default function AskPanel({token,onUnauthorized}) {
       <p>Applied constraints: {Object.entries(result.intent.strict).map(([key,value])=>human(key)+': '+human(String(value))).join('; ')||'None; ranking preferences only'}.</p>
       <p role="status">Retrieval: {human(result.retrieval.mode)}{result.retrieval.degradedReason?' (local embeddings unavailable or query too long; keyword results only)':''}. AI: {human(result.generation.status)}.</p>
       {result.generation.status==='rate_limited'&&<p>AI rate limit reached. Retry after {result.generation.retryAfterSeconds} seconds. Real search results remain available.</p>}
-      {result.answer&&<article className="card"><h3>{output?'Grounded AI response':'Search response'}</h3><p className="description">{result.answer}</p>{output&&<p>Citations: {output.citations.map(id=><a key={id} href={'#source-'+id} style={{marginRight:8}}>{id}</a>)}</p>}</article>}
-      {output&&<div className="card"><h3>Evidence-based recommendations</h3>{output.recommendations.map(item=><p key={item.jobId}>{result.jobs.find(j=>j.jobId===item.jobId)?.title}: {item.explanation} [{item.sourceIds.join(', ')}]</p>)}
+      {result.generation.status==='invalid_output'&&<p>AI selection rejected by evidence validation. Showing retrieval-only evidence.</p>}
+      {result.generation.status==='unavailable'&&<p>AI provider unavailable. Showing retrieval-only evidence.</p>}
+      {result.answer&&<article className="card"><h3>{output?'Accepted AI evidence selection':'Search response'}</h3><p className="description">{result.answer}</p>{output&&<p>Citations: {output.citations.map(id=><a key={id} href={'#source-'+id} style={{marginRight:8}}>{id}</a>)}</p>}</article>}
+      {summary&&summary.qualificationEvidence.length>0&&<div className="card"><h3>{output?'AI-selected source evidence':'Source-backed retrieval summaries'}</h3><p>{summary.label}</p>{output&&output.recommendations.map(item=><p key={item.jobId}>{result.jobs.find(j=>j.jobId===item.jobId)?.title} [{item.sourceIds.join(', ')}]</p>)}
         {[['required','Required qualifications'],['preferred','Preferred qualifications'],['responsibility','Responsibilities / mentioned technologies'],['unknown','Other mentioned technologies / uncertain qualifications']].map(([kind,label])=>{
-          const facts=(output.qualificationEvidence||[]).filter(f=>f.classification===kind)
+          const facts=(summary.qualificationEvidence||[]).filter(f=>f.classification===kind)
           return facts.length>0&&<section key={kind}><h4>{label}</h4>{facts.map((f,i)=><p key={i}>{result.jobs.find(j=>j.jobId===f.jobId)?.title}: {f.text} {f.sourceIds.map(id=><a key={id} href={'#source-'+id}>[{id}] </a>)}</p>)}</section>
         })}
-        {output.matchedSkills.length>0&&<section><h4>Query-relevant or resume-evidenced skills</h4>{output.matchedSkills.map((s,i)=><p key={i}>{result.jobs.find(j=>j.jobId===s.jobId)?.title}: {s.skill} — {s.basis==='query_relevance'?'Query relevance; candidate proficiency not established':'Evidenced in selected resume; not independently verified'} [{s.sourceIds.join(', ')}]</p>)}</section>}
-        {output.missingSkills.length>0&&<section><h4>Requirements not evidenced in the resume</h4>{output.missingSkills.map((s,i)=><p key={i}>{result.jobs.find(j=>j.jobId===s.jobId)?.title}: {s.skill} [{s.sourceIds.join(', ')}]</p>)}</section>}
-        {output.eligibilityConcerns.length>0&&<section><h4>Eligibility concerns — source excerpts</h4>{output.eligibilityConcerns.map((c,i)=><p key={i}>{result.jobs.find(j=>j.jobId===c.jobId)?.title}: {c.text} [{c.sourceIds.join(', ')}]</p>)}</section>}
-        {output.limitations.map((text,i)=><p key={i}>{text}</p>)}
+        {summary.matchedSkills.length>0&&<section><h4>Query-relevant or resume-evidenced skills</h4>{summary.matchedSkills.map((s,i)=><p key={i}>{result.jobs.find(j=>j.jobId===s.jobId)?.title}: {s.skill} — {s.basis==='query_relevance'?'Query relevance; candidate proficiency not established':'Evidenced in selected resume; not independently verified'} [{s.sourceIds.join(', ')}]</p>)}</section>}
+        {summary.missingSkills.length>0&&<section><h4>Requirements not evidenced in the resume</h4>{summary.missingSkills.map((s,i)=><p key={i}>{result.jobs.find(j=>j.jobId===s.jobId)?.title}: {s.skill} [{s.sourceIds.join(', ')}]</p>)}</section>}
+        {output?.eligibilityConcerns.length>0&&<section><h4>Eligibility concerns — source excerpts</h4>{output.eligibilityConcerns.map((c,i)=><p key={i}>{result.jobs.find(j=>j.jobId===c.jobId)?.title}: {c.text} [{c.sourceIds.join(', ')}]</p>)}</section>}
+        {summary.limitations.map((text,i)=><p key={i}>{text}</p>)}
       </div>}
       {!result.jobs.length&&<p>No eligible indexed results for the current constraints. Broader alternatives have not been substituted.</p>}
       {result.jobs.map(job=><article className="card" key={job.jobId}>

@@ -1,0 +1,91 @@
+{
+  "response": {
+    "answer": "Source-backed qualifications are listed separately for each job. Candidate eligibility has not been established.",
+    "recommendations": [
+      {
+        "jobId": "fixture-job-1",
+        "explanation": "Bachelor’s or Master’s degree, preferably in Computer Science",
+        "sourceIds": [
+          "J1-C1"
+        ]
+      },
+      {
+        "jobId": "fixture-job-2",
+        "explanation": "Proficiency in developing and debugging in front-end technologies such as JavaScript, TypeScript, React, and GraphQL.",
+        "sourceIds": [
+          "J2-C1"
+        ]
+      }
+    ],
+    "requiredSkills": [],
+    "preferredSkills": [
+      {
+        "jobId": "fixture-job-2",
+        "skill": "JavaScript",
+        "classification": "preferred",
+        "sourceIds": [
+          "J2-C1"
+        ]
+      },
+      {
+        "jobId": "fixture-job-2",
+        "skill": "TypeScript",
+        "classification": "preferred",
+        "sourceIds": [
+          "J2-C1"
+        ]
+      },
+      {
+        "jobId": "fixture-job-2",
+        "skill": "React",
+        "classification": "preferred",
+        "sourceIds": [
+          "J2-C1"
+        ]
+      },
+      {
+        "jobId": "fixture-job-2",
+        "skill": "GraphQL",
+        "classification": "preferred",
+        "sourceIds": [
+          "J2-C1"
+        ]
+      }
+    ],
+    "mentionedSkills": [
+      {
+        "jobId": "fixture-job-1",
+        "skill": "Python",
+        "classification": "unknown",
+        "sourceIds": [
+          "J1-C1"
+        ]
+      },
+      {
+        "jobId": "fixture-job-1",
+        "skill": "C++",
+        "classification": "unknown",
+        "sourceIds": [
+          "J1-C1"
+        ]
+      },
+      {
+        "jobId": "fixture-job-1",
+        "skill": "Java",
+        "classification": "unknown",
+        "sourceIds": [
+          "J1-C1"
+        ]
+      }
+    ],
+    "matchedSkills": [],
+    "missingSkills": [],
+    "eligibilityConcerns": [],
+    "citations": [
+      "J1-C1",
+      "J2-C1"
+    ],
+    "limitations": []
+  },
+  "originalRejection": "GraphQL was outside the closed vocabulary despite source support"
+}
