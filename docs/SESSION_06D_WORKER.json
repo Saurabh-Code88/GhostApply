@@ -1,0 +1,54 @@
+{
+  "checkedAt": "2026-12-01T21:41:03.794Z",
+  "databaseName": "ghostapply_s06_1796161250874",
+  "checks": [
+    "Mocked ingestion becomes indexed automatically; unchanged fetch generates zero embeddings",
+    "Changed source excludes old evidence before reindex; owner rotation and isolation hold",
+    "Invalid document failure persists across restart; no tight loop; partial coverage remains searchable",
+    "Missing model cools down without consuming document budget; restart recovers pending work",
+    "Six document failures exhaust retry budget; changed fingerprint resets attempts and failed state",
+    "Search remains available during inference; duplicate index rejected; source-change publication rejected",
+    "All migrations tested in a new disposable database; existing job/chunk/resume counts and full-row hashes unchanged"
+  ],
+  "measurement": {
+    "synthetic": true,
+    "documents": 6,
+    "durationMs": 1438.0900999999994,
+    "documentsPerSecond": 4.1722003370998815,
+    "modelLoadMs": 480.96610000000146,
+    "batchDurationsMs": [
+      411.9445999999989,
+      202.33259999999973,
+      173.14450000000033,
+      143.42300000000068,
+      363.15729999999894,
+      135.18409999999858
+    ],
+    "peakSampledRssMB": 169.2421875,
+    "processMaxRssMB": 169.24609375,
+    "mockedRetrievalDuringIndexingMs": 196.91920000000027,
+    "cachedRetrievalDuringIndexingMs": 225.32409999999982,
+    "mockedStartupRecoveryMs": 416.883600000001,
+    "model": "cached MiniLM q8",
+    "samplingMs": 10
+  },
+  "existingDatabaseBefore": {
+    "jobs": 575,
+    "chunks": 2113,
+    "resumes": 3,
+    "jobsHash": "ce8f61fbd5f95f3f9a8211e60b627a11",
+    "chunksHash": "459e9df7e0805cf1e2ec7ee5fa509ffc",
+    "resumesHash": "f61b5fa7ca665b8b962c3c93a0b0bd38"
+  },
+  "existingDatabaseAfter": {
+    "jobs": 575,
+    "chunks": 2113,
+    "resumes": 3,
+    "jobsHash": "ce8f61fbd5f95f3f9a8211e60b627a11",
+    "chunksHash": "459e9df7e0805cf1e2ec7ee5fa509ffc",
+    "resumesHash": "f61b5fa7ca665b8b962c3c93a0b0bd38"
+  },
+  "liveProviderRequests": 0,
+  "migrationAppliedToExistingDatabase": false,
+  "disposableDatabaseRetained": true
+}

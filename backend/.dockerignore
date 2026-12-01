@@ -10,3 +10,15 @@ data
 .git
 .gmail_token.json
 .linkedin_session.json
+
+# Private runtime data and recovery material never enter a build context.
+**/*.dump
+**/*.backup
+**/*.key
+**/*.p12
+**/*.pfx
+**/backups
+**/.cache
+**/uploads
+**/data
+**/.diagnostics

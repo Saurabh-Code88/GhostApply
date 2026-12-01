@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createEmbeddingGenerator, validateEmbedding, embeddingCacheDir, EMBEDDING_MODEL } from '../src/utils/embeddings.js'
 import path from 'node:path'
+import {fileURLToPath} from 'node:url'
 
 const vector = () => new Float32Array(384).fill(0.5)
 test('local calls share one lazy quantized pipeline and normalize/truncate input', async () => {
@@ -13,7 +14,7 @@ test('local calls share one lazy quantized pipeline and normalize/truncate input
       loads++
       assert.equal(task, 'feature-extraction')
       assert.equal(model, EMBEDDING_MODEL)
-      assert.deepEqual(options, { dtype: 'q8' })
+      assert.deepEqual(options, { dtype: 'q8', session_options:{intraOpNumThreads:1,interOpNumThreads:1} })
       return async (text, callOptions) => {
         assert.equal(text.length, 4000)
         assert.ok(text.startsWith('hello world '))
@@ -53,7 +54,7 @@ test('hosted provider is explicit and does not initialize the local model', asyn
 })
 test('cache override and backend-relative default do not depend on cwd', () => {
   assert.equal(embeddingCacheDir({ EMBEDDING_CACHE_DIR: 'custom-cache' }), path.resolve('custom-cache'))
-  assert.match(embeddingCacheDir({}).replaceAll('\\', '/'), /backend\/\.cache\/models$/)
+  assert.equal(embeddingCacheDir({}),fileURLToPath(new URL('../.cache/models',import.meta.url)))
 })
 
 test('default local provider never calls hosted inference; unknown providers fail safely', async () => {

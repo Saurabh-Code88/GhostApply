@@ -1,5 +1,17 @@
 import { HttpError } from '../utils/httpError.js'
 import { ROLE_CATEGORIES, EXPERIENCE_LEVELS, EMPLOYMENT_TYPES } from '../utils/jobDocument.js'
+import { verifiedEmployers } from '../config/greenhouse.js'
+// Verified catalog names only, and only explicit employer syntax. Technology
+// mentions (for example "using Docker") never become employer constraints.
+const employers=verifiedEmployers
+const escapePattern=value=>value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
+export function companyIntent(query){
+  const matches=employers.filter(({name})=>{
+    const employer=escapePattern(name),positive=query.replace(new RegExp(`\\b(?:not|except|excluding|avoid|without)\\s+(?:(?:at|with|for|from)\\s+)?${employer}(?=$|[^\\p{L}\\p{N}])`,'giu'),' ')
+    return new RegExp(`\\b(?:at|with|for|from)\\s+${employer}(?=$|[^\\p{L}\\p{N}])`,'iu').test(positive)
+  })
+  return matches.length===1?matches[0].name:null
+}
 export const TECHNOLOGIES = {
   'Node.js': /\bnode(?:\.js|js)?\b/i, 'React': /\breact(?:\.js|js)?\b/i, 'PostgreSQL': /\bpostgres(?:ql)?\b/i,
   'TypeScript': /\btypescript\b/i, 'JavaScript': /\bjavascript\b/i, 'Python': /\bpython\b/i,
@@ -25,6 +37,8 @@ export function understandQuery(input) {
   const positive=query.replace(/\b(?:not|no|excluding|except|avoid)\s+(?:(?:in|from)\s+)?india\b/gi,' ').replace(/\bnon[ -]internship\b/gi,' ').replace(/\b(?:not|no|exclude|excluding|avoid|without)\s+(?:(?:looking for|interested in|any|a|an|the)\s+)?(?:internships?|junior|senior|backend|frontend|full[ -]?stack|remote|python|react(?:\.js)?|node(?:\.js)?|java|typescript|c\+\+|c#)\b/gi,' ')
   if(!/[\p{L}\p{N}]/u.test(positive))throw new HttpError(400,'INVALID_QUERY','Add positive search terms in addition to exclusions')
   const inferred={}
+  const company=companyIntent(positive)
+  if(company)inferred.company=company
   if(/\b(?:not|no|excluding|except|avoid)\s+(?:(?:in|from)\s+)?india\b/i.test(query))inferred.excludeIndia=true
   if(/\b(?:not|no|exclude|avoid)\s+(?:(?:looking for|interested in|a|an|any)\s+)?intern(?:ship)?s?\b/i.test(query))inferred.excludeInternships=true
   if(/\b(?:not|no|exclude|avoid)\s+(?:(?:looking for|interested in|any)\s+)?(?:senior|staff|principal|managerial)\b/i.test(query))inferred.excludeSenior=true

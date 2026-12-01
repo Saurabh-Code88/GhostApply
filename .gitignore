@@ -9,6 +9,7 @@ uploads/
 
 .env.*
 !.env.example
+!.env.production.example
 *.sql
 !backend/query.sql
 !backend/prisma/migrations/**/*.sql
@@ -22,3 +23,11 @@ backend/.diagnostics/
 
 # Persistent local runtime data (never version user documents/model state)
 data/
+
+# Private deployment recovery material and keys
+*.dump
+*.backup
+*.key
+*.p12
+*.pfx
+backups/

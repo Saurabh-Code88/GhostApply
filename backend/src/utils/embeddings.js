@@ -3,6 +3,7 @@ import { EmbeddingError, classifyEmbeddingError, reportEmbeddingError } from './
 import axios from 'axios'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import {embeddingWork} from '../services/embeddingWork.js'
 
 export const EMBEDDING_MODEL = 'Xenova/all-MiniLM-L6-v2'
 const BACKEND_DIR = fileURLToPath(new URL('../../', import.meta.url))
@@ -35,7 +36,7 @@ export function createEmbeddingGenerator({
       pipelinePromise = Promise.resolve().then(async () => {
         const { pipeline, env } = await loadTransformers()
         env.cacheDir = embeddingCacheDir(environment)
-        return pipeline('feature-extraction', EMBEDDING_MODEL, { dtype: 'q8', ...(localOnly ? { local_files_only: true } : {}) })
+        return pipeline('feature-extraction', EMBEDDING_MODEL, { dtype: 'q8', session_options:{intraOpNumThreads:1,interOpNumThreads:1}, ...(localOnly ? { local_files_only: true } : {}) })
       }).catch(error => {
         pipelinePromise = null
         throw classifyEmbeddingError(error, 'model_load_failed')
@@ -48,8 +49,8 @@ export function createEmbeddingGenerator({
     const cleaned = text.replace(/\s+/g, ' ').trim().slice(0, 4000)
     const provider = environment.EMBEDDING_PROVIDER || 'local'
     if (provider === 'local') {
-      const extractor = await getPipeline()
-      const output = await extractor(cleaned, { pooling: 'mean', normalize: true })
+      const extractor = await getPipeline({localOnly:environment.NODE_ENV==='production'})
+      const output = await embeddingWork(()=>extractor(cleaned, { pooling: 'mean', normalize: true }))
       return validateEmbedding(output?.data)
     }
     if (provider !== 'huggingface') throw new EmbeddingError('configuration')

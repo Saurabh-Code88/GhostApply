@@ -3,7 +3,7 @@ builder = "dockerfile"
 dockerfilePath = "Dockerfile.railway"
 [deploy]
 # Migrations are an explicit, separately reviewed operation, never automatic startup work.
-startCommand = "node src/index.js"
+startCommand = "node src/production.js"
 healthcheckPath = "/health"
 healthcheckTimeout = 150
 restartPolicyType = "on_failure"

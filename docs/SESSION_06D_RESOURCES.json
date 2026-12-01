@@ -1,0 +1,96 @@
+{
+  "checkedAt": "2026-12-01T21:46:21.143Z",
+  "mode": "one CPU Linux cgroup hard limits, swap disabled, cached public model read-only, synthetic text/board responses; no private data",
+  "results": [
+    {
+      "memoryMiB": 256,
+      "passed": true,
+      "exitCode": 0,
+      "measurements": {
+        "mode": "synthetic cached-only Linux inference; no provider calls or database",
+        "node": "v24.23.0",
+        "architecture": "x64",
+        "idleRssMiB": 71.75390625,
+        "modelInitializationMs": 1586.5944869999998,
+        "batchMs": 357.413274,
+        "textsPerSecond": 11.19152614348621,
+        "foregroundDuringBackgroundMs": 65.01729599999999,
+        "combinedMs": 279.63628000000017,
+        "totalMs": 3535.270348,
+        "rssMiB": 182.40625,
+        "peakRssMiB": 183.72265625,
+        "cgroupCurrentMiB": 115.2578125,
+        "cgroupPeakMiB": 116.2421875,
+        "syntheticExpandedFetch": {
+          "boards": 23,
+          "vacancies": 1840,
+          "retainedDocuments": 1840,
+          "requests": 23,
+          "peakNetworkConcurrency": 2,
+          "durationMs": 1309.0255069999998
+        },
+        "networkRequests": 0
+      }
+    },
+    {
+      "memoryMiB": 512,
+      "passed": true,
+      "exitCode": 0,
+      "measurements": {
+        "mode": "synthetic cached-only Linux inference; no provider calls or database",
+        "node": "v24.23.0",
+        "architecture": "x64",
+        "idleRssMiB": 72,
+        "modelInitializationMs": 602.483287,
+        "batchMs": 497.626989,
+        "textsPerSecond": 8.038149233099574,
+        "foregroundDuringBackgroundMs": 106.95789799999989,
+        "combinedMs": 677.1324850000001,
+        "totalMs": 3468.069125,
+        "rssMiB": 181.90625,
+        "peakRssMiB": 181.90625,
+        "cgroupCurrentMiB": 114.25390625,
+        "cgroupPeakMiB": 114.43359375,
+        "syntheticExpandedFetch": {
+          "boards": 23,
+          "vacancies": 1840,
+          "retainedDocuments": 1840,
+          "requests": 23,
+          "peakNetworkConcurrency": 2,
+          "durationMs": 1688.945764
+        },
+        "networkRequests": 0
+      }
+    },
+    {
+      "memoryMiB": 1024,
+      "passed": true,
+      "exitCode": 0,
+      "measurements": {
+        "mode": "synthetic cached-only Linux inference; no provider calls or database",
+        "node": "v24.23.0",
+        "architecture": "x64",
+        "idleRssMiB": 75.92578125,
+        "modelInitializationMs": 998.267779,
+        "batchMs": 411.72849199999996,
+        "textsPerSecond": 9.715140141430874,
+        "foregroundDuringBackgroundMs": 131.7970009999999,
+        "combinedMs": 655.5494090000002,
+        "totalMs": 3887.5590030000003,
+        "rssMiB": 210.73828125,
+        "peakRssMiB": 211.6328125,
+        "cgroupCurrentMiB": 144.25390625,
+        "cgroupPeakMiB": 144.94140625,
+        "syntheticExpandedFetch": {
+          "boards": 23,
+          "vacancies": 1840,
+          "retainedDocuments": 1840,
+          "requests": 23,
+          "peakNetworkConcurrency": 2,
+          "durationMs": 1780.8339239999996
+        },
+        "networkRequests": 0
+      }
+    }
+  ]
+}

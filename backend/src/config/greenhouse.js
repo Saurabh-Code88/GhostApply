@@ -12,6 +12,7 @@ export function validateGreenhouseBoards(boards) {
   return boards
 }
 validateGreenhouseBoards(watchlist)
+export const verifiedEmployers=Object.freeze(watchlist.filter(b=>b.enabled).map(b=>Object.freeze({name:b.name})))
 export function greenhouseBoards(env = process.env) {
   const profile=env.GREENHOUSE_BOARD_PROFILE||'baseline'
   if(!GREENHOUSE_PROFILES.includes(profile))throw new Error('Unknown Greenhouse board profile')

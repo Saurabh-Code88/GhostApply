@@ -1,0 +1,133 @@
+{
+  "checkedAt": "2026-12-01T21:28:31.121Z",
+  "mode": "npm registry advisory snapshot; targeted compatible HTTP/build updates, Multer 2.5.0, Sharp 0.35.5 override; no forced audit fix",
+  "backend": {
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 2,
+      "high": 0,
+      "critical": 0,
+      "total": 2
+    },
+    "packages": [
+      {
+        "name": "minimatch",
+        "severity": "moderate",
+        "isDirect": false,
+        "fixAvailable": true,
+        "advisories": [
+          {
+            "title": "minimatch has potential denial of service via globparts amplification",
+            "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+            "range": ">=7.0.0 <11.0.1"
+          },
+          {
+            "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+            "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+            "range": ">=7.4.0 <=11.0.7"
+          }
+        ]
+      },
+      {
+        "name": "nodemon",
+        "severity": "moderate",
+        "isDirect": true,
+        "fixAvailable": true,
+        "advisories": []
+      }
+    ]
+  },
+  "backendProduction": {
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "packages": []
+  },
+  "frontend": {
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 1,
+      "high": 1,
+      "critical": 0,
+      "total": 2
+    },
+    "packages": [
+      {
+        "name": "esbuild",
+        "severity": "moderate",
+        "isDirect": false,
+        "fixAvailable": {
+          "name": "vite",
+          "version": "8.4.0",
+          "isSemVerMajor": true
+        },
+        "advisories": [
+          {
+            "title": "esbuild enables any website to send any requests to the development server and read the response",
+            "url": "https://github.com/advisories/GHSA-67mh-4wv8-2f99",
+            "range": "<=0.24.2"
+          }
+        ]
+      },
+      {
+        "name": "vite",
+        "severity": "high",
+        "isDirect": true,
+        "fixAvailable": {
+          "name": "vite",
+          "version": "8.4.0",
+          "isSemVerMajor": true
+        },
+        "advisories": [
+          {
+            "title": "Vite Vulnerable to Path Traversal in Optimized Deps `.map` Handling",
+            "url": "https://github.com/advisories/GHSA-4w7w-66w2-5vf9",
+            "range": "<=6.4.1"
+          },
+          {
+            "title": "launch-editor: NTLMv2 hash disclosure via UNC path handling on Windows",
+            "url": "https://github.com/advisories/GHSA-v6wh-96g9-6wx3",
+            "range": "<=6.4.2"
+          },
+          {
+            "title": "launch-editor: escapeCmdArgs() omits % escaping on Windows",
+            "url": "https://github.com/advisories/GHSA-698v-4r3x-3vcv",
+            "range": "<=6.4.3"
+          },
+          {
+            "title": "launch-editor: Editor CLI flag misinterpretation causing arbitrary command execution for some editors",
+            "url": "https://github.com/advisories/GHSA-r825-w8mm-5pxw",
+            "range": "<=6.4.3"
+          },
+          {
+            "title": "launch-editor: `fs.existsSync()` existence check can be bypassed on Windows",
+            "url": "https://github.com/advisories/GHSA-587h-7wmj-h5pm",
+            "range": "<=6.4.3"
+          },
+          {
+            "title": "Vite: Cross origin script execution through Vite custom middleware",
+            "url": "https://github.com/advisories/GHSA-9jrq-w75r-8gcw",
+            "range": "<=6.4.3"
+          },
+          {
+            "title": "Vite: Files outside `server.fs.allow` could be served when project paths match system paths on non-Windows machine",
+            "url": "https://github.com/advisories/GHSA-rq7h-c2jc-7f22",
+            "range": "<=6.4.3"
+          },
+          {
+            "title": "vite: `server.fs.deny` bypass on Windows alternate paths",
+            "url": "https://github.com/advisories/GHSA-fx2h-pf6j-xcff",
+            "range": "<=6.4.2"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -13,7 +13,7 @@ export function buildPoolConfig(connectionString, rejectUnauthorized = 'true') {
     for (const name of ['ssl', 'sslmode', 'sslcert', 'sslkey', 'sslrootcert', 'uselibpqcompat']) {
       url.searchParams.delete(name)
     }
-    return { connectionString: url.toString(), ssl, connectionTimeoutMillis: 5000 }
+    return { connectionString: url.toString(), ssl, connectionTimeoutMillis: 5000, max: 6, idleTimeoutMillis: 30000 }
   } catch {
     throw new Error('Invalid database connection configuration')
   }

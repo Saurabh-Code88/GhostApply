@@ -3,6 +3,7 @@ import { createApp } from './app.js'
 import { runtimeConfig } from './config/runtime.js'
 import { createAutomaticIndexer } from './services/automaticIndex.js'
 import { ragConfig } from './config/rag.js'
+import {assertProductionSchema,startupDiagnostic} from './config/startup.js'
 
 export async function startServer({ env = process.env, loadDatabase = () => import('./db/client.js') } = {}) {
   const config = runtimeConfig(env)
@@ -11,6 +12,11 @@ export async function startServer({ env = process.env, loadDatabase = () => impo
   let indexWorker
   try {
     await database.initDB()
+    if(config.production){
+      await (database.assertProductionSchema||assertProductionSchema)(database.default)
+      const health=await database.getDBHealth()
+      if(health.db!=='up'||health.vector!=='ready')throw Object.assign(new Error('Schema not ready'),{code:'MIGRATIONS_NOT_READY'})
+    }
     indexWorker=createAutomaticIndexer({pool:database.default,config:ragConfig(env)})
     const app = createApp({ ...database, pool: database.default, env, indexWorker })
     const server = await new Promise((resolve, reject) => {
@@ -21,6 +27,9 @@ export async function startServer({ env = process.env, loadDatabase = () => impo
       await Promise.all([indexWorker.close(),new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()))])
       await Promise.all([database.prisma.$disconnect(), database.default.end()])
     }
+    server.requestTimeout=120000
+    server.headersTimeout=15000
+    server.keepAliveTimeout=5000
     indexWorker.start()
     return { server, close }
   } catch (error) {
@@ -29,13 +38,14 @@ export async function startServer({ env = process.env, loadDatabase = () => impo
     throw error
   }
 }
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+export function runServer({loadEnvironment=true}={}) {
   // Runtime configuration is loaded only for the executable entry point, never
   // as an import side effect in offline tests or basic service modules.
-  import('dotenv/config').then(() => startServer()).then(({ close }) => {
+  Promise.resolve(loadEnvironment?import('dotenv/config'):null).then(() => startServer()).then(({ close }) => {
     console.log('GhostApply v3 backend listening')
     let closing = false
-    const stop = () => { if (!closing) { closing = true; close().then(() => { process.exitCode = 0 }).catch(() => { process.exitCode = 1 }) } }
+    const stop = () => { if (!closing) { closing = true; const deadline=setTimeout(()=>process.exit(1),45000);deadline.unref();close().then(() => {clearTimeout(deadline);process.exitCode = 0 }).catch(() => {clearTimeout(deadline);process.exitCode = 1 }) } }
     process.once('SIGINT', stop); process.once('SIGTERM', stop)
-  }).catch(() => { console.error('Startup failed: check database availability and required configuration'); process.exitCode = 1 })
+  }).catch(error => { console.error(startupDiagnostic(error)); process.exitCode = 1 })
 }
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)runServer()

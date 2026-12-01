@@ -1,0 +1,36 @@
+# Production application only: managed PostgreSQL is private and provisioned separately.
+# Never combine this file with the development compose file or its data volumes.
+services:
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    init: true
+    env_file: ./backend/.env.production
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      DATA_DIR: /app/data
+      EMBEDDING_CACHE_DIR: /app/data/models
+      REGISTRATION_ENABLED: 'false'
+      RAG_EMBEDDING_CONCURRENCY: '1'
+    expose: ['3001']
+    volumes:
+      - production_model_cache:/app/data/models
+    mem_limit: 1g
+    cpus: 1.0
+    pids_limit: 128
+    stop_grace_period: 60s
+    security_opt: ['no-new-privileges:true']
+    cap_drop: [ALL]
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    ports: ['127.0.0.1:8080:8080']
+    environment:
+      API_CONNECT_ORIGIN: ''
+    depends_on:
+      backend:
+        condition: service_healthy
+volumes:
+  production_model_cache:
+    name: ghostapply_production_models

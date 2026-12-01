@@ -28,14 +28,14 @@ export function createApp({ prisma, pool, getDBHealth, saveResumeEmbedding, env 
   })
   app.use(cors({ origin: config.origins, credentials: false, allowedHeaders: ['Authorization', 'Content-Type'], methods: ['GET', 'POST'] }))
   app.use(rateLimit({ maximum: 120, windowMs: 60000 }))
-  app.use(express.json({ limit: '64kb' }))
+  app.use(express.json({ limit: '64kb', inflate:false }))
   const requireAuth = createRequireAuth(prisma, config.secret)
   const profiles=candidateProfiles||createCandidateProfileStore(pool)
   app.get('/health', asyncRoute(async (req, res) => {
     const health = await getDBHealth()
     res.status(health.db === 'up' && health.vector === 'ready' ? 200 : 503).json({ ...health })
   }))
-  app.use('/auth', createAuthRouter(prisma, config.secret, requireAuth, authLimits))
+  app.use('/auth', createAuthRouter(prisma, config.secret, requireAuth, authLimits,config.registrationEnabled))
   app.use('/api/jobs', requireAuth, createJobsRouter(prisma, { ingestion: ingestion || createIngestionService({ pool, environment: env }), fetchLimits, indexWorker }))
   let rag, hybrid
   const llm=createLlmService({environment:env})

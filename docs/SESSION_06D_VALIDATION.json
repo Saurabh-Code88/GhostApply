@@ -1,0 +1,56 @@
+{
+  "checkedAt": "2026-12-01T21:52:45.306Z",
+  "baselineCommit": "38750ada67712a9108e22447089cb5397d8ade20",
+  "backendTests": {
+    "passed": 254,
+    "failed": 0,
+    "platform": "Linux amd64",
+    "node": "24.23.0",
+    "productionDependencies": true
+  },
+  "frontendTests": {
+    "passed": 12,
+    "failed": 0
+  },
+  "browser": {
+    "checks": 40,
+    "mockedRequests": 54,
+    "browserErrors": [],
+    "compiledProductionFrontend": true
+  },
+  "prisma": {
+    "version": "5.14.0",
+    "linuxGeneration": "passed in clean image build",
+    "validation": "passed",
+    "freshMigrationsApplied": 7,
+    "liveMigrationsApplied": 0
+  },
+  "frontendBuild": {
+    "modules": 50,
+    "javascriptKB": 203.2,
+    "javascriptGzipKB": 64.26,
+    "cssKB": 36.27,
+    "cssGzipKB": 8.05
+  },
+  "integrationReport": "SESSION_06D_INTEGRATION.json",
+  "workerReport": "SESSION_06D_WORKER.json",
+  "resourceReport": "SESSION_06D_RESOURCES.json",
+  "securityReport": "SESSION_06D_SECURITY.json",
+  "preservationReport": "SESSION_06D_PRESERVATION.json",
+  "retrievalReport": "SESSION_06D_RETRIEVAL.json",
+  "liveGreenhouseRequests": 0,
+  "liveGroqRequests": 0,
+  "originalDatabaseWrites": 0,
+  "temporaryServersStopped": true,
+  "userManagedServersStopped": false,
+  "composeSyntax": "passed with --no-env-resolution --no-interpolate",
+  "cleanup": {
+    "temporaryValidationContainers": 0,
+    "temporaryFixtureSecretFileRemoved": true,
+    "postgresql": "running and healthy",
+    "userManagedListenersPreserved": [
+      3001,
+      5173
+    ]
+  }
+}

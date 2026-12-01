@@ -12,7 +12,7 @@ export function createIngestionService({ pool, environment = process.env, store 
     async fetch(userId) {
       requireUserId(userId)
       if (active.has(userId)) throw new HttpError(409, 'FETCH_IN_PROGRESS', 'A fetch is already running for this account')
-      if (active.size >= 5) throw new HttpError(503, 'FETCH_BUSY', 'Fetch capacity is busy; retry later')
+      if (active.size >= (environment.NODE_ENV==='production'?1:5)) throw new HttpError(503, 'FETCH_BUSY', 'Fetch capacity is busy; retry later')
       active.add(userId)
       const started = now()
       try {

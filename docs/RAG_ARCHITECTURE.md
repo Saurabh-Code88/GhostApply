@@ -1,5 +1,16 @@
 # Retained architecture and RAG boundaries
 
+## Production boundary (Session 06D)
+
+The [production entrypoint](../backend/src/production.js) enforces production configuration and
+checks migration history/readiness without applying DDL. Production defaults to closed registration,
+one active fetch, a 16,777,216-code-unit retained-description budget, bounded database pools and one inference at
+a time. Legacy explicit resume operations now share foreground admission; cached-only production
+embeddings and fixed native thread counts protect the same model used by the automatic worker.
+The [deployment runbook](./DEPLOYMENT.md) specifies one backend process, a persistent public model
+cache, private PostgreSQL/pgvector, static frontend routing, TLS, backups and rollback. Per-process
+rate limits and scheduling are not horizontal-scaling guarantees. See [measured readiness](./SESSION_06D.md).
+
 ## Current implemented foundation
 
 ```mermaid

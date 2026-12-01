@@ -130,7 +130,7 @@ try {
   const firstTurn=worker.tick();await inferenceEntered
   const actualHybrid=createHybridRag({pool,config,embeddings:cached.foreground,environment:{},getClient:()=>assert.fail('No Groq')})
   const actualRetrievalStarted=performance.now()
-  const actualSearch=await actualHybrid.search(bob,{query:'Python backend',limit:5})
+  const actualSearch=await actualHybrid.search(bob,{query:'Python PostgreSQL',limit:5})
   const cachedRetrievalDuringIndexingMs=performance.now()-actualRetrievalStarted
   assert.ok(actualSearch.jobs.length>0);assert.equal(actualSearch.retrieval.mode,'hybrid')
   await firstTurn;samples.push(performance.now()-start)

@@ -32,7 +32,7 @@ export async function getDBHealth() {
 // Read-only readiness check. Schema changes belong to reviewed Prisma migrations.
 export async function initDB() {
   vectorReady = false
-  const client = await connectWithRetry(pool)
+  const client = await connectWithRetry(pool,{attempts:3})
   dbReady = true
   try {
     const { rows } = await client.query(`SELECT

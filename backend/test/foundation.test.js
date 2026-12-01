@@ -43,8 +43,8 @@ async function serve(t, options = {}) {
 }
 test('production bootstrap starts and closes with no Groq, model, browser, Redis or Gmail', async () => {
   const f = fixture(); let initialized = 0, closed = 0
-  const { server, close } = await startServer({ env: { ...f.env, NODE_ENV: 'production' }, loadDatabase: async () => ({ ...f,
-    default: { end: async () => { closed++ } }, prisma: { ...f.prisma, $disconnect: async () => { closed++ } }, initDB: async () => { initialized++ } }) })
+  const { server, close } = await startServer({ env: { ...f.env, JWT_SECRET: 'A9vK2qR7mX4pL8sN6cT3wY5hB1dF0zJu', NODE_ENV: 'production', DATABASE_URL:'postgresql://synthetic:fixture@localhost/test?connection_limit=3&pool_timeout=5', DB_ALLOW_INSECURE_LOCAL:'true' }, loadDatabase: async () => ({ ...f,
+    default: { end: async () => { closed++ } }, prisma: { ...f.prisma, $disconnect: async () => { closed++ } }, assertProductionSchema: async () => {}, initDB: async () => { initialized++ } }) })
   try {
     const response = await fetch(`http://127.0.0.1:${server.address().port}/health`)
     assert.equal(response.status, 200); assert.equal(initialized, 1)

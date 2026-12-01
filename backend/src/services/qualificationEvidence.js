@@ -8,6 +8,7 @@ const required = /^(?:required|requirements?|mandatory|must[ -]have|minimum(?: e
 // headings, so only the actual text establishes qualification status.
 export const eligibilitySignal = /\b(?:graduat\w*|cohort|batch|class of|c?gpa|degree|bachelor|master|ph\.?d|b\.?e\.?|b\.?tech|field of study|circuital|pursuing|enrolled|tier|institution|college|university|experience|internship|available|availability|duration|onsite|on-site|in person|office|countries|country|work authori[sz]|not eligible|cannot hire|based in|start date|joining date)\b/i
 const marketing = /\b(?:funding|funded|series [a-f]|valuation|raised|announced|milestone|founded|our history|our mission|market leader|trusted by|million customers|billion|company history)\b/i
+const genericCulture=/\b(?:innovation starts with you|our goal is to motivate|come make history|we embrace an .{0,25}culture|our .{1,40}office serves as|our software engineers are self-starters)\b/i
 export function qualificationClauses(text,{completeSource=false,eligibilityOnly=false}={}) {
   const facts=[],seen=new Set(); let section='unknown'
   for (const raw of text.split(/\n/)) {
@@ -22,18 +23,21 @@ export function qualificationClauses(text,{completeSource=false,eligibilityOnly=
     if(/^(?:responsibilities|what you(?:\u2019|')?ll do)$/i.test(heading)){section='responsibility';continue}
     if(line.length<90&&/^(?:about (?:us|(?:the )?company)|our (?:company|mission)|benefits)/i.test(heading)){section='company';continue}
     if(line.length<90&&/^(?:about (?:you|the job)|join us)/i.test(heading)){section='unknown';continue}
+    if(/^about [^.!?]{1,65}$/i.test(heading)){section='unknown';continue}
     if(section==='boilerplate'||/\b(?:former intern|intern testimonial|as an intern (?:here|at)|my internship (?:at|with)|equal opportunity employer|we celebrate diversity)\b/i.test(line))continue
     if(section==='company'&&!skillsIn(line).length)continue
     for(const piece of (line.length>600?line.split(/(?<=[.!?])\s+/):[line]).flatMap(part=>part.split(/;\s*|\s+(?:but|while)\s+/i))) {
       const value=piece.replace(/^[-*\u2022]\s*/,'').trim();if(!value||!eligibilityOnly&&value.length>600)continue
-      if(/^(?:qualifications?|skills?|experience|education|location|benefits|responsibilities|what you(?:'|\u2019)?ll (?:do|bring))\s*[:.]?$/i.test(value)||/[,;:]$|\b(?:and|or|with|including|such as|of|to|in|the|a|an)$/i.test(value))continue
+      if(/^(?:qualifications?|skills?|experience|education|location|benefits|responsibilities|what you(?:'|\u2019)?ll (?:do|bring))\s*[:.]?$/i.test(value)||/[,;:]$|\b(?:and|or|with|including|such as|of|to|in|by|for|the|a|an)$/i.test(value))continue
       // At a stored window boundary, an unpunctuated fragment is not a complete requirement.
       if(!completeSource&&(value===text.trim().split('\n').at(-1)?.trim())&&text.length>600&&!/[.!?]$/.test(value))continue
       const p=preferred.test(value),r=required.test(value)
       // Negation and mixed modifiers are uncertain, never inferred mandatory.
       const classification=section==='company'||/\b(?:not required|not mandatory|no \w+(?: is)? required|may (?:be|need|require)|might|familiarity)\b/i.test(value)?'unknown':p&&r?'unknown':p?'preferred':r?'required':section
       if(eligibilityOnly&&!eligibilitySignal.test(value))continue
-      if(!eligibilityOnly&&marketing.test(value)&&!['required','preferred','responsibility'].includes(classification))continue
+      // A prior requirements heading must not turn corporate milestones into qualifications.
+      if(marketing.test(value)&&!r&&!p&&!/\b(?:experience|degree|graduates?|c?gpa|must|skills?)\b/i.test(value))continue
+      if(!eligibilityOnly&&genericCulture.test(value)&&!r&&!p)continue
       const key=value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()
       if(seen.has(classification+'|'+key))continue
       seen.add(classification+'|'+key)

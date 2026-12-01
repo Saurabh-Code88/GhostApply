@@ -1,0 +1,30 @@
+{
+  "checkedAt": "2026-12-01T21:44:33.780Z",
+  "mode": "synthetic disposable Linux production validation",
+  "database": "ghostapply_s06d_1796161404172",
+  "image": "ghostapply-s06d-backend:local",
+  "checks": [
+    "Unmigrated production startup fails with sanitized migration diagnostic",
+    "All seven migrations applied by ordinary Prisma migrate deploy to a fresh unique fixture database",
+    "Non-root Linux backend, pgvector health, real fixture login, private registration, profile owner isolation, LLM-free strict-company search and idle worker",
+    "Non-root static frontend serves compiled React with CSP; same-origin /health, /api and /auth proxy routes reach the backend",
+    "Real cached Linux MiniLM automatic fixture indexing, health availability during indexing, cited cohort conflict, missing-Groq retrieval fallback and unchanged-refetch vector preservation",
+    "Backend restart preserves schema readiness",
+    "SIGTERM drains HTTP/index worker and exits zero without forced kill"
+  ],
+  "startupMs": 11166.919000000002,
+  "idleMemory": "45.48MiB / 1GiB",
+  "warmMemory": "139.8MiB / 1GiB",
+  "indexingMs": 12372.606999999996,
+  "syntheticIndexedChunks": 4,
+  "observedDatabaseConnections": 4,
+  "configuredRawPoolMaximum": 6,
+  "configuredPrismaPoolMaximum": 3,
+  "shutdownMs": 1195.2212999999902,
+  "imageBytes": 1144806733,
+  "frontendImageBytes": 90465129,
+  "liveGreenhouseRequests": 0,
+  "liveGroqRequests": 0,
+  "originalDatabaseWrites": 0,
+  "disposableDatabaseRetained": true
+}

@@ -6,3 +6,15 @@ npm-debug.log
 .git
 .gitignore
 README.md
+
+# Private runtime data and recovery material never enter a build context.
+**/*.dump
+**/*.backup
+**/*.key
+**/*.p12
+**/*.pfx
+**/backups
+**/.cache
+**/uploads
+**/data
+**/.diagnostics

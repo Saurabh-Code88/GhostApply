@@ -1,0 +1,90 @@
+{
+  "checkedAt": "2026-12-01T21:41:06.277Z",
+  "mode": "read-only existing public employer corpus; no profile/resume reads, database writes, provider calls or document embeddings",
+  "query": "Find software engineering internships at Rubrik in India.",
+  "appliedConstraints": {
+    "company": "Rubrik",
+    "employmentType": "internship",
+    "locationEligibility": "india",
+    "roleCategories": [
+      "software",
+      "backend",
+      "frontend",
+      "full_stack"
+    ]
+  },
+  "elapsedMs": 1043.4598999999998,
+  "jobs": [
+    {
+      "title": "Software Engineer (CPD) - Winter Intern",
+      "company": "Rubrik",
+      "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537",
+      "qualificationClauses": [
+        "Manage individual project priorities, deadlines, and deliverables with your technical expertise.",
+        "Bachelor’s or Master’s degree, preferably in Computer Science",
+        "Proficiency in one or more general-purpose object-oriented programming languages like Java, C/C++, Scala, Python",
+        "CGPA 8 and above",
+        "2027 graduates of Circuital branches only",
+        "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+        "CPD stands for Continuous Product Development. CPD-SWE is the part of the engineering org that focuses on E2E ownership of established products.",
+        "Design, develop, test, deploy, maintain, and improve the software."
+      ]
+    },
+    {
+      "title": "Software Engineer (UI) - Winter Intern",
+      "company": "Rubrik",
+      "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+      "qualificationClauses": [
+        "Proficiency in developing and debugging in front-end technologies such as JavaScript, TypeScript, React, and GraphQL.",
+        "Fluency in HTML, CSS, and related web technologies.",
+        "Basic fluency in modern AI developer tools and prompt engineering, with an enthusiasm for integrating AI into day-to-day UI development.",
+        "CGPA 8 and above",
+        "2027 graduates of Circuital branches only",
+        "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+        "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+        "Strong foundation in Computer Science fundamentals, including data structures, algorithms, and software design principles",
+        "Passionate about learning new technologies and tools, with a keen interest in front-end development and leveraging AI-assisted development workflows to ship high-quality code faster."
+      ]
+    }
+  ],
+  "beforeEvidenceCleanup": [
+    {
+      "title": "Software Engineer (CPD) - Winter Intern",
+      "company": "Rubrik",
+      "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537",
+      "qualificationClauses": [
+        "Manage individual project priorities, deadlines, and deliverables with your technical expertise.",
+        "Interns are self-starters, driven, and can manage themselves. Bottom line, if you have a limitless drive and like to win, we want to talk to you - come make history!",
+        "Bachelor’s or Master’s degree, preferably in Computer Science",
+        "Proficiency in one or more general-purpose object-oriented programming languages like Java, C/C++, Scala, Python",
+        "CGPA 8 and above",
+        "2027 graduates of Circuital branches only",
+        "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+        "We are looking for a Software Engineer - Intern to join our Continuous Product Development (CPD) team in Bangalore. We believe in giving engineers responsibility, not tasks. Our goal is to motivate and challenge people to do their best work. To do that, we have a very fluid structure and give people the flexibility to work on projects that they enjoy the most. This develops more capable engineers and keeps everyone engaged and happy.",
+        "About CPD",
+        "CPD stands for Continuous Product Development. CPD-SWE is the part of the engineering org that focuses on E2E ownership of established products.",
+        "Identify and solve bottlenecks within our software stack by",
+        "Design, develop, test, deploy, maintain, and improve the software."
+      ]
+    },
+    {
+      "title": "Software Engineer (UI) - Winter Intern",
+      "company": "Rubrik",
+      "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+      "qualificationClauses": [
+        "Proficiency in developing and debugging in front-end technologies such as JavaScript, TypeScript, React, and GraphQL.",
+        "Fluency in HTML, CSS, and related web technologies.",
+        "Basic fluency in modern AI developer tools and prompt engineering, with an enthusiasm for integrating AI into day-to-day UI development.",
+        "CGPA 8 and above",
+        "2027 graduates of Circuital branches only",
+        "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+        "At Rubrik, innovation starts with you. We embrace an AI-first engineering culture, using AI across our SDLC for rapid prototyping, code reviews, and automated testing so engineers can focus on high-leverage architectural problems. We encourage every engineer to explore new ideas, with many transforming into key components of our product lineup. Whether you are a newly graduated student or a seasoned engineer, your ideas are respected and valued equally.",
+        "Our Bangalore office serves as a parallel innovation hub to our Palo Alto operations, crucial in tackling strategically significant product challenges.",
+        "Our Software Engineers are self-starters, driven and can manage themselves. We believe in giving engineers responsibility, not tasks. Our goal is to motivate and challenge you to do your best work.",
+        "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+        "Strong foundation in Computer Science fundamentals, including data structures, algorithms, and software design principles",
+        "Passionate about learning new technologies and tools, with a keen interest in front-end development and leveraging AI-assisted development workflows to ship high-quality code faster."
+      ]
+    }
+  ]
+}
