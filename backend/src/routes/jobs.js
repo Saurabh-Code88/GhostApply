@@ -8,11 +8,12 @@ import { jobWhere } from '../utils/tenant.js'
 const selected = { id: true, title: true, company: true, location: true, salary: true,
   description: true, url: true, source: true, postedAt: true, createdAt: true, lastFetchedAt: true, providerUpdatedAt: true,
   department: true, employmentType: true, roleCategory: true, experienceLevel: true, locationEligibility: true, embeddingStale: true }
-export function createJobsRouter(prisma, { ingestion, fetchLimits = {} } = {}) {
+export function createJobsRouter(prisma, { ingestion, fetchLimits = {}, indexWorker } = {}) {
   const router = express.Router()
   router.post('/fetch', rateLimit({ maximum: 2, windowMs: 15 * 60000, ...fetchLimits, key: req => req.user.userId }), asyncRoute(async (req, res) => {
     if (Object.keys(req.query).length || (req.body && (Array.isArray(req.body) || typeof req.body !== 'object' || Object.keys(req.body).length))) throw new HttpError(400, 'INVALID_INPUT', 'Fetch uses the configured watchlist; no request options are accepted')
     const summary = await ingestion.fetch(req.user.userId)
+    if(summary.companiesSucceeded>0)indexWorker?.wake()
     res.status(summary.status === 'failed' ? 503 : 200).json({ ...(summary.status === 'failed' ? { error: { code: 'GREENHOUSE_UNAVAILABLE', message: 'No company boards could be retrieved; retry later' } } : {}), summary })
   }))
   router.get('/stats', asyncRoute(async (req, res) => {

@@ -85,6 +85,7 @@ model Job {
   updatedAt       DateTime  @updatedAt @map("updatedat")
   outreachLogs    OutreachLog[]
   documentChunks JobDocumentChunk[]
+  indexAttempt RagIndexAttempt?
   ragIndexedHash String? @map("ragindexedhash")
   ragIndexedVersion String? @map("ragindexedversion")
   ragChunkCount Int? @map("ragchunkcount")
@@ -167,4 +168,17 @@ model JobDocumentChunk {
   @@unique([jobId, chunkIndex], map: "job_document_chunks_jobid_chunkindex_key")
   @@unique([jobId, contentHash], map: "job_document_chunks_jobid_contenthash_key")
   @@map("job_document_chunks")
+}
+
+model RagIndexAttempt {
+  jobId String @id @map("jobid")
+  job Job @relation(fields: [jobId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  fingerprint String
+  processingVersion String @map("processingversion")
+  attempts Int @default(0)
+  nextAttemptAt DateTime @default(now()) @db.Timestamptz @map("nextattemptat")
+  failed Boolean @default(false)
+  code String?
+  updatedAt DateTime @default(now()) @db.Timestamptz @map("updatedat")
+  @@map("rag_index_attempts")
 }

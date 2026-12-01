@@ -1,12 +1,13 @@
 import { generateEmbedding, validateEmbedding } from '../utils/embeddings.js'
 import { HttpError } from '../utils/httpError.js'
 import { ragConfig } from '../config/rag.js'
+import { embeddingWork } from './embeddingWork.js'
 export function validateUnitVector(value) {
   const vector = validateEmbedding(value), norm = Math.sqrt(vector.reduce((sum, x) => sum + x*x, 0))
   if (!Number.isFinite(norm) || Math.abs(norm - 1) > 0.001) throw new HttpError(422, 'INVALID_VECTOR', 'A normalized nonzero 384-dimensional vector is required')
   return vector
 }
-export function createRagEmbeddings({ config = ragConfig(), getPipeline = () => generateEmbedding.getLocalPipeline({ localOnly: true }) } = {}) {
+export function createRagEmbeddings({ config = ragConfig(), getPipeline = () => generateEmbedding.getLocalPipeline({ localOnly: true }), lowPriority = false } = {}) {
   let tokenizerPromise
   const pipeline = async () => {
     try { return await getPipeline() } catch { throw new HttpError(503, 'RAG_MODEL_UNAVAILABLE', 'Local embedding model is unavailable; populate its cache and retry') }
@@ -24,7 +25,7 @@ export function createRagEmbeddings({ config = ragConfig(), getPipeline = () => 
     if (tokens.encode(text, { add_special_tokens: true }).length > config.contextTokens) throw new HttpError(400, 'QUERY_TOO_LONG', 'Text exceeds the 256-token embedding context; shorten it instead of truncating')
     try {
       const extractor = await pipeline()
-      const output = await extractor(text, { pooling: 'mean', normalize: true })
+      const output = await embeddingWork(() => extractor(text, { pooling: 'mean', normalize: true }), lowPriority, config.concurrency)
       return validateUnitVector(output?.data)
     } catch (error) {
       if (error instanceof HttpError) throw error

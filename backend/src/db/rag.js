@@ -110,11 +110,12 @@ export function createRagStore(pool, config) {
       try {
         locked = (await client.query('SELECT pg_try_advisory_lock(hashtext($1),hashtext($2)) AS locked',['rag-index',owner])).rows[0]?.locked===true
         if (!locked) throw new HttpError(409, 'RAG_INDEX_IN_PROGRESS', 'An indexing run is already active for this owner')
+        await client.query("SET statement_timeout='30s'")
         const session = scoped(client,owner,config); await session.assertOwner()
         return await work(session)
       } finally {
         // Roll back any failed publish before releasing its session-level advisory lock.
-        try { await client.query('ROLLBACK'); if(locked) await client.query('SELECT pg_advisory_unlock(hashtext($1),hashtext($2))',['rag-index',owner]) } catch { broken=true }
+        try { await client.query('ROLLBACK'); if(locked) await client.query('SELECT pg_advisory_unlock(hashtext($1),hashtext($2))',['rag-index',owner]); await client.query('RESET statement_timeout') } catch { broken=true }
         client.release(broken)
       }
     }

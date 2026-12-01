@@ -17,7 +17,7 @@ import { createLlmService } from './services/llm.js'
 import { fileURLToPath } from 'node:url'
 
 export function createApp({ prisma, pool, getDBHealth, saveResumeEmbedding, env = process.env,
-  resumeService, profile, authLimits, ingestion, fetchLimits, ragService, ragSearchService, ragLimits, uploadDirectory = fileURLToPath(new URL('../uploads/', import.meta.url)) }) {
+  resumeService, profile, authLimits, ingestion, fetchLimits, ragService, ragSearchService, ragLimits, indexWorker, uploadDirectory = fileURLToPath(new URL('../uploads/', import.meta.url)) }) {
   const config = runtimeConfig(env), app = express()
   app.disable('x-powered-by'); app.set('trust proxy', config.trustProxy)
   app.use(securityHeaders)
@@ -34,7 +34,7 @@ export function createApp({ prisma, pool, getDBHealth, saveResumeEmbedding, env 
     res.status(health.db === 'up' && health.vector === 'ready' ? 200 : 503).json({ ...health })
   }))
   app.use('/auth', createAuthRouter(prisma, config.secret, requireAuth, authLimits))
-  app.use('/api/jobs', requireAuth, createJobsRouter(prisma, { ingestion: ingestion || createIngestionService({ pool, environment: env }), fetchLimits }))
+  app.use('/api/jobs', requireAuth, createJobsRouter(prisma, { ingestion: ingestion || createIngestionService({ pool, environment: env }), fetchLimits, indexWorker }))
   let rag, hybrid
   const llm=createLlmService({environment:env})
   const search=()=>{
@@ -45,7 +45,8 @@ export function createApp({ prisma, pool, getDBHealth, saveResumeEmbedding, env 
     if(ragService)return ragService.status(userId)
     try { rag ||= createRagService({ pool, config: ragConfig(env) }) }
     catch { throw new HttpError(503, 'RAG_CONFIGURATION_INVALID', 'Knowledge base configuration is invalid') }
-    return rag.status(userId)
+    const status=await rag.status(userId)
+    return indexWorker ? indexWorker.status(userId,status) : status
   } },ragLimits))
   app.use('/api/resumes', requireAuth, rateLimit({ maximum: 10 }), createResumesRouter({ prisma,
     resumes: resumeService || createResumeService({ prisma, pool, saveResumeEmbedding }), profile: profile || llm.profile, uploadDirectory }))

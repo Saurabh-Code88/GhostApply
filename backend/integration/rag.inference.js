@@ -6,9 +6,10 @@ import { createEmbeddingGenerator, cosineSimilarity } from '../src/utils/embeddi
 import { createRagEmbeddings } from '../src/services/ragEmbeddings.js'
 import { chunkDocument } from '../src/services/jobDocuments.js'
 import { ragConfig } from '../src/config/rag.js'
-export function cachedEmbeddings(config=ragConfig({})) {
+export function cachedEmbeddings(config=ragConfig({}),{lowPriority=false}={}) {
   const generate=createEmbeddingGenerator({environment:{EMBEDDING_CACHE_DIR:fileURLToPath(new URL('../.cache/models/',import.meta.url))},logger:{log(){},warn(){}}})
-  return createRagEmbeddings({config,getPipeline:()=>generate.getLocalPipeline({localOnly:true})})
+  const getPipeline=()=>generate.getLocalPipeline({localOnly:true})
+  return {...createRagEmbeddings({config,getPipeline,lowPriority}),foreground:createRagEmbeddings({config,getPipeline})}
 }
 export async function verifyCachedInference() {
   const network=globalThis.fetch;globalThis.fetch=()=>{throw new Error('Network access is forbidden in this cached-only test')}

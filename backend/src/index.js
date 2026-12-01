@@ -1,24 +1,30 @@
 import { pathToFileURL } from 'node:url'
 import { createApp } from './app.js'
 import { runtimeConfig } from './config/runtime.js'
+import { createAutomaticIndexer } from './services/automaticIndex.js'
+import { ragConfig } from './config/rag.js'
 
 export async function startServer({ env = process.env, loadDatabase = () => import('./db/client.js') } = {}) {
   const config = runtimeConfig(env)
   if (!env.DATABASE_URL) throw new Error('DATABASE_URL is required')
   const database = await loadDatabase()
+  let indexWorker
   try {
     await database.initDB()
-    const app = createApp({ ...database, pool: database.default, env })
+    indexWorker=createAutomaticIndexer({pool:database.default,config:ragConfig(env)})
+    const app = createApp({ ...database, pool: database.default, env, indexWorker })
     const server = await new Promise((resolve, reject) => {
       const http = app.listen(config.port, '0.0.0.0', () => resolve(http))
       http.once('error', reject)
     })
     const close = async () => {
-      await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()))
+      await Promise.all([indexWorker.close(),new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()))])
       await Promise.all([database.prisma.$disconnect(), database.default.end()])
     }
+    indexWorker.start()
     return { server, close }
   } catch (error) {
+    await indexWorker?.close()
     await Promise.allSettled([database.prisma.$disconnect(), database.default.end()])
     throw error
   }

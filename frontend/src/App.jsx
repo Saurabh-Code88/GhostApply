@@ -12,11 +12,11 @@ import {useFetchJobs,useResource} from './hooks.js'
 function Workspace({session,onLogout}){
  const [view,setView]=useState('overview'),[revision,setRevision]=useState(0),[askSeed,setAskSeed]=useState(null)
  const refresh=useCallback(()=>setRevision(x=>x+1),[])
- const stats=useResource('/api/jobs/stats',session.token,onLogout,revision),knowledge=useResource('/api/rag/status',session.token,onLogout,revision)
+ const stats=useResource('/api/jobs/stats',session.token,onLogout,revision),knowledge=useResource('/api/rag/status',session.token,onLogout,revision,view!=='resume')
  const fetcher=useFetchJobs(session.token,onLogout,refresh)
  return <AppShell view={view} onNavigate={setView} user={session.user} onLogout={onLogout}>
   {view==='overview'&&<Overview stats={stats} knowledge={knowledge} fetcher={fetcher} onNavigate={setView} onRefresh={refresh}/>}
-  {view==='jobs'&&<JobsWorkspace token={session.token} onUnauthorized={onLogout} revision={revision} fetcher={fetcher} onAsk={seed=>{setAskSeed(seed);setView('ask')}}/>}
+  {view==='jobs'&&<JobsWorkspace token={session.token} onUnauthorized={onLogout} revision={revision} fetcher={fetcher} knowledge={knowledge} onAsk={seed=>{setAskSeed(seed);setView('ask')}}/>}
   {view==='ask'&&<AskWorkspace token={session.token} onUnauthorized={onLogout} knowledge={knowledge} initial={askSeed}/>}
   {view==='resume'&&<ResumeWorkspace token={session.token} onUnauthorized={onLogout}/>}
  </AppShell>

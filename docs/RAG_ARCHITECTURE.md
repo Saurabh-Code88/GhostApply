@@ -61,8 +61,9 @@ indexing; legacy whole-job vectors must not be used as v3 document retrieval evi
 Ownership is derived from the parent job, never supplied chunk metadata. Reads, writes and
 retrieval join the owned parent. Ownership changes invalidate its fingerprint. FK cascades
 remove orphan chunks. Status checks counts, ordinal bounds, content hashes, profile, source
-fingerprint and manifest completeness, without touching the model. Failure history is not
-persisted: failedDocuments=null and failuresTracked=false, rather than fabricated counts.
+fingerprint and manifest completeness, without touching the model. The standalone indexer
+does not track failures; the automatic lifecycle adds fingerprint-scoped durable retry state
+and reports tracked current failures through the authenticated status endpoint.
 
 Exact pgvector cosine search filters owner, current version and metadata in SQL, returns raw
 similarity and parent application URL, and bounds topK to 1-20. Both composite unique indexes
@@ -70,9 +71,13 @@ begin with jobid. No dedicated HNSW index yet: benchmark actual chunk counts, la
 before ANN; the existing whole-job HNSW index cannot index this table. Status uses correlated
 chunk checks and should also be benchmarked when the corpus grows substantially.
 
-Use direct PostgreSQL or session-affine pooling for session advisory locks. Indexing is explicit
-CLI work, not a web request or startup step. Same-owner runs conflict safely; separate owners may
-index independently. Tune global worker count and memory at deployment, not just per-run concurrency.
+Use direct PostgreSQL or session-affine pooling for session advisory locks. Session 06A adds
+automatic startup recovery and post-fetch wakeups, while retaining the operator CLI. One indexing
+operation runs per process; same-owner cross-process runs conflict safely. A PostgreSQL-backed
+worker rotates owners, selects one pending document per turn, limits automatic documents to 128
+chunks, and yields embedding capacity to foreground queries between calls. Retry metadata needs
+the separately approved additive migration. See [Session 06A](./SESSION_06A.md) for lifecycle,
+failure semantics, measured resource limits and rollout requirements.
 
 ## Session04 implemented search and generation
 
