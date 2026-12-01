@@ -1,5 +1,14 @@
 export const labels={entry_level:'Entry level',junior:'Junior',internship:'Internship',experienced:'Experienced',senior:'Senior',unknown:'Not established',software:'Software engineering',backend:'Backend',frontend:'Frontend',full_stack:'Full stack',ai_ml:'AI & machine learning',data:'Data engineering',devops:'DevOps & infrastructure',qa:'Quality engineering',full_time:'Full time',part_time:'Part time',contract:'Contract',temporary:'Temporary',india:'India',india_remote:'Remote · India',other:'Outside India'}
 export const human=value=>labels[value]||String(value||'Not established').replaceAll('_',' ')
+const candidateLabels={graduationYear:'Graduation year',degree:'Degree',fieldOfStudy:'Field of study',cgpa:'CGPA',professionalExperienceYears:'Professional experience',internshipExperienceMonths:'Internship experience',locationPreferences:'Location preferences',onsiteAvailable:'Onsite availability',internshipAvailable:'Internship availability',academicEnrollment:'Academic enrollment',institution:'Institution requirements',geographicEligibility:'Geographic eligibility',internshipDates:'Internship dates',internshipDuration:'Internship duration',employmentAvailability:'Employment availability'}
+export const candidateFieldLabel=field=>candidateLabels[field]||human(field).replace(/([a-z])([A-Z])/g,'$1 $2')
+export function candidateValue(value){
+ if(value===null||value===undefined)return 'Unknown'
+ if(typeof value==='boolean')return value?'Yes':'No'
+ if(Array.isArray(value))return value.map(candidateValue).join(', ')||'Unknown'
+ if(typeof value==='object'){if(Object.hasOwn(value,'value')&&Object.hasOwn(value,'scale'))return `${value.value} / ${value.scale}`;return Object.entries(value).map(([k,v])=>`${candidateFieldLabel(k)}: ${candidateValue(v)}`).join(', ')}
+ return String(value)
+}
 export const experienceOptions=['internship','entry_level','junior','experienced','senior','unknown']
 export const roleOptions=['software','backend','frontend','full_stack','ai_ml','data','devops','qa','unknown']
 export const employmentOptions=['full_time','internship','part_time','contract','temporary','unknown']

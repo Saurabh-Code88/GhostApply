@@ -1,0 +1,3959 @@
+{
+  "checkedAt": "2026-12-01T17:01:08.730Z",
+  "mode": "Read-only stored public employer documents; synthetic profile; no saved candidate/resume reads, writes, provider fetching or Groq",
+  "status": {
+    "availableDocuments": 285,
+    "indexedDocuments": 285,
+    "pendingDocuments": 0,
+    "staleDocuments": 0,
+    "failedDocuments": null,
+    "failuresTracked": false,
+    "validChunks": 2113,
+    "activeEmbeddingModel": "Xenova/all-MiniLM-L6-v2",
+    "embeddingDimension": 384,
+    "processingVersion": "rag-v1-04eaebe99a6b80b830b2efc5b526d84a1740e5d54ecc0d6d1c19ba7781f0cdfa",
+    "ready": true,
+    "statusLoadsModel": false,
+    "indexingReadiness": {
+      "storage": "ready",
+      "model": "not_checked",
+      "requiresExplicitCommand": true
+    }
+  },
+  "syntheticCandidate": {
+    "graduationYear": 2026,
+    "degree": "Bachelor",
+    "fieldOfStudy": "Computer Science",
+    "onsiteAvailable": true,
+    "internshipAvailable": true,
+    "professionalExperienceYears": 0,
+    "internshipExperienceMonths": 0,
+    "confirmedSkills": [
+      "React",
+      "Python"
+    ]
+  },
+  "before": [
+    {
+      "limit": 5,
+      "filters": {},
+      "elapsedMs": 1013.9060999999999,
+      "jobs": [
+        {
+          "title": "Frontend Intern",
+          "company": "TrueFoundry",
+          "status": "needs_verification",
+          "requirements": [
+            {
+              "field": "degree",
+              "expected": [
+                "bachelor"
+              ],
+              "candidateValue": "Bachelor",
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "Pursuing B.E/B.Tech in Computer Science",
+              "outcome": "consistent",
+              "reason": "Degree alternatives are acceptable routes; preferred degrees are not mandatory exclusions"
+            },
+            {
+              "field": "fieldOfStudy",
+              "expected": "Pursuing B.E/B.Tech in Computer Science",
+              "candidateValue": "Computer Science",
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "Pursuing B.E/B.Tech in Computer Science",
+              "outcome": "unknown",
+              "reason": "Field equivalence and related disciplines require verification; no unsupported equivalence inferred"
+            },
+            {
+              "field": "locationPreferences",
+              "expected": "Pursuing B.E/B.Tech in Computer Science",
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "Pursuing B.E/B.Tech in Computer Science",
+              "outcome": "unknown",
+              "reason": "Enrollment, institution and geographic/legal restrictions require explicit verification; preferences are not legal eligibility"
+            }
+          ],
+          "qualificationPassages": [
+            {
+              "chunkId": "7f035fa832b54a2de25b2757c3f934ba0216743c2a1a6a722557634d71a0c001",
+              "chunkIndex": 3,
+              "chars": 645
+            },
+            {
+              "chunkId": "ae61f508087a2dfe9d708b63505ecc51782df7e5027e7c5f31fe17922512990e",
+              "chunkIndex": 2,
+              "chars": 1040
+            },
+            {
+              "chunkId": "c4f747ee907cf128e1f6b61eb004a2a47be23cb4bc525397550001b3d81ca811",
+              "chunkIndex": 0,
+              "chars": 1030
+            },
+            {
+              "chunkId": "b19a160ba92fd44bde2b0cc04131e47cfaeabebdbddca6ae57cc080f383262ef",
+              "chunkIndex": 1,
+              "chars": 970
+            }
+          ]
+        },
+        {
+          "title": "Software Development Engineer Intern",
+          "company": "HackerRank",
+          "status": "needs_verification",
+          "requirements": [
+            {
+              "field": "internshipAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "unknown",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "This is a 6-month full-time onsite internship (Jan - June 2027).",
+              "outcome": "unknown",
+              "reason": "General availability does not confirm a particular date range or full-time duration"
+            },
+            {
+              "field": "internshipAvailable",
+              "expected": "This is a 6-month full-time onsite internship (Jan - June 2027).",
+              "candidateValue": true,
+              "classification": "unknown",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "This is a 6-month full-time onsite internship (Jan - June 2027).",
+              "outcome": "unknown",
+              "reason": "Specific dates and duration need confirmation beyond the general availability field"
+            },
+            {
+              "field": "onsiteAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "unknown",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "This is a 6-month full-time onsite internship (Jan - June 2027).",
+              "outcome": "unknown",
+              "reason": "Onsite availability does not establish relocation or work authorization"
+            },
+            {
+              "field": "internshipAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "Please apply only if you're available full-time to work from the Bengaluru office for the entire duration.",
+              "outcome": "consistent",
+              "reason": "General availability does not confirm a particular date range or full-time duration"
+            },
+            {
+              "field": "internshipAvailable",
+              "expected": "Please apply only if you're available full-time to work from the Bengaluru office for the entire duration.",
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "Please apply only if you're available full-time to work from the Bengaluru office for the entire duration.",
+              "outcome": "unknown",
+              "reason": "Specific dates and duration need confirmation beyond the general availability field"
+            },
+            {
+              "field": "onsiteAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "Please apply only if you're available full-time to work from the Bengaluru office for the entire duration.",
+              "outcome": "consistent",
+              "reason": "Onsite availability does not establish relocation or work authorization"
+            },
+            {
+              "field": "internshipAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "unknown",
+              "sourceIds": [
+                "J2-C2"
+              ],
+              "evidence": "If you're obsessed with writing great code that will be used by other great engineers around the world, read on - this just may be the perfect role for you. HackerRank is looking for high-potential Hacker Interns to join our team of world-class full-time Hackers as we build the most engaged community of Developers.",
+              "outcome": "unknown",
+              "reason": "General availability does not confirm a particular date range or full-time duration"
+            },
+            {
+              "field": "internshipAvailable",
+              "expected": "If you're obsessed with writing great code that will be used by other great engineers around the world, read on - this just may be the perfect role for you. HackerRank is looking for high-potential Hacker Interns to join our team of world-class full-time Hackers as we build the most engaged community of Developers.",
+              "candidateValue": true,
+              "classification": "unknown",
+              "sourceIds": [
+                "J2-C2"
+              ],
+              "evidence": "If you're obsessed with writing great code that will be used by other great engineers around the world, read on - this just may be the perfect role for you. HackerRank is looking for high-potential Hacker Interns to join our team of world-class full-time Hackers as we build the most engaged community of Developers.",
+              "outcome": "unknown",
+              "reason": "Specific dates and duration need confirmation beyond the general availability field"
+            }
+          ],
+          "qualificationPassages": [
+            {
+              "chunkId": "de2fb4d79ef49ae1731321630d0264e4d98d61c3b758552410802bdf9afb6712",
+              "chunkIndex": 0,
+              "chars": 935
+            },
+            {
+              "chunkId": "2278c3cf549d319863acd04e5b2855be10b108d222f27f6d8f685f03f78b0373",
+              "chunkIndex": 1,
+              "chars": 1068
+            }
+          ]
+        },
+        {
+          "title": "SDE Intern - Frontend",
+          "company": "CloudSEK",
+          "status": "needs_verification",
+          "requirements": [
+            {
+              "field": "internshipAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "responsibility",
+              "sourceIds": [
+                "J3-C3"
+              ],
+              "evidence": "Duration of this internship will be 3-6 Months.",
+              "outcome": "unknown",
+              "reason": "General availability does not confirm a particular date range or full-time duration"
+            },
+            {
+              "field": "internshipAvailable",
+              "expected": "Duration of this internship will be 3-6 Months.",
+              "candidateValue": true,
+              "classification": "responsibility",
+              "sourceIds": [
+                "J3-C3"
+              ],
+              "evidence": "Duration of this internship will be 3-6 Months.",
+              "outcome": "unknown",
+              "reason": "Specific dates and duration need confirmation beyond the general availability field"
+            }
+          ],
+          "qualificationPassages": [
+            {
+              "chunkId": "8c090b119b12f15acc88a31889ae5793696b33dde18dd211775f1a2e8833f97e",
+              "chunkIndex": 2,
+              "chars": 684
+            },
+            {
+              "chunkId": "2434560ae9855b151e2f92205f0fa7208a4252c4cebc927e9455a2e671c7411a",
+              "chunkIndex": 3,
+              "chars": 1010
+            },
+            {
+              "chunkId": "e8b5f7914a1888a6b1403d37ade1b5531d41bf61aec5a8395751aae1278a5bc0",
+              "chunkIndex": 4,
+              "chars": 785
+            },
+            {
+              "chunkId": "70cd0309134b71b65abcb310d5ef77d0efb9b5a2faa6ee79f2a8868047ff46f8",
+              "chunkIndex": 0,
+              "chars": 903
+            }
+          ]
+        },
+        {
+          "title": "Software Engineer (CPD) - Winter Intern",
+          "company": "Rubrik",
+          "status": "known_conflict",
+          "requirements": [
+            {
+              "field": "degree",
+              "expected": [
+                "bachelor",
+                "master"
+              ],
+              "candidateValue": "Bachelor",
+              "classification": "preferred",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "Bachelor’s or Master’s degree, preferably in Computer Science",
+              "outcome": "preferred",
+              "reason": "Degree alternatives are acceptable routes; preferred degrees are not mandatory exclusions"
+            },
+            {
+              "field": "fieldOfStudy",
+              "expected": "Bachelor’s or Master’s degree, preferably in Computer Science",
+              "candidateValue": "Computer Science",
+              "classification": "preferred",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "Bachelor’s or Master’s degree, preferably in Computer Science",
+              "outcome": "preferred",
+              "reason": "Field equivalence and related disciplines require verification; no unsupported equivalence inferred"
+            },
+            {
+              "field": "cgpa",
+              "expected": {
+                "minimum": 8,
+                "scale": null
+              },
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "CGPA 8 and above",
+              "outcome": "unknown",
+              "reason": "Employer grading scale is unstated; no scale or percentage conversion assumed"
+            },
+            {
+              "field": "graduationYear",
+              "expected": [
+                2027
+              ],
+              "candidateValue": 2026,
+              "classification": "required",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "2027 graduates of Circuital branches only",
+              "outcome": "conflict",
+              "reason": "Only explicit academic cohort years; dates alone are not graduation requirements"
+            },
+            {
+              "field": "fieldOfStudy",
+              "expected": "2027 graduates of Circuital branches only",
+              "candidateValue": "Computer Science",
+              "classification": "required",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "2027 graduates of Circuital branches only",
+              "outcome": "unknown",
+              "reason": "Academic field and branch equivalence require verification"
+            },
+            {
+              "field": "internshipAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "consistent",
+              "reason": "General availability does not confirm a particular date range or full-time duration"
+            },
+            {
+              "field": "internshipAvailable",
+              "expected": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "unknown",
+              "reason": "Specific dates and duration need confirmation beyond the general availability field"
+            },
+            {
+              "field": "onsiteAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "consistent",
+              "reason": "Onsite availability does not establish relocation or work authorization"
+            }
+          ],
+          "qualificationPassages": [
+            {
+              "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+              "chunkIndex": 1,
+              "chars": 745
+            },
+            {
+              "chunkId": "09d021c1f8dc51472f5a9e37c498850cf44f067b5fdbae2f24584d740a884d88",
+              "chunkIndex": 0,
+              "chars": 871
+            }
+          ]
+        },
+        {
+          "title": "Software Engineer (UI) - Winter Intern",
+          "company": "Rubrik",
+          "status": "needs_verification",
+          "requirements": [],
+          "qualificationPassages": [
+            {
+              "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+              "chunkIndex": 2,
+              "chars": 622
+            },
+            {
+              "chunkId": "07b6e78307a234e7c14b813a15374cbc69b0fd8f0c223fb0b6f8f400b74450c1",
+              "chunkIndex": 3,
+              "chars": 1121
+            },
+            {
+              "chunkId": "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997",
+              "chunkIndex": 1,
+              "chars": 1140
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "J1-C1",
+          "retrievalSession": "a0223b9b-7a0f-40df-95e1-063ffa16d3f2",
+          "jobId": "52ab93e2-b0f0-46f0-b622-ff2cb22c4a09",
+          "chunkId": "7f035fa832b54a2de25b2757c3f934ba0216743c2a1a6a722557634d71a0c001",
+          "documentHash": "9bfc30327c4b1fafebf2e862f7674f7f296e24edc546f214f4fff48d9be1c286",
+          "applicationUrl": "https://app.careerpuck.com/job-board/truefoundry/job/5127144008?gh_jid=5127144008",
+          "title": "Frontend Intern",
+          "company": "TrueFoundry"
+        },
+        {
+          "sourceId": "J1-C2",
+          "retrievalSession": "a0223b9b-7a0f-40df-95e1-063ffa16d3f2",
+          "jobId": "52ab93e2-b0f0-46f0-b622-ff2cb22c4a09",
+          "chunkId": "ae61f508087a2dfe9d708b63505ecc51782df7e5027e7c5f31fe17922512990e",
+          "documentHash": "9bfc30327c4b1fafebf2e862f7674f7f296e24edc546f214f4fff48d9be1c286",
+          "applicationUrl": "https://app.careerpuck.com/job-board/truefoundry/job/5127144008?gh_jid=5127144008",
+          "title": "Frontend Intern",
+          "company": "TrueFoundry"
+        },
+        {
+          "sourceId": "J1-C3",
+          "retrievalSession": "a0223b9b-7a0f-40df-95e1-063ffa16d3f2",
+          "jobId": "52ab93e2-b0f0-46f0-b622-ff2cb22c4a09",
+          "chunkId": "c4f747ee907cf128e1f6b61eb004a2a47be23cb4bc525397550001b3d81ca811",
+          "documentHash": "9bfc30327c4b1fafebf2e862f7674f7f296e24edc546f214f4fff48d9be1c286",
+          "applicationUrl": "https://app.careerpuck.com/job-board/truefoundry/job/5127144008?gh_jid=5127144008",
+          "title": "Frontend Intern",
+          "company": "TrueFoundry"
+        },
+        {
+          "sourceId": "J1-C4",
+          "retrievalSession": "a0223b9b-7a0f-40df-95e1-063ffa16d3f2",
+          "jobId": "52ab93e2-b0f0-46f0-b622-ff2cb22c4a09",
+          "chunkId": "b19a160ba92fd44bde2b0cc04131e47cfaeabebdbddca6ae57cc080f383262ef",
+          "documentHash": "9bfc30327c4b1fafebf2e862f7674f7f296e24edc546f214f4fff48d9be1c286",
+          "applicationUrl": "https://app.careerpuck.com/job-board/truefoundry/job/5127144008?gh_jid=5127144008",
+          "title": "Frontend Intern",
+          "company": "TrueFoundry"
+        },
+        {
+          "sourceId": "J2-C1",
+          "retrievalSession": "a0223b9b-7a0f-40df-95e1-063ffa16d3f2",
+          "jobId": "995f168d-6aae-4a63-90d0-825988894f84",
+          "chunkId": "de2fb4d79ef49ae1731321630d0264e4d98d61c3b758552410802bdf9afb6712",
+          "documentHash": "60f19028d6aed0eed75a664a4b4bc4b834ce1ada29ffd8682207aa0313fbf676",
+          "applicationUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/8229735",
+          "title": "Software Development Engineer Intern",
+          "company": "HackerRank"
+        },
+        {
+          "sourceId": "J2-C2",
+          "retrievalSession": "a0223b9b-7a0f-40df-95e1-063ffa16d3f2",
+          "jobId": "995f168d-6aae-4a63-90d0-825988894f84",
+          "chunkId": "2278c3cf549d319863acd04e5b2855be10b108d222f27f6d8f685f03f78b0373",
+          "documentHash": "60f19028d6aed0eed75a664a4b4bc4b834ce1ada29ffd8682207aa0313fbf676",
+          "applicationUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/8229735",
+          "title": "Software Development Engineer Intern",
+          "company": "HackerRank"
+        },
+        {
+          "sourceId": "J3-C1",
+          "retrievalSession": "a0223b9b-7a0f-40df-95e1-063ffa16d3f2",
+          "jobId": "d69ef8af-1099-411d-8f66-2bd635fbb50d",
+          "chunkId": "8c090b119b12f15acc88a31889ae5793696b33dde18dd211775f1a2e8833f97e",
+          "documentHash": "3434918395b188b5e1e5d41bf2b9901a2649ea0a9f8c83741b553eae83693f31",
+          "applicationUrl": "https://job-boards.greenhouse.io/cloudsek/jobs/6200261004",
+          "title": "SDE Intern - Frontend",
+          "company": "CloudSEK"
+        },
+        {
+          "sourceId": "J3-C2",
+          "retrievalSession": "a0223b9b-7a0f-40df-95e1-063ffa16d3f2",
+          "jobId": "d69ef8af-1099-411d-8f66-2bd635fbb50d",
+          "chunkId": "2434560ae9855b151e2f92205f0fa7208a4252c4cebc927e9455a2e671c7411a",
+          "documentHash": "3434918395b188b5e1e5d41bf2b9901a2649ea0a9f8c83741b553eae83693f31",
+          "applicationUrl": "https://job-boards.greenhouse.io/cloudsek/jobs/6200261004",
+          "title": "SDE Intern - Frontend",
+          "company": "CloudSEK"
+        },
+        {
+          "sourceId": "J3-C3",
+          "retrievalSession": "a0223b9b-7a0f-40df-95e1-063ffa16d3f2",
+          "jobId": "d69ef8af-1099-411d-8f66-2bd635fbb50d",
+          "chunkId": "e8b5f7914a1888a6b1403d37ade1b5531d41bf61aec5a8395751aae1278a5bc0",
+          "documentHash": "3434918395b188b5e1e5d41bf2b9901a2649ea0a9f8c83741b553eae83693f31",
+          "applicationUrl": "https://job-boards.greenhouse.io/cloudsek/jobs/6200261004",
+          "title": "SDE Intern - Frontend",
+          "company": "CloudSEK"
+        },
+        {
+          "sourceId": "J3-C4",
+          "retrievalSession": "a0223b9b-7a0f-40df-95e1-063ffa16d3f2",
+          "jobId": "d69ef8af-1099-411d-8f66-2bd635fbb50d",
+          "chunkId": "70cd0309134b71b65abcb310d5ef77d0efb9b5a2faa6ee79f2a8868047ff46f8",
+          "documentHash": "3434918395b188b5e1e5d41bf2b9901a2649ea0a9f8c83741b553eae83693f31",
+          "applicationUrl": "https://job-boards.greenhouse.io/cloudsek/jobs/6200261004",
+          "title": "SDE Intern - Frontend",
+          "company": "CloudSEK"
+        },
+        {
+          "sourceId": "J4-C1",
+          "retrievalSession": "a0223b9b-7a0f-40df-95e1-063ffa16d3f2",
+          "jobId": "275e22a9-a748-4901-bd1e-87843fa25670",
+          "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+          "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537",
+          "title": "Software Engineer (CPD) - Winter Intern",
+          "company": "Rubrik"
+        },
+        {
+          "sourceId": "J4-C2",
+          "retrievalSession": "a0223b9b-7a0f-40df-95e1-063ffa16d3f2",
+          "jobId": "275e22a9-a748-4901-bd1e-87843fa25670",
+          "chunkId": "09d021c1f8dc51472f5a9e37c498850cf44f067b5fdbae2f24584d740a884d88",
+          "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537",
+          "title": "Software Engineer (CPD) - Winter Intern",
+          "company": "Rubrik"
+        },
+        {
+          "sourceId": "J5-C1",
+          "retrievalSession": "a0223b9b-7a0f-40df-95e1-063ffa16d3f2",
+          "jobId": "9f2a9ab8-3b30-429d-9663-6e2e9809bc9e",
+          "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+          "title": "Software Engineer (UI) - Winter Intern",
+          "company": "Rubrik"
+        },
+        {
+          "sourceId": "J5-C2",
+          "retrievalSession": "a0223b9b-7a0f-40df-95e1-063ffa16d3f2",
+          "jobId": "9f2a9ab8-3b30-429d-9663-6e2e9809bc9e",
+          "chunkId": "07b6e78307a234e7c14b813a15374cbc69b0fd8f0c223fb0b6f8f400b74450c1",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+          "title": "Software Engineer (UI) - Winter Intern",
+          "company": "Rubrik"
+        },
+        {
+          "sourceId": "J5-C3",
+          "retrievalSession": "a0223b9b-7a0f-40df-95e1-063ffa16d3f2",
+          "jobId": "9f2a9ab8-3b30-429d-9663-6e2e9809bc9e",
+          "chunkId": "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+          "title": "Software Engineer (UI) - Winter Intern",
+          "company": "Rubrik"
+        }
+      ]
+    },
+    {
+      "limit": 10,
+      "filters": {},
+      "elapsedMs": 299.8206,
+      "jobs": [
+        {
+          "title": "Frontend Intern",
+          "company": "TrueFoundry",
+          "status": "needs_verification",
+          "requirements": [
+            {
+              "field": "degree",
+              "expected": [
+                "bachelor"
+              ],
+              "candidateValue": "Bachelor",
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "Pursuing B.E/B.Tech in Computer Science",
+              "outcome": "consistent",
+              "reason": "Degree alternatives are acceptable routes; preferred degrees are not mandatory exclusions"
+            },
+            {
+              "field": "fieldOfStudy",
+              "expected": "Pursuing B.E/B.Tech in Computer Science",
+              "candidateValue": "Computer Science",
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "Pursuing B.E/B.Tech in Computer Science",
+              "outcome": "unknown",
+              "reason": "Field equivalence and related disciplines require verification; no unsupported equivalence inferred"
+            },
+            {
+              "field": "locationPreferences",
+              "expected": "Pursuing B.E/B.Tech in Computer Science",
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "Pursuing B.E/B.Tech in Computer Science",
+              "outcome": "unknown",
+              "reason": "Enrollment, institution and geographic/legal restrictions require explicit verification; preferences are not legal eligibility"
+            }
+          ],
+          "qualificationPassages": [
+            {
+              "chunkId": "7f035fa832b54a2de25b2757c3f934ba0216743c2a1a6a722557634d71a0c001",
+              "chunkIndex": 3,
+              "chars": 645
+            },
+            {
+              "chunkId": "ae61f508087a2dfe9d708b63505ecc51782df7e5027e7c5f31fe17922512990e",
+              "chunkIndex": 2,
+              "chars": 1040
+            },
+            {
+              "chunkId": "c4f747ee907cf128e1f6b61eb004a2a47be23cb4bc525397550001b3d81ca811",
+              "chunkIndex": 0,
+              "chars": 1030
+            },
+            {
+              "chunkId": "b19a160ba92fd44bde2b0cc04131e47cfaeabebdbddca6ae57cc080f383262ef",
+              "chunkIndex": 1,
+              "chars": 970
+            }
+          ]
+        },
+        {
+          "title": "Software Development Engineer Intern",
+          "company": "HackerRank",
+          "status": "needs_verification",
+          "requirements": [
+            {
+              "field": "internshipAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "unknown",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "This is a 6-month full-time onsite internship (Jan - June 2027).",
+              "outcome": "unknown",
+              "reason": "General availability does not confirm a particular date range or full-time duration"
+            },
+            {
+              "field": "internshipAvailable",
+              "expected": "This is a 6-month full-time onsite internship (Jan - June 2027).",
+              "candidateValue": true,
+              "classification": "unknown",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "This is a 6-month full-time onsite internship (Jan - June 2027).",
+              "outcome": "unknown",
+              "reason": "Specific dates and duration need confirmation beyond the general availability field"
+            },
+            {
+              "field": "onsiteAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "unknown",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "This is a 6-month full-time onsite internship (Jan - June 2027).",
+              "outcome": "unknown",
+              "reason": "Onsite availability does not establish relocation or work authorization"
+            },
+            {
+              "field": "internshipAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "Please apply only if you're available full-time to work from the Bengaluru office for the entire duration.",
+              "outcome": "consistent",
+              "reason": "General availability does not confirm a particular date range or full-time duration"
+            },
+            {
+              "field": "internshipAvailable",
+              "expected": "Please apply only if you're available full-time to work from the Bengaluru office for the entire duration.",
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "Please apply only if you're available full-time to work from the Bengaluru office for the entire duration.",
+              "outcome": "unknown",
+              "reason": "Specific dates and duration need confirmation beyond the general availability field"
+            },
+            {
+              "field": "onsiteAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "Please apply only if you're available full-time to work from the Bengaluru office for the entire duration.",
+              "outcome": "consistent",
+              "reason": "Onsite availability does not establish relocation or work authorization"
+            },
+            {
+              "field": "internshipAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "unknown",
+              "sourceIds": [
+                "J2-C2"
+              ],
+              "evidence": "If you're obsessed with writing great code that will be used by other great engineers around the world, read on - this just may be the perfect role for you. HackerRank is looking for high-potential Hacker Interns to join our team of world-class full-time Hackers as we build the most engaged community of Developers.",
+              "outcome": "unknown",
+              "reason": "General availability does not confirm a particular date range or full-time duration"
+            },
+            {
+              "field": "internshipAvailable",
+              "expected": "If you're obsessed with writing great code that will be used by other great engineers around the world, read on - this just may be the perfect role for you. HackerRank is looking for high-potential Hacker Interns to join our team of world-class full-time Hackers as we build the most engaged community of Developers.",
+              "candidateValue": true,
+              "classification": "unknown",
+              "sourceIds": [
+                "J2-C2"
+              ],
+              "evidence": "If you're obsessed with writing great code that will be used by other great engineers around the world, read on - this just may be the perfect role for you. HackerRank is looking for high-potential Hacker Interns to join our team of world-class full-time Hackers as we build the most engaged community of Developers.",
+              "outcome": "unknown",
+              "reason": "Specific dates and duration need confirmation beyond the general availability field"
+            }
+          ],
+          "qualificationPassages": [
+            {
+              "chunkId": "de2fb4d79ef49ae1731321630d0264e4d98d61c3b758552410802bdf9afb6712",
+              "chunkIndex": 0,
+              "chars": 935
+            },
+            {
+              "chunkId": "2278c3cf549d319863acd04e5b2855be10b108d222f27f6d8f685f03f78b0373",
+              "chunkIndex": 1,
+              "chars": 1068
+            }
+          ]
+        },
+        {
+          "title": "SDE Intern - Frontend",
+          "company": "CloudSEK",
+          "status": "needs_verification",
+          "requirements": [
+            {
+              "field": "internshipAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "responsibility",
+              "sourceIds": [
+                "J3-C3"
+              ],
+              "evidence": "Duration of this internship will be 3-6 Months.",
+              "outcome": "unknown",
+              "reason": "General availability does not confirm a particular date range or full-time duration"
+            },
+            {
+              "field": "internshipAvailable",
+              "expected": "Duration of this internship will be 3-6 Months.",
+              "candidateValue": true,
+              "classification": "responsibility",
+              "sourceIds": [
+                "J3-C3"
+              ],
+              "evidence": "Duration of this internship will be 3-6 Months.",
+              "outcome": "unknown",
+              "reason": "Specific dates and duration need confirmation beyond the general availability field"
+            }
+          ],
+          "qualificationPassages": [
+            {
+              "chunkId": "8c090b119b12f15acc88a31889ae5793696b33dde18dd211775f1a2e8833f97e",
+              "chunkIndex": 2,
+              "chars": 684
+            },
+            {
+              "chunkId": "2434560ae9855b151e2f92205f0fa7208a4252c4cebc927e9455a2e671c7411a",
+              "chunkIndex": 3,
+              "chars": 1010
+            },
+            {
+              "chunkId": "e8b5f7914a1888a6b1403d37ade1b5531d41bf61aec5a8395751aae1278a5bc0",
+              "chunkIndex": 4,
+              "chars": 785
+            },
+            {
+              "chunkId": "70cd0309134b71b65abcb310d5ef77d0efb9b5a2faa6ee79f2a8868047ff46f8",
+              "chunkIndex": 0,
+              "chars": 903
+            }
+          ]
+        },
+        {
+          "title": "Software Engineer (CPD) - Winter Intern",
+          "company": "Rubrik",
+          "status": "known_conflict",
+          "requirements": [
+            {
+              "field": "degree",
+              "expected": [
+                "bachelor",
+                "master"
+              ],
+              "candidateValue": "Bachelor",
+              "classification": "preferred",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "Bachelor’s or Master’s degree, preferably in Computer Science",
+              "outcome": "preferred",
+              "reason": "Degree alternatives are acceptable routes; preferred degrees are not mandatory exclusions"
+            },
+            {
+              "field": "fieldOfStudy",
+              "expected": "Bachelor’s or Master’s degree, preferably in Computer Science",
+              "candidateValue": "Computer Science",
+              "classification": "preferred",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "Bachelor’s or Master’s degree, preferably in Computer Science",
+              "outcome": "preferred",
+              "reason": "Field equivalence and related disciplines require verification; no unsupported equivalence inferred"
+            },
+            {
+              "field": "cgpa",
+              "expected": {
+                "minimum": 8,
+                "scale": null
+              },
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "CGPA 8 and above",
+              "outcome": "unknown",
+              "reason": "Employer grading scale is unstated; no scale or percentage conversion assumed"
+            },
+            {
+              "field": "graduationYear",
+              "expected": [
+                2027
+              ],
+              "candidateValue": 2026,
+              "classification": "required",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "2027 graduates of Circuital branches only",
+              "outcome": "conflict",
+              "reason": "Only explicit academic cohort years; dates alone are not graduation requirements"
+            },
+            {
+              "field": "fieldOfStudy",
+              "expected": "2027 graduates of Circuital branches only",
+              "candidateValue": "Computer Science",
+              "classification": "required",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "2027 graduates of Circuital branches only",
+              "outcome": "unknown",
+              "reason": "Academic field and branch equivalence require verification"
+            },
+            {
+              "field": "internshipAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "consistent",
+              "reason": "General availability does not confirm a particular date range or full-time duration"
+            },
+            {
+              "field": "internshipAvailable",
+              "expected": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "unknown",
+              "reason": "Specific dates and duration need confirmation beyond the general availability field"
+            },
+            {
+              "field": "onsiteAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "consistent",
+              "reason": "Onsite availability does not establish relocation or work authorization"
+            }
+          ],
+          "qualificationPassages": [
+            {
+              "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+              "chunkIndex": 1,
+              "chars": 745
+            },
+            {
+              "chunkId": "09d021c1f8dc51472f5a9e37c498850cf44f067b5fdbae2f24584d740a884d88",
+              "chunkIndex": 0,
+              "chars": 871
+            }
+          ]
+        },
+        {
+          "title": "Software Engineer (UI) - Winter Intern",
+          "company": "Rubrik",
+          "status": "needs_verification",
+          "requirements": [],
+          "qualificationPassages": [
+            {
+              "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+              "chunkIndex": 2,
+              "chars": 622
+            },
+            {
+              "chunkId": "07b6e78307a234e7c14b813a15374cbc69b0fd8f0c223fb0b6f8f400b74450c1",
+              "chunkIndex": 3,
+              "chars": 1121
+            },
+            {
+              "chunkId": "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997",
+              "chunkIndex": 1,
+              "chars": 1140
+            }
+          ]
+        },
+        {
+          "title": "[Backend, Onsite] Software Engineering Intern",
+          "company": "Enterpret",
+          "status": "needs_verification",
+          "requirements": [],
+          "qualificationPassages": [
+            {
+              "chunkId": "333b88f42447b6fcb63358dd18037abb2d8e13efdc9cf88cc019ee14ee4cbe12",
+              "chunkIndex": 2,
+              "chars": 927
+            },
+            {
+              "chunkId": "436cc1f6b6d4f54bd1cb00021ada7ce0a7a8344c03dc8eaa75f2415e681af14d",
+              "chunkIndex": 3,
+              "chars": 1022
+            },
+            {
+              "chunkId": "8864b7acfdbcb8ca994a17b704cd6aeb4e1910d615f91b924c097d45a48db96e",
+              "chunkIndex": 0,
+              "chars": 1081
+            },
+            {
+              "chunkId": "94ed7c031756fcd28f178dc96cf166a28947900106516191d85550acafd1110e",
+              "chunkIndex": 1,
+              "chars": 994
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "J1-C1",
+          "retrievalSession": "dbe839f9-14d9-446a-8941-97231538ec98",
+          "jobId": "52ab93e2-b0f0-46f0-b622-ff2cb22c4a09",
+          "chunkId": "7f035fa832b54a2de25b2757c3f934ba0216743c2a1a6a722557634d71a0c001",
+          "documentHash": "9bfc30327c4b1fafebf2e862f7674f7f296e24edc546f214f4fff48d9be1c286",
+          "applicationUrl": "https://app.careerpuck.com/job-board/truefoundry/job/5127144008?gh_jid=5127144008",
+          "title": "Frontend Intern",
+          "company": "TrueFoundry"
+        },
+        {
+          "sourceId": "J1-C2",
+          "retrievalSession": "dbe839f9-14d9-446a-8941-97231538ec98",
+          "jobId": "52ab93e2-b0f0-46f0-b622-ff2cb22c4a09",
+          "chunkId": "ae61f508087a2dfe9d708b63505ecc51782df7e5027e7c5f31fe17922512990e",
+          "documentHash": "9bfc30327c4b1fafebf2e862f7674f7f296e24edc546f214f4fff48d9be1c286",
+          "applicationUrl": "https://app.careerpuck.com/job-board/truefoundry/job/5127144008?gh_jid=5127144008",
+          "title": "Frontend Intern",
+          "company": "TrueFoundry"
+        },
+        {
+          "sourceId": "J1-C3",
+          "retrievalSession": "dbe839f9-14d9-446a-8941-97231538ec98",
+          "jobId": "52ab93e2-b0f0-46f0-b622-ff2cb22c4a09",
+          "chunkId": "c4f747ee907cf128e1f6b61eb004a2a47be23cb4bc525397550001b3d81ca811",
+          "documentHash": "9bfc30327c4b1fafebf2e862f7674f7f296e24edc546f214f4fff48d9be1c286",
+          "applicationUrl": "https://app.careerpuck.com/job-board/truefoundry/job/5127144008?gh_jid=5127144008",
+          "title": "Frontend Intern",
+          "company": "TrueFoundry"
+        },
+        {
+          "sourceId": "J1-C4",
+          "retrievalSession": "dbe839f9-14d9-446a-8941-97231538ec98",
+          "jobId": "52ab93e2-b0f0-46f0-b622-ff2cb22c4a09",
+          "chunkId": "b19a160ba92fd44bde2b0cc04131e47cfaeabebdbddca6ae57cc080f383262ef",
+          "documentHash": "9bfc30327c4b1fafebf2e862f7674f7f296e24edc546f214f4fff48d9be1c286",
+          "applicationUrl": "https://app.careerpuck.com/job-board/truefoundry/job/5127144008?gh_jid=5127144008",
+          "title": "Frontend Intern",
+          "company": "TrueFoundry"
+        },
+        {
+          "sourceId": "J2-C1",
+          "retrievalSession": "dbe839f9-14d9-446a-8941-97231538ec98",
+          "jobId": "995f168d-6aae-4a63-90d0-825988894f84",
+          "chunkId": "de2fb4d79ef49ae1731321630d0264e4d98d61c3b758552410802bdf9afb6712",
+          "documentHash": "60f19028d6aed0eed75a664a4b4bc4b834ce1ada29ffd8682207aa0313fbf676",
+          "applicationUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/8229735",
+          "title": "Software Development Engineer Intern",
+          "company": "HackerRank"
+        },
+        {
+          "sourceId": "J2-C2",
+          "retrievalSession": "dbe839f9-14d9-446a-8941-97231538ec98",
+          "jobId": "995f168d-6aae-4a63-90d0-825988894f84",
+          "chunkId": "2278c3cf549d319863acd04e5b2855be10b108d222f27f6d8f685f03f78b0373",
+          "documentHash": "60f19028d6aed0eed75a664a4b4bc4b834ce1ada29ffd8682207aa0313fbf676",
+          "applicationUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/8229735",
+          "title": "Software Development Engineer Intern",
+          "company": "HackerRank"
+        },
+        {
+          "sourceId": "J3-C1",
+          "retrievalSession": "dbe839f9-14d9-446a-8941-97231538ec98",
+          "jobId": "d69ef8af-1099-411d-8f66-2bd635fbb50d",
+          "chunkId": "8c090b119b12f15acc88a31889ae5793696b33dde18dd211775f1a2e8833f97e",
+          "documentHash": "3434918395b188b5e1e5d41bf2b9901a2649ea0a9f8c83741b553eae83693f31",
+          "applicationUrl": "https://job-boards.greenhouse.io/cloudsek/jobs/6200261004",
+          "title": "SDE Intern - Frontend",
+          "company": "CloudSEK"
+        },
+        {
+          "sourceId": "J3-C2",
+          "retrievalSession": "dbe839f9-14d9-446a-8941-97231538ec98",
+          "jobId": "d69ef8af-1099-411d-8f66-2bd635fbb50d",
+          "chunkId": "2434560ae9855b151e2f92205f0fa7208a4252c4cebc927e9455a2e671c7411a",
+          "documentHash": "3434918395b188b5e1e5d41bf2b9901a2649ea0a9f8c83741b553eae83693f31",
+          "applicationUrl": "https://job-boards.greenhouse.io/cloudsek/jobs/6200261004",
+          "title": "SDE Intern - Frontend",
+          "company": "CloudSEK"
+        },
+        {
+          "sourceId": "J3-C3",
+          "retrievalSession": "dbe839f9-14d9-446a-8941-97231538ec98",
+          "jobId": "d69ef8af-1099-411d-8f66-2bd635fbb50d",
+          "chunkId": "e8b5f7914a1888a6b1403d37ade1b5531d41bf61aec5a8395751aae1278a5bc0",
+          "documentHash": "3434918395b188b5e1e5d41bf2b9901a2649ea0a9f8c83741b553eae83693f31",
+          "applicationUrl": "https://job-boards.greenhouse.io/cloudsek/jobs/6200261004",
+          "title": "SDE Intern - Frontend",
+          "company": "CloudSEK"
+        },
+        {
+          "sourceId": "J3-C4",
+          "retrievalSession": "dbe839f9-14d9-446a-8941-97231538ec98",
+          "jobId": "d69ef8af-1099-411d-8f66-2bd635fbb50d",
+          "chunkId": "70cd0309134b71b65abcb310d5ef77d0efb9b5a2faa6ee79f2a8868047ff46f8",
+          "documentHash": "3434918395b188b5e1e5d41bf2b9901a2649ea0a9f8c83741b553eae83693f31",
+          "applicationUrl": "https://job-boards.greenhouse.io/cloudsek/jobs/6200261004",
+          "title": "SDE Intern - Frontend",
+          "company": "CloudSEK"
+        },
+        {
+          "sourceId": "J4-C1",
+          "retrievalSession": "dbe839f9-14d9-446a-8941-97231538ec98",
+          "jobId": "275e22a9-a748-4901-bd1e-87843fa25670",
+          "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+          "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537",
+          "title": "Software Engineer (CPD) - Winter Intern",
+          "company": "Rubrik"
+        },
+        {
+          "sourceId": "J4-C2",
+          "retrievalSession": "dbe839f9-14d9-446a-8941-97231538ec98",
+          "jobId": "275e22a9-a748-4901-bd1e-87843fa25670",
+          "chunkId": "09d021c1f8dc51472f5a9e37c498850cf44f067b5fdbae2f24584d740a884d88",
+          "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537",
+          "title": "Software Engineer (CPD) - Winter Intern",
+          "company": "Rubrik"
+        },
+        {
+          "sourceId": "J5-C1",
+          "retrievalSession": "dbe839f9-14d9-446a-8941-97231538ec98",
+          "jobId": "9f2a9ab8-3b30-429d-9663-6e2e9809bc9e",
+          "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+          "title": "Software Engineer (UI) - Winter Intern",
+          "company": "Rubrik"
+        },
+        {
+          "sourceId": "J5-C2",
+          "retrievalSession": "dbe839f9-14d9-446a-8941-97231538ec98",
+          "jobId": "9f2a9ab8-3b30-429d-9663-6e2e9809bc9e",
+          "chunkId": "07b6e78307a234e7c14b813a15374cbc69b0fd8f0c223fb0b6f8f400b74450c1",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+          "title": "Software Engineer (UI) - Winter Intern",
+          "company": "Rubrik"
+        },
+        {
+          "sourceId": "J5-C3",
+          "retrievalSession": "dbe839f9-14d9-446a-8941-97231538ec98",
+          "jobId": "9f2a9ab8-3b30-429d-9663-6e2e9809bc9e",
+          "chunkId": "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+          "title": "Software Engineer (UI) - Winter Intern",
+          "company": "Rubrik"
+        },
+        {
+          "sourceId": "J6-C1",
+          "retrievalSession": "dbe839f9-14d9-446a-8941-97231538ec98",
+          "jobId": "7e006ba2-8894-4e76-bc1a-effd51794857",
+          "chunkId": "333b88f42447b6fcb63358dd18037abb2d8e13efdc9cf88cc019ee14ee4cbe12",
+          "documentHash": "18fffd7daa7fd8b2ccb12df665dc7c74bc28f1c1e8fac0c9f739c322b811c62b",
+          "applicationUrl": "https://job-boards.greenhouse.io/enterpret/jobs/7847134003",
+          "title": "[Backend, Onsite] Software Engineering Intern",
+          "company": "Enterpret"
+        },
+        {
+          "sourceId": "J6-C2",
+          "retrievalSession": "dbe839f9-14d9-446a-8941-97231538ec98",
+          "jobId": "7e006ba2-8894-4e76-bc1a-effd51794857",
+          "chunkId": "436cc1f6b6d4f54bd1cb00021ada7ce0a7a8344c03dc8eaa75f2415e681af14d",
+          "documentHash": "18fffd7daa7fd8b2ccb12df665dc7c74bc28f1c1e8fac0c9f739c322b811c62b",
+          "applicationUrl": "https://job-boards.greenhouse.io/enterpret/jobs/7847134003",
+          "title": "[Backend, Onsite] Software Engineering Intern",
+          "company": "Enterpret"
+        },
+        {
+          "sourceId": "J6-C3",
+          "retrievalSession": "dbe839f9-14d9-446a-8941-97231538ec98",
+          "jobId": "7e006ba2-8894-4e76-bc1a-effd51794857",
+          "chunkId": "8864b7acfdbcb8ca994a17b704cd6aeb4e1910d615f91b924c097d45a48db96e",
+          "documentHash": "18fffd7daa7fd8b2ccb12df665dc7c74bc28f1c1e8fac0c9f739c322b811c62b",
+          "applicationUrl": "https://job-boards.greenhouse.io/enterpret/jobs/7847134003",
+          "title": "[Backend, Onsite] Software Engineering Intern",
+          "company": "Enterpret"
+        },
+        {
+          "sourceId": "J6-C4",
+          "retrievalSession": "dbe839f9-14d9-446a-8941-97231538ec98",
+          "jobId": "7e006ba2-8894-4e76-bc1a-effd51794857",
+          "chunkId": "94ed7c031756fcd28f178dc96cf166a28947900106516191d85550acafd1110e",
+          "documentHash": "18fffd7daa7fd8b2ccb12df665dc7c74bc28f1c1e8fac0c9f739c322b811c62b",
+          "applicationUrl": "https://job-boards.greenhouse.io/enterpret/jobs/7847134003",
+          "title": "[Backend, Onsite] Software Engineering Intern",
+          "company": "Enterpret"
+        }
+      ]
+    },
+    {
+      "limit": 10,
+      "filters": {
+        "company": "Rubrik"
+      },
+      "elapsedMs": 92.81809999999996,
+      "jobs": [
+        {
+          "title": "Software Engineer (CPD) - Winter Intern",
+          "company": "Rubrik",
+          "status": "known_conflict",
+          "requirements": [
+            {
+              "field": "degree",
+              "expected": [
+                "bachelor",
+                "master"
+              ],
+              "candidateValue": "Bachelor",
+              "classification": "preferred",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "Bachelor’s or Master’s degree, preferably in Computer Science",
+              "outcome": "preferred",
+              "reason": "Degree alternatives are acceptable routes; preferred degrees are not mandatory exclusions"
+            },
+            {
+              "field": "fieldOfStudy",
+              "expected": "Bachelor’s or Master’s degree, preferably in Computer Science",
+              "candidateValue": "Computer Science",
+              "classification": "preferred",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "Bachelor’s or Master’s degree, preferably in Computer Science",
+              "outcome": "preferred",
+              "reason": "Field equivalence and related disciplines require verification; no unsupported equivalence inferred"
+            },
+            {
+              "field": "cgpa",
+              "expected": {
+                "minimum": 8,
+                "scale": null
+              },
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "CGPA 8 and above",
+              "outcome": "unknown",
+              "reason": "Employer grading scale is unstated; no scale or percentage conversion assumed"
+            },
+            {
+              "field": "graduationYear",
+              "expected": [
+                2027
+              ],
+              "candidateValue": 2026,
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "2027 graduates of Circuital branches only",
+              "outcome": "conflict",
+              "reason": "Only explicit academic cohort years; dates alone are not graduation requirements"
+            },
+            {
+              "field": "fieldOfStudy",
+              "expected": "2027 graduates of Circuital branches only",
+              "candidateValue": "Computer Science",
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "2027 graduates of Circuital branches only",
+              "outcome": "unknown",
+              "reason": "Academic field and branch equivalence require verification"
+            },
+            {
+              "field": "internshipAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "consistent",
+              "reason": "General availability does not confirm a particular date range or full-time duration"
+            },
+            {
+              "field": "internshipAvailable",
+              "expected": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "unknown",
+              "reason": "Specific dates and duration need confirmation beyond the general availability field"
+            },
+            {
+              "field": "onsiteAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "consistent",
+              "reason": "Onsite availability does not establish relocation or work authorization"
+            }
+          ],
+          "qualificationPassages": [
+            {
+              "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+              "chunkIndex": 1,
+              "chars": 745
+            },
+            {
+              "chunkId": "09d021c1f8dc51472f5a9e37c498850cf44f067b5fdbae2f24584d740a884d88",
+              "chunkIndex": 0,
+              "chars": 871
+            }
+          ]
+        },
+        {
+          "title": "Software Engineer (UI) - Winter Intern",
+          "company": "Rubrik",
+          "status": "known_conflict",
+          "requirements": [
+            {
+              "field": "cgpa",
+              "expected": {
+                "minimum": 8,
+                "scale": null
+              },
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "CGPA 8 and above",
+              "outcome": "unknown",
+              "reason": "Employer grading scale is unstated; no scale or percentage conversion assumed"
+            },
+            {
+              "field": "graduationYear",
+              "expected": [
+                2027
+              ],
+              "candidateValue": 2026,
+              "classification": "required",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "2027 graduates of Circuital branches only",
+              "outcome": "conflict",
+              "reason": "Only explicit academic cohort years; dates alone are not graduation requirements"
+            },
+            {
+              "field": "fieldOfStudy",
+              "expected": "2027 graduates of Circuital branches only",
+              "candidateValue": "Computer Science",
+              "classification": "required",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "2027 graduates of Circuital branches only",
+              "outcome": "unknown",
+              "reason": "Academic field and branch equivalence require verification"
+            },
+            {
+              "field": "internshipAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "consistent",
+              "reason": "General availability does not confirm a particular date range or full-time duration"
+            },
+            {
+              "field": "internshipAvailable",
+              "expected": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "unknown",
+              "reason": "Specific dates and duration need confirmation beyond the general availability field"
+            },
+            {
+              "field": "onsiteAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "consistent",
+              "reason": "Onsite availability does not establish relocation or work authorization"
+            },
+            {
+              "field": "degree",
+              "expected": [
+                "bachelor",
+                "master"
+              ],
+              "candidateValue": "Bachelor",
+              "classification": "required",
+              "sourceIds": [
+                "J2-C3"
+              ],
+              "evidence": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+              "outcome": "unknown",
+              "reason": "Degree alternatives are acceptable routes; preferred degrees are not mandatory exclusions"
+            },
+            {
+              "field": "fieldOfStudy",
+              "expected": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+              "candidateValue": "Computer Science",
+              "classification": "required",
+              "sourceIds": [
+                "J2-C3"
+              ],
+              "evidence": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+              "outcome": "unknown",
+              "reason": "Field equivalence and related disciplines require verification; no unsupported equivalence inferred"
+            },
+            {
+              "field": "locationPreferences",
+              "expected": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J2-C3"
+              ],
+              "evidence": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+              "outcome": "unknown",
+              "reason": "Enrollment, institution and geographic/legal restrictions require explicit verification; preferences are not legal eligibility"
+            }
+          ],
+          "qualificationPassages": [
+            {
+              "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+              "chunkIndex": 2,
+              "chars": 622
+            },
+            {
+              "chunkId": "07b6e78307a234e7c14b813a15374cbc69b0fd8f0c223fb0b6f8f400b74450c1",
+              "chunkIndex": 3,
+              "chars": 1121
+            },
+            {
+              "chunkId": "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997",
+              "chunkIndex": 1,
+              "chars": 1140
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "J1-C1",
+          "retrievalSession": "76273814-055f-4215-902c-1d19585599df",
+          "jobId": "275e22a9-a748-4901-bd1e-87843fa25670",
+          "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+          "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537",
+          "title": "Software Engineer (CPD) - Winter Intern",
+          "company": "Rubrik"
+        },
+        {
+          "sourceId": "J1-C2",
+          "retrievalSession": "76273814-055f-4215-902c-1d19585599df",
+          "jobId": "275e22a9-a748-4901-bd1e-87843fa25670",
+          "chunkId": "09d021c1f8dc51472f5a9e37c498850cf44f067b5fdbae2f24584d740a884d88",
+          "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537",
+          "title": "Software Engineer (CPD) - Winter Intern",
+          "company": "Rubrik"
+        },
+        {
+          "sourceId": "J2-C1",
+          "retrievalSession": "76273814-055f-4215-902c-1d19585599df",
+          "jobId": "9f2a9ab8-3b30-429d-9663-6e2e9809bc9e",
+          "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+          "title": "Software Engineer (UI) - Winter Intern",
+          "company": "Rubrik"
+        },
+        {
+          "sourceId": "J2-C2",
+          "retrievalSession": "76273814-055f-4215-902c-1d19585599df",
+          "jobId": "9f2a9ab8-3b30-429d-9663-6e2e9809bc9e",
+          "chunkId": "07b6e78307a234e7c14b813a15374cbc69b0fd8f0c223fb0b6f8f400b74450c1",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+          "title": "Software Engineer (UI) - Winter Intern",
+          "company": "Rubrik"
+        },
+        {
+          "sourceId": "J2-C3",
+          "retrievalSession": "76273814-055f-4215-902c-1d19585599df",
+          "jobId": "9f2a9ab8-3b30-429d-9663-6e2e9809bc9e",
+          "chunkId": "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+          "title": "Software Engineer (UI) - Winter Intern",
+          "company": "Rubrik"
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "limit": 5,
+      "filters": {},
+      "elapsedMs": 1277.7119,
+      "jobs": [
+        {
+          "title": "Frontend Intern",
+          "company": "TrueFoundry",
+          "status": "needs_verification",
+          "requirements": [
+            {
+              "field": "degree",
+              "expected": [
+                "bachelor"
+              ],
+              "candidateValue": "Bachelor",
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "Pursuing B.E/B.Tech in Computer Science",
+              "outcome": "consistent",
+              "reason": "Degree alternatives are acceptable routes; preferred degrees are not mandatory exclusions",
+              "citationUnavailable": false
+            },
+            {
+              "field": "fieldOfStudy",
+              "expected": [
+                "Computer Science"
+              ],
+              "candidateValue": "Computer Science",
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "Pursuing B.E/B.Tech in Computer Science",
+              "outcome": "consistent",
+              "reason": "Confirmed field matches an explicitly listed field; enrollment and degree are checked separately",
+              "citationUnavailable": false
+            },
+            {
+              "field": "academicEnrollment",
+              "expected": "Pursuing B.E/B.Tech in Computer Science",
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "Pursuing B.E/B.Tech in Computer Science",
+              "outcome": "unknown",
+              "reason": "Enrollment status is unconfirmed; graduation year does not establish current enrollment",
+              "citationUnavailable": false
+            }
+          ],
+          "qualificationPassages": [
+            {
+              "chunkId": "7f035fa832b54a2de25b2757c3f934ba0216743c2a1a6a722557634d71a0c001",
+              "chunkIndex": 3,
+              "chars": 645
+            },
+            {
+              "chunkId": "ae61f508087a2dfe9d708b63505ecc51782df7e5027e7c5f31fe17922512990e",
+              "chunkIndex": 2,
+              "chars": 1040
+            },
+            {
+              "chunkId": "c4f747ee907cf128e1f6b61eb004a2a47be23cb4bc525397550001b3d81ca811",
+              "chunkIndex": 0,
+              "chars": 1030
+            },
+            {
+              "chunkId": "b19a160ba92fd44bde2b0cc04131e47cfaeabebdbddca6ae57cc080f383262ef",
+              "chunkIndex": 1,
+              "chars": 970
+            }
+          ],
+          "eligibilityPassages": [
+            {
+              "chunkId": "7f035fa832b54a2de25b2757c3f934ba0216743c2a1a6a722557634d71a0c001",
+              "chunkIndex": 3
+            }
+          ]
+        },
+        {
+          "title": "Software Development Engineer Intern",
+          "company": "HackerRank",
+          "status": "needs_verification",
+          "requirements": [
+            {
+              "field": "internshipAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "unknown",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "This is a 6-month full-time onsite internship (Jan - June 2027).",
+              "outcome": "unknown",
+              "reason": "General availability does not confirm a particular date range or full-time duration",
+              "citationUnavailable": false
+            },
+            {
+              "field": "internshipDates",
+              "expected": "This is a 6-month full-time onsite internship (Jan - June 2027).",
+              "candidateValue": null,
+              "classification": "unknown",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "This is a 6-month full-time onsite internship (Jan - June 2027).",
+              "outcome": "unknown",
+              "reason": "Specific internship dates are not confirmed by general internship availability",
+              "citationUnavailable": false
+            },
+            {
+              "field": "internshipDuration",
+              "expected": {
+                "months": 6
+              },
+              "candidateValue": null,
+              "classification": "unknown",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "This is a 6-month full-time onsite internship (Jan - June 2027).",
+              "outcome": "unknown",
+              "reason": "Specific internship duration and hours need separate confirmation",
+              "citationUnavailable": false
+            },
+            {
+              "field": "onsiteAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "unknown",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "This is a 6-month full-time onsite internship (Jan - June 2027).",
+              "outcome": "unknown",
+              "reason": "Onsite availability does not establish relocation or work authorization",
+              "citationUnavailable": false
+            },
+            {
+              "field": "internshipAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "Please apply only if you're available full-time to work from the Bengaluru office for the entire duration.",
+              "outcome": "consistent",
+              "reason": "General availability does not confirm a particular date range or full-time duration",
+              "citationUnavailable": false
+            },
+            {
+              "field": "internshipDuration",
+              "expected": {
+                "fullTime": true
+              },
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "Please apply only if you're available full-time to work from the Bengaluru office for the entire duration.",
+              "outcome": "unknown",
+              "reason": "Specific internship duration and hours need separate confirmation",
+              "citationUnavailable": false
+            },
+            {
+              "field": "onsiteAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "Please apply only if you're available full-time to work from the Bengaluru office for the entire duration.",
+              "outcome": "consistent",
+              "reason": "Onsite availability does not establish relocation or work authorization",
+              "citationUnavailable": false
+            }
+          ],
+          "qualificationPassages": [
+            {
+              "chunkId": "de2fb4d79ef49ae1731321630d0264e4d98d61c3b758552410802bdf9afb6712",
+              "chunkIndex": 0,
+              "chars": 935
+            },
+            {
+              "chunkId": "2278c3cf549d319863acd04e5b2855be10b108d222f27f6d8f685f03f78b0373",
+              "chunkIndex": 1,
+              "chars": 1068
+            }
+          ],
+          "eligibilityPassages": [
+            {
+              "chunkId": "de2fb4d79ef49ae1731321630d0264e4d98d61c3b758552410802bdf9afb6712",
+              "chunkIndex": 0
+            },
+            {
+              "chunkId": "2278c3cf549d319863acd04e5b2855be10b108d222f27f6d8f685f03f78b0373",
+              "chunkIndex": 1
+            }
+          ]
+        },
+        {
+          "title": "SDE Intern - Frontend",
+          "company": "CloudSEK",
+          "status": "needs_verification",
+          "requirements": [
+            {
+              "field": "internshipAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "responsibility",
+              "sourceIds": [
+                "J3-C2"
+              ],
+              "evidence": "Duration of this internship will be 3-6 Months.",
+              "outcome": "unknown",
+              "reason": "General availability does not confirm a particular date range or full-time duration",
+              "citationUnavailable": false
+            },
+            {
+              "field": "internshipDuration",
+              "expected": {
+                "months": 6
+              },
+              "candidateValue": null,
+              "classification": "responsibility",
+              "sourceIds": [
+                "J3-C2"
+              ],
+              "evidence": "Duration of this internship will be 3-6 Months.",
+              "outcome": "unknown",
+              "reason": "Specific internship duration and hours need separate confirmation",
+              "citationUnavailable": false
+            }
+          ],
+          "qualificationPassages": [
+            {
+              "chunkId": "2434560ae9855b151e2f92205f0fa7208a4252c4cebc927e9455a2e671c7411a",
+              "chunkIndex": 3,
+              "chars": 1010
+            },
+            {
+              "chunkId": "e8b5f7914a1888a6b1403d37ade1b5531d41bf61aec5a8395751aae1278a5bc0",
+              "chunkIndex": 4,
+              "chars": 785
+            },
+            {
+              "chunkId": "8c090b119b12f15acc88a31889ae5793696b33dde18dd211775f1a2e8833f97e",
+              "chunkIndex": 2,
+              "chars": 684
+            },
+            {
+              "chunkId": "70cd0309134b71b65abcb310d5ef77d0efb9b5a2faa6ee79f2a8868047ff46f8",
+              "chunkIndex": 0,
+              "chars": 903
+            }
+          ],
+          "eligibilityPassages": [
+            {
+              "chunkId": "70cd0309134b71b65abcb310d5ef77d0efb9b5a2faa6ee79f2a8868047ff46f8",
+              "chunkIndex": 0
+            },
+            {
+              "chunkId": "2434560ae9855b151e2f92205f0fa7208a4252c4cebc927e9455a2e671c7411a",
+              "chunkIndex": 3
+            },
+            {
+              "chunkId": "e8b5f7914a1888a6b1403d37ade1b5531d41bf61aec5a8395751aae1278a5bc0",
+              "chunkIndex": 4
+            }
+          ]
+        },
+        {
+          "title": "Software Engineer (CPD) - Winter Intern",
+          "company": "Rubrik",
+          "status": "known_conflict",
+          "requirements": [
+            {
+              "field": "degree",
+              "expected": [
+                "bachelor",
+                "master"
+              ],
+              "candidateValue": "Bachelor",
+              "classification": "preferred",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "Bachelor’s or Master’s degree, preferably in Computer Science",
+              "outcome": "preferred",
+              "reason": "Degree alternatives are acceptable routes; preferred degrees are not mandatory exclusions",
+              "citationUnavailable": false
+            },
+            {
+              "field": "fieldOfStudy",
+              "expected": [
+                "Computer Science"
+              ],
+              "candidateValue": "Computer Science",
+              "classification": "preferred",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "Bachelor’s or Master’s degree, preferably in Computer Science",
+              "outcome": "preferred",
+              "reason": "Confirmed field matches an explicitly listed field; enrollment and degree are checked separately",
+              "citationUnavailable": false
+            },
+            {
+              "field": "cgpa",
+              "expected": {
+                "minimum": 8,
+                "scale": null
+              },
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "CGPA 8 and above",
+              "outcome": "unknown",
+              "reason": "Employer grading scale is unstated; no scale or percentage conversion assumed",
+              "citationUnavailable": false
+            },
+            {
+              "field": "graduationYear",
+              "expected": [
+                2027
+              ],
+              "candidateValue": 2026,
+              "classification": "required",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "2027 graduates of Circuital branches only",
+              "outcome": "conflict",
+              "reason": "Only explicit academic cohort years; dates alone are not graduation requirements",
+              "citationUnavailable": false
+            },
+            {
+              "field": "fieldOfStudy",
+              "expected": "2027 graduates of Circuital branches only",
+              "candidateValue": "Computer Science",
+              "classification": "required",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "2027 graduates of Circuital branches only",
+              "outcome": "unknown",
+              "reason": "Field equivalence and related disciplines require verification",
+              "citationUnavailable": false
+            },
+            {
+              "field": "internshipAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "consistent",
+              "reason": "General availability does not confirm a particular date range or full-time duration",
+              "citationUnavailable": false
+            },
+            {
+              "field": "internshipDates",
+              "expected": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "unknown",
+              "reason": "Specific internship dates are not confirmed by general internship availability",
+              "citationUnavailable": false
+            },
+            {
+              "field": "onsiteAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "consistent",
+              "reason": "Onsite availability does not establish relocation or work authorization",
+              "citationUnavailable": false
+            }
+          ],
+          "qualificationPassages": [
+            {
+              "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+              "chunkIndex": 1,
+              "chars": 745
+            },
+            {
+              "chunkId": "09d021c1f8dc51472f5a9e37c498850cf44f067b5fdbae2f24584d740a884d88",
+              "chunkIndex": 0,
+              "chars": 871
+            }
+          ],
+          "eligibilityPassages": [
+            {
+              "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+              "chunkIndex": 1
+            }
+          ]
+        },
+        {
+          "title": "Software Engineer (UI) - Winter Intern",
+          "company": "Rubrik",
+          "status": "known_conflict",
+          "requirements": [
+            {
+              "field": "degree",
+              "expected": [
+                "bachelor",
+                "master"
+              ],
+              "candidateValue": "Bachelor",
+              "classification": "required",
+              "sourceIds": [
+                "J5-C3"
+              ],
+              "evidence": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+              "outcome": "unknown",
+              "reason": "Degree alternatives are acceptable routes; preferred degrees are not mandatory exclusions",
+              "citationUnavailable": false
+            },
+            {
+              "field": "fieldOfStudy",
+              "expected": [
+                "Computer Science"
+              ],
+              "candidateValue": "Computer Science",
+              "classification": "required",
+              "sourceIds": [
+                "J5-C3"
+              ],
+              "evidence": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+              "outcome": "consistent",
+              "reason": "Confirmed field matches an explicitly listed field; enrollment and degree are checked separately",
+              "citationUnavailable": false
+            },
+            {
+              "field": "academicEnrollment",
+              "expected": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J5-C3"
+              ],
+              "evidence": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+              "outcome": "unknown",
+              "reason": "Enrollment status is unconfirmed; graduation year does not establish current enrollment",
+              "citationUnavailable": false
+            },
+            {
+              "field": "cgpa",
+              "expected": {
+                "minimum": 8,
+                "scale": null
+              },
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J5-C1"
+              ],
+              "evidence": "CGPA 8 and above",
+              "outcome": "unknown",
+              "reason": "Employer grading scale is unstated; no scale or percentage conversion assumed",
+              "citationUnavailable": false
+            },
+            {
+              "field": "graduationYear",
+              "expected": [
+                2027
+              ],
+              "candidateValue": 2026,
+              "classification": "required",
+              "sourceIds": [
+                "J5-C1"
+              ],
+              "evidence": "2027 graduates of Circuital branches only",
+              "outcome": "conflict",
+              "reason": "Only explicit academic cohort years; dates alone are not graduation requirements",
+              "citationUnavailable": false
+            },
+            {
+              "field": "fieldOfStudy",
+              "expected": "2027 graduates of Circuital branches only",
+              "candidateValue": "Computer Science",
+              "classification": "required",
+              "sourceIds": [
+                "J5-C1"
+              ],
+              "evidence": "2027 graduates of Circuital branches only",
+              "outcome": "unknown",
+              "reason": "Field equivalence and related disciplines require verification",
+              "citationUnavailable": false
+            },
+            {
+              "field": "internshipAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J5-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "consistent",
+              "reason": "General availability does not confirm a particular date range or full-time duration",
+              "citationUnavailable": false
+            },
+            {
+              "field": "internshipDates",
+              "expected": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J5-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "unknown",
+              "reason": "Specific internship dates are not confirmed by general internship availability",
+              "citationUnavailable": false
+            },
+            {
+              "field": "onsiteAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J5-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "consistent",
+              "reason": "Onsite availability does not establish relocation or work authorization",
+              "citationUnavailable": false
+            }
+          ],
+          "qualificationPassages": [
+            {
+              "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+              "chunkIndex": 2,
+              "chars": 622
+            },
+            {
+              "chunkId": "07b6e78307a234e7c14b813a15374cbc69b0fd8f0c223fb0b6f8f400b74450c1",
+              "chunkIndex": 3,
+              "chars": 1121
+            },
+            {
+              "chunkId": "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997",
+              "chunkIndex": 1,
+              "chars": 1140
+            }
+          ],
+          "eligibilityPassages": [
+            {
+              "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+              "chunkIndex": 2
+            },
+            {
+              "chunkId": "07b6e78307a234e7c14b813a15374cbc69b0fd8f0c223fb0b6f8f400b74450c1",
+              "chunkIndex": 3
+            },
+            {
+              "chunkId": "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997",
+              "chunkIndex": 1
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "J1-C1",
+          "retrievalSession": "61f0195e-a30a-4200-841e-52e1deb4f635",
+          "jobId": "52ab93e2-b0f0-46f0-b622-ff2cb22c4a09",
+          "chunkId": "7f035fa832b54a2de25b2757c3f934ba0216743c2a1a6a722557634d71a0c001",
+          "documentHash": "9bfc30327c4b1fafebf2e862f7674f7f296e24edc546f214f4fff48d9be1c286",
+          "applicationUrl": "https://app.careerpuck.com/job-board/truefoundry/job/5127144008?gh_jid=5127144008",
+          "title": "Frontend Intern",
+          "company": "TrueFoundry"
+        },
+        {
+          "sourceId": "J1-C2",
+          "retrievalSession": "61f0195e-a30a-4200-841e-52e1deb4f635",
+          "jobId": "52ab93e2-b0f0-46f0-b622-ff2cb22c4a09",
+          "chunkId": "ae61f508087a2dfe9d708b63505ecc51782df7e5027e7c5f31fe17922512990e",
+          "documentHash": "9bfc30327c4b1fafebf2e862f7674f7f296e24edc546f214f4fff48d9be1c286",
+          "applicationUrl": "https://app.careerpuck.com/job-board/truefoundry/job/5127144008?gh_jid=5127144008",
+          "title": "Frontend Intern",
+          "company": "TrueFoundry"
+        },
+        {
+          "sourceId": "J1-C3",
+          "retrievalSession": "61f0195e-a30a-4200-841e-52e1deb4f635",
+          "jobId": "52ab93e2-b0f0-46f0-b622-ff2cb22c4a09",
+          "chunkId": "c4f747ee907cf128e1f6b61eb004a2a47be23cb4bc525397550001b3d81ca811",
+          "documentHash": "9bfc30327c4b1fafebf2e862f7674f7f296e24edc546f214f4fff48d9be1c286",
+          "applicationUrl": "https://app.careerpuck.com/job-board/truefoundry/job/5127144008?gh_jid=5127144008",
+          "title": "Frontend Intern",
+          "company": "TrueFoundry"
+        },
+        {
+          "sourceId": "J1-C4",
+          "retrievalSession": "61f0195e-a30a-4200-841e-52e1deb4f635",
+          "jobId": "52ab93e2-b0f0-46f0-b622-ff2cb22c4a09",
+          "chunkId": "b19a160ba92fd44bde2b0cc04131e47cfaeabebdbddca6ae57cc080f383262ef",
+          "documentHash": "9bfc30327c4b1fafebf2e862f7674f7f296e24edc546f214f4fff48d9be1c286",
+          "applicationUrl": "https://app.careerpuck.com/job-board/truefoundry/job/5127144008?gh_jid=5127144008",
+          "title": "Frontend Intern",
+          "company": "TrueFoundry"
+        },
+        {
+          "sourceId": "J2-C1",
+          "retrievalSession": "61f0195e-a30a-4200-841e-52e1deb4f635",
+          "jobId": "995f168d-6aae-4a63-90d0-825988894f84",
+          "chunkId": "de2fb4d79ef49ae1731321630d0264e4d98d61c3b758552410802bdf9afb6712",
+          "documentHash": "60f19028d6aed0eed75a664a4b4bc4b834ce1ada29ffd8682207aa0313fbf676",
+          "applicationUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/8229735",
+          "title": "Software Development Engineer Intern",
+          "company": "HackerRank"
+        },
+        {
+          "sourceId": "J2-C2",
+          "retrievalSession": "61f0195e-a30a-4200-841e-52e1deb4f635",
+          "jobId": "995f168d-6aae-4a63-90d0-825988894f84",
+          "chunkId": "2278c3cf549d319863acd04e5b2855be10b108d222f27f6d8f685f03f78b0373",
+          "documentHash": "60f19028d6aed0eed75a664a4b4bc4b834ce1ada29ffd8682207aa0313fbf676",
+          "applicationUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/8229735",
+          "title": "Software Development Engineer Intern",
+          "company": "HackerRank"
+        },
+        {
+          "sourceId": "J3-C1",
+          "retrievalSession": "61f0195e-a30a-4200-841e-52e1deb4f635",
+          "jobId": "d69ef8af-1099-411d-8f66-2bd635fbb50d",
+          "chunkId": "2434560ae9855b151e2f92205f0fa7208a4252c4cebc927e9455a2e671c7411a",
+          "documentHash": "3434918395b188b5e1e5d41bf2b9901a2649ea0a9f8c83741b553eae83693f31",
+          "applicationUrl": "https://job-boards.greenhouse.io/cloudsek/jobs/6200261004",
+          "title": "SDE Intern - Frontend",
+          "company": "CloudSEK"
+        },
+        {
+          "sourceId": "J3-C2",
+          "retrievalSession": "61f0195e-a30a-4200-841e-52e1deb4f635",
+          "jobId": "d69ef8af-1099-411d-8f66-2bd635fbb50d",
+          "chunkId": "e8b5f7914a1888a6b1403d37ade1b5531d41bf61aec5a8395751aae1278a5bc0",
+          "documentHash": "3434918395b188b5e1e5d41bf2b9901a2649ea0a9f8c83741b553eae83693f31",
+          "applicationUrl": "https://job-boards.greenhouse.io/cloudsek/jobs/6200261004",
+          "title": "SDE Intern - Frontend",
+          "company": "CloudSEK"
+        },
+        {
+          "sourceId": "J3-C3",
+          "retrievalSession": "61f0195e-a30a-4200-841e-52e1deb4f635",
+          "jobId": "d69ef8af-1099-411d-8f66-2bd635fbb50d",
+          "chunkId": "8c090b119b12f15acc88a31889ae5793696b33dde18dd211775f1a2e8833f97e",
+          "documentHash": "3434918395b188b5e1e5d41bf2b9901a2649ea0a9f8c83741b553eae83693f31",
+          "applicationUrl": "https://job-boards.greenhouse.io/cloudsek/jobs/6200261004",
+          "title": "SDE Intern - Frontend",
+          "company": "CloudSEK"
+        },
+        {
+          "sourceId": "J3-C4",
+          "retrievalSession": "61f0195e-a30a-4200-841e-52e1deb4f635",
+          "jobId": "d69ef8af-1099-411d-8f66-2bd635fbb50d",
+          "chunkId": "70cd0309134b71b65abcb310d5ef77d0efb9b5a2faa6ee79f2a8868047ff46f8",
+          "documentHash": "3434918395b188b5e1e5d41bf2b9901a2649ea0a9f8c83741b553eae83693f31",
+          "applicationUrl": "https://job-boards.greenhouse.io/cloudsek/jobs/6200261004",
+          "title": "SDE Intern - Frontend",
+          "company": "CloudSEK"
+        },
+        {
+          "sourceId": "J4-C1",
+          "retrievalSession": "61f0195e-a30a-4200-841e-52e1deb4f635",
+          "jobId": "275e22a9-a748-4901-bd1e-87843fa25670",
+          "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+          "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537",
+          "title": "Software Engineer (CPD) - Winter Intern",
+          "company": "Rubrik"
+        },
+        {
+          "sourceId": "J4-C2",
+          "retrievalSession": "61f0195e-a30a-4200-841e-52e1deb4f635",
+          "jobId": "275e22a9-a748-4901-bd1e-87843fa25670",
+          "chunkId": "09d021c1f8dc51472f5a9e37c498850cf44f067b5fdbae2f24584d740a884d88",
+          "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537",
+          "title": "Software Engineer (CPD) - Winter Intern",
+          "company": "Rubrik"
+        },
+        {
+          "sourceId": "J5-C1",
+          "retrievalSession": "61f0195e-a30a-4200-841e-52e1deb4f635",
+          "jobId": "9f2a9ab8-3b30-429d-9663-6e2e9809bc9e",
+          "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+          "title": "Software Engineer (UI) - Winter Intern",
+          "company": "Rubrik"
+        },
+        {
+          "sourceId": "J5-C2",
+          "retrievalSession": "61f0195e-a30a-4200-841e-52e1deb4f635",
+          "jobId": "9f2a9ab8-3b30-429d-9663-6e2e9809bc9e",
+          "chunkId": "07b6e78307a234e7c14b813a15374cbc69b0fd8f0c223fb0b6f8f400b74450c1",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+          "title": "Software Engineer (UI) - Winter Intern",
+          "company": "Rubrik"
+        },
+        {
+          "sourceId": "J5-C3",
+          "retrievalSession": "61f0195e-a30a-4200-841e-52e1deb4f635",
+          "jobId": "9f2a9ab8-3b30-429d-9663-6e2e9809bc9e",
+          "chunkId": "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+          "title": "Software Engineer (UI) - Winter Intern",
+          "company": "Rubrik"
+        }
+      ]
+    },
+    {
+      "limit": 10,
+      "filters": {},
+      "elapsedMs": 304.85490000000027,
+      "jobs": [
+        {
+          "title": "Frontend Intern",
+          "company": "TrueFoundry",
+          "status": "needs_verification",
+          "requirements": [
+            {
+              "field": "degree",
+              "expected": [
+                "bachelor"
+              ],
+              "candidateValue": "Bachelor",
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "Pursuing B.E/B.Tech in Computer Science",
+              "outcome": "consistent",
+              "reason": "Degree alternatives are acceptable routes; preferred degrees are not mandatory exclusions",
+              "citationUnavailable": false
+            },
+            {
+              "field": "fieldOfStudy",
+              "expected": [
+                "Computer Science"
+              ],
+              "candidateValue": "Computer Science",
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "Pursuing B.E/B.Tech in Computer Science",
+              "outcome": "consistent",
+              "reason": "Confirmed field matches an explicitly listed field; enrollment and degree are checked separately",
+              "citationUnavailable": false
+            },
+            {
+              "field": "academicEnrollment",
+              "expected": "Pursuing B.E/B.Tech in Computer Science",
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "Pursuing B.E/B.Tech in Computer Science",
+              "outcome": "unknown",
+              "reason": "Enrollment status is unconfirmed; graduation year does not establish current enrollment",
+              "citationUnavailable": false
+            }
+          ],
+          "qualificationPassages": [
+            {
+              "chunkId": "7f035fa832b54a2de25b2757c3f934ba0216743c2a1a6a722557634d71a0c001",
+              "chunkIndex": 3,
+              "chars": 645
+            },
+            {
+              "chunkId": "ae61f508087a2dfe9d708b63505ecc51782df7e5027e7c5f31fe17922512990e",
+              "chunkIndex": 2,
+              "chars": 1040
+            },
+            {
+              "chunkId": "c4f747ee907cf128e1f6b61eb004a2a47be23cb4bc525397550001b3d81ca811",
+              "chunkIndex": 0,
+              "chars": 1030
+            },
+            {
+              "chunkId": "b19a160ba92fd44bde2b0cc04131e47cfaeabebdbddca6ae57cc080f383262ef",
+              "chunkIndex": 1,
+              "chars": 970
+            }
+          ],
+          "eligibilityPassages": [
+            {
+              "chunkId": "7f035fa832b54a2de25b2757c3f934ba0216743c2a1a6a722557634d71a0c001",
+              "chunkIndex": 3
+            }
+          ]
+        },
+        {
+          "title": "Software Development Engineer Intern",
+          "company": "HackerRank",
+          "status": "needs_verification",
+          "requirements": [
+            {
+              "field": "internshipAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "unknown",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "This is a 6-month full-time onsite internship (Jan - June 2027).",
+              "outcome": "unknown",
+              "reason": "General availability does not confirm a particular date range or full-time duration",
+              "citationUnavailable": false
+            },
+            {
+              "field": "internshipDates",
+              "expected": "This is a 6-month full-time onsite internship (Jan - June 2027).",
+              "candidateValue": null,
+              "classification": "unknown",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "This is a 6-month full-time onsite internship (Jan - June 2027).",
+              "outcome": "unknown",
+              "reason": "Specific internship dates are not confirmed by general internship availability",
+              "citationUnavailable": false
+            },
+            {
+              "field": "internshipDuration",
+              "expected": {
+                "months": 6
+              },
+              "candidateValue": null,
+              "classification": "unknown",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "This is a 6-month full-time onsite internship (Jan - June 2027).",
+              "outcome": "unknown",
+              "reason": "Specific internship duration and hours need separate confirmation",
+              "citationUnavailable": false
+            },
+            {
+              "field": "onsiteAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "unknown",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "This is a 6-month full-time onsite internship (Jan - June 2027).",
+              "outcome": "unknown",
+              "reason": "Onsite availability does not establish relocation or work authorization",
+              "citationUnavailable": false
+            },
+            {
+              "field": "internshipAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "Please apply only if you're available full-time to work from the Bengaluru office for the entire duration.",
+              "outcome": "consistent",
+              "reason": "General availability does not confirm a particular date range or full-time duration",
+              "citationUnavailable": false
+            },
+            {
+              "field": "internshipDuration",
+              "expected": {
+                "fullTime": true
+              },
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "Please apply only if you're available full-time to work from the Bengaluru office for the entire duration.",
+              "outcome": "unknown",
+              "reason": "Specific internship duration and hours need separate confirmation",
+              "citationUnavailable": false
+            },
+            {
+              "field": "onsiteAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "Please apply only if you're available full-time to work from the Bengaluru office for the entire duration.",
+              "outcome": "consistent",
+              "reason": "Onsite availability does not establish relocation or work authorization",
+              "citationUnavailable": false
+            }
+          ],
+          "qualificationPassages": [
+            {
+              "chunkId": "de2fb4d79ef49ae1731321630d0264e4d98d61c3b758552410802bdf9afb6712",
+              "chunkIndex": 0,
+              "chars": 935
+            },
+            {
+              "chunkId": "2278c3cf549d319863acd04e5b2855be10b108d222f27f6d8f685f03f78b0373",
+              "chunkIndex": 1,
+              "chars": 1068
+            }
+          ],
+          "eligibilityPassages": [
+            {
+              "chunkId": "de2fb4d79ef49ae1731321630d0264e4d98d61c3b758552410802bdf9afb6712",
+              "chunkIndex": 0
+            },
+            {
+              "chunkId": "2278c3cf549d319863acd04e5b2855be10b108d222f27f6d8f685f03f78b0373",
+              "chunkIndex": 1
+            }
+          ]
+        },
+        {
+          "title": "SDE Intern - Frontend",
+          "company": "CloudSEK",
+          "status": "needs_verification",
+          "requirements": [
+            {
+              "field": "internshipAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "responsibility",
+              "sourceIds": [
+                "J3-C2"
+              ],
+              "evidence": "Duration of this internship will be 3-6 Months.",
+              "outcome": "unknown",
+              "reason": "General availability does not confirm a particular date range or full-time duration",
+              "citationUnavailable": false
+            },
+            {
+              "field": "internshipDuration",
+              "expected": {
+                "months": 6
+              },
+              "candidateValue": null,
+              "classification": "responsibility",
+              "sourceIds": [
+                "J3-C2"
+              ],
+              "evidence": "Duration of this internship will be 3-6 Months.",
+              "outcome": "unknown",
+              "reason": "Specific internship duration and hours need separate confirmation",
+              "citationUnavailable": false
+            }
+          ],
+          "qualificationPassages": [
+            {
+              "chunkId": "2434560ae9855b151e2f92205f0fa7208a4252c4cebc927e9455a2e671c7411a",
+              "chunkIndex": 3,
+              "chars": 1010
+            },
+            {
+              "chunkId": "e8b5f7914a1888a6b1403d37ade1b5531d41bf61aec5a8395751aae1278a5bc0",
+              "chunkIndex": 4,
+              "chars": 785
+            },
+            {
+              "chunkId": "8c090b119b12f15acc88a31889ae5793696b33dde18dd211775f1a2e8833f97e",
+              "chunkIndex": 2,
+              "chars": 684
+            },
+            {
+              "chunkId": "70cd0309134b71b65abcb310d5ef77d0efb9b5a2faa6ee79f2a8868047ff46f8",
+              "chunkIndex": 0,
+              "chars": 903
+            }
+          ],
+          "eligibilityPassages": [
+            {
+              "chunkId": "70cd0309134b71b65abcb310d5ef77d0efb9b5a2faa6ee79f2a8868047ff46f8",
+              "chunkIndex": 0
+            },
+            {
+              "chunkId": "2434560ae9855b151e2f92205f0fa7208a4252c4cebc927e9455a2e671c7411a",
+              "chunkIndex": 3
+            },
+            {
+              "chunkId": "e8b5f7914a1888a6b1403d37ade1b5531d41bf61aec5a8395751aae1278a5bc0",
+              "chunkIndex": 4
+            }
+          ]
+        },
+        {
+          "title": "Software Engineer (CPD) - Winter Intern",
+          "company": "Rubrik",
+          "status": "known_conflict",
+          "requirements": [
+            {
+              "field": "degree",
+              "expected": [
+                "bachelor",
+                "master"
+              ],
+              "candidateValue": "Bachelor",
+              "classification": "preferred",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "Bachelor’s or Master’s degree, preferably in Computer Science",
+              "outcome": "preferred",
+              "reason": "Degree alternatives are acceptable routes; preferred degrees are not mandatory exclusions",
+              "citationUnavailable": false
+            },
+            {
+              "field": "fieldOfStudy",
+              "expected": [
+                "Computer Science"
+              ],
+              "candidateValue": "Computer Science",
+              "classification": "preferred",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "Bachelor’s or Master’s degree, preferably in Computer Science",
+              "outcome": "preferred",
+              "reason": "Confirmed field matches an explicitly listed field; enrollment and degree are checked separately",
+              "citationUnavailable": false
+            },
+            {
+              "field": "cgpa",
+              "expected": {
+                "minimum": 8,
+                "scale": null
+              },
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "CGPA 8 and above",
+              "outcome": "unknown",
+              "reason": "Employer grading scale is unstated; no scale or percentage conversion assumed",
+              "citationUnavailable": false
+            },
+            {
+              "field": "graduationYear",
+              "expected": [
+                2027
+              ],
+              "candidateValue": 2026,
+              "classification": "required",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "2027 graduates of Circuital branches only",
+              "outcome": "conflict",
+              "reason": "Only explicit academic cohort years; dates alone are not graduation requirements",
+              "citationUnavailable": false
+            },
+            {
+              "field": "fieldOfStudy",
+              "expected": "2027 graduates of Circuital branches only",
+              "candidateValue": "Computer Science",
+              "classification": "required",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "2027 graduates of Circuital branches only",
+              "outcome": "unknown",
+              "reason": "Field equivalence and related disciplines require verification",
+              "citationUnavailable": false
+            },
+            {
+              "field": "internshipAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "consistent",
+              "reason": "General availability does not confirm a particular date range or full-time duration",
+              "citationUnavailable": false
+            },
+            {
+              "field": "internshipDates",
+              "expected": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "unknown",
+              "reason": "Specific internship dates are not confirmed by general internship availability",
+              "citationUnavailable": false
+            },
+            {
+              "field": "onsiteAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J4-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "consistent",
+              "reason": "Onsite availability does not establish relocation or work authorization",
+              "citationUnavailable": false
+            }
+          ],
+          "qualificationPassages": [
+            {
+              "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+              "chunkIndex": 1,
+              "chars": 745
+            },
+            {
+              "chunkId": "09d021c1f8dc51472f5a9e37c498850cf44f067b5fdbae2f24584d740a884d88",
+              "chunkIndex": 0,
+              "chars": 871
+            }
+          ],
+          "eligibilityPassages": [
+            {
+              "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+              "chunkIndex": 1
+            }
+          ]
+        },
+        {
+          "title": "Software Engineer (UI) - Winter Intern",
+          "company": "Rubrik",
+          "status": "known_conflict",
+          "requirements": [
+            {
+              "field": "degree",
+              "expected": [
+                "bachelor",
+                "master"
+              ],
+              "candidateValue": "Bachelor",
+              "classification": "required",
+              "sourceIds": [
+                "J5-C3"
+              ],
+              "evidence": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+              "outcome": "unknown",
+              "reason": "Degree alternatives are acceptable routes; preferred degrees are not mandatory exclusions",
+              "citationUnavailable": false
+            },
+            {
+              "field": "fieldOfStudy",
+              "expected": [
+                "Computer Science"
+              ],
+              "candidateValue": "Computer Science",
+              "classification": "required",
+              "sourceIds": [
+                "J5-C3"
+              ],
+              "evidence": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+              "outcome": "consistent",
+              "reason": "Confirmed field matches an explicitly listed field; enrollment and degree are checked separately",
+              "citationUnavailable": false
+            },
+            {
+              "field": "academicEnrollment",
+              "expected": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J5-C3"
+              ],
+              "evidence": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+              "outcome": "unknown",
+              "reason": "Enrollment status is unconfirmed; graduation year does not establish current enrollment",
+              "citationUnavailable": false
+            },
+            {
+              "field": "cgpa",
+              "expected": {
+                "minimum": 8,
+                "scale": null
+              },
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J5-C1"
+              ],
+              "evidence": "CGPA 8 and above",
+              "outcome": "unknown",
+              "reason": "Employer grading scale is unstated; no scale or percentage conversion assumed",
+              "citationUnavailable": false
+            },
+            {
+              "field": "graduationYear",
+              "expected": [
+                2027
+              ],
+              "candidateValue": 2026,
+              "classification": "required",
+              "sourceIds": [
+                "J5-C1"
+              ],
+              "evidence": "2027 graduates of Circuital branches only",
+              "outcome": "conflict",
+              "reason": "Only explicit academic cohort years; dates alone are not graduation requirements",
+              "citationUnavailable": false
+            },
+            {
+              "field": "fieldOfStudy",
+              "expected": "2027 graduates of Circuital branches only",
+              "candidateValue": "Computer Science",
+              "classification": "required",
+              "sourceIds": [
+                "J5-C1"
+              ],
+              "evidence": "2027 graduates of Circuital branches only",
+              "outcome": "unknown",
+              "reason": "Field equivalence and related disciplines require verification",
+              "citationUnavailable": false
+            },
+            {
+              "field": "internshipAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J5-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "consistent",
+              "reason": "General availability does not confirm a particular date range or full-time duration",
+              "citationUnavailable": false
+            },
+            {
+              "field": "internshipDates",
+              "expected": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J5-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "unknown",
+              "reason": "Specific internship dates are not confirmed by general internship availability",
+              "citationUnavailable": false
+            },
+            {
+              "field": "onsiteAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J5-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "consistent",
+              "reason": "Onsite availability does not establish relocation or work authorization",
+              "citationUnavailable": false
+            }
+          ],
+          "qualificationPassages": [
+            {
+              "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+              "chunkIndex": 2,
+              "chars": 622
+            },
+            {
+              "chunkId": "07b6e78307a234e7c14b813a15374cbc69b0fd8f0c223fb0b6f8f400b74450c1",
+              "chunkIndex": 3,
+              "chars": 1121
+            },
+            {
+              "chunkId": "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997",
+              "chunkIndex": 1,
+              "chars": 1140
+            }
+          ],
+          "eligibilityPassages": [
+            {
+              "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+              "chunkIndex": 2
+            },
+            {
+              "chunkId": "07b6e78307a234e7c14b813a15374cbc69b0fd8f0c223fb0b6f8f400b74450c1",
+              "chunkIndex": 3
+            },
+            {
+              "chunkId": "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997",
+              "chunkIndex": 1
+            }
+          ]
+        },
+        {
+          "title": "[Backend, Onsite] Software Engineering Intern",
+          "company": "Enterpret",
+          "status": "known_conflict",
+          "requirements": [
+            {
+              "field": "onsiteAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J6-C1"
+              ],
+              "evidence": "Onsite in Bangalore is a must-have: you're able and willing to work from our Bangalore office in person.",
+              "outcome": "consistent",
+              "reason": "Onsite availability does not establish relocation or work authorization",
+              "citationUnavailable": false
+            },
+            {
+              "field": "degree",
+              "expected": [],
+              "candidateValue": "Bachelor",
+              "classification": "required",
+              "sourceIds": [
+                "J6-C1"
+              ],
+              "evidence": "Pursuing a degree in Computer Science or Engineering from a Tier 1 college.",
+              "outcome": "unknown",
+              "reason": "Degree alternatives are acceptable routes; preferred degrees are not mandatory exclusions",
+              "citationUnavailable": false
+            },
+            {
+              "field": "fieldOfStudy",
+              "expected": [
+                "Computer Science"
+              ],
+              "candidateValue": "Computer Science",
+              "classification": "required",
+              "sourceIds": [
+                "J6-C1"
+              ],
+              "evidence": "Pursuing a degree in Computer Science or Engineering from a Tier 1 college.",
+              "outcome": "consistent",
+              "reason": "Confirmed field matches an explicitly listed field; enrollment and degree are checked separately",
+              "citationUnavailable": false
+            },
+            {
+              "field": "academicEnrollment",
+              "expected": "Pursuing a degree in Computer Science or Engineering from a Tier 1 college.",
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J6-C1"
+              ],
+              "evidence": "Pursuing a degree in Computer Science or Engineering from a Tier 1 college.",
+              "outcome": "unknown",
+              "reason": "Enrollment status is unconfirmed; graduation year does not establish current enrollment",
+              "citationUnavailable": false
+            },
+            {
+              "field": "institution",
+              "expected": "Pursuing a degree in Computer Science or Engineering from a Tier 1 college.",
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J6-C1"
+              ],
+              "evidence": "Pursuing a degree in Computer Science or Engineering from a Tier 1 college.",
+              "outcome": "unknown",
+              "reason": "Institution requirements are separate from degree, field of study and geography",
+              "citationUnavailable": false
+            },
+            {
+              "field": "internshipExperienceMonths",
+              "expected": {
+                "priorInternship": true
+              },
+              "candidateValue": 0,
+              "classification": "required",
+              "sourceIds": [
+                "J6-C1"
+              ],
+              "evidence": "At least one prior internship in a relevant engineering or backend/AI role.",
+              "outcome": "conflict",
+              "reason": "Positive months do not establish completion of the required prior internship",
+              "citationUnavailable": false
+            }
+          ],
+          "qualificationPassages": [
+            {
+              "chunkId": "333b88f42447b6fcb63358dd18037abb2d8e13efdc9cf88cc019ee14ee4cbe12",
+              "chunkIndex": 2,
+              "chars": 927
+            },
+            {
+              "chunkId": "436cc1f6b6d4f54bd1cb00021ada7ce0a7a8344c03dc8eaa75f2415e681af14d",
+              "chunkIndex": 3,
+              "chars": 1022
+            },
+            {
+              "chunkId": "8864b7acfdbcb8ca994a17b704cd6aeb4e1910d615f91b924c097d45a48db96e",
+              "chunkIndex": 0,
+              "chars": 1081
+            },
+            {
+              "chunkId": "94ed7c031756fcd28f178dc96cf166a28947900106516191d85550acafd1110e",
+              "chunkIndex": 1,
+              "chars": 994
+            }
+          ],
+          "eligibilityPassages": [
+            {
+              "chunkId": "333b88f42447b6fcb63358dd18037abb2d8e13efdc9cf88cc019ee14ee4cbe12",
+              "chunkIndex": 2
+            },
+            {
+              "chunkId": "8864b7acfdbcb8ca994a17b704cd6aeb4e1910d615f91b924c097d45a48db96e",
+              "chunkIndex": 0
+            },
+            {
+              "chunkId": "436cc1f6b6d4f54bd1cb00021ada7ce0a7a8344c03dc8eaa75f2415e681af14d",
+              "chunkIndex": 3
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "J1-C1",
+          "retrievalSession": "2c0a7650-95e5-4ce8-b309-20f913cdfe1c",
+          "jobId": "52ab93e2-b0f0-46f0-b622-ff2cb22c4a09",
+          "chunkId": "7f035fa832b54a2de25b2757c3f934ba0216743c2a1a6a722557634d71a0c001",
+          "documentHash": "9bfc30327c4b1fafebf2e862f7674f7f296e24edc546f214f4fff48d9be1c286",
+          "applicationUrl": "https://app.careerpuck.com/job-board/truefoundry/job/5127144008?gh_jid=5127144008",
+          "title": "Frontend Intern",
+          "company": "TrueFoundry"
+        },
+        {
+          "sourceId": "J1-C2",
+          "retrievalSession": "2c0a7650-95e5-4ce8-b309-20f913cdfe1c",
+          "jobId": "52ab93e2-b0f0-46f0-b622-ff2cb22c4a09",
+          "chunkId": "ae61f508087a2dfe9d708b63505ecc51782df7e5027e7c5f31fe17922512990e",
+          "documentHash": "9bfc30327c4b1fafebf2e862f7674f7f296e24edc546f214f4fff48d9be1c286",
+          "applicationUrl": "https://app.careerpuck.com/job-board/truefoundry/job/5127144008?gh_jid=5127144008",
+          "title": "Frontend Intern",
+          "company": "TrueFoundry"
+        },
+        {
+          "sourceId": "J1-C3",
+          "retrievalSession": "2c0a7650-95e5-4ce8-b309-20f913cdfe1c",
+          "jobId": "52ab93e2-b0f0-46f0-b622-ff2cb22c4a09",
+          "chunkId": "c4f747ee907cf128e1f6b61eb004a2a47be23cb4bc525397550001b3d81ca811",
+          "documentHash": "9bfc30327c4b1fafebf2e862f7674f7f296e24edc546f214f4fff48d9be1c286",
+          "applicationUrl": "https://app.careerpuck.com/job-board/truefoundry/job/5127144008?gh_jid=5127144008",
+          "title": "Frontend Intern",
+          "company": "TrueFoundry"
+        },
+        {
+          "sourceId": "J1-C4",
+          "retrievalSession": "2c0a7650-95e5-4ce8-b309-20f913cdfe1c",
+          "jobId": "52ab93e2-b0f0-46f0-b622-ff2cb22c4a09",
+          "chunkId": "b19a160ba92fd44bde2b0cc04131e47cfaeabebdbddca6ae57cc080f383262ef",
+          "documentHash": "9bfc30327c4b1fafebf2e862f7674f7f296e24edc546f214f4fff48d9be1c286",
+          "applicationUrl": "https://app.careerpuck.com/job-board/truefoundry/job/5127144008?gh_jid=5127144008",
+          "title": "Frontend Intern",
+          "company": "TrueFoundry"
+        },
+        {
+          "sourceId": "J2-C1",
+          "retrievalSession": "2c0a7650-95e5-4ce8-b309-20f913cdfe1c",
+          "jobId": "995f168d-6aae-4a63-90d0-825988894f84",
+          "chunkId": "de2fb4d79ef49ae1731321630d0264e4d98d61c3b758552410802bdf9afb6712",
+          "documentHash": "60f19028d6aed0eed75a664a4b4bc4b834ce1ada29ffd8682207aa0313fbf676",
+          "applicationUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/8229735",
+          "title": "Software Development Engineer Intern",
+          "company": "HackerRank"
+        },
+        {
+          "sourceId": "J2-C2",
+          "retrievalSession": "2c0a7650-95e5-4ce8-b309-20f913cdfe1c",
+          "jobId": "995f168d-6aae-4a63-90d0-825988894f84",
+          "chunkId": "2278c3cf549d319863acd04e5b2855be10b108d222f27f6d8f685f03f78b0373",
+          "documentHash": "60f19028d6aed0eed75a664a4b4bc4b834ce1ada29ffd8682207aa0313fbf676",
+          "applicationUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/8229735",
+          "title": "Software Development Engineer Intern",
+          "company": "HackerRank"
+        },
+        {
+          "sourceId": "J3-C1",
+          "retrievalSession": "2c0a7650-95e5-4ce8-b309-20f913cdfe1c",
+          "jobId": "d69ef8af-1099-411d-8f66-2bd635fbb50d",
+          "chunkId": "2434560ae9855b151e2f92205f0fa7208a4252c4cebc927e9455a2e671c7411a",
+          "documentHash": "3434918395b188b5e1e5d41bf2b9901a2649ea0a9f8c83741b553eae83693f31",
+          "applicationUrl": "https://job-boards.greenhouse.io/cloudsek/jobs/6200261004",
+          "title": "SDE Intern - Frontend",
+          "company": "CloudSEK"
+        },
+        {
+          "sourceId": "J3-C2",
+          "retrievalSession": "2c0a7650-95e5-4ce8-b309-20f913cdfe1c",
+          "jobId": "d69ef8af-1099-411d-8f66-2bd635fbb50d",
+          "chunkId": "e8b5f7914a1888a6b1403d37ade1b5531d41bf61aec5a8395751aae1278a5bc0",
+          "documentHash": "3434918395b188b5e1e5d41bf2b9901a2649ea0a9f8c83741b553eae83693f31",
+          "applicationUrl": "https://job-boards.greenhouse.io/cloudsek/jobs/6200261004",
+          "title": "SDE Intern - Frontend",
+          "company": "CloudSEK"
+        },
+        {
+          "sourceId": "J3-C3",
+          "retrievalSession": "2c0a7650-95e5-4ce8-b309-20f913cdfe1c",
+          "jobId": "d69ef8af-1099-411d-8f66-2bd635fbb50d",
+          "chunkId": "8c090b119b12f15acc88a31889ae5793696b33dde18dd211775f1a2e8833f97e",
+          "documentHash": "3434918395b188b5e1e5d41bf2b9901a2649ea0a9f8c83741b553eae83693f31",
+          "applicationUrl": "https://job-boards.greenhouse.io/cloudsek/jobs/6200261004",
+          "title": "SDE Intern - Frontend",
+          "company": "CloudSEK"
+        },
+        {
+          "sourceId": "J3-C4",
+          "retrievalSession": "2c0a7650-95e5-4ce8-b309-20f913cdfe1c",
+          "jobId": "d69ef8af-1099-411d-8f66-2bd635fbb50d",
+          "chunkId": "70cd0309134b71b65abcb310d5ef77d0efb9b5a2faa6ee79f2a8868047ff46f8",
+          "documentHash": "3434918395b188b5e1e5d41bf2b9901a2649ea0a9f8c83741b553eae83693f31",
+          "applicationUrl": "https://job-boards.greenhouse.io/cloudsek/jobs/6200261004",
+          "title": "SDE Intern - Frontend",
+          "company": "CloudSEK"
+        },
+        {
+          "sourceId": "J4-C1",
+          "retrievalSession": "2c0a7650-95e5-4ce8-b309-20f913cdfe1c",
+          "jobId": "275e22a9-a748-4901-bd1e-87843fa25670",
+          "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+          "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537",
+          "title": "Software Engineer (CPD) - Winter Intern",
+          "company": "Rubrik"
+        },
+        {
+          "sourceId": "J4-C2",
+          "retrievalSession": "2c0a7650-95e5-4ce8-b309-20f913cdfe1c",
+          "jobId": "275e22a9-a748-4901-bd1e-87843fa25670",
+          "chunkId": "09d021c1f8dc51472f5a9e37c498850cf44f067b5fdbae2f24584d740a884d88",
+          "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537",
+          "title": "Software Engineer (CPD) - Winter Intern",
+          "company": "Rubrik"
+        },
+        {
+          "sourceId": "J5-C1",
+          "retrievalSession": "2c0a7650-95e5-4ce8-b309-20f913cdfe1c",
+          "jobId": "9f2a9ab8-3b30-429d-9663-6e2e9809bc9e",
+          "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+          "title": "Software Engineer (UI) - Winter Intern",
+          "company": "Rubrik"
+        },
+        {
+          "sourceId": "J5-C2",
+          "retrievalSession": "2c0a7650-95e5-4ce8-b309-20f913cdfe1c",
+          "jobId": "9f2a9ab8-3b30-429d-9663-6e2e9809bc9e",
+          "chunkId": "07b6e78307a234e7c14b813a15374cbc69b0fd8f0c223fb0b6f8f400b74450c1",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+          "title": "Software Engineer (UI) - Winter Intern",
+          "company": "Rubrik"
+        },
+        {
+          "sourceId": "J5-C3",
+          "retrievalSession": "2c0a7650-95e5-4ce8-b309-20f913cdfe1c",
+          "jobId": "9f2a9ab8-3b30-429d-9663-6e2e9809bc9e",
+          "chunkId": "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+          "title": "Software Engineer (UI) - Winter Intern",
+          "company": "Rubrik"
+        },
+        {
+          "sourceId": "J6-C1",
+          "retrievalSession": "2c0a7650-95e5-4ce8-b309-20f913cdfe1c",
+          "jobId": "7e006ba2-8894-4e76-bc1a-effd51794857",
+          "chunkId": "333b88f42447b6fcb63358dd18037abb2d8e13efdc9cf88cc019ee14ee4cbe12",
+          "documentHash": "18fffd7daa7fd8b2ccb12df665dc7c74bc28f1c1e8fac0c9f739c322b811c62b",
+          "applicationUrl": "https://job-boards.greenhouse.io/enterpret/jobs/7847134003",
+          "title": "[Backend, Onsite] Software Engineering Intern",
+          "company": "Enterpret"
+        },
+        {
+          "sourceId": "J6-C2",
+          "retrievalSession": "2c0a7650-95e5-4ce8-b309-20f913cdfe1c",
+          "jobId": "7e006ba2-8894-4e76-bc1a-effd51794857",
+          "chunkId": "436cc1f6b6d4f54bd1cb00021ada7ce0a7a8344c03dc8eaa75f2415e681af14d",
+          "documentHash": "18fffd7daa7fd8b2ccb12df665dc7c74bc28f1c1e8fac0c9f739c322b811c62b",
+          "applicationUrl": "https://job-boards.greenhouse.io/enterpret/jobs/7847134003",
+          "title": "[Backend, Onsite] Software Engineering Intern",
+          "company": "Enterpret"
+        },
+        {
+          "sourceId": "J6-C3",
+          "retrievalSession": "2c0a7650-95e5-4ce8-b309-20f913cdfe1c",
+          "jobId": "7e006ba2-8894-4e76-bc1a-effd51794857",
+          "chunkId": "8864b7acfdbcb8ca994a17b704cd6aeb4e1910d615f91b924c097d45a48db96e",
+          "documentHash": "18fffd7daa7fd8b2ccb12df665dc7c74bc28f1c1e8fac0c9f739c322b811c62b",
+          "applicationUrl": "https://job-boards.greenhouse.io/enterpret/jobs/7847134003",
+          "title": "[Backend, Onsite] Software Engineering Intern",
+          "company": "Enterpret"
+        },
+        {
+          "sourceId": "J6-C4",
+          "retrievalSession": "2c0a7650-95e5-4ce8-b309-20f913cdfe1c",
+          "jobId": "7e006ba2-8894-4e76-bc1a-effd51794857",
+          "chunkId": "94ed7c031756fcd28f178dc96cf166a28947900106516191d85550acafd1110e",
+          "documentHash": "18fffd7daa7fd8b2ccb12df665dc7c74bc28f1c1e8fac0c9f739c322b811c62b",
+          "applicationUrl": "https://job-boards.greenhouse.io/enterpret/jobs/7847134003",
+          "title": "[Backend, Onsite] Software Engineering Intern",
+          "company": "Enterpret"
+        }
+      ]
+    },
+    {
+      "limit": 10,
+      "filters": {
+        "company": "Rubrik"
+      },
+      "elapsedMs": 104.13580000000002,
+      "jobs": [
+        {
+          "title": "Software Engineer (CPD) - Winter Intern",
+          "company": "Rubrik",
+          "status": "known_conflict",
+          "requirements": [
+            {
+              "field": "degree",
+              "expected": [
+                "bachelor",
+                "master"
+              ],
+              "candidateValue": "Bachelor",
+              "classification": "preferred",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "Bachelor’s or Master’s degree, preferably in Computer Science",
+              "outcome": "preferred",
+              "reason": "Degree alternatives are acceptable routes; preferred degrees are not mandatory exclusions",
+              "citationUnavailable": false
+            },
+            {
+              "field": "fieldOfStudy",
+              "expected": [
+                "Computer Science"
+              ],
+              "candidateValue": "Computer Science",
+              "classification": "preferred",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "Bachelor’s or Master’s degree, preferably in Computer Science",
+              "outcome": "preferred",
+              "reason": "Confirmed field matches an explicitly listed field; enrollment and degree are checked separately",
+              "citationUnavailable": false
+            },
+            {
+              "field": "cgpa",
+              "expected": {
+                "minimum": 8,
+                "scale": null
+              },
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "CGPA 8 and above",
+              "outcome": "unknown",
+              "reason": "Employer grading scale is unstated; no scale or percentage conversion assumed",
+              "citationUnavailable": false
+            },
+            {
+              "field": "graduationYear",
+              "expected": [
+                2027
+              ],
+              "candidateValue": 2026,
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "2027 graduates of Circuital branches only",
+              "outcome": "conflict",
+              "reason": "Only explicit academic cohort years; dates alone are not graduation requirements",
+              "citationUnavailable": false
+            },
+            {
+              "field": "fieldOfStudy",
+              "expected": "2027 graduates of Circuital branches only",
+              "candidateValue": "Computer Science",
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "2027 graduates of Circuital branches only",
+              "outcome": "unknown",
+              "reason": "Field equivalence and related disciplines require verification",
+              "citationUnavailable": false
+            },
+            {
+              "field": "internshipAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "consistent",
+              "reason": "General availability does not confirm a particular date range or full-time duration",
+              "citationUnavailable": false
+            },
+            {
+              "field": "internshipDates",
+              "expected": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "unknown",
+              "reason": "Specific internship dates are not confirmed by general internship availability",
+              "citationUnavailable": false
+            },
+            {
+              "field": "onsiteAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "consistent",
+              "reason": "Onsite availability does not establish relocation or work authorization",
+              "citationUnavailable": false
+            }
+          ],
+          "qualificationPassages": [
+            {
+              "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+              "chunkIndex": 1,
+              "chars": 745
+            },
+            {
+              "chunkId": "09d021c1f8dc51472f5a9e37c498850cf44f067b5fdbae2f24584d740a884d88",
+              "chunkIndex": 0,
+              "chars": 871
+            }
+          ],
+          "eligibilityPassages": [
+            {
+              "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+              "chunkIndex": 1
+            }
+          ]
+        },
+        {
+          "title": "Software Engineer (UI) - Winter Intern",
+          "company": "Rubrik",
+          "status": "known_conflict",
+          "requirements": [
+            {
+              "field": "degree",
+              "expected": [
+                "bachelor",
+                "master"
+              ],
+              "candidateValue": "Bachelor",
+              "classification": "required",
+              "sourceIds": [
+                "J2-C3"
+              ],
+              "evidence": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+              "outcome": "unknown",
+              "reason": "Degree alternatives are acceptable routes; preferred degrees are not mandatory exclusions",
+              "citationUnavailable": false
+            },
+            {
+              "field": "fieldOfStudy",
+              "expected": [
+                "Computer Science"
+              ],
+              "candidateValue": "Computer Science",
+              "classification": "required",
+              "sourceIds": [
+                "J2-C3"
+              ],
+              "evidence": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+              "outcome": "consistent",
+              "reason": "Confirmed field matches an explicitly listed field; enrollment and degree are checked separately",
+              "citationUnavailable": false
+            },
+            {
+              "field": "academicEnrollment",
+              "expected": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J2-C3"
+              ],
+              "evidence": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+              "outcome": "unknown",
+              "reason": "Enrollment status is unconfirmed; graduation year does not establish current enrollment",
+              "citationUnavailable": false
+            },
+            {
+              "field": "cgpa",
+              "expected": {
+                "minimum": 8,
+                "scale": null
+              },
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "CGPA 8 and above",
+              "outcome": "unknown",
+              "reason": "Employer grading scale is unstated; no scale or percentage conversion assumed",
+              "citationUnavailable": false
+            },
+            {
+              "field": "graduationYear",
+              "expected": [
+                2027
+              ],
+              "candidateValue": 2026,
+              "classification": "required",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "2027 graduates of Circuital branches only",
+              "outcome": "conflict",
+              "reason": "Only explicit academic cohort years; dates alone are not graduation requirements",
+              "citationUnavailable": false
+            },
+            {
+              "field": "fieldOfStudy",
+              "expected": "2027 graduates of Circuital branches only",
+              "candidateValue": "Computer Science",
+              "classification": "required",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "2027 graduates of Circuital branches only",
+              "outcome": "unknown",
+              "reason": "Field equivalence and related disciplines require verification",
+              "citationUnavailable": false
+            },
+            {
+              "field": "internshipAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "consistent",
+              "reason": "General availability does not confirm a particular date range or full-time duration",
+              "citationUnavailable": false
+            },
+            {
+              "field": "internshipDates",
+              "expected": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "unknown",
+              "reason": "Specific internship dates are not confirmed by general internship availability",
+              "citationUnavailable": false
+            },
+            {
+              "field": "onsiteAvailable",
+              "expected": true,
+              "candidateValue": true,
+              "classification": "required",
+              "sourceIds": [
+                "J2-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "consistent",
+              "reason": "Onsite availability does not establish relocation or work authorization",
+              "citationUnavailable": false
+            }
+          ],
+          "qualificationPassages": [
+            {
+              "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+              "chunkIndex": 2,
+              "chars": 622
+            },
+            {
+              "chunkId": "07b6e78307a234e7c14b813a15374cbc69b0fd8f0c223fb0b6f8f400b74450c1",
+              "chunkIndex": 3,
+              "chars": 1121
+            },
+            {
+              "chunkId": "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997",
+              "chunkIndex": 1,
+              "chars": 1140
+            }
+          ],
+          "eligibilityPassages": [
+            {
+              "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+              "chunkIndex": 2
+            },
+            {
+              "chunkId": "07b6e78307a234e7c14b813a15374cbc69b0fd8f0c223fb0b6f8f400b74450c1",
+              "chunkIndex": 3
+            },
+            {
+              "chunkId": "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997",
+              "chunkIndex": 1
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "J1-C1",
+          "retrievalSession": "42fcc0d3-4493-4d73-a015-d77af4780d54",
+          "jobId": "275e22a9-a748-4901-bd1e-87843fa25670",
+          "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+          "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537",
+          "title": "Software Engineer (CPD) - Winter Intern",
+          "company": "Rubrik"
+        },
+        {
+          "sourceId": "J1-C2",
+          "retrievalSession": "42fcc0d3-4493-4d73-a015-d77af4780d54",
+          "jobId": "275e22a9-a748-4901-bd1e-87843fa25670",
+          "chunkId": "09d021c1f8dc51472f5a9e37c498850cf44f067b5fdbae2f24584d740a884d88",
+          "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537",
+          "title": "Software Engineer (CPD) - Winter Intern",
+          "company": "Rubrik"
+        },
+        {
+          "sourceId": "J2-C1",
+          "retrievalSession": "42fcc0d3-4493-4d73-a015-d77af4780d54",
+          "jobId": "9f2a9ab8-3b30-429d-9663-6e2e9809bc9e",
+          "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+          "title": "Software Engineer (UI) - Winter Intern",
+          "company": "Rubrik"
+        },
+        {
+          "sourceId": "J2-C2",
+          "retrievalSession": "42fcc0d3-4493-4d73-a015-d77af4780d54",
+          "jobId": "9f2a9ab8-3b30-429d-9663-6e2e9809bc9e",
+          "chunkId": "07b6e78307a234e7c14b813a15374cbc69b0fd8f0c223fb0b6f8f400b74450c1",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+          "title": "Software Engineer (UI) - Winter Intern",
+          "company": "Rubrik"
+        },
+        {
+          "sourceId": "J2-C3",
+          "retrievalSession": "42fcc0d3-4493-4d73-a015-d77af4780d54",
+          "jobId": "9f2a9ab8-3b30-429d-9663-6e2e9809bc9e",
+          "chunkId": "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+          "title": "Software Engineer (UI) - Winter Intern",
+          "company": "Rubrik"
+        }
+      ]
+    }
+  ],
+  "direct": [
+    {
+      "title": "Software Engineer (CPD) - Winter Intern",
+      "cohortClauses": [
+        {
+          "text": "2027 graduates of Circuital branches only",
+          "classification": "required",
+          "skills": []
+        }
+      ],
+      "direct": {
+        "status": "known_conflict",
+        "label": "Known eligibility conflict",
+        "requirements": [
+          {
+            "field": "degree",
+            "expected": [
+              "bachelor",
+              "master"
+            ],
+            "candidateValue": "Bachelor",
+            "classification": "preferred",
+            "sourceIds": [
+              "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c"
+            ],
+            "evidence": "Bachelor’s or Master’s degree, preferably in Computer Science",
+            "outcome": "preferred",
+            "reason": "Degree alternatives are acceptable routes; preferred degrees are not mandatory exclusions",
+            "citationUnavailable": false
+          },
+          {
+            "field": "fieldOfStudy",
+            "expected": [
+              "Computer Science"
+            ],
+            "candidateValue": "Computer Science",
+            "classification": "preferred",
+            "sourceIds": [
+              "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c"
+            ],
+            "evidence": "Bachelor’s or Master’s degree, preferably in Computer Science",
+            "outcome": "preferred",
+            "reason": "Confirmed field matches an explicitly listed field; enrollment and degree are checked separately",
+            "citationUnavailable": false
+          },
+          {
+            "field": "cgpa",
+            "expected": {
+              "minimum": 8,
+              "scale": null
+            },
+            "candidateValue": null,
+            "classification": "required",
+            "sourceIds": [
+              "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c"
+            ],
+            "evidence": "CGPA 8 and above",
+            "outcome": "unknown",
+            "reason": "Employer grading scale is unstated; no scale or percentage conversion assumed",
+            "citationUnavailable": false
+          },
+          {
+            "field": "graduationYear",
+            "expected": [
+              2027
+            ],
+            "candidateValue": 2026,
+            "classification": "required",
+            "sourceIds": [
+              "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c"
+            ],
+            "evidence": "2027 graduates of Circuital branches only",
+            "outcome": "conflict",
+            "reason": "Only explicit academic cohort years; dates alone are not graduation requirements",
+            "citationUnavailable": false
+          },
+          {
+            "field": "fieldOfStudy",
+            "expected": "2027 graduates of Circuital branches only",
+            "candidateValue": "Computer Science",
+            "classification": "required",
+            "sourceIds": [
+              "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c"
+            ],
+            "evidence": "2027 graduates of Circuital branches only",
+            "outcome": "unknown",
+            "reason": "Field equivalence and related disciplines require verification",
+            "citationUnavailable": false
+          },
+          {
+            "field": "internshipAvailable",
+            "expected": true,
+            "candidateValue": true,
+            "classification": "required",
+            "sourceIds": [
+              "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c"
+            ],
+            "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+            "outcome": "consistent",
+            "reason": "General availability does not confirm a particular date range or full-time duration",
+            "citationUnavailable": false
+          },
+          {
+            "field": "internshipDates",
+            "expected": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+            "candidateValue": null,
+            "classification": "required",
+            "sourceIds": [
+              "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c"
+            ],
+            "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+            "outcome": "unknown",
+            "reason": "Specific internship dates are not confirmed by general internship availability",
+            "citationUnavailable": false
+          },
+          {
+            "field": "onsiteAvailable",
+            "expected": true,
+            "candidateValue": true,
+            "classification": "required",
+            "sourceIds": [
+              "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c"
+            ],
+            "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+            "outcome": "consistent",
+            "reason": "Onsite availability does not establish relocation or work authorization",
+            "citationUnavailable": false
+          }
+        ],
+        "conflicts": [
+          {
+            "field": "graduationYear",
+            "expected": [
+              2027
+            ],
+            "candidateValue": 2026,
+            "classification": "required",
+            "sourceIds": [
+              "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c"
+            ],
+            "evidence": "2027 graduates of Circuital branches only",
+            "outcome": "conflict",
+            "reason": "Only explicit academic cohort years; dates alone are not graduation requirements",
+            "citationUnavailable": false
+          }
+        ],
+        "unknowns": [
+          {
+            "field": "cgpa",
+            "expected": {
+              "minimum": 8,
+              "scale": null
+            },
+            "candidateValue": null,
+            "classification": "required",
+            "sourceIds": [
+              "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c"
+            ],
+            "evidence": "CGPA 8 and above",
+            "outcome": "unknown",
+            "reason": "Employer grading scale is unstated; no scale or percentage conversion assumed",
+            "citationUnavailable": false
+          },
+          {
+            "field": "fieldOfStudy",
+            "expected": "2027 graduates of Circuital branches only",
+            "candidateValue": "Computer Science",
+            "classification": "required",
+            "sourceIds": [
+              "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c"
+            ],
+            "evidence": "2027 graduates of Circuital branches only",
+            "outcome": "unknown",
+            "reason": "Field equivalence and related disciplines require verification",
+            "citationUnavailable": false
+          },
+          {
+            "field": "internshipDates",
+            "expected": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+            "candidateValue": null,
+            "classification": "required",
+            "sourceIds": [
+              "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c"
+            ],
+            "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+            "outcome": "unknown",
+            "reason": "Specific internship dates are not confirmed by general internship availability",
+            "citationUnavailable": false
+          }
+        ],
+        "confirmedSkillMatches": [
+          "Python"
+        ],
+        "limitations": [
+          "Eligibility scans the full current employer document independently of displayed qualifications; uncitable requirements remain verification checks. This is not guaranteed eligibility or hiring probability.",
+          "Missing candidate skills are not confirmed mismatches. Only saved user-confirmed fields establish candidate facts."
+        ]
+      }
+    },
+    {
+      "title": "Software Engineer (UI) - Winter Intern",
+      "cohortClauses": [
+        {
+          "text": "2027 graduates of Circuital branches only",
+          "classification": "required",
+          "skills": []
+        }
+      ],
+      "direct": {
+        "status": "known_conflict",
+        "label": "Known eligibility conflict",
+        "requirements": [
+          {
+            "field": "cgpa",
+            "expected": {
+              "minimum": 8,
+              "scale": null
+            },
+            "candidateValue": null,
+            "classification": "required",
+            "sourceIds": [
+              "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de"
+            ],
+            "evidence": "CGPA 8 and above",
+            "outcome": "unknown",
+            "reason": "Employer grading scale is unstated; no scale or percentage conversion assumed",
+            "citationUnavailable": false
+          },
+          {
+            "field": "graduationYear",
+            "expected": [
+              2027
+            ],
+            "candidateValue": 2026,
+            "classification": "required",
+            "sourceIds": [
+              "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de"
+            ],
+            "evidence": "2027 graduates of Circuital branches only",
+            "outcome": "conflict",
+            "reason": "Only explicit academic cohort years; dates alone are not graduation requirements",
+            "citationUnavailable": false
+          },
+          {
+            "field": "fieldOfStudy",
+            "expected": "2027 graduates of Circuital branches only",
+            "candidateValue": "Computer Science",
+            "classification": "required",
+            "sourceIds": [
+              "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de"
+            ],
+            "evidence": "2027 graduates of Circuital branches only",
+            "outcome": "unknown",
+            "reason": "Field equivalence and related disciplines require verification",
+            "citationUnavailable": false
+          },
+          {
+            "field": "internshipAvailable",
+            "expected": true,
+            "candidateValue": true,
+            "classification": "required",
+            "sourceIds": [
+              "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de"
+            ],
+            "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+            "outcome": "consistent",
+            "reason": "General availability does not confirm a particular date range or full-time duration",
+            "citationUnavailable": false
+          },
+          {
+            "field": "internshipDates",
+            "expected": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+            "candidateValue": null,
+            "classification": "required",
+            "sourceIds": [
+              "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de"
+            ],
+            "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+            "outcome": "unknown",
+            "reason": "Specific internship dates are not confirmed by general internship availability",
+            "citationUnavailable": false
+          },
+          {
+            "field": "onsiteAvailable",
+            "expected": true,
+            "candidateValue": true,
+            "classification": "required",
+            "sourceIds": [
+              "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de"
+            ],
+            "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+            "outcome": "consistent",
+            "reason": "Onsite availability does not establish relocation or work authorization",
+            "citationUnavailable": false
+          },
+          {
+            "field": "degree",
+            "expected": [
+              "bachelor",
+              "master"
+            ],
+            "candidateValue": "Bachelor",
+            "classification": "required",
+            "sourceIds": [
+              "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997"
+            ],
+            "evidence": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+            "outcome": "unknown",
+            "reason": "Degree alternatives are acceptable routes; preferred degrees are not mandatory exclusions",
+            "citationUnavailable": false
+          },
+          {
+            "field": "fieldOfStudy",
+            "expected": [
+              "Computer Science"
+            ],
+            "candidateValue": "Computer Science",
+            "classification": "required",
+            "sourceIds": [
+              "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997"
+            ],
+            "evidence": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+            "outcome": "consistent",
+            "reason": "Confirmed field matches an explicitly listed field; enrollment and degree are checked separately",
+            "citationUnavailable": false
+          },
+          {
+            "field": "academicEnrollment",
+            "expected": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+            "candidateValue": null,
+            "classification": "required",
+            "sourceIds": [
+              "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997"
+            ],
+            "evidence": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+            "outcome": "unknown",
+            "reason": "Enrollment status is unconfirmed; graduation year does not establish current enrollment",
+            "citationUnavailable": false
+          }
+        ],
+        "conflicts": [
+          {
+            "field": "graduationYear",
+            "expected": [
+              2027
+            ],
+            "candidateValue": 2026,
+            "classification": "required",
+            "sourceIds": [
+              "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de"
+            ],
+            "evidence": "2027 graduates of Circuital branches only",
+            "outcome": "conflict",
+            "reason": "Only explicit academic cohort years; dates alone are not graduation requirements",
+            "citationUnavailable": false
+          }
+        ],
+        "unknowns": [
+          {
+            "field": "cgpa",
+            "expected": {
+              "minimum": 8,
+              "scale": null
+            },
+            "candidateValue": null,
+            "classification": "required",
+            "sourceIds": [
+              "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de"
+            ],
+            "evidence": "CGPA 8 and above",
+            "outcome": "unknown",
+            "reason": "Employer grading scale is unstated; no scale or percentage conversion assumed",
+            "citationUnavailable": false
+          },
+          {
+            "field": "fieldOfStudy",
+            "expected": "2027 graduates of Circuital branches only",
+            "candidateValue": "Computer Science",
+            "classification": "required",
+            "sourceIds": [
+              "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de"
+            ],
+            "evidence": "2027 graduates of Circuital branches only",
+            "outcome": "unknown",
+            "reason": "Field equivalence and related disciplines require verification",
+            "citationUnavailable": false
+          },
+          {
+            "field": "internshipDates",
+            "expected": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+            "candidateValue": null,
+            "classification": "required",
+            "sourceIds": [
+              "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de"
+            ],
+            "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+            "outcome": "unknown",
+            "reason": "Specific internship dates are not confirmed by general internship availability",
+            "citationUnavailable": false
+          },
+          {
+            "field": "degree",
+            "expected": [
+              "bachelor",
+              "master"
+            ],
+            "candidateValue": "Bachelor",
+            "classification": "required",
+            "sourceIds": [
+              "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997"
+            ],
+            "evidence": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+            "outcome": "unknown",
+            "reason": "Degree alternatives are acceptable routes; preferred degrees are not mandatory exclusions",
+            "citationUnavailable": false
+          },
+          {
+            "field": "academicEnrollment",
+            "expected": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+            "candidateValue": null,
+            "classification": "required",
+            "sourceIds": [
+              "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997"
+            ],
+            "evidence": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+            "outcome": "unknown",
+            "reason": "Enrollment status is unconfirmed; graduation year does not establish current enrollment",
+            "citationUnavailable": false
+          }
+        ],
+        "confirmedSkillMatches": [
+          "React"
+        ],
+        "limitations": [
+          "Eligibility scans the full current employer document independently of displayed qualifications; uncitable requirements remain verification checks. This is not guaranteed eligibility or hiring probability.",
+          "Missing candidate skills are not confirmed mismatches. Only saved user-confirmed fields establish candidate facts."
+        ]
+      }
+    }
+  ],
+  "maxRssMiB": 196.046875,
+  "allReturnedRequirementCitationsVerified": true,
+  "liveProviderCalls": 0,
+  "liveGroqCalls": 0,
+  "existingDatabaseWrites": 0
+}

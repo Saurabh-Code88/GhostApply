@@ -6,8 +6,10 @@ const required = /^(?:required|requirements?|mandatory|must[ -]have|minimum(?: e
 
 // Read-only, deliberately conservative. Stored section labels can span several
 // headings, so only the actual text establishes qualification status.
-export function qualificationClauses(text,{completeSource=false}={}) {
-  const facts=[]; let section='unknown'
+export const eligibilitySignal = /\b(?:graduat\w*|cohort|batch|class of|c?gpa|degree|bachelor|master|ph\.?d|b\.?e\.?|b\.?tech|field of study|circuital|pursuing|enrolled|tier|institution|college|university|experience|internship|available|availability|duration|onsite|on-site|in person|office|countries|country|work authori[sz]|not eligible|cannot hire|based in|start date|joining date)\b/i
+const marketing = /\b(?:funding|funded|series [a-f]|valuation|raised|announced|milestone|founded|our history|our mission|market leader|trusted by|million customers|billion|company history)\b/i
+export function qualificationClauses(text,{completeSource=false,eligibilityOnly=false}={}) {
+  const facts=[],seen=new Set(); let section='unknown'
   for (const raw of text.split(/\n/)) {
     const line=raw.trim(); if(!line)continue
     const heading=line.replace(/^[-*•]+\s*/,'').replace(/[\s*_:\u003f]+$/,'').trim()
@@ -23,20 +25,40 @@ export function qualificationClauses(text,{completeSource=false}={}) {
     if(section==='boilerplate'||/\b(?:former intern|intern testimonial|as an intern (?:here|at)|my internship (?:at|with)|equal opportunity employer|we celebrate diversity)\b/i.test(line))continue
     if(section==='company'&&!skillsIn(line).length)continue
     for(const piece of (line.length>600?line.split(/(?<=[.!?])\s+/):[line]).flatMap(part=>part.split(/;\s*|\s+(?:but|while)\s+/i))) {
-      const value=piece.replace(/^[-*\u2022]\s*/,'').trim();if(!value||value.length>600)continue
+      const value=piece.replace(/^[-*\u2022]\s*/,'').trim();if(!value||!eligibilityOnly&&value.length>600)continue
       if(/^(?:qualifications?|skills?|experience|education|location|benefits|responsibilities|what you(?:'|\u2019)?ll (?:do|bring))\s*[:.]?$/i.test(value)||/[,;:]$|\b(?:and|or|with|including|such as|of|to|in|the|a|an)$/i.test(value))continue
       // At a stored window boundary, an unpunctuated fragment is not a complete requirement.
       if(!completeSource&&(value===text.trim().split('\n').at(-1)?.trim())&&text.length>600&&!/[.!?]$/.test(value))continue
       const p=preferred.test(value),r=required.test(value)
       // Negation and mixed modifiers are uncertain, never inferred mandatory.
       const classification=section==='company'||/\b(?:not required|not mandatory|no \w+(?: is)? required|may (?:be|need|require)|might|familiarity)\b/i.test(value)?'unknown':p&&r?'unknown':p?'preferred':r?'required':section
+      if(eligibilityOnly&&!eligibilitySignal.test(value))continue
+      if(!eligibilityOnly&&marketing.test(value)&&!['required','preferred','responsibility'].includes(classification))continue
       const key=value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()
-      if(facts.some(f=>f.classification===classification&&f.text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()===key))continue
+      if(seen.has(classification+'|'+key))continue
+      seen.add(classification+'|'+key)
       facts.push({text:value,classification,skills:skillsIn(value)})
-      if(facts.length===(completeSource?240:40))return facts
+      if(!eligibilityOnly&&facts.length===(completeSource?240:40))return facts
     }
   }
   return facts
+}
+
+// Independent full-document scan, not a semantic/display shortlist. Source text is
+// already bounded by ingestion; only eight additional citation passages per job are retained.
+export function selectEligibilityEvidence(job,chunks) {
+  const records=qualificationClauses(job.description||'',{completeSource:true,eligibilityOnly:true}).map(r=>({...r,jobTitle:job.title}))
+  const critical=r=>/\b(?:graduat\w*|cohort|c?gpa)\b/i.test(r.text)?0:1
+  const sources=[],ordered=[...records].sort((a,b)=>(a.classification==='required'?0:1)-(b.classification==='required'?0:1)||critical(a)-critical(b))
+  const matches=new Map()
+  for(const record of ordered){
+    const chunk=chunks.find(c=>c.jobId===job.jobId&&c.documentHash===job.documentHash&&c.text.includes(record.text))
+    if(chunk&&(sources.some(c=>c.chunkId===chunk.chunkId)||sources.length<8)){
+      if(!sources.some(c=>c.chunkId===chunk.chunkId))sources.push(chunk)
+      matches.set(record,chunk.chunkId)
+    }
+  }
+  return {sources,records:records.map(r=>({...r,sourceIds:matches.has(r)?[matches.get(r)]:[],citationUnavailable:!matches.has(r)}))}
 }
 
 // Classification uses the complete current source; displayed clauses must occur verbatim

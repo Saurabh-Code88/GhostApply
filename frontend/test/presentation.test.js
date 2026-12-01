@@ -1,8 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {cleanFilters,dateTime,generationNotice,human,initials,isEvidenceStatement,uniqueJobs} from '../src/presentation.js'
+import {candidateFieldLabel,candidateValue,cleanFilters,dateTime,generationNotice,human,initials,isEvidenceStatement,uniqueJobs} from '../src/presentation.js'
 import {apiRequest,applicationUrl} from '../src/api.js'
 test('unknown metadata never becomes confirmed location or proficiency',()=>{assert.equal(human('unknown'),'Not established');assert.equal(human('senior'),'Senior');assert.equal(human('entry_level'),'Entry level');assert.equal(initials('Acme Engineering'),'AE')})
+test('candidate fields use readable academic, availability and experience labels',()=>{for(const [field,label] of Object.entries({internshipAvailable:'Internship availability',fieldOfStudy:'Field of study',onsiteAvailable:'Onsite availability',internshipExperienceMonths:'Internship experience',academicEnrollment:'Academic enrollment'}))assert.equal(candidateFieldLabel(field),label)})
+test('candidate values render booleans, lists, unknowns and grading scales without JSON',()=>{assert.equal(candidateValue(true),'Yes');assert.equal(candidateValue(false),'No');assert.equal(candidateValue(['Bengaluru','Pune']),'Bengaluru, Pune');assert.equal(candidateValue(null),'Unknown');assert.equal(candidateValue({value:8,scale:10}),'8 / 10')})
 test('filter serialization retains only explicit values including false and zero',()=>{assert.deepEqual(cleanFilters({company:' Acme ',q:' ',roleCategory:'',remote:false,maxExperienceYears:0}),{company:'Acme',remote:false,maxExperienceYears:0})})
 test('dates use IST and distinguish missing information from an invented date',()=>{assert.equal(dateTime(null),'Not available');assert.equal(dateTime('nonsense'),'Not available');assert.match(dateTime('2026-12-01T00:00:00Z'),/IST$/)})
 test('duplicate job records never create repeated cards',()=>{assert.equal(uniqueJobs([{jobId:'a'},{jobId:'a'},{jobId:'b'}]).length,2);assert.equal(uniqueJobs([{id:'a'},{id:'a'}]).length,1)})

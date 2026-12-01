@@ -61,7 +61,7 @@ export function createHybridStore(pool,config) {
     },
     async verify(owner,references){
       if(!references.length)return []
-      if(references.length>40)throw new HttpError(400,'INVALID_CITATIONS','Too many source references')
+      if(references.length>120)throw new HttpError(400,'INVALID_CITATIONS','Too many source references')
       return read(`SELECT c.id AS "chunkId",j.id AS "jobId",j.ragindexedhash AS "documentHash",j.url AS "applicationUrl",c.processingversion AS "processingVersion"
         FROM public.job_document_chunks c JOIN public.jobs j ON j.id=c.jobid JOIN jsonb_to_recordset($4::jsonb) r("chunkId" text,"jobId" text,"documentHash" text)
         ON r."chunkId"=c.id AND r."jobId"=j.id AND r."documentHash"=j.ragindexedhash
