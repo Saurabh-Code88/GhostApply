@@ -1,0 +1,1425 @@
+{
+  "checkedAt": "2026-12-01T15:04:47.137Z",
+  "mode": "Actual cached MiniLM query inference and read-only stored public employer corpus; synthetic candidate facts only, never saved; no resume read, provider fetch, Groq or indexing",
+  "status": {
+    "availableDocuments": 285,
+    "indexedDocuments": 285,
+    "pendingDocuments": 0,
+    "staleDocuments": 0,
+    "failedDocuments": null,
+    "failuresTracked": false,
+    "validChunks": 2113,
+    "activeEmbeddingModel": "Xenova/all-MiniLM-L6-v2",
+    "embeddingDimension": 384,
+    "processingVersion": "rag-v1-04eaebe99a6b80b830b2efc5b526d84a1740e5d54ecc0d6d1c19ba7781f0cdfa",
+    "ready": true,
+    "statusLoadsModel": false,
+    "indexingReadiness": {
+      "storage": "ready",
+      "model": "not_checked",
+      "requiresExplicitCommand": true
+    }
+  },
+  "before": [
+    {
+      "query": "Find entry-level software engineering jobs in India.",
+      "constraints": {
+        "experienceLevel": "entry_level",
+        "maxExperienceYears": 0,
+        "locationEligibility": "india"
+      },
+      "mode": "hybrid",
+      "elapsedMs": 1052.8557,
+      "eligibleCandidates": 2,
+      "jobs": [
+        {
+          "title": "QA Scientist - Hyderabad",
+          "company": "Schrödinger",
+          "url": "https://job-boards.greenhouse.io/schrdinger/jobs/8042547003"
+        },
+        {
+          "title": "Trade Operations Engineer",
+          "company": "NK Securities Research",
+          "url": "https://job-boards.eu.greenhouse.io/nksecuritiesresearch/jobs/4634560101"
+        }
+      ],
+      "displayedQualifications": 40
+    },
+    {
+      "query": "Find junior backend and full stack developer jobs requiring 0–2 years of experience.",
+      "constraints": {
+        "experienceLevel": "junior",
+        "maxExperienceYears": 2,
+        "roleCategory": "backend"
+      },
+      "mode": "hybrid",
+      "elapsedMs": 36.13059999999996,
+      "eligibleCandidates": 0,
+      "jobs": [],
+      "displayedQualifications": 0
+    },
+    {
+      "query": "Find software engineering internships in India.",
+      "constraints": {
+        "employmentType": "internship",
+        "locationEligibility": "india"
+      },
+      "mode": "hybrid",
+      "elapsedMs": 312.1943000000001,
+      "eligibleCandidates": 9,
+      "jobs": [
+        {
+          "title": "Software Development Engineer Intern",
+          "company": "HackerRank",
+          "url": "https://job-boards.greenhouse.io/hackerrank/jobs/8229735"
+        },
+        {
+          "title": "Software Engineer (CPD) - Winter Intern",
+          "company": "Rubrik",
+          "url": "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537"
+        },
+        {
+          "title": "Software Engineer (UI) - Winter Intern",
+          "company": "Rubrik",
+          "url": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157"
+        },
+        {
+          "title": "[Backend, Onsite] Software Engineering Intern",
+          "company": "Enterpret",
+          "url": "https://job-boards.greenhouse.io/enterpret/jobs/7847134003"
+        },
+        {
+          "title": "Machine Learning Intern",
+          "company": "Enterpret",
+          "url": "https://job-boards.greenhouse.io/enterpret/jobs/7723230003"
+        },
+        {
+          "title": "Research Intern - AI Evaluations",
+          "company": "Karya",
+          "url": "https://job-boards.greenhouse.io/karya/jobs/5416262008"
+        },
+        {
+          "title": "Research Engineering Intern, AI Evaluations",
+          "company": "Karya",
+          "url": "https://job-boards.greenhouse.io/karya/jobs/5469564008"
+        },
+        {
+          "title": "SDE Intern - Frontend",
+          "company": "CloudSEK",
+          "url": "https://job-boards.greenhouse.io/cloudsek/jobs/6200261004"
+        },
+        {
+          "title": "Frontend Intern",
+          "company": "TrueFoundry",
+          "url": "https://app.careerpuck.com/job-board/truefoundry/job/5127144008?gh_jid=5127144008"
+        }
+      ],
+      "displayedQualifications": 76
+    },
+    {
+      "query": "Find entry-level QA and software testing jobs in India.",
+      "constraints": {
+        "experienceLevel": "entry_level",
+        "maxExperienceYears": 0,
+        "locationEligibility": "india"
+      },
+      "mode": "hybrid",
+      "elapsedMs": 251.89259999999967,
+      "eligibleCandidates": 2,
+      "jobs": [
+        {
+          "title": "QA Scientist - Hyderabad",
+          "company": "Schrödinger",
+          "url": "https://job-boards.greenhouse.io/schrdinger/jobs/8042547003"
+        },
+        {
+          "title": "Trade Operations Engineer",
+          "company": "NK Securities Research",
+          "url": "https://job-boards.eu.greenhouse.io/nksecuritiesresearch/jobs/4634560101"
+        }
+      ],
+      "displayedQualifications": 40
+    }
+  ],
+  "after": [
+    {
+      "query": "Find entry-level software engineering jobs in India.",
+      "constraints": {
+        "experienceLevel": "entry_level",
+        "maxExperienceYears": 0,
+        "locationEligibility": "india",
+        "roleCategories": [
+          "software",
+          "backend",
+          "frontend",
+          "full_stack"
+        ]
+      },
+      "mode": "hybrid",
+      "elapsedMs": 510.3780999999999,
+      "eligibleCandidates": 0,
+      "jobs": [],
+      "displayedQualifications": 0
+    },
+    {
+      "query": "Find junior backend and full stack developer jobs requiring 0–2 years of experience.",
+      "constraints": {
+        "experienceLevel": "junior",
+        "maxExperienceYears": 2,
+        "minExperienceYears": 0,
+        "roleCategories": [
+          "backend",
+          "full_stack"
+        ]
+      },
+      "mode": "hybrid",
+      "elapsedMs": 72.02570000000014,
+      "eligibleCandidates": 0,
+      "jobs": [],
+      "displayedQualifications": 0
+    },
+    {
+      "query": "Find software engineering internships in India.",
+      "constraints": {
+        "employmentType": "internship",
+        "locationEligibility": "india",
+        "roleCategories": [
+          "software",
+          "backend",
+          "frontend",
+          "full_stack"
+        ]
+      },
+      "mode": "hybrid",
+      "elapsedMs": 1545.3327999999997,
+      "eligibleCandidates": 6,
+      "jobs": [
+        {
+          "title": "Software Engineer (CPD) - Winter Intern",
+          "company": "Rubrik",
+          "url": "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537",
+          "roleCategory": "software",
+          "evidencePassages": 2
+        },
+        {
+          "title": "Software Engineer (UI) - Winter Intern",
+          "company": "Rubrik",
+          "url": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+          "roleCategory": "software",
+          "evidencePassages": 3
+        },
+        {
+          "title": "Software Development Engineer Intern",
+          "company": "HackerRank",
+          "url": "https://job-boards.greenhouse.io/hackerrank/jobs/8229735",
+          "roleCategory": "software",
+          "evidencePassages": 2
+        },
+        {
+          "title": "[Backend, Onsite] Software Engineering Intern",
+          "company": "Enterpret",
+          "url": "https://job-boards.greenhouse.io/enterpret/jobs/7847134003",
+          "roleCategory": "backend",
+          "evidencePassages": 4
+        },
+        {
+          "title": "SDE Intern - Frontend",
+          "company": "CloudSEK",
+          "url": "https://job-boards.greenhouse.io/cloudsek/jobs/6200261004",
+          "roleCategory": "frontend",
+          "evidencePassages": 4
+        },
+        {
+          "title": "Frontend Intern",
+          "company": "TrueFoundry",
+          "url": "https://app.careerpuck.com/job-board/truefoundry/job/5127144008?gh_jid=5127144008",
+          "roleCategory": "frontend",
+          "evidencePassages": 4
+        }
+      ],
+      "displayedQualifications": 63
+    },
+    {
+      "query": "Find entry-level QA and software testing jobs in India.",
+      "constraints": {
+        "experienceLevel": "entry_level",
+        "maxExperienceYears": 0,
+        "locationEligibility": "india",
+        "roleCategory": "qa"
+      },
+      "mode": "hybrid",
+      "elapsedMs": 181.59760000000006,
+      "eligibleCandidates": 1,
+      "jobs": [
+        {
+          "title": "QA Scientist - Hyderabad",
+          "company": "Schrödinger",
+          "url": "https://job-boards.greenhouse.io/schrdinger/jobs/8042547003",
+          "roleCategory": "qa",
+          "evidencePassages": 3
+        }
+      ],
+      "displayedQualifications": 11
+    }
+  ],
+  "syntheticCandidate": {
+    "graduationYear": 2026,
+    "degree": "Bachelor",
+    "fieldOfStudy": "Computer Science",
+    "cgpa": {
+      "value": 7.5,
+      "scale": 10
+    },
+    "professionalExperienceYears": 0,
+    "internshipExperienceMonths": 0,
+    "onsiteAvailable": false,
+    "internshipAvailable": false,
+    "confirmedSkills": [
+      "Python",
+      "React"
+    ]
+  },
+  "candidateEvaluations": [
+    {
+      "title": "Machine Learning Intern",
+      "company": "Enterpret",
+      "url": "https://job-boards.greenhouse.io/enterpret/jobs/7723230003",
+      "analysis": {
+        "status": "known_conflict",
+        "label": "Known eligibility conflict",
+        "requirements": [
+          {
+            "field": "internshipAvailable",
+            "expected": true,
+            "candidateValue": false,
+            "classification": "required",
+            "sourceIds": [
+              "e3d1d29871d646a851cdcf4bc8615486208a44ce24d022a53be0acee708bfa6a"
+            ],
+            "evidence": "Available to work full-time onsite in Bengaluru for the internship duration, with intent to convert to a full-time role.",
+            "outcome": "conflict",
+            "reason": "General availability does not confirm a particular date range or full-time duration"
+          },
+          {
+            "field": "internshipAvailable",
+            "expected": "Available to work full-time onsite in Bengaluru for the internship duration, with intent to convert to a full-time role.",
+            "candidateValue": false,
+            "classification": "required",
+            "sourceIds": [
+              "e3d1d29871d646a851cdcf4bc8615486208a44ce24d022a53be0acee708bfa6a"
+            ],
+            "evidence": "Available to work full-time onsite in Bengaluru for the internship duration, with intent to convert to a full-time role.",
+            "outcome": "unknown",
+            "reason": "Specific dates and duration need confirmation beyond the general availability field"
+          },
+          {
+            "field": "onsiteAvailable",
+            "expected": true,
+            "candidateValue": false,
+            "classification": "required",
+            "sourceIds": [
+              "e3d1d29871d646a851cdcf4bc8615486208a44ce24d022a53be0acee708bfa6a"
+            ],
+            "evidence": "Available to work full-time onsite in Bengaluru for the internship duration, with intent to convert to a full-time role.",
+            "outcome": "conflict",
+            "reason": "Onsite availability does not establish relocation or work authorization"
+          }
+        ],
+        "conflicts": [
+          {
+            "field": "internshipAvailable",
+            "expected": true,
+            "candidateValue": false,
+            "classification": "required",
+            "sourceIds": [
+              "e3d1d29871d646a851cdcf4bc8615486208a44ce24d022a53be0acee708bfa6a"
+            ],
+            "evidence": "Available to work full-time onsite in Bengaluru for the internship duration, with intent to convert to a full-time role.",
+            "outcome": "conflict",
+            "reason": "General availability does not confirm a particular date range or full-time duration"
+          },
+          {
+            "field": "onsiteAvailable",
+            "expected": true,
+            "candidateValue": false,
+            "classification": "required",
+            "sourceIds": [
+              "e3d1d29871d646a851cdcf4bc8615486208a44ce24d022a53be0acee708bfa6a"
+            ],
+            "evidence": "Available to work full-time onsite in Bengaluru for the internship duration, with intent to convert to a full-time role.",
+            "outcome": "conflict",
+            "reason": "Onsite availability does not establish relocation or work authorization"
+          }
+        ],
+        "unknowns": [
+          {
+            "field": "internshipAvailable",
+            "expected": "Available to work full-time onsite in Bengaluru for the internship duration, with intent to convert to a full-time role.",
+            "candidateValue": false,
+            "classification": "required",
+            "sourceIds": [
+              "e3d1d29871d646a851cdcf4bc8615486208a44ce24d022a53be0acee708bfa6a"
+            ],
+            "evidence": "Available to work full-time onsite in Bengaluru for the internship duration, with intent to convert to a full-time role.",
+            "outcome": "unknown",
+            "reason": "Specific dates and duration need confirmation beyond the general availability field"
+          }
+        ],
+        "confirmedSkillMatches": [
+          "Python"
+        ],
+        "limitations": [
+          "Bounded selected source evidence only; additional employer requirements may exist. This is not guaranteed eligibility or hiring probability.",
+          "Missing candidate skills are not confirmed mismatches. Only saved user-confirmed fields establish candidate facts."
+        ]
+      },
+      "sources": [
+        {
+          "chunkId": "861d582727ac326cacf4765cd955d2f5668b7f4593f9e670d66930c0f62ed1e6",
+          "documentHash": "ce9707614584f355f6d5cf215614de72e7ee4c46fffb0684863b40b7248f6556",
+          "text": "and the AI team — joining design reviews, shipping PRs, and participating in design decisions on features you contribute to.\n\n- Continuously raise the bar on your own craft: ask sharp questions in code reviews, read the systems before you change them, and push for quality without being asked.\n\nWhat It Takes?\n\n- Demonstrated AI/ML project depth — coursework, research, open-source, hackathons, or prior internships where you've built something non-trivial with LLMs and evaluated it rigorously.\n\n- At least one substantial project where you owned a system end-to-end — designed it, built it, and dealt with what broke. Tenure of effort matters more than tenure of employment.\n\n- Solid engineering skills in Python: you write clean, testable code, debug at system boundaries, and are comfortable in production-style stacks.\n\n- Working knowledge of modern LLMs — prompting, fine-tuning, retrieval, agents, or evaluation. You've gone deeper than a tutorial on at least one of these."
+        },
+        {
+          "chunkId": "e3d1d29871d646a851cdcf4bc8615486208a44ce24d022a53be0acee708bfa6a",
+          "documentHash": "ce9707614584f355f6d5cf215614de72e7ee4c46fffb0684863b40b7248f6556",
+          "text": "retrieval, agents, or evaluation. You've gone deeper than a tutorial on at least one of these.\n\n- A systems mindset: you think in interfaces, data contracts, failure modes, and rollout plans — not just model tweaks.\n\n- A track record of collaborating and learning in the open — asking sharp questions, giving and taking feedback, and pushing for quality without being asked.\n\n- Available to work full-time onsite in Bengaluru for the internship duration, with intent to convert to a full-time role.\n\nWhat You’ll Gain ?\n\n- Mentorship from engineers who have scaled AI-native systems.\n\n- Exposure to cutting-edge tech\n\n- Understanding of real-world product development in a high-growth AI-driven startup.\n\n- Potential Pre-Placement Offer (PPO) based on your performance.\n\nPerks"
+        },
+        {
+          "chunkId": "6aef7d63e59e0634f512dc9e070e23accb18310f7b22a3b34add7e69dba8bf07",
+          "documentHash": "ce9707614584f355f6d5cf215614de72e7ee4c46fffb0684863b40b7248f6556",
+          "text": "as you can handle, directly impacting the systems our customers rely on.\n\nAs a Machine Learning Intern, you will:\n\n- Build and prototype LLM-backed features alongside senior engineers — retrieval pipelines, agents, evaluation harnesses, or hybrid patterns — and ship a meaningful slice of one into production by the end of the internship.\n\n- Contribute to eval rubrics, test plans, and quality dashboards that make AI feature quality measurable, and run evals on shipped systems.\n\n- Write clean, testable Python in our production stack, add tests that catch regressions, and help monitor and harden systems already in production.\n\n- Debug failures across data, infra, model, and prompt logic with your mentor, and write up what you learn so the team learns with you.\n\n- Collaborate with engineers, product, and the AI team — joining design reviews, shipping PRs, and participating in design decisions on features you contribute to."
+        },
+        {
+          "chunkId": "3a4f8fced1cbd30d28e0ce2192f7d002f7d0631a51a04243fd14ab6966396109",
+          "documentHash": "ce9707614584f355f6d5cf215614de72e7ee4c46fffb0684863b40b7248f6556",
+          "text": "About Us\n\nEnterpret is redefining how businesses understand and act on customer feedback. We are building an AI-native platform that centralises feedback from every source surveys, reviews, support tickets, communities and turns it into clear, actionable insights that drive business growth.\n\nWe are trusted by some of the world’s most customer-obsessed companies like Canva, Descript, Notion, Perplexity and many more, and backed by leading investors like Kleiner Perkins, Canaan Partners, and Peak XV Partners. Our mission: to unlock the voice of the customer for every product team on the planet.\n\nWhat You’ll Do ?\n\nAt Enterpret, our internship program isn’t about side projects, it’s a launchpad for future team members. You’ll work on problems as deep and complex as you can handle, directly impacting the systems our customers rely on.\n\nAs a Machine Learning Intern, you will:"
+        }
+      ]
+    },
+    {
+      "title": "Software Engineer (CPD) - Winter Intern",
+      "company": "Rubrik",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537",
+      "analysis": {
+        "status": "known_conflict",
+        "label": "Known eligibility conflict",
+        "requirements": [
+          {
+            "field": "degree",
+            "expected": [
+              "bachelor",
+              "master"
+            ],
+            "candidateValue": "Bachelor",
+            "classification": "preferred",
+            "sourceIds": [
+              "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c"
+            ],
+            "evidence": "Bachelor’s or Master’s degree, preferably in Computer Science",
+            "outcome": "preferred",
+            "reason": "Degree alternatives are acceptable routes; preferred degrees are not mandatory exclusions"
+          },
+          {
+            "field": "fieldOfStudy",
+            "expected": "Bachelor’s or Master’s degree, preferably in Computer Science",
+            "candidateValue": "Computer Science",
+            "classification": "preferred",
+            "sourceIds": [
+              "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c"
+            ],
+            "evidence": "Bachelor’s or Master’s degree, preferably in Computer Science",
+            "outcome": "preferred",
+            "reason": "Field equivalence and related disciplines require verification; no unsupported equivalence inferred"
+          },
+          {
+            "field": "cgpa",
+            "expected": {
+              "minimum": 8,
+              "scale": null
+            },
+            "candidateValue": {
+              "value": 7.5,
+              "scale": 10
+            },
+            "classification": "required",
+            "sourceIds": [
+              "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c"
+            ],
+            "evidence": "CGPA 8 and above",
+            "outcome": "unknown",
+            "reason": "Employer grading scale is unstated; no scale or percentage conversion assumed"
+          },
+          {
+            "field": "graduationYear",
+            "expected": [
+              2027
+            ],
+            "candidateValue": 2026,
+            "classification": "required",
+            "sourceIds": [
+              "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c"
+            ],
+            "evidence": "2027 graduates of Circuital branches only",
+            "outcome": "conflict",
+            "reason": "Only explicit academic cohort years; dates alone are not graduation requirements"
+          },
+          {
+            "field": "fieldOfStudy",
+            "expected": "2027 graduates of Circuital branches only",
+            "candidateValue": "Computer Science",
+            "classification": "required",
+            "sourceIds": [
+              "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c"
+            ],
+            "evidence": "2027 graduates of Circuital branches only",
+            "outcome": "unknown",
+            "reason": "Academic field and branch equivalence require verification"
+          },
+          {
+            "field": "internshipAvailable",
+            "expected": true,
+            "candidateValue": false,
+            "classification": "required",
+            "sourceIds": [
+              "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c"
+            ],
+            "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+            "outcome": "conflict",
+            "reason": "General availability does not confirm a particular date range or full-time duration"
+          },
+          {
+            "field": "internshipAvailable",
+            "expected": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+            "candidateValue": false,
+            "classification": "required",
+            "sourceIds": [
+              "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c"
+            ],
+            "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+            "outcome": "unknown",
+            "reason": "Specific dates and duration need confirmation beyond the general availability field"
+          },
+          {
+            "field": "onsiteAvailable",
+            "expected": true,
+            "candidateValue": false,
+            "classification": "required",
+            "sourceIds": [
+              "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c"
+            ],
+            "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+            "outcome": "conflict",
+            "reason": "Onsite availability does not establish relocation or work authorization"
+          }
+        ],
+        "conflicts": [
+          {
+            "field": "graduationYear",
+            "expected": [
+              2027
+            ],
+            "candidateValue": 2026,
+            "classification": "required",
+            "sourceIds": [
+              "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c"
+            ],
+            "evidence": "2027 graduates of Circuital branches only",
+            "outcome": "conflict",
+            "reason": "Only explicit academic cohort years; dates alone are not graduation requirements"
+          },
+          {
+            "field": "internshipAvailable",
+            "expected": true,
+            "candidateValue": false,
+            "classification": "required",
+            "sourceIds": [
+              "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c"
+            ],
+            "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+            "outcome": "conflict",
+            "reason": "General availability does not confirm a particular date range or full-time duration"
+          },
+          {
+            "field": "onsiteAvailable",
+            "expected": true,
+            "candidateValue": false,
+            "classification": "required",
+            "sourceIds": [
+              "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c"
+            ],
+            "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+            "outcome": "conflict",
+            "reason": "Onsite availability does not establish relocation or work authorization"
+          }
+        ],
+        "unknowns": [
+          {
+            "field": "cgpa",
+            "expected": {
+              "minimum": 8,
+              "scale": null
+            },
+            "candidateValue": {
+              "value": 7.5,
+              "scale": 10
+            },
+            "classification": "required",
+            "sourceIds": [
+              "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c"
+            ],
+            "evidence": "CGPA 8 and above",
+            "outcome": "unknown",
+            "reason": "Employer grading scale is unstated; no scale or percentage conversion assumed"
+          },
+          {
+            "field": "fieldOfStudy",
+            "expected": "2027 graduates of Circuital branches only",
+            "candidateValue": "Computer Science",
+            "classification": "required",
+            "sourceIds": [
+              "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c"
+            ],
+            "evidence": "2027 graduates of Circuital branches only",
+            "outcome": "unknown",
+            "reason": "Academic field and branch equivalence require verification"
+          },
+          {
+            "field": "internshipAvailable",
+            "expected": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+            "candidateValue": false,
+            "classification": "required",
+            "sourceIds": [
+              "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c"
+            ],
+            "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+            "outcome": "unknown",
+            "reason": "Specific dates and duration need confirmation beyond the general availability field"
+          }
+        ],
+        "confirmedSkillMatches": [
+          "Python"
+        ],
+        "limitations": [
+          "Bounded selected source evidence only; additional employer requirements may exist. This is not guaranteed eligibility or hiring probability.",
+          "Missing candidate skills are not confirmed mismatches. Only saved user-confirmed fields establish candidate facts."
+        ]
+      },
+      "sources": [
+        {
+          "chunkId": "d569a56147039d4886d12a1e4a7883e4534ef3ac68f37e98a1692544d45efd0c",
+          "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a",
+          "text": "improve the software.\n\n- Manage individual project priorities, deadlines, and deliverables with your technical expertise.\n\nAbout You\n\nInterns are self-starters, driven, and can manage themselves. Bottom line, if you have a limitless drive and like to win, we want to talk to you - come make history!\n\n- Bachelor’s or Master’s degree, preferably in Computer Science\n\n- Proficiency in one or more general-purpose object-oriented programming languages like Java, C/C++, Scala, Python\n\nMinimum eligibility criteria\n\n- CGPA 8 and above\n\n- 2027 graduates of Circuital branches only\n\n- Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)\n\nJoin Us in Securing and Accelerating the World's AI Transformation"
+        },
+        {
+          "chunkId": "09d021c1f8dc51472f5a9e37c498850cf44f067b5fdbae2f24584d740a884d88",
+          "documentHash": "0ce3614224177560b3605087aa8c923f3c2a78f864f67c813154ccbcf4c7b78a",
+          "text": "ABOUT THE JOB\n\nWe are looking for a Software Engineer - Intern to join our Continuous Product Development (CPD) team in Bangalore. We believe in giving engineers responsibility, not tasks. Our goal is to motivate and challenge people to do their best work. To do that, we have a very fluid structure and give people the flexibility to work on projects that they enjoy the most. This develops more capable engineers and keeps everyone engaged and happy.\n\nAbout CPD\n\nCPD stands for Continuous Product Development. CPD-SWE is the part of the engineering org that focuses on E2E ownership of established products.\n\nResponsibilities\n\n- Identify and solve bottlenecks within our software stack by\n\n- Design, develop, test, deploy, maintain, and improve the software.\n\n- Manage individual project priorities, deadlines, and deliverables with your technical expertise.\n\nAbout You"
+        }
+      ]
+    },
+    {
+      "title": "QA Scientist - Hyderabad",
+      "company": "Schrödinger",
+      "url": "https://job-boards.greenhouse.io/schrdinger/jobs/8042547003",
+      "analysis": {
+        "status": "no_known_conflicts",
+        "label": "No known eligibility conflicts",
+        "requirements": [
+          {
+            "field": "degree",
+            "expected": [
+              "master"
+            ],
+            "candidateValue": "Bachelor",
+            "classification": "preferred",
+            "sourceIds": [
+              "3481041b2f0c4981afa7bd6eeb446460844e0b2991fbf89b2a9f28467eab32d0"
+            ],
+            "evidence": "A strong academic background, preferably a Master’s degree in Chemistry (such as Physical, Theoretical, Medicinal, Materials Chemistry), Pharmacoinformatics, Physics, or a related discipline, with zero to two years of experience in a role involving significant exposure to computers and software.",
+            "outcome": "preferred",
+            "reason": "Degree alternatives are acceptable routes; preferred degrees are not mandatory exclusions"
+          },
+          {
+            "field": "fieldOfStudy",
+            "expected": "A strong academic background, preferably a Master’s degree in Chemistry (such as Physical, Theoretical, Medicinal, Materials Chemistry), Pharmacoinformatics, Physics, or a related discipline, with zero to two years of experience in a role involving significant exposure to computers and software.",
+            "candidateValue": "Computer Science",
+            "classification": "preferred",
+            "sourceIds": [
+              "3481041b2f0c4981afa7bd6eeb446460844e0b2991fbf89b2a9f28467eab32d0"
+            ],
+            "evidence": "A strong academic background, preferably a Master’s degree in Chemistry (such as Physical, Theoretical, Medicinal, Materials Chemistry), Pharmacoinformatics, Physics, or a related discipline, with zero to two years of experience in a role involving significant exposure to computers and software.",
+            "outcome": "preferred",
+            "reason": "Field equivalence and related disciplines require verification; no unsupported equivalence inferred"
+          },
+          {
+            "field": "professionalExperienceYears",
+            "expected": "A strong academic background, preferably a Master’s degree in Chemistry (such as Physical, Theoretical, Medicinal, Materials Chemistry), Pharmacoinformatics, Physics, or a related discipline, with zero to two years of experience in a role involving significant exposure to computers and software.",
+            "candidateValue": 0,
+            "classification": "preferred",
+            "sourceIds": [
+              "3481041b2f0c4981afa7bd6eeb446460844e0b2991fbf89b2a9f28467eab32d0"
+            ],
+            "evidence": "A strong academic background, preferably a Master’s degree in Chemistry (such as Physical, Theoretical, Medicinal, Materials Chemistry), Pharmacoinformatics, Physics, or a related discipline, with zero to two years of experience in a role involving significant exposure to computers and software.",
+            "outcome": "preferred",
+            "reason": "Employer experience type or numeric interpretation needs verification"
+          }
+        ],
+        "conflicts": [],
+        "unknowns": [],
+        "confirmedSkillMatches": [
+          "Python"
+        ],
+        "limitations": [
+          "Bounded selected source evidence only; additional employer requirements may exist. This is not guaranteed eligibility or hiring probability.",
+          "Missing candidate skills are not confirmed mismatches. Only saved user-confirmed fields establish candidate facts."
+        ]
+      },
+      "sources": [
+        {
+          "chunkId": "3481041b2f0c4981afa7bd6eeb446460844e0b2991fbf89b2a9f28467eab32d0",
+          "documentHash": "57d952d83ba2221fc0525fba78fc163c8246e12be8e8cc5eb457fe61f588f343",
+          "text": "fixes and new features, and ensuring the scientific integrity, performance, and usability of our products.\n\nSkills Required:\n\n- A strong academic background, preferably a Master’s degree in Chemistry (such as Physical, Theoretical, Medicinal, Materials Chemistry), Pharmacoinformatics, Physics, or a related discipline, with zero to two years of experience in a role involving significant exposure to computers and software.\n\n- Familiarity with force fields, QM/MM methodologies, and molecular modeling techniques, including molecular docking, geometry optimization, molecular dynamics, and protein structure modeling, is preferred.\n\n- Strong analytical, logical reasoning, and problem-solving abilities, complemented by excellent written and verbal communication skills.\n\n- Experience with Python and shell scripting is desirable.\n\n- Prior exposure to Schrödinger software or other computational chemistry tools, such as NWChem or Gaussian, is preferred.\n\n- Knowledge of the software development life cycle and software quality assurance practices is advantageous. Experience with Squish or other GUI testing tools would be an additional benefit."
+        },
+        {
+          "chunkId": "a702ca657cbdc408647400abe3fdfc980045e5a5a2944a6467fd3073f07703de",
+          "documentHash": "57d952d83ba2221fc0525fba78fc163c8246e12be8e8cc5eb457fe61f588f343",
+          "text": "quality assurance practices is advantageous. Experience with Squish or other GUI testing tools would be an additional benefit.\n\n- The candidate must be highly motivated, comfortable working under deadlines, pay significant attention to detail, and possess the ability to be both self-directed yet work well within a team.\n\nAs an equal opportunity employer, Schrödinger hires outstanding individuals into every position in the company. People who work with us have a high degree of engagement, a commitment to working effectively in teams, and a passion for the company's mission. We place the highest value on creating a safe environment where our employees can grow and contribute, and refuse to discriminate on the basis of race, color, religious belief, sex, age, disability, national origin, alienage or citizenship status, marital status, partnership status, caregiver status, sexual and reproductive health decisions, gender identity or expression, or sexual orientation. To us, \"diversity\" isn't just a buzzword, but an important element of our core principles and key business practices."
+        },
+        {
+          "chunkId": "c4221870bdf915facb669499196bb57a72705426cc48733bbbaf94d498b682c2",
+          "documentHash": "57d952d83ba2221fc0525fba78fc163c8246e12be8e8cc5eb457fe61f588f343",
+          "text": "Schrödinger is on the cutting edge of Computer-Aided Drug Discovery and Materials Science, collaborating with companies like Takeda, Nimbus, Pfizer, and Sanofi. We set the record for the world’s largest and fastest cloud computing run, and our software suites continue to revolutionize the design of novel therapeutics and materials. FEP+, Glide, Maestro, WaterMap, and LiveDesign are just a few examples of the programs we’ve created.\n\nWe are seeking a Quality Assurance Engineer to join us in our mission to improve human health and quality of life through advanced computational methods!\n\nKey Responsibilities:\n\n- Responsibilities include working on the design, implementation, and administration of testing strategies to assess cutting-edge, Schrodinger's Qt-based applications and workflow management tools.\n\n- Responsible for identifying and reporting bugs and potential improvements, validating fixes and new features, and ensuring the scientific integrity, performance, and usability of our products.\n\nSkills Required:"
+        }
+      ]
+    },
+    {
+      "title": "[Backend, Onsite] Software Engineering Intern",
+      "company": "Enterpret",
+      "url": "https://job-boards.greenhouse.io/enterpret/jobs/7847134003",
+      "analysis": {
+        "status": "known_conflict",
+        "label": "Known eligibility conflict",
+        "requirements": [
+          {
+            "field": "onsiteAvailable",
+            "expected": true,
+            "candidateValue": false,
+            "classification": "required",
+            "sourceIds": [
+              "333b88f42447b6fcb63358dd18037abb2d8e13efdc9cf88cc019ee14ee4cbe12"
+            ],
+            "evidence": "Onsite in Bangalore is a must-have: you're able and willing to work from our Bangalore office in person.",
+            "outcome": "conflict",
+            "reason": "Onsite availability does not establish relocation or work authorization"
+          },
+          {
+            "field": "degree",
+            "expected": [],
+            "candidateValue": "Bachelor",
+            "classification": "required",
+            "sourceIds": [
+              "333b88f42447b6fcb63358dd18037abb2d8e13efdc9cf88cc019ee14ee4cbe12"
+            ],
+            "evidence": "Pursuing a degree in Computer Science or Engineering from a Tier 1 college.",
+            "outcome": "unknown",
+            "reason": "Degree alternatives are acceptable routes; preferred degrees are not mandatory exclusions"
+          },
+          {
+            "field": "fieldOfStudy",
+            "expected": "Pursuing a degree in Computer Science or Engineering from a Tier 1 college.",
+            "candidateValue": "Computer Science",
+            "classification": "required",
+            "sourceIds": [
+              "333b88f42447b6fcb63358dd18037abb2d8e13efdc9cf88cc019ee14ee4cbe12"
+            ],
+            "evidence": "Pursuing a degree in Computer Science or Engineering from a Tier 1 college.",
+            "outcome": "unknown",
+            "reason": "Field equivalence and related disciplines require verification; no unsupported equivalence inferred"
+          },
+          {
+            "field": "locationPreferences",
+            "expected": "Pursuing a degree in Computer Science or Engineering from a Tier 1 college.",
+            "candidateValue": null,
+            "classification": "required",
+            "sourceIds": [
+              "333b88f42447b6fcb63358dd18037abb2d8e13efdc9cf88cc019ee14ee4cbe12"
+            ],
+            "evidence": "Pursuing a degree in Computer Science or Engineering from a Tier 1 college.",
+            "outcome": "unknown",
+            "reason": "Enrollment, institution and geographic/legal restrictions require explicit verification; preferences are not legal eligibility"
+          },
+          {
+            "field": "internshipExperienceMonths",
+            "expected": {
+              "priorInternship": true
+            },
+            "candidateValue": 0,
+            "classification": "required",
+            "sourceIds": [
+              "333b88f42447b6fcb63358dd18037abb2d8e13efdc9cf88cc019ee14ee4cbe12"
+            ],
+            "evidence": "At least one prior internship in a relevant engineering or backend/AI role.",
+            "outcome": "conflict",
+            "reason": "Positive months do not establish completion of the required prior internship"
+          }
+        ],
+        "conflicts": [
+          {
+            "field": "onsiteAvailable",
+            "expected": true,
+            "candidateValue": false,
+            "classification": "required",
+            "sourceIds": [
+              "333b88f42447b6fcb63358dd18037abb2d8e13efdc9cf88cc019ee14ee4cbe12"
+            ],
+            "evidence": "Onsite in Bangalore is a must-have: you're able and willing to work from our Bangalore office in person.",
+            "outcome": "conflict",
+            "reason": "Onsite availability does not establish relocation or work authorization"
+          },
+          {
+            "field": "internshipExperienceMonths",
+            "expected": {
+              "priorInternship": true
+            },
+            "candidateValue": 0,
+            "classification": "required",
+            "sourceIds": [
+              "333b88f42447b6fcb63358dd18037abb2d8e13efdc9cf88cc019ee14ee4cbe12"
+            ],
+            "evidence": "At least one prior internship in a relevant engineering or backend/AI role.",
+            "outcome": "conflict",
+            "reason": "Positive months do not establish completion of the required prior internship"
+          }
+        ],
+        "unknowns": [
+          {
+            "field": "degree",
+            "expected": [],
+            "candidateValue": "Bachelor",
+            "classification": "required",
+            "sourceIds": [
+              "333b88f42447b6fcb63358dd18037abb2d8e13efdc9cf88cc019ee14ee4cbe12"
+            ],
+            "evidence": "Pursuing a degree in Computer Science or Engineering from a Tier 1 college.",
+            "outcome": "unknown",
+            "reason": "Degree alternatives are acceptable routes; preferred degrees are not mandatory exclusions"
+          },
+          {
+            "field": "fieldOfStudy",
+            "expected": "Pursuing a degree in Computer Science or Engineering from a Tier 1 college.",
+            "candidateValue": "Computer Science",
+            "classification": "required",
+            "sourceIds": [
+              "333b88f42447b6fcb63358dd18037abb2d8e13efdc9cf88cc019ee14ee4cbe12"
+            ],
+            "evidence": "Pursuing a degree in Computer Science or Engineering from a Tier 1 college.",
+            "outcome": "unknown",
+            "reason": "Field equivalence and related disciplines require verification; no unsupported equivalence inferred"
+          },
+          {
+            "field": "locationPreferences",
+            "expected": "Pursuing a degree in Computer Science or Engineering from a Tier 1 college.",
+            "candidateValue": null,
+            "classification": "required",
+            "sourceIds": [
+              "333b88f42447b6fcb63358dd18037abb2d8e13efdc9cf88cc019ee14ee4cbe12"
+            ],
+            "evidence": "Pursuing a degree in Computer Science or Engineering from a Tier 1 college.",
+            "outcome": "unknown",
+            "reason": "Enrollment, institution and geographic/legal restrictions require explicit verification; preferences are not legal eligibility"
+          }
+        ],
+        "confirmedSkillMatches": [],
+        "limitations": [
+          "Bounded selected source evidence only; additional employer requirements may exist. This is not guaranteed eligibility or hiring probability.",
+          "Missing candidate skills are not confirmed mismatches. Only saved user-confirmed fields establish candidate facts."
+        ]
+      },
+      "sources": [
+        {
+          "chunkId": "333b88f42447b6fcb63358dd18037abb2d8e13efdc9cf88cc019ee14ee4cbe12",
+          "documentHash": "18fffd7daa7fd8b2ccb12df665dc7c74bc28f1c1e8fac0c9f739c322b811c62b",
+          "text": "- Take ideas from concept to production: build real solutions with guidance, not just closing tickets off a backlog.\n\n- Develop on serverless architectures using AWS, building scalable backend components that stand up to real-world use.\n\n- Help build proof-of-concepts for new backend + AI feature integrations, from model output to real-time inference.\n\n- Work closely with the engineers building our AI-native platform and learn how backend architecture supports AI features end to end.\n\nWhat It Takes\n\n- Onsite in Bangalore is a must-have: you're able and willing to work from our Bangalore office in person.\n\n- Pursuing a degree in Computer Science or Engineering from a Tier 1 college.\n\n- Strong programming fundamentals in any modern language.\n\n- At least one prior internship in a relevant engineering or backend/AI role.\n\n- Genuine interest in distributed systems, serverless computing, and AI-powered product features."
+        },
+        {
+          "chunkId": "436cc1f6b6d4f54bd1cb00021ada7ce0a7a8344c03dc8eaa75f2415e681af14d",
+          "documentHash": "18fffd7daa7fd8b2ccb12df665dc7c74bc28f1c1e8fac0c9f739c322b811c62b",
+          "text": "role.\n\n- Genuine interest in distributed systems, serverless computing, and AI-powered product features.\n\n- Sharp problem-solving, debugging, and analytical skills, and an eagerness to learn how backend architecture supports AI from model training to real-time inference.\n\n- Bonus: open-source contributions or backend/AI project experience.\n\nWhy Enterpret?\n\n- Real Impact: Your code ships to production and reaches features used by companies like Canva and Notion.\n\n- Ownership: Real autonomy and ownership of what you build, with support when you need it.\n\n- Learn by Doing: Get hands-on with AI, data, and scalable systems that most interns only read about.\n\n- Mentorship: Learn directly from engineers who have scaled AI-native systems, plus L&D resources in backend + AI.\n\n- Culture: An open, collaborative, builder-first environment where it's safe to experiment, ask questions, and grow.\n\n- Rewards: Competitive internship stipend, and a potential Pre-Placement Offer (PPO) based on your performance.\n\nWhat We Value"
+        },
+        {
+          "chunkId": "8864b7acfdbcb8ca994a17b704cd6aeb4e1910d615f91b924c097d45a48db96e",
+          "documentHash": "18fffd7daa7fd8b2ccb12df665dc7c74bc28f1c1e8fac0c9f739c322b811c62b",
+          "text": "About Enterpret\n\nAt Enterpret, we are building the customer intelligence platform that turns millions of raw, messy pieces of customer feedback into a structured, queryable source of truth, solving complex problems in natural language processing, serverless computing, and real-time analytics by applying first-principle thinking to systems that operate at massive scale.\n\nWe are AI-native to the core. Our models, pipelines, and infrastructure are designed around AI from the ground up, and our engineers ship these features to production at scale. Our investors are Kleiner Perkins and Sequoia Capital, and a few of our customers are Canva, Notion, and Wispr Flow, among many other customer-centric product orgs.\n\nWe love working with folks who are resourceful, curious, and take ownership of their work. Our internship program isn't about side projects, it's a launchpad. You'll take on meaningful problems, learn quickly, and directly impact the systems our customers rely on every day.\n\nOur engineering culture is built around leveraging and contributing to open-source tools."
+        },
+        {
+          "chunkId": "94ed7c031756fcd28f178dc96cf166a28947900106516191d85550acafd1110e",
+          "documentHash": "18fffd7daa7fd8b2ccb12df665dc7c74bc28f1c1e8fac0c9f739c322b811c62b",
+          "text": "systems our customers rely on every day.\n\nOur engineering culture is built around leveraging and contributing to open-source tools. We aim to build upon and improve state-of-the-art systems in our field of work.\n\nRead more about our team, core values, and operating principles - here.\n\nWhat You'll Do\n\nOur backend team is small but exceptionally strong, so you'll learn fast and get real ownership early, with experienced engineers alongside you the whole way. You'll get to build things from scratch and see how your systems hold up in the real world, with all its messy data, unexpected user behavior, and edge cases.\n\nAnd when something breaks (it happens to all of us), you'll dig in with the team to make it faster and more resilient than before.\n\n- Join our system design discussions: sit in on internal design and implementation conversations and contribute your ideas.\n\n- Take ideas from concept to production: build real solutions with guidance, not just closing tickets off a backlog."
+        }
+      ]
+    },
+    {
+      "title": "Software Development Engineer Intern",
+      "company": "HackerRank",
+      "url": "https://job-boards.greenhouse.io/hackerrank/jobs/8229735",
+      "analysis": {
+        "status": "known_conflict",
+        "label": "Known eligibility conflict",
+        "requirements": [
+          {
+            "field": "internshipAvailable",
+            "expected": true,
+            "candidateValue": false,
+            "classification": "unknown",
+            "sourceIds": [
+              "de2fb4d79ef49ae1731321630d0264e4d98d61c3b758552410802bdf9afb6712"
+            ],
+            "evidence": "This is a 6-month full-time onsite internship (Jan - June 2027).",
+            "outcome": "unknown",
+            "reason": "General availability does not confirm a particular date range or full-time duration"
+          },
+          {
+            "field": "internshipAvailable",
+            "expected": "This is a 6-month full-time onsite internship (Jan - June 2027).",
+            "candidateValue": false,
+            "classification": "unknown",
+            "sourceIds": [
+              "de2fb4d79ef49ae1731321630d0264e4d98d61c3b758552410802bdf9afb6712"
+            ],
+            "evidence": "This is a 6-month full-time onsite internship (Jan - June 2027).",
+            "outcome": "unknown",
+            "reason": "Specific dates and duration need confirmation beyond the general availability field"
+          },
+          {
+            "field": "onsiteAvailable",
+            "expected": true,
+            "candidateValue": false,
+            "classification": "unknown",
+            "sourceIds": [
+              "de2fb4d79ef49ae1731321630d0264e4d98d61c3b758552410802bdf9afb6712"
+            ],
+            "evidence": "This is a 6-month full-time onsite internship (Jan - June 2027).",
+            "outcome": "unknown",
+            "reason": "Onsite availability does not establish relocation or work authorization"
+          },
+          {
+            "field": "internshipAvailable",
+            "expected": true,
+            "candidateValue": false,
+            "classification": "required",
+            "sourceIds": [
+              "de2fb4d79ef49ae1731321630d0264e4d98d61c3b758552410802bdf9afb6712"
+            ],
+            "evidence": "Please apply only if you're available full-time to work from the Bengaluru office for the entire duration.",
+            "outcome": "conflict",
+            "reason": "General availability does not confirm a particular date range or full-time duration"
+          },
+          {
+            "field": "internshipAvailable",
+            "expected": "Please apply only if you're available full-time to work from the Bengaluru office for the entire duration.",
+            "candidateValue": false,
+            "classification": "required",
+            "sourceIds": [
+              "de2fb4d79ef49ae1731321630d0264e4d98d61c3b758552410802bdf9afb6712"
+            ],
+            "evidence": "Please apply only if you're available full-time to work from the Bengaluru office for the entire duration.",
+            "outcome": "unknown",
+            "reason": "Specific dates and duration need confirmation beyond the general availability field"
+          },
+          {
+            "field": "onsiteAvailable",
+            "expected": true,
+            "candidateValue": false,
+            "classification": "required",
+            "sourceIds": [
+              "de2fb4d79ef49ae1731321630d0264e4d98d61c3b758552410802bdf9afb6712"
+            ],
+            "evidence": "Please apply only if you're available full-time to work from the Bengaluru office for the entire duration.",
+            "outcome": "conflict",
+            "reason": "Onsite availability does not establish relocation or work authorization"
+          },
+          {
+            "field": "internshipAvailable",
+            "expected": true,
+            "candidateValue": false,
+            "classification": "unknown",
+            "sourceIds": [
+              "2278c3cf549d319863acd04e5b2855be10b108d222f27f6d8f685f03f78b0373"
+            ],
+            "evidence": "If you're obsessed with writing great code that will be used by other great engineers around the world, read on - this just may be the perfect role for you. HackerRank is looking for high-potential Hacker Interns to join our team of world-class full-time Hackers as we build the most engaged community of Developers.",
+            "outcome": "unknown",
+            "reason": "General availability does not confirm a particular date range or full-time duration"
+          },
+          {
+            "field": "internshipAvailable",
+            "expected": "If you're obsessed with writing great code that will be used by other great engineers around the world, read on - this just may be the perfect role for you. HackerRank is looking for high-potential Hacker Interns to join our team of world-class full-time Hackers as we build the most engaged community of Developers.",
+            "candidateValue": false,
+            "classification": "unknown",
+            "sourceIds": [
+              "2278c3cf549d319863acd04e5b2855be10b108d222f27f6d8f685f03f78b0373"
+            ],
+            "evidence": "If you're obsessed with writing great code that will be used by other great engineers around the world, read on - this just may be the perfect role for you. HackerRank is looking for high-potential Hacker Interns to join our team of world-class full-time Hackers as we build the most engaged community of Developers.",
+            "outcome": "unknown",
+            "reason": "Specific dates and duration need confirmation beyond the general availability field"
+          }
+        ],
+        "conflicts": [
+          {
+            "field": "internshipAvailable",
+            "expected": true,
+            "candidateValue": false,
+            "classification": "required",
+            "sourceIds": [
+              "de2fb4d79ef49ae1731321630d0264e4d98d61c3b758552410802bdf9afb6712"
+            ],
+            "evidence": "Please apply only if you're available full-time to work from the Bengaluru office for the entire duration.",
+            "outcome": "conflict",
+            "reason": "General availability does not confirm a particular date range or full-time duration"
+          },
+          {
+            "field": "onsiteAvailable",
+            "expected": true,
+            "candidateValue": false,
+            "classification": "required",
+            "sourceIds": [
+              "de2fb4d79ef49ae1731321630d0264e4d98d61c3b758552410802bdf9afb6712"
+            ],
+            "evidence": "Please apply only if you're available full-time to work from the Bengaluru office for the entire duration.",
+            "outcome": "conflict",
+            "reason": "Onsite availability does not establish relocation or work authorization"
+          }
+        ],
+        "unknowns": [
+          {
+            "field": "internshipAvailable",
+            "expected": true,
+            "candidateValue": false,
+            "classification": "unknown",
+            "sourceIds": [
+              "de2fb4d79ef49ae1731321630d0264e4d98d61c3b758552410802bdf9afb6712"
+            ],
+            "evidence": "This is a 6-month full-time onsite internship (Jan - June 2027).",
+            "outcome": "unknown",
+            "reason": "General availability does not confirm a particular date range or full-time duration"
+          },
+          {
+            "field": "internshipAvailable",
+            "expected": "This is a 6-month full-time onsite internship (Jan - June 2027).",
+            "candidateValue": false,
+            "classification": "unknown",
+            "sourceIds": [
+              "de2fb4d79ef49ae1731321630d0264e4d98d61c3b758552410802bdf9afb6712"
+            ],
+            "evidence": "This is a 6-month full-time onsite internship (Jan - June 2027).",
+            "outcome": "unknown",
+            "reason": "Specific dates and duration need confirmation beyond the general availability field"
+          },
+          {
+            "field": "onsiteAvailable",
+            "expected": true,
+            "candidateValue": false,
+            "classification": "unknown",
+            "sourceIds": [
+              "de2fb4d79ef49ae1731321630d0264e4d98d61c3b758552410802bdf9afb6712"
+            ],
+            "evidence": "This is a 6-month full-time onsite internship (Jan - June 2027).",
+            "outcome": "unknown",
+            "reason": "Onsite availability does not establish relocation or work authorization"
+          },
+          {
+            "field": "internshipAvailable",
+            "expected": "Please apply only if you're available full-time to work from the Bengaluru office for the entire duration.",
+            "candidateValue": false,
+            "classification": "required",
+            "sourceIds": [
+              "de2fb4d79ef49ae1731321630d0264e4d98d61c3b758552410802bdf9afb6712"
+            ],
+            "evidence": "Please apply only if you're available full-time to work from the Bengaluru office for the entire duration.",
+            "outcome": "unknown",
+            "reason": "Specific dates and duration need confirmation beyond the general availability field"
+          },
+          {
+            "field": "internshipAvailable",
+            "expected": true,
+            "candidateValue": false,
+            "classification": "unknown",
+            "sourceIds": [
+              "2278c3cf549d319863acd04e5b2855be10b108d222f27f6d8f685f03f78b0373"
+            ],
+            "evidence": "If you're obsessed with writing great code that will be used by other great engineers around the world, read on - this just may be the perfect role for you. HackerRank is looking for high-potential Hacker Interns to join our team of world-class full-time Hackers as we build the most engaged community of Developers.",
+            "outcome": "unknown",
+            "reason": "General availability does not confirm a particular date range or full-time duration"
+          },
+          {
+            "field": "internshipAvailable",
+            "expected": "If you're obsessed with writing great code that will be used by other great engineers around the world, read on - this just may be the perfect role for you. HackerRank is looking for high-potential Hacker Interns to join our team of world-class full-time Hackers as we build the most engaged community of Developers.",
+            "candidateValue": false,
+            "classification": "unknown",
+            "sourceIds": [
+              "2278c3cf549d319863acd04e5b2855be10b108d222f27f6d8f685f03f78b0373"
+            ],
+            "evidence": "If you're obsessed with writing great code that will be used by other great engineers around the world, read on - this just may be the perfect role for you. HackerRank is looking for high-potential Hacker Interns to join our team of world-class full-time Hackers as we build the most engaged community of Developers.",
+            "outcome": "unknown",
+            "reason": "Specific dates and duration need confirmation beyond the general availability field"
+          }
+        ],
+        "confirmedSkillMatches": [],
+        "limitations": [
+          "Bounded selected source evidence only; additional employer requirements may exist. This is not guaranteed eligibility or hiring probability.",
+          "Missing candidate skills are not confirmed mismatches. Only saved user-confirmed fields establish candidate facts."
+        ]
+      },
+      "sources": [
+        {
+          "chunkId": "de2fb4d79ef49ae1731321630d0264e4d98d61c3b758552410802bdf9afb6712",
+          "documentHash": "60f19028d6aed0eed75a664a4b4bc4b834ce1ada29ffd8682207aa0313fbf676",
+          "text": "HackerRank helps companies like NVIDIA, Amazon, and Microsoft hire and upskill the next generation of developers based on skills, not pedigree. Our platform is trusted by over 2,500 of the world’s most innovative companies to build strong engineering teams ready for what’s next.\n\nSoftware has entered an era where humans and AI build side by side. As this shift accelerates, the definition of strong technical talent is changing. We give companies better ways to identify and invest in next-generation skills.\n\nPeople at HackerRank care deeply about the impact of their work and sweat the small details so our customers can be wildly successful with products they genuinely love to use. We move with urgency and believe great outcomes come from high standards.\n\nThis is a 6-month full-time onsite internship (Jan - June 2027).\n\nPlease apply only if you're available full-time to work from the Bengaluru office for the entire duration."
+        },
+        {
+          "chunkId": "2278c3cf549d319863acd04e5b2855be10b108d222f27f6d8f685f03f78b0373",
+          "documentHash": "60f19028d6aed0eed75a664a4b4bc4b834ce1ada29ffd8682207aa0313fbf676",
+          "text": "Please apply only if you're available full-time to work from the Bengaluru office for the entire duration.\n\nIf you're obsessed with writing great code that will be used by other great engineers around the world, read on - this just may be the perfect role for you. HackerRank is looking for high-potential Hacker Interns to join our team of world-class full-time Hackers as we build the most engaged community of Developers.\n\nLife as an intern at HackerRank\n\nWorld-class mentors, great culture, amazing people and opportunities to make a difference all in a real-world scenario and right at the beginning of your career! If this sounds exciting, read on...\n\n- Each one of you will be paired with a mentor, who will support you throughout your internship.\n\n- You get to push your code to prod and contribute to meaningful & real-world projects right from your first month.\n\n- Transparent communication is one of the principles that guides us. You’ll have access to all the information needed including the company’s progress every week directly from the Executive team."
+        }
+      ]
+    },
+    {
+      "title": "Software Engineer (UI) - Winter Intern",
+      "company": "Rubrik",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+      "analysis": {
+        "status": "known_conflict",
+        "label": "Known eligibility conflict",
+        "requirements": [
+          {
+            "field": "cgpa",
+            "expected": {
+              "minimum": 8,
+              "scale": null
+            },
+            "candidateValue": {
+              "value": 7.5,
+              "scale": 10
+            },
+            "classification": "required",
+            "sourceIds": [
+              "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de"
+            ],
+            "evidence": "CGPA 8 and above",
+            "outcome": "unknown",
+            "reason": "Employer grading scale is unstated; no scale or percentage conversion assumed"
+          },
+          {
+            "field": "graduationYear",
+            "expected": [
+              2027
+            ],
+            "candidateValue": 2026,
+            "classification": "required",
+            "sourceIds": [
+              "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de"
+            ],
+            "evidence": "2027 graduates of Circuital branches only",
+            "outcome": "conflict",
+            "reason": "Only explicit academic cohort years; dates alone are not graduation requirements"
+          },
+          {
+            "field": "fieldOfStudy",
+            "expected": "2027 graduates of Circuital branches only",
+            "candidateValue": "Computer Science",
+            "classification": "required",
+            "sourceIds": [
+              "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de"
+            ],
+            "evidence": "2027 graduates of Circuital branches only",
+            "outcome": "unknown",
+            "reason": "Academic field and branch equivalence require verification"
+          },
+          {
+            "field": "internshipAvailable",
+            "expected": true,
+            "candidateValue": false,
+            "classification": "required",
+            "sourceIds": [
+              "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de"
+            ],
+            "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+            "outcome": "conflict",
+            "reason": "General availability does not confirm a particular date range or full-time duration"
+          },
+          {
+            "field": "internshipAvailable",
+            "expected": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+            "candidateValue": false,
+            "classification": "required",
+            "sourceIds": [
+              "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de"
+            ],
+            "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+            "outcome": "unknown",
+            "reason": "Specific dates and duration need confirmation beyond the general availability field"
+          },
+          {
+            "field": "onsiteAvailable",
+            "expected": true,
+            "candidateValue": false,
+            "classification": "required",
+            "sourceIds": [
+              "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de"
+            ],
+            "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+            "outcome": "conflict",
+            "reason": "Onsite availability does not establish relocation or work authorization"
+          },
+          {
+            "field": "degree",
+            "expected": [
+              "bachelor",
+              "master"
+            ],
+            "candidateValue": "Bachelor",
+            "classification": "required",
+            "sourceIds": [
+              "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997"
+            ],
+            "evidence": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+            "outcome": "unknown",
+            "reason": "Degree alternatives are acceptable routes; preferred degrees are not mandatory exclusions"
+          },
+          {
+            "field": "fieldOfStudy",
+            "expected": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+            "candidateValue": "Computer Science",
+            "classification": "required",
+            "sourceIds": [
+              "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997"
+            ],
+            "evidence": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+            "outcome": "unknown",
+            "reason": "Field equivalence and related disciplines require verification; no unsupported equivalence inferred"
+          },
+          {
+            "field": "locationPreferences",
+            "expected": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+            "candidateValue": null,
+            "classification": "required",
+            "sourceIds": [
+              "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997"
+            ],
+            "evidence": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+            "outcome": "unknown",
+            "reason": "Enrollment, institution and geographic/legal restrictions require explicit verification; preferences are not legal eligibility"
+          }
+        ],
+        "conflicts": [
+          {
+            "field": "graduationYear",
+            "expected": [
+              2027
+            ],
+            "candidateValue": 2026,
+            "classification": "required",
+            "sourceIds": [
+              "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de"
+            ],
+            "evidence": "2027 graduates of Circuital branches only",
+            "outcome": "conflict",
+            "reason": "Only explicit academic cohort years; dates alone are not graduation requirements"
+          },
+          {
+            "field": "internshipAvailable",
+            "expected": true,
+            "candidateValue": false,
+            "classification": "required",
+            "sourceIds": [
+              "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de"
+            ],
+            "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+            "outcome": "conflict",
+            "reason": "General availability does not confirm a particular date range or full-time duration"
+          },
+          {
+            "field": "onsiteAvailable",
+            "expected": true,
+            "candidateValue": false,
+            "classification": "required",
+            "sourceIds": [
+              "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de"
+            ],
+            "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+            "outcome": "conflict",
+            "reason": "Onsite availability does not establish relocation or work authorization"
+          }
+        ],
+        "unknowns": [
+          {
+            "field": "cgpa",
+            "expected": {
+              "minimum": 8,
+              "scale": null
+            },
+            "candidateValue": {
+              "value": 7.5,
+              "scale": 10
+            },
+            "classification": "required",
+            "sourceIds": [
+              "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de"
+            ],
+            "evidence": "CGPA 8 and above",
+            "outcome": "unknown",
+            "reason": "Employer grading scale is unstated; no scale or percentage conversion assumed"
+          },
+          {
+            "field": "fieldOfStudy",
+            "expected": "2027 graduates of Circuital branches only",
+            "candidateValue": "Computer Science",
+            "classification": "required",
+            "sourceIds": [
+              "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de"
+            ],
+            "evidence": "2027 graduates of Circuital branches only",
+            "outcome": "unknown",
+            "reason": "Academic field and branch equivalence require verification"
+          },
+          {
+            "field": "internshipAvailable",
+            "expected": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+            "candidateValue": false,
+            "classification": "required",
+            "sourceIds": [
+              "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de"
+            ],
+            "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+            "outcome": "unknown",
+            "reason": "Specific dates and duration need confirmation beyond the general availability field"
+          },
+          {
+            "field": "degree",
+            "expected": [
+              "bachelor",
+              "master"
+            ],
+            "candidateValue": "Bachelor",
+            "classification": "required",
+            "sourceIds": [
+              "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997"
+            ],
+            "evidence": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+            "outcome": "unknown",
+            "reason": "Degree alternatives are acceptable routes; preferred degrees are not mandatory exclusions"
+          },
+          {
+            "field": "fieldOfStudy",
+            "expected": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+            "candidateValue": "Computer Science",
+            "classification": "required",
+            "sourceIds": [
+              "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997"
+            ],
+            "evidence": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+            "outcome": "unknown",
+            "reason": "Field equivalence and related disciplines require verification; no unsupported equivalence inferred"
+          },
+          {
+            "field": "locationPreferences",
+            "expected": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+            "candidateValue": null,
+            "classification": "required",
+            "sourceIds": [
+              "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997"
+            ],
+            "evidence": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+            "outcome": "unknown",
+            "reason": "Enrollment, institution and geographic/legal restrictions require explicit verification; preferences are not legal eligibility"
+          }
+        ],
+        "confirmedSkillMatches": [
+          "React"
+        ],
+        "limitations": [
+          "Bounded selected source evidence only; additional employer requirements may exist. This is not guaranteed eligibility or hiring probability.",
+          "Missing candidate skills are not confirmed mismatches. Only saved user-confirmed fields establish candidate facts."
+        ]
+      },
+      "sources": [
+        {
+          "chunkId": "9f172bbc070bf38fc0d98640f5985cdb73921e08b0030b4831d25da33bf751de",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197",
+          "text": "development and leveraging AI-assisted development workflows to ship high-quality code faster.\n\nGood to have:\n\n- Proficiency in developing and debugging in front-end technologies such as JavaScript, TypeScript, React, and GraphQL.\n\n- Fluency in HTML, CSS, and related web technologies.\n\n- Basic fluency in modern AI developer tools and prompt engineering, with an enthusiasm for integrating AI into day-to-day UI development.\n\nMinimum eligibility criteria\n\n- CGPA 8 and above\n\n- 2027 graduates of Circuital branches only\n\n- Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)"
+        },
+        {
+          "chunkId": "07b6e78307a234e7c14b813a15374cbc69b0fd8f0c223fb0b6f8f400b74450c1",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197",
+          "text": "- Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)\n\nAt Rubrik, innovation starts with you. We embrace an AI-first engineering culture, using AI across our SDLC for rapid prototyping, code reviews, and automated testing so engineers can focus on high-leverage architectural problems. We encourage every engineer to explore new ideas, with many transforming into key components of our product lineup. Whether you are a newly graduated student or a seasoned engineer, your ideas are respected and valued equally.\n\nOur Bangalore office serves as a parallel innovation hub to our Palo Alto operations, crucial in tackling strategically significant product challenges.\n\nOur Software Engineers are self-starters, driven and can manage themselves. We believe in giving engineers responsibility, not tasks. Our goal is to motivate and challenge you to do your best work.\n\nJoin us on our mission to innovate and transform data management, and become part of a team that values transparency, excellence and growth.\n\nJoin Us in Securing and Accelerating the World's AI Transformation"
+        },
+        {
+          "chunkId": "5a28eb6a26282bf95a6b299d8144602b7ccae8245b4115aaf9c5224a316c6997",
+          "documentHash": "ec48143ad4a6310edb430beafb8ada6d2f9569460be73b4b1c896199bb5ab197",
+          "text": "our Co-founder Soham Mazumdar - Intelligent Data Management Across Clouds\n\nRole: Software Engineer Intern - Core UI\n\nJoin our dynamic Core UI Engineering team to solve immense technical challenges and build award winning UI. Members of this team work on multiple product lines, build state of the art UI Infrastructure, focus on peak performance & AI-driven automation, and enhance our visualization portfolio & design library using TypeScript, React and GraphQL. As an intern, you will have the opportunity to contribute to various projects, learning and growing alongside world-class engineers while heavily leveraging AI coding assistants and automated testing tools in your daily development lifecycle.\n\nRequirements:\n\n- Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field\n\n- Strong foundation in Computer Science fundamentals, including data structures, algorithms, and software design principles\n\n- Passionate about learning new technologies and tools, with a keen interest in front-end development and leveraging AI-assisted development workflows to ship high-quality code faster.\n\nGood to have:"
+        }
+      ]
+    },
+    {
+      "title": "Trade Operations Engineer",
+      "company": "NK Securities Research",
+      "url": "https://job-boards.eu.greenhouse.io/nksecuritiesresearch/jobs/4634560101",
+      "analysis": {
+        "status": "needs_verification",
+        "label": "Needs verification",
+        "requirements": [
+          {
+            "field": "professionalExperienceYears",
+            "expected": "Freshers or candidates with 0–2 years of experience are welcome",
+            "candidateValue": 0,
+            "classification": "required",
+            "sourceIds": [
+              "9f33d999d2659fa4b0a34d397129e981b6827f2a37ec2a75378054e058d6a11c"
+            ],
+            "evidence": "Freshers or candidates with 0–2 years of experience are welcome",
+            "outcome": "unknown",
+            "reason": "Employer experience type or numeric interpretation needs verification"
+          }
+        ],
+        "conflicts": [],
+        "unknowns": [
+          {
+            "field": "professionalExperienceYears",
+            "expected": "Freshers or candidates with 0–2 years of experience are welcome",
+            "candidateValue": 0,
+            "classification": "required",
+            "sourceIds": [
+              "9f33d999d2659fa4b0a34d397129e981b6827f2a37ec2a75378054e058d6a11c"
+            ],
+            "evidence": "Freshers or candidates with 0–2 years of experience are welcome",
+            "outcome": "unknown",
+            "reason": "Employer experience type or numeric interpretation needs verification"
+          }
+        ],
+        "confirmedSkillMatches": [
+          "Python",
+          "React"
+        ],
+        "limitations": [
+          "Bounded selected source evidence only; additional employer requirements may exist. This is not guaranteed eligibility or hiring probability.",
+          "Missing candidate skills are not confirmed mismatches. Only saved user-confirmed fields establish candidate facts."
+        ]
+      },
+      "sources": [
+        {
+          "chunkId": "9f33d999d2659fa4b0a34d397129e981b6827f2a37ec2a75378054e058d6a11c",
+          "documentHash": "b06a0aedeba02a7e4cc1a19a4b65863f3bfedef58f15fd0899b5073b25080226",
+          "text": "of tasks and make sure nothing is missed\n\nWhat We’re Looking For:\n\n- Good knowledge of Bash and Python\n\n- Basic understanding of frontend (HTML/JS/CSS or React is a bonus)\n\n- Willingness to learn and work hard\n\n- Responsible and reliable – our systems need to be up and running on time\n\n- Someone who likes solving problems and automating boring stuff\n\n- Freshers or candidates with 0–2 years of experience are welcome\n\nWhy Join Us:\n\n- Work in a fast-paced and exciting HFT environment\n\n- Learn directly from experienced developers and traders\n\n- Opportunity to grow into a leadership role in the ops team\n\n- Flat team structure – your work will be noticed and appreciated\n\n- Competitive salary and good learning curve"
+        },
+        {
+          "chunkId": "7e8e17b403c5738255e0178a5ae8b55ff6189c63410d602280b9614c7d308727",
+          "documentHash": "b06a0aedeba02a7e4cc1a19a4b65863f3bfedef58f15fd0899b5073b25080226",
+          "text": "About the Role:\n\nWe are looking for a Trade Operations Engineer to join our operations team at NK Securities. This is a hands-on role where you'll help make sure our trading systems are ready every day. You’ll work closely with our tech and trading teams to keep things running smoothly.\n\nThis is a great opportunity for someone who wants to learn, grow, and take on more responsibility over time. You will be trained by experienced team members and have the chance to lead the operations team in the future.\n\nWhat You’ll Do:\n\n- Perform daily system checks and ensure everything is running fine before markets open\n\n- Monitor trading systems and raise alerts if anything looks off\n\n- Write and improve scripts (mostly in Bash and Python) to reduce manual work\n\n- Coordinate with tech and trading teams for any issues or updates\n\n- Work on frontend tools if needed (basic web frontend knowledge is a plus)\n\n- Take ownership of tasks and make sure nothing is missed\n\nWhat We’re Looking For:\n\n- Good knowledge of Bash and Python"
+        }
+      ]
+    }
+  ],
+  "maxRssMiB": 191.08203125,
+  "liveProviderCalls": 0,
+  "liveGroqCalls": 0,
+  "existingDatabaseWrites": 0
+}

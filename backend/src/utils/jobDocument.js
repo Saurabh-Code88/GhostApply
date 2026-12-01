@@ -40,7 +40,7 @@ export function classifyRole(title, department = '') {
   if (/\b(machine learning|artificial intelligence|ai|ml|deep learning|nlp)\b/.test(t)) return 'ai_ml'
   if (/\b(data engineer|analytics engineer|data scientist)\b/.test(t)) return 'data'
   if (/\b(devops|sre|site reliability|cloud engineer|platform engineer|infrastructure engineer)\b/.test(t)) return 'devops'
-  if (/\b(qa|quality assurance|sdet|test engineer|software test|quality engineer)\b/.test(t)) return 'qa'
+  if (/\b(qa|quality assurance|sdet|test engineer|test automation engineer|software test(?:ing|er)?|quality engineer(?:ing)?)\b/.test(t)) return 'qa'
   if (/\b(software|developer|programmer|engineering intern|graduate engineer|sde)\b|\bengineer\s*[-–]\s*dev(?:elopment)?\b/.test(t)) return 'software'
   if (/\bengineer\b/.test(t) && /\b(software|engineering|technology|r&d)\b/i.test(department)) return 'software'
   return 'unknown'

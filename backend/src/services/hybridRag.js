@@ -11,10 +11,13 @@ import { fuseJobs,RETRIEVAL_LIMITS } from './ragRanking.js'
 import { buildContext,resumeEvidence } from './ragContext.js'
 import { createGroundedGenerator } from './ragGeneration.js'
 import { renderEvidence } from './evidenceSelection.js'
+import {selectQualificationPassages} from './qualificationEvidence.js'
+import {analyzeCandidate} from './candidateEligibility.js'
+import {createCandidateProfileStore} from './candidateProfile.js'
 let active=0
 // Shared across service instances in this process; fail fast rather than queue CPU/Groq work.
 export async function ragWork(work){if(active>=1)throw new HttpError(503,'RAG_BUSY','Another AI search is active; retry shortly');active++;try{return await work()}finally{active--}}
-export function createHybridRag({pool,config=ragConfig(),environment=process.env,store=createHybridStore(pool,config),embeddings=createRagEmbeddings({config}),getClient=createLlmService({environment}).getClient,generator=createGroundedGenerator({getClient,environment}),gate=ragWork}={}) {
+export function createHybridRag({pool,config=ragConfig(),environment=process.env,store=createHybridStore(pool,config),candidateProfiles=pool?createCandidateProfileStore(pool):null,embeddings=createRagEmbeddings({config}),getClient=createLlmService({environment}).getClient,generator=createGroundedGenerator({getClient,environment}),gate=ragWork}={}) {
  async function verify(result){
   if(!result.jobs.length){result.sources=[];return false}
   const references=result.jobs.flatMap(j=>j.evidence),current=await store.verify(result.owner,references),byId=new Map(current.map(r=>[r.chunkId,r]))
@@ -27,33 +30,54 @@ export function createHybridRag({pool,config=ragConfig(),environment=process.env
  async function retrieve(owner,input){
   requireUserId(owner);const intent=understandQuery(input),started=performance.now()
   const candidates=await store.eligibleJobs(owner,intent.strict),jobs=candidates.filter(j=>eligible(j,intent.strict)).map(j=>({...j,eligibilityReview:reviewEligibility(j)}))
-  let resume=null
-  if(intent.useResume){const owned=await store.resume(owner);if(!owned)throw new HttpError(404,'RESUME_NOT_FOUND','Upload a resume or turn off resume personalization');resume=resumeEvidence(owned)}
+  let resume=null,candidate=null,profileState='not_requested'
+  if(intent.useResume){
+   if(candidateProfiles)try{candidate=await candidateProfiles.get(owner);profileState=candidate?'confirmed':'not_saved'}catch(error){if(!['CANDIDATE_PROFILE_NOT_ACTIVATED','CANDIDATE_PROFILE_UNAVAILABLE'].includes(error.code))throw error;profileState=error.code}
+   const owned=await store.resume(owner)
+   if(!owned&&!candidate)throw new HttpError(404,'RESUME_NOT_FOUND','Save a candidate profile, upload a resume or turn off personalization')
+   resume=resumeEvidence(owned)
+  }
   let vector=null,degradedReason=null
   if(jobs.length){try{vector=await embeddings.embed(intent.semanticQuery)}catch(error){degradedReason=error.code==='QUERY_TOO_LONG'?'QUERY_EXCEEDS_EMBEDDING_CONTEXT':'LOCAL_MODEL_UNAVAILABLE'}}
   const lists=jobs.length?await store.candidates(owner,jobs,{vector,keywordQuery:intent.keywordQuery,poolLimit:60}):{vector:[],keyword:[]}
-  const ranked=fuseJobs(lists,jobs,intent,resume?.skills||[])
+  const ranked=fuseJobs(lists,jobs,intent.useResume?{...intent,limit:10}:intent,[...new Set([...(resume?.skills||[]),...(candidate?.confirmed?.confirmedSkills||[])])])
+  if(store.passages&&ranked.length){
+   const passages=await store.passages(owner,ranked),byId=new Map(jobs.map(j=>[j.jobId,j]))
+   for(const job of ranked){const selected=selectQualificationPassages(byId.get(job.jobId).description,passages.filter(c=>c.jobId===job.jobId),intent.preferences.skills);if(selected.length)job.evidence=selected;else job.evidence=job.evidence.map(c=>({...c,facts:[]}))}
+  }
+  if(intent.useResume){
+   for(const job of ranked)job.candidateEligibility=analyzeCandidate(job.evidence.flatMap(c=>(c.facts||[]).map(f=>({...f,jobTitle:job.title,sourceIds:[]}))),candidate)
+   const order={no_known_conflicts:0,needs_verification:1,known_conflict:2}
+   ranked.sort((a,b)=>order[a.candidateEligibility.status]-order[b.candidateEligibility.status]||b.rrfScore-a.rrfScore)
+  }
+  const lowerRanked=ranked.slice(intent.limit).map(j=>({title:j.title,company:j.company,applicationUrl:j.applicationUrl,status:j.candidateEligibility?.status}))
+  ranked.splice(intent.limit)
   ranked.forEach((job,ji)=>job.evidence.forEach((c,ci)=>{c.sourceId=`J${ji+1}-C${ci+1}`}))
   const result={owner,intent,jobs:ranked,sources:[],retrieval:{sessionId:randomUUID(),mode:degradedReason?'keyword_only':'hybrid',degradedReason,metadataCandidates:candidates.length,eligibleCandidates:jobs.length,
-   vectorCandidateChunks:lists.vector.length,keywordCandidateChunks:lists.keyword.length,ranking:RETRIEVAL_LIMITS,elapsedMs:0},generation:{status:'not_requested'},resumeSummary:resume?{used:true,skills:resume.skills,selectedPassages:resume.passages.length,limitation:resume.limitation}:{used:false},answer:null}
+   vectorCandidateChunks:lists.vector.length,keywordCandidateChunks:lists.keyword.length,ranking:RETRIEVAL_LIMITS,elapsedMs:0},generation:{status:'not_requested'},candidateSummary:{enabled:intent.useResume,profileState,ranking:'Eligibility orders a bounded relevance shortlist of up to ten vacancies; mandatory search filters remain unchanged',hiddenByEligibility:0,lowerRanked},resumeSummary:resume?{used:true,skills:resume.skills,selectedPassages:resume.passages.length,limitation:resume.limitation}:{used:false},answer:null}
   await verify(result)
   result.retrieval.elapsedMs=Math.round(performance.now()-started)
   if(!result.jobs.length){result.answer=jobs.length?'No current indexed evidence matched this query. Try different terms or review explicit filters.':'No current indexed vacancies satisfy these constraints. Unknown eligibility is not treated as a suitable match.';result.generation={status:'not_needed',reason:'NO_RESULTS'}}
   const context=buildContext(result,resume)
+  if(intent.useResume)for(const job of result.jobs)job.candidateEligibility=analyzeCandidate([...context.evidence.values()].filter(f=>f.jobId===job.jobId),candidate)
   result.evidenceSummary=renderEvidence([...context.evidence.values()],intent,resume)
-  return {result,resume,context}
+  return {result,resume,context,candidate}
  }
  function publicResult(result){const {owner,...safe}=result;return safe}
  return {
   search(owner,input){understandQuery(input);return gate(async()=>publicResult((await retrieve(owner,input)).result))},
   ask(owner,input){understandQuery(input);return gate(async()=>{
-   const {result,resume,context}=await retrieve(owner,input)
+   const {result,resume,context,candidate}=await retrieve(owner,input)
    if(!result.jobs.length)return publicResult(result)
    if(!context.allowlist.size){result.generation={status:'unavailable',reason:'CONTEXT_LIMIT'};return publicResult(result)}
    const generation=await generator(context,result.intent)
    const sourceChanged=await verify(result),resumeChanged=resume&&!(await store.resumeCurrent(owner,resume.id,resume.updatedAt))
+   let candidateChanged=false
+   if(candidate)try{const latest=await candidateProfiles.get(owner);candidateChanged=!latest||String(latest.updatedAt)!==String(candidate.updatedAt)}catch{candidateChanged=true}
    const currentContext=buildContext(result,resumeChanged?null:resume)
    result.evidenceSummary=renderEvidence([...currentContext.evidence.values()],result.intent,resumeChanged?null:resume)
+   if(result.intent.useResume)for(const job of result.jobs)job.candidateEligibility=analyzeCandidate([...currentContext.evidence.values()].filter(f=>f.jobId===job.jobId),candidateChanged?null:candidate)
+   if(candidateChanged){result.candidateSummary.profileState='changed_during_request';result.candidateSummary.lowerRanked=[]}
    if(sourceChanged||resumeChanged){if(resumeChanged)result.resumeSummary={used:false,reason:'RESUME_CHANGED_DURING_REQUEST'};result.generation={status:'source_changed',reason:'SOURCES_CHANGED_DURING_GENERATION'};result.answer='Sources changed during this request. Showing only revalidated search results; retry the question.';return publicResult(result)}
    result.generation={...generation,contextCharacters:context.characters,contextSources:context.allowlist.size,citationVerification:'identity, ownership, current document and retrieval-session allowlist; not full semantic claim verification'}
    if(generation.status==='generated'){

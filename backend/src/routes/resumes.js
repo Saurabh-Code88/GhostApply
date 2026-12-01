@@ -4,8 +4,9 @@ import express from 'express'
 import multer from 'multer'
 import { pdfFileFilter, verifyPdfFile, removeResumeUpload } from '../utils/pdfUpload.js'
 import { HttpError, asyncRoute } from '../utils/httpError.js'
+import { skillsIn } from '../services/queryIntent.js'
 
-export function createResumesRouter({ prisma, resumes, profile, uploadDirectory }) {
+export function createResumesRouter({ prisma, resumes, profile, candidateProfiles, uploadDirectory }) {
   const router = express.Router()
   const storage = multer.diskStorage({
     destination: (req, file, done) => { mkdir(uploadDirectory, { recursive: true }).then(() => done(null, uploadDirectory), done) },
@@ -15,6 +16,12 @@ export function createResumesRouter({ prisma, resumes, profile, uploadDirectory 
   router.get('/', asyncRoute(async (req, res) => {
     const resume = await prisma.resume.findFirst({ where: { userId: req.user.userId }, select: { id: true, createdAt: true, updatedAt: true } })
     res.json({ resume })
+  }))
+  router.get('/candidate',asyncRoute(async(req,res)=>res.json({profile:await candidateProfiles.get(req.user.userId),confirmation:'All saved fields are explicitly user-confirmed; omitted fields remain unknown'})))
+  router.post('/candidate',asyncRoute(async(req,res)=>res.json({profile:await candidateProfiles.save(req.user.userId,req.body)})))
+  router.post('/candidate/suggest',asyncRoute(async(req,res)=>{
+    const resume=await resumes.owned(req.user.userId)
+    res.json({suggestions:{confirmedSkills:skillsIn(resume.content)},confirmed:false,notice:'Literal resume skill mentions only. Review and save to confirm; no candidate facts were saved.'})
   }))
   router.post('/upload', (req, res, next) => {
     upload.single('resume')(req, res, async error => {

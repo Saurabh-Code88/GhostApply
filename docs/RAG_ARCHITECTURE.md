@@ -109,6 +109,15 @@ actual prompt/schema, measured FTS scan trade-off, read-only evaluation and vali
 
 ## Remaining future boundaries
 
+Session 06C adds explicit OR-role query constraints and numeric ranges, read-time qualification
+selection from complete current source descriptions with literal chunk provenance, and optional
+owner-scoped user-confirmed candidate facts. Candidate eligibility is deterministic and local;
+profiles and resume evidence remain absent from external generation context. Four selected
+passages per job and the existing 16k context cap bound evidence. The additive candidate-profile
+table is tested in disposable PostgreSQL and awaits separate live approval. Legacy resume
+embedding controls are removed from the UI while historical vectors/backend compatibility remain.
+See [Session 06C](./SESSION_06C.md) for contracts, limitations and preservation results.
+
 - Further benchmarked retrieval tuning, beyond implemented keyword/vector fusion; legacy fit scores stay separate.
 - Wider manually judged relevance/eligibility datasets and boilerplate-aware evidence tuning.
 - More comprehensive resume skill/project extraction, with explicit owner scope and no private text in global indexes.

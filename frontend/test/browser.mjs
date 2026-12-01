@@ -13,7 +13,7 @@ await mkdir(output,{recursive:true})
 const load=async name=>JSON.parse(await readFile(new URL('./fixtures/'+name+'.json',import.meta.url),'utf8'))
 const internships=await load('internships'),engineering=await load('engineering')
 const all=[...internships.jobs,...engineering.jobs].map((j,i)=>({...j,id:j.jobId,url:j.applicationUrl,source:'greenhouse',createdAt:new Date(Date.now()-(i<2?0:86400000*3)).toISOString(),lastFetchedAt:new Date().toISOString(),postedAt:null,providerUpdatedAt:null,description:'UI fixture: recorded employer passages below; this is not a live discovery.\n\n'+j.evidence.map(c=>c.text).join('\n\n')}))
-const state={empty:false,pending:false,generation:'generated',keyword:false,apiError:null,fetchError:false,uploaded:false,slow:false,register:false}
+const state={empty:false,pending:false,generation:'generated',keyword:false,apiError:null,fetchError:false,uploaded:false,candidate:null,slow:false,register:false}
 const calls=[],checks=[],screens=[],errors=[]
 const pass=label=>{checks.push(label);console.log('PASS '+label)}
 const browser=await chromium.launch({headless:true})
@@ -42,6 +42,8 @@ try{
    for(const key of ['q','location'])if(url.searchParams.get(key))jobs=jobs.filter(j=>(key==='q'?j.title+' '+j.company+' '+j.description:j.location).toLowerCase().includes(url.searchParams.get(key).toLowerCase()))
    return send({jobs,total:jobs.length,page:1,limit:20})
   }
+  if(path==='/api/resumes/candidate'){if(req.method()==='POST')state.candidate={confirmed:req.postDataJSON()};return send({profile:state.candidate})}
+  if(path==='/api/resumes/candidate/suggest')return send({suggestions:{confirmedSkills:['Python','React']},confirmed:false})
   if(path==='/api/resumes')return send({resume:state.uploaded?{id:'fixture-resume',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()}:null})
   if(path==='/api/resumes/upload'){state.uploaded=true;return send({resumeId:'fixture-resume',resumeSaved:true,embeddingReady:false,characters:1200})}
   if(path==='/api/resumes/embed')return send({resumeId:'fixture-resume',embeddingReady:true})
@@ -49,6 +51,8 @@ try{
    if(state.apiError)return send({error:{code:state.apiError,message:'Fixture: service temporarily unavailable.'}},state.apiError==='RESUME_NOT_FOUND'?404:503)
    const body=req.postDataJSON(),data=structuredClone(body.query.includes('React')?engineering:internships)
    if(state.empty){data.jobs=[];data.sources=[];data.intent.strict={employmentType:'internship',locationEligibility:'india'};data.answer='No indexed jobs satisfy these strict constraints.';data.generation={status:'not_needed'};return send(data)}
+   if(body.query.includes('junior backend and full stack'))data.intent.strict={experienceLevel:'junior',roleCategories:['backend','full_stack'],minExperienceYears:0,maxExperienceYears:2}
+   if(body.useResume){data.candidateSummary={enabled:true,profileState:'confirmed',ranking:'Eligibility orders a bounded relevance shortlist',lowerRanked:[]};data.jobs[0].candidateEligibility={label:'Known eligibility conflict',requirements:[{field:'graduationYear',candidateValue:2026,evidence:'2027 graduates only (synthetic UI fixture)',outcome:'conflict',reason:'Confirmed cohort differs',sourceIds:['J1-C1']}],confirmedSkillMatches:[]}}
    if(path.endsWith('search')||state.generation!=='generated'){data.generation={status:path.endsWith('search')?'not_requested':state.generation,retryAfterSeconds:30};data.answer='Source-backed retrieval results.'}
    if(state.keyword)data.retrieval={...data.retrieval,mode:'keyword_only',degradedReason:'EMBEDDING_UNAVAILABLE'}
    return send(data)
@@ -114,7 +118,9 @@ try{
  assert.ok(await page.locator('.source-passage[open]').evaluate(e=>e===document.activeElement))
  pass('recorded accepted evidence is grouped per job; citation opens and focuses original passage')
  await page.getByRole('checkbox',{name:'Personalize with my resume'}).check();await page.getByRole('button',{name:'Search jobs',exact:true}).click();await page.getByText('Retrieval results',{exact:true}).waitFor();assert.equal(calls.filter(c=>c.path==='/api/rag/search').at(-1).body.useResume,true)
+ await page.getByRole('heading',{name:'Known eligibility conflict',exact:true}).waitFor();pass('personalized conflicts show confirmed candidate facts and supporting source links')
  await page.getByRole('checkbox',{name:'Personalize with my resume'}).uncheck();pass('explicit resume opt-in is serialized without exposing resume content')
+ await page.locator('#rag-question').fill('Find junior backend and full stack developer jobs requiring 0-2 years of experience.');await page.getByRole('button',{name:'Search jobs',exact:true}).click();await page.getByText('Roles (any of): Backend OR Full stack',{exact:true}).waitFor();await page.getByText('Minimum employer years: 0',{exact:true}).waitFor();await page.getByText('Maximum employer years: 2',{exact:true}).waitFor();pass('all alternative roles and both numeric range bounds are visible in applied constraints');await page.locator('#rag-question').fill('Find software engineering internships in India.')
  for(const [status,title] of [['unavailable','AI is unavailable right now'],['rate_limited','AI rate limit reached'],['invalid_output','AI selection could not be verified'],['source_changed','Sources changed during your request']]){state.generation=status;await page.getByRole('button',{name:'Ask AI',exact:true}).last().click();await page.getByText(title,{exact:true}).waitFor();assert.equal(await page.locator('.ai-job-card').count(),2);pass(status+' retains real retrieval cards')}
  await shot('07-provider-fallback-desktop')
  state.keyword=true;await page.getByRole('button',{name:'Search jobs',exact:true}).click();await page.getByText('Keyword search is available',{exact:true}).waitFor();state.keyword=false;pass('embedding unavailable retains labelled keyword results')
@@ -122,8 +128,10 @@ try{
  for(const [code,title] of [['RAG_BUSY','Another search is in progress'],['RESUME_NOT_FOUND','Add a resume or turn off personalization']]){state.apiError=code;await page.getByRole('button',{name:'Search jobs',exact:true}).click();await page.getByText(title,{exact:true}).waitFor();pass(code+' is actionable')};state.apiError=null;state.generation='generated'
  await nav('My Resume');await page.getByText('No resume added yet',{exact:true}).waitFor();await shot('08-resume-desktop')
  await page.getByLabel('Choose PDF resume').setInputFiles({name:'fixture.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4\nSynthetic fixture, never sent to a real backend.')})
- await page.getByRole('button',{name:'Save resume text',exact:true}).click();await page.getByText('A resume is saved',{exact:true}).waitFor();await page.getByRole('button',{name:'Prepare local embedding',exact:true}).click();await page.getByText('Local embedding prepared',{exact:true}).waitFor()
- pass('resume mocked upload and explicit embedding reflect server confirmations')
+ await page.getByRole('button',{name:'Save resume text',exact:true}).click();await page.getByText('A resume is saved',{exact:true}).waitFor();assert.equal(await page.getByRole('button',{name:'Prepare local embedding',exact:true}).count(),0)
+ pass('resume mocked upload reflects server confirmation; unused legacy embedding action is absent')
+  await page.getByRole('button',{name:'Suggest skills from saved resume',exact:true}).click();await page.getByText('Suggested skill mentions only. Correct them, then save to confirm. Nothing has been saved.',{exact:true}).waitFor();assert.equal(state.candidate,null)
+  await page.getByLabel('Graduation year',{exact:true}).fill('2026');await page.getByRole('button',{name:'Save confirmed profile',exact:true}).click();await page.getByText('Confirmed candidate profile saved. Blank fields remain unknown.',{exact:true}).waitFor();assert.equal(state.candidate.confirmed.graduationYear,2026);assert.deepEqual(state.candidate.confirmed.confirmedSkills,['Python','React']);assert.ok(!calls.some(c=>c.path==='/api/resumes/embed'));pass('candidate suggestions remain unconfirmed until explicit save; profile fields can be corrected')
  await page.setViewportSize({width:390,height:844});await nav('Discover Jobs');await page.getByRole('heading',{name:'2 opportunities',exact:true}).waitFor();await noOverflow('390px discovery has no horizontal overflow');await shot('09-discover-mobile')
  await page.locator('.job-card').first().click();await page.getByRole('button',{name:/Back to/}).waitFor();await noOverflow('390px job detail has no horizontal overflow');await shot('10-job-detail-mobile');await page.keyboard.press('Escape');assert.ok(await page.locator('.job-card').first().evaluate(e=>e===document.activeElement));pass('mobile detail Escape restores card focus')
  await nav('Ask AI');await page.getByLabel('What would you like to find?').fill('Find React and TypeScript jobs.');await page.getByRole('button',{name:'Ask AI',exact:true}).last().click();await page.getByText('Evidence selection verified',{exact:true}).waitFor();await noOverflow('390px Ask evidence has no horizontal overflow');await shot('11-ask-mobile')

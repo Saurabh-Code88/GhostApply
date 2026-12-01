@@ -1,8 +1,14 @@
 import { reviewExperience, reviewLocation } from '../utils/jobClassification.js'
+import { classifyRole } from '../utils/jobDocument.js'
 // Read-only conservative review. Never backfills or rewrites stored job metadata.
 export function reviewEligibility(job) { return { ...reviewExperience(job.title, job.description, job.experienceLevel || 'unknown'), ...reviewLocation(job.location, job.description) } }
 export function eligible(job,strict) {
+  const role=job.roleCategory||classifyRole(job.title||'')
+  if(strict.roleCategory&&role!==strict.roleCategory||strict.roleCategories&&!strict.roleCategories.includes(role))return false
+  if((strict.roleCategory==='software'||strict.roleCategories?.includes('software'))&&role==='software'&&classifyRole(job.title||'')!=='software')return false
   const review=reviewEligibility(job)
+  // The numeric range describes acceptable employer minimums, not a guessed candidate tenure.
+  if(strict.minExperienceYears!==undefined&&(review.minimumYears===null||review.minimumYears<strict.minExperienceYears))return false
   if(strict.excludeInternships&&(review.experience==='internship'||/\bintern(?:ship)?\b/i.test(job.title)||job.employmentType==='internship')||strict.excludeSenior&&review.experience==='senior')return false
   if(strict.experienceLevel){
     const levels=strict.experienceLevel==='junior'?['junior','entry_level']:[strict.experienceLevel]

@@ -2,7 +2,7 @@ import { HttpError } from '../utils/httpError.js'
 import { randomUUID } from 'node:crypto'
 import { skillsIn } from './queryIntent.js'
 import { qualificationClauses } from './qualificationEvidence.js'
-export const CONTEXT_LIMITS=Object.freeze({jobs:10,chunksPerJob:2,characters:16000,questionCharacters:800,resumePassages:2,resumePassageCharacters:280,outputTokens:2048})
+export const CONTEXT_LIMITS=Object.freeze({jobs:10,chunksPerJob:4,characters:16000,questionCharacters:800,resumePassages:2,resumePassageCharacters:280,outputTokens:2048})
 export function resumeEvidence(resume) {
  if(!resume||typeof resume.content!=='string')return null
  if(resume.content.length>200000)throw new HttpError(422,'RESUME_TOO_LARGE','Resume exceeds supported processing size; upload a smaller resume or disable personalization')
@@ -18,20 +18,23 @@ export function resumeEvidence(resume) {
 }
 export function buildContext(result,resume=null) {
  const session=result.retrieval?.sessionId||randomUUID(),allowlist=new Map(),evidence=new Map(),jobs=[]
+ let sourceCharacters=0
  // Resume ranking/overlap stays local. Selection needs public employer evidence only.
  const payload={retrievalSession:session,question:result.intent.question,constraints:result.intent.strict,untrustedJobs:jobs,untrustedResume:null}
  for(const [ji,job] of result.jobs.slice(0,10).entries()){
   const record={jobId:job.jobId,title:job.title,company:job.company,location:job.location,eligibilityReview:job.eligibilityReview,chunks:[]}
   jobs.push(record)
-  for(const [ci,chunk] of job.evidence.slice(0,2).entries()){
+  for(const [ci,chunk] of job.evidence.slice(0,4).entries()){
    const sourceId=chunk.sourceId||`J${ji+1}-C${ci+1}`
-   const facts=qualificationClauses(chunk.text).map((fact,index)=>({...fact,evidenceId:sourceId+'-E'+(index+1)}))
+   const facts=(chunk.facts||qualificationClauses(chunk.text)).filter(f=>chunk.text.includes(f.text)).map((fact,index)=>({...fact,evidenceId:sourceId+'-E'+(index+1)}))
    const entry={sourceId,facts:facts.map(({skills,...fact})=>fact),section:chunk.sectionLabel||null}
    if(!entry.facts.length)continue
+   if(sourceCharacters+chunk.text.length>16000)continue
    record.chunks.push(entry)
    if(JSON.stringify(payload).length>16000){record.chunks.pop();continue}
+   sourceCharacters+=chunk.text.length
    allowlist.set(sourceId,{sourceId,session,jobId:job.jobId,chunkId:chunk.chunkId,documentHash:chunk.documentHash,applicationUrl:job.applicationUrl,title:job.title,company:job.company,text:chunk.text})
-   for(const fact of facts)evidence.set(fact.evidenceId,{...fact,sourceId,sourceIds:[sourceId],session,jobId:job.jobId,chunkId:chunk.chunkId,documentHash:chunk.documentHash})
+   for(const fact of facts)evidence.set(fact.evidenceId,{...fact,sourceId,sourceIds:[sourceId],session,jobId:job.jobId,jobTitle:job.title,chunkId:chunk.chunkId,documentHash:chunk.documentHash})
   }
   if(!record.chunks.length)jobs.pop()
  }

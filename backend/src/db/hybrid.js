@@ -18,6 +18,7 @@ export function createHybridStore(pool,config) {
     async eligibleJobs(owner,strict){
       const values=args(owner),where=[]
       for(const [key,column] of Object.entries({company:'company',location:'location',roleCategory:'rolecategory'}))if(strict[key]){values.push(strict[key]);where.push(`j.${column}=$${values.length}`)}
+      if(strict.roleCategories){values.push(strict.roleCategories);where.push(`j.rolecategory=ANY($${values.length}::text[])`)}
       if(strict.employmentType&&strict.employmentType!=='internship'){values.push(strict.employmentType);where.push(`j.employmenttype=$${values.length}`)}
       if(strict.fetchedWithinDays!==undefined){values.push(strict.fetchedWithinDays);where.push(`j.lastfetchedat>=timezone('UTC',now())-($${values.length}::int * interval '1 day')`)}
       const rows=await read(`SELECT j.id AS "jobId",j.title,j.company,j.description,j.location,j.url AS "applicationUrl",j.ragindexedhash AS "documentHash",
@@ -51,9 +52,16 @@ export function createHybridStore(pool,config) {
       }
       return result
     },
+    async passages(owner,jobs){
+      if(!jobs.length)return []
+      if(jobs.length>10)throw new HttpError(400,'INVALID_CITATIONS','Too many documents')
+      return read(`SELECT c.id AS "chunkId",j.id AS "jobId",c.chunkindex AS "chunkIndex",c.content AS text,c.sectionlabel AS "sectionLabel",c.documenthash AS "documentHash",c.processingversion AS "processingVersion"
+        FROM public.job_document_chunks c JOIN public.jobs j ON j.id=c.jobid JOIN jsonb_to_recordset($4::jsonb) r(id text,hash text) ON r.id=j.id AND r.hash=j.ragindexedhash
+        WHERE j.userid=$1 AND j.source='greenhouse' AND ${ready} AND ${validChunk} AND c.chunkindex<128 ORDER BY j.id,c.chunkindex LIMIT 1280`,[...args(owner),JSON.stringify(jobs.map(j=>({id:j.jobId,hash:j.documentHash})))])
+    },
     async verify(owner,references){
       if(!references.length)return []
-      if(references.length>30)throw new HttpError(400,'INVALID_CITATIONS','Too many source references')
+      if(references.length>40)throw new HttpError(400,'INVALID_CITATIONS','Too many source references')
       return read(`SELECT c.id AS "chunkId",j.id AS "jobId",j.ragindexedhash AS "documentHash",j.url AS "applicationUrl",c.processingversion AS "processingVersion"
         FROM public.job_document_chunks c JOIN public.jobs j ON j.id=c.jobid JOIN jsonb_to_recordset($4::jsonb) r("chunkId" text,"jobId" text,"documentHash" text)
         ON r."chunkId"=c.id AND r."jobId"=j.id AND r."documentHash"=j.ragindexedhash

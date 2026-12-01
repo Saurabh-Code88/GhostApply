@@ -14,11 +14,12 @@ export function understandQuery(input) {
   const {query,filters={},limit=5,useResume=false}=input
   if(typeof query!=='string'||!query.trim()||query.length>800||!Number.isInteger(limit)||limit<1||limit>10||typeof useResume!=='boolean'||!filters||typeof filters!=='object'||Array.isArray(filters))throw new HttpError(400,'INVALID_QUERY','Use a question up to 800 characters, limit 1-10 and valid filters')
   const enums={roleCategory:ROLE_CATEGORIES,experienceLevel:EXPERIENCE_LEVELS,employmentType:EMPLOYMENT_TYPES,locationEligibility:['india','india_remote','other','unknown']}
-  const allowed=[...Object.keys(enums),'location','company','remote','maxExperienceYears','fetchedWithinDays']
+  const allowed=[...Object.keys(enums),'roleCategories','location','company','remote','minExperienceYears','maxExperienceYears','fetchedWithinDays']
   for(const [name,value] of Object.entries(filters)){
     if(!allowed.includes(name))throw new HttpError(400,'INVALID_QUERY','Unsupported filter')
     if(value===null)continue
-    if(enums[name]&&!enums[name].includes(value)||['location','company'].includes(name)&&(typeof value!=='string'||!value.trim()||value.length>100)||name==='remote'&&typeof value!=='boolean'||['maxExperienceYears','fetchedWithinDays'].includes(name)&&(!Number.isInteger(value)||value<0||value>(name==='fetchedWithinDays'?365:40)))throw new HttpError(400,'INVALID_QUERY','Invalid filter value')
+    if(name==='roleCategories'){if(!Array.isArray(value)||!value.length||value.length>8||new Set(value).size!==value.length||value.some(v=>!ROLE_CATEGORIES.includes(v)))throw new HttpError(400,'INVALID_QUERY','Invalid role alternatives');continue}
+    if(enums[name]&&!enums[name].includes(value)||['location','company'].includes(name)&&(typeof value!=='string'||!value.trim()||value.length>100)||name==='remote'&&typeof value!=='boolean'||['minExperienceYears','maxExperienceYears','fetchedWithinDays'].includes(name)&&(!Number.isInteger(value)||value<0||value>(name==='fetchedWithinDays'?365:40)))throw new HttpError(400,'INVALID_QUERY','Invalid filter value')
   }
   // Excluded terms do not become positive ranking preferences. Preserve "no experience".
   const positive=query.replace(/\b(?:not|no|excluding|except|avoid)\s+(?:(?:in|from)\s+)?india\b/gi,' ').replace(/\bnon[ -]internship\b/gi,' ').replace(/\b(?:not|no|exclude|excluding|avoid|without)\s+(?:(?:looking for|interested in|any|a|an|the)\s+)?(?:internships?|junior|senior|backend|frontend|full[ -]?stack|remote|python|react(?:\.js)?|node(?:\.js)?|java|typescript|c\+\+|c#)\b/gi,' ')
@@ -37,19 +38,30 @@ export function understandQuery(input) {
   if(/\b(?:not|no|avoid)\s+remote\b/i.test(query))inferred.remote=false
   const max=positive.match(/\b(?:at most|up to|maximum|max)\s+(\d{1,2})\s+years?\b/i)
   if(max)inferred.maxExperienceYears=Number(max[1])
+  const range=positive.match(/\b(\d{1,2})\s*(?:[-\u2013\u2014]|to)\s*(\d{1,2})\s+years?\b/i)
+  if(range){inferred.minExperienceYears=Number(range[1]);inferred.maxExperienceYears=Number(range[2])}
   if(/\b(?:today|last 24 hours)\b/i.test(positive))inferred.fetchedWithinDays=1
   const strict={...inferred,...filters}
   // An explicit experience selection replaces inferred experience AND its inferred numeric cap.
-  if(Object.hasOwn(filters,'experienceLevel')&&!Object.hasOwn(filters,'maxExperienceYears'))delete strict.maxExperienceYears
+  if(Object.hasOwn(filters,'experienceLevel'))for(const k of ['minExperienceYears','maxExperienceYears'])if(!Object.hasOwn(filters,k))delete strict[k]
   if(Object.hasOwn(filters,'locationEligibility'))delete strict.excludeIndia
   if(Object.hasOwn(filters,'experienceLevel'))delete strict.excludeSenior
   if(filters.employmentType==='internship'||filters.experienceLevel==='internship')delete strict.excludeInternships
   for(const key of Object.keys(strict))if(strict[key]===null)delete strict[key]
-  const role=/\bback[ -]?end\b/i.test(positive)?'backend':/\bfront[ -]?end\b|\breact/i.test(positive)?'frontend':/\bfull[ -]?stack\b/i.test(positive)?'full_stack':/\bdevops\b|\bkubernetes\b/i.test(positive)?'devops':/\bmachine learning\b|\bartificial intelligence\b|\bai\b/i.test(positive)?'ai_ml':null
-  // Early-career role requests are strict: a junior ML vacancy is not a junior backend match.
-  if(['entry_level','junior'].includes(strict.experienceLevel)&&role&&!Object.hasOwn(filters,'roleCategory'))strict.roleCategory=role
+  const patterns={backend:/\bback[ -]?end\b/i,frontend:/\bfront[ -]?end\b/i,full_stack:/\bfull[ -]?stack\b/i,qa:/\bqa\b|\bquality (?:assurance|engineering|engineers?)\b|\bsoftware test(?:ing|ers?)?\b|\bsdet\b|\btest engineers?\b/i,devops:/\bdevops\b/i,ai_ml:/\bmachine learning\b|\bartificial intelligence\b|\bai\/ml\b/i,data:/\bdata engineer(?:ing|s)?\b/i}
+  const roles=Object.entries(patterns).filter(([,pattern])=>pattern.test(positive)).map(([name])=>name)
+  // General software intent spans software specializations, but does not erase a more specific QA/backend request.
+  if(!roles.length&&/\bsoftware (?:engineer(?:ing|s)?|develop(?:er|ment|ers))\b/i.test(positive))roles.push('software','backend','frontend','full_stack')
+  if(Object.hasOwn(filters,'roleCategory')&&Object.hasOwn(filters,'roleCategories'))throw new HttpError(400,'INVALID_QUERY','Choose a single role or role alternatives')
+  if(!Object.hasOwn(filters,'roleCategory')&&!Object.hasOwn(filters,'roleCategories')){
+    if(roles.length===1)strict.roleCategory=roles[0]
+    else if(roles.length)strict.roleCategories=roles
+  }
+  if(strict.minExperienceYears!==undefined&&strict.maxExperienceYears!==undefined&&strict.minExperienceYears>strict.maxExperienceYears)throw new HttpError(400,'INVALID_QUERY','Experience range is reversed')
+  if(['minExperienceYears','maxExperienceYears'].some(k=>strict[k]!==undefined&&(strict[k]<0||strict[k]>40)))throw new HttpError(400,'INVALID_QUERY','Experience range must be within 0-40 years')
+  const role=roles[0]||null
   const skills=skillsIn(positive),words=technicalText(positive).match(/[a-z][a-z0-9]{1,30}/g)||[]
   const stop=new Set('the and for with using from in of a an roles role jobs job opportunities developer engineer engineering software professional experience requiring minimal entry level junior graduate internships internship new fresher no years at most maximum up to remote india today'.split(' '))
   const keywords=[...new Set([...skills.flatMap(s=>s==='PostgreSQL'?['postgresql','postgres']:s==='Node.js'?['nodejs','node']:s==='React'?['react','reactjs']:[technicalText(s)]),...(role?[role.replace('_',' ')]:[]),...words.filter(w=>!stop.has(w))])].slice(0,16)
-  return {question:query.trim(),semanticQuery:positive.replace(/\s+/g,' ').trim(),strict,preferences:{role,skills},keywords,keywordQuery:keywords.join(' OR '),limit,useResume,explicitFilters:{...filters}}
+  return {question:query.trim(),semanticQuery:positive.replace(/\s+/g,' ').trim(),strict,preferences:{role,roles,skills},keywords,keywordQuery:keywords.join(' OR '),limit,useResume,explicitFilters:{...filters}}
 }

@@ -13,6 +13,7 @@ RAG, natural-language queries and grounded job citations are core product requir
 - Optional PDF text upload with atomic invalidation of previous vectors. Upload does not call AI.
 - Explicit local embedding generation and optional Groq profile extraction with structured 503 failures.
 - Minimal Search / Ask AI panel with explicit resume personalization and verified source links.
+- Explicit alternative roles, conservative source-backed eligibility and optional user-confirmed candidate facts; candidate-profile persistence awaits its separately approved additive migration. See [Session 06C](docs/SESSION_06C.md).
 - Metadata-first English full-text + vector retrieval, reciprocal rank fusion and unique vacancies.
 - Explicit owner-scoped RAG indexing with cached MiniLM, versioned chunks and PostgreSQL cosine retrieval.
 - Retained offline-tested vector/matching utilities and scoped re-embedding CLI.
