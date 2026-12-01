@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-12-01T14:09:36.553Z",
+  "database": "ghostapply_s06b_1796134168865",
+  "synthetic": true,
+  "checks": [
+    "Twenty mocked boards with a partial 404 failure preserve 38 relevant documents and accurate India/unknown coverage at concurrency two",
+    "Existing automatic indexer publishes all synthetic documents, remains owner scoped and does zero embedding work for unchanged refetch",
+    "Hybrid retrieval accepts zero-to-two-year India evidence and excludes uncertain worldwide remote internships under strict India constraints",
+    "Changed source reindexes once with existing fingerprint/publication rules; historical resume text/vector bytes remain unchanged"
+  ],
+  "ingestionMs": 689.1440999999998,
+  "totalDurationMs": 7322.696,
+  "mockedBoardRequests": 60,
+  "peakNetworkConcurrency": 2,
+  "documentsIndexed": 38,
+  "embeddingChunksGenerated": 39,
+  "liveProviderCalls": 0,
+  "liveGroqCalls": 0,
+  "existingDatabaseWrites": 0,
+  "disposableDatabaseRetained": true
+}

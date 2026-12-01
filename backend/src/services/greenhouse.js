@@ -13,7 +13,8 @@ async function limited(work) {
   finally { const next = waiters.shift(); if (next) next(); else running-- }
 }
 const messages = { TIMEOUT: 'Public board request timed out', NETWORK: 'Public board could not be reached', RATE_LIMITED: 'Provider rate limit; retry later', HTTP_ERROR: 'Public board returned an unsuccessful status', INVALID_RESPONSE: 'Public board response is invalid', TOO_LARGE: 'Public board exceeded the response limit', BUSY: 'Provider request queue is busy' }
-export function createGreenhouse({ request = fetch, now = Date.now, timeoutMs = 15000, cooldown = { get: () => blockedUntil, set: value => { blockedUntil = value } } } = {}) {
+export function createGreenhouse({ request = fetch, now = Date.now, timeoutMs = 15000, concurrency = 2, cooldown = { get: () => blockedUntil, set: value => { blockedUntil = value } } } = {}) {
+  if(!Number.isInteger(concurrency)||concurrency<1||concurrency>3)throw new Error('Greenhouse concurrency must be 1-3')
   async function board(company) {
     if (!/^[a-z0-9_-]{1,80}$/.test(company.token)) throw new ProviderError('INVALID_RESPONSE')
     return limited(async () => {
@@ -42,15 +43,17 @@ export function createGreenhouse({ request = fetch, now = Date.now, timeoutMs = 
     })
   }
   async function retrieve(companies) {
+    if(!Array.isArray(companies)||companies.length>25)throw new ProviderError('TOO_LARGE')
     // Worker pool also bounds normalization and memory; failures never discard another board.
     const results = new Array(companies.length); let next = 0
-    await Promise.all(Array.from({ length: Math.min(3, companies.length) }, async () => {
+    await Promise.all(Array.from({ length: Math.min(concurrency, companies.length) }, async () => {
       while (next < companies.length) {
         const i = next++, company = companies[i]
         try {
           const raw = await board(company), jobs = []; let invalid = 0
-          for (const item of raw) { try { jobs.push(normalizeJob(item, company)) } catch { invalid++ } }
-          results[i] = { company: company.name, token: company.token, status: raw.length ? 'success' : 'empty', retrieved: raw.length, invalid, jobs }
+          // Retain complete relevant documents only; irrelevant global vacancies never enter the owner queue.
+          for (const item of raw) { try { const job=normalizeJob(item, company);if(job.relevant)jobs.push(job) } catch { invalid++ } }
+          results[i] = { company: company.name, token: company.token, status: raw.length ? 'success' : 'empty', retrieved: raw.length, validRecords:raw.length-invalid, invalid, jobs }
         } catch (error) {
           const code = messages[error.code] ? error.code : 'NETWORK'
           results[i] = { company: company.name, token: company.token, status: 'failed', retrieved: 0, invalid: 0, jobs: [], error: { code, message: messages[code] } }

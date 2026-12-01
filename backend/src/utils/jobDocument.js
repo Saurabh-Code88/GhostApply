@@ -1,3 +1,4 @@
+import { reviewExperience, reviewLocation } from './jobClassification.js'
 import { Parser } from 'htmlparser2'
 import { decodeHTML } from 'entities'
 import { createHash } from 'node:crypto'
@@ -27,28 +28,12 @@ export function htmlToText(value) {
   parser.end(html)
   return decodeHTML(decodeHTML(parts.join(''))).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').replace(/\r/g, '').replace(/[^\S\n]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n{3,}/g, '\n\n').trim()
 }
-export function classifyExperience(title, description = '') {
-  if (/\b(senior|sr\.?|staff|principal|lead|manager|director|architect)\b/i.test(title)) return 'senior'
-  if (/\b(intern|internship)\b/i.test(title)) return 'internship'
-  if (/\b(graduate|fresher|entry[ -]level|new grad)\b/i.test(title)) return 'entry_level'
-  if (/\b(junior|jr\.?)\b/i.test(title)) return 'junior'
-  const years = [...description.matchAll(/\b(\d{1,2})(?:\s*[-\u2013]\s*\d{1,2})?\+?\s+years?\s+(?:of\s+)?(?:relevant\s+|professional\s+)?experience\b/gi)].map(m => Number(m[1]))
-  if (years.length) { const required = Math.max(...years); return required >= 5 ? 'senior' : required >= 3 ? 'experienced' : required >= 1 ? 'junior' : 'entry_level' }
-  return 'unknown'
-}
-export function classifyLocation(location, description = '') {
-  const india = /\b(india|bengaluru|bangalore|hyderabad|pune|chennai|mumbai|delhi|noida|gurugram|gurgaon|kolkata|ahmedabad|kochi|trivandrum)\b/i
-  const remote = /\bremote\b/i.test(location)
-  if (india.test(location)) return remote ? 'india_remote' : 'india'
-  if (remote && /\b(us|usa|united states|canada|uk|united kingdom|europe|emea|australia|germany|france|netherlands|spain|poland|ireland|brazil|mexico|singapore|japan|philippines|israel|china|new york|san francisco|london|toronto|berlin|sydney)\b/i.test(location)) return 'other'
-  // Description alone must explicitly connect remote work and Indian eligibility.
-  if (remote && /\bremote[^.\n]{0,70}\bindia\b|\bindia[^.\n]{0,70}\bremote\b/i.test(description)) return 'india_remote'
-  if (remote && /\b(worldwide|anywhere|global)\b/i.test(location)) return 'india_remote'
-  if (/^(hybrid|on[ -]?site|multiple locations?|flexible|global|not specified|unspecified)$/i.test(location.trim())) return 'unknown'
-  return remote || !location || /\b(apac|asia)\b/i.test(location) ? 'unknown' : 'other'
-}
+export function classifyExperience(title, description = '') { return reviewExperience(title, description).experience }
+export function classifyLocation(location, description = '') { return reviewLocation(location, description).geography }
 export function classifyRole(title, department = '') {
   const t = title.toLowerCase()
+  if(/\b(artist|designer|compliance|content developer|curriculum|data cent(?:er|re)|technical writer|product manager)\b/.test(t))return 'unknown'
+  if(/\b(electrical|mechanical|civil|structural|hardware|manufacturing|chemical|field service|sales engineer|solutions engineer|support engineer|technical support)\b/.test(t)&&!/\bsoftware\b/.test(t))return 'unknown'
   if (/\b(backend|back.end)\b/.test(t)) return 'backend'
   if (/\b(frontend|front.end)\b/.test(t)) return 'frontend'
   if (/\bfull[ -]?stack\b/.test(t)) return 'full_stack'
@@ -56,7 +41,7 @@ export function classifyRole(title, department = '') {
   if (/\b(data engineer|analytics engineer|data scientist)\b/.test(t)) return 'data'
   if (/\b(devops|sre|site reliability|cloud engineer|platform engineer|infrastructure engineer)\b/.test(t)) return 'devops'
   if (/\b(qa|quality assurance|sdet|test engineer|software test|quality engineer)\b/.test(t)) return 'qa'
-  if (/\b(software|developer|programmer|engineering intern|graduate engineer|sde)\b/.test(t)) return 'software'
+  if (/\b(software|developer|programmer|engineering intern|graduate engineer|sde)\b|\bengineer\s*[-–]\s*dev(?:elopment)?\b/.test(t)) return 'software'
   if (/\bengineer\b/.test(t) && /\b(software|engineering|technology|r&d)\b/i.test(department)) return 'software'
   return 'unknown'
 }
@@ -82,7 +67,7 @@ export function normalizeJob(raw, company) {
   const employment = metadata.find(x => /employment type|employment_type|job type/i.test(x?.name || ''))?.value
   const e = typeof employment === 'string' ? employment.toLowerCase() : ''
   const experienceLevel = classifyExperience(title, description)
-  const employmentType = /intern/.test(e) || experienceLevel === 'internship' ? 'internship' : /full[ -]?time/.test(e) ? 'full_time' : /part[ -]?time/.test(e) ? 'part_time' : /contract/.test(e) ? 'contract' : /tempor/.test(e) ? 'temporary' : 'unknown'
+  const employmentType = /intern/.test(e) || /\bintern(?:ship)?\b/i.test(title) ? 'internship' : /full[ -]?time/.test(e) ? 'full_time' : /part[ -]?time/.test(e) ? 'part_time' : /contract/.test(e) ? 'contract' : /tempor/.test(e) ? 'temporary' : 'unknown'
   const roleCategory = classifyRole(title, department), locationEligibility = classifyLocation(location, description)
   const document = { title, company: company.name, description, location, department, employmentType, roleCategory, experienceLevel, locationEligibility }
   return { ...document, providerJobId: String(raw.id), boardToken: company.token, source: 'greenhouse', url: url.href,

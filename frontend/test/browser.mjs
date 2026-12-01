@@ -34,7 +34,7 @@ try{
   if(path==='/api/jobs/fetch'){
    if(state.fetchError)return send({error:{code:'RATE_LIMITED',message:'Please wait before fetching again.'}},429)
    if(state.slow)await new Promise(r=>setTimeout(r,350))
-   return send({summary:{status:'partial',partialSuccess:true,companiesAttempted:3,companiesSucceeded:2,companiesFailed:1,jobsRetrieved:5,relevantJobs:5,newJobsInserted:2,existingJobsUpdated:1,duplicatesSkipped:2,invalidRecords:0,companies:[{company:'Example unavailable board',token:'fixture',status:'failed',relevant:0,error:{message:'Board temporarily unavailable.'}}]}})
+   return send({summary:{status:'partial',partialSuccess:true,companiesAttempted:3,companiesSucceeded:2,companiesFailed:1,jobsRetrieved:5,relevantJobs:5,newJobsInserted:2,existingJobsUpdated:1,duplicatesSkipped:2,invalidRecords:0,coverage:{relevantEngineering:5,india:4,remoteIndia:0,unknownGeography:1,declaredInternships:1,indiaExperience:{internship:1,entry_level:1,junior:1,experienced:0,senior:1,unknown:0}},companies:[{company:'Example unavailable board',token:'fixture',status:'failed',relevant:0,error:{message:'Board temporarily unavailable.'}}]}})
   }
   if(path==='/api/jobs'){
    let jobs=state.empty?[]:url.searchParams.get('today')==='true'?all.slice(0,2):all
@@ -98,6 +98,7 @@ try{
  pass('today/all, explicit company-text search, strict filters and clear; typing sends no requests')
  state.slow=true;await page.getByRole('button',{name:'Fetch Jobs',exact:true}).click();await page.getByRole('button',{name:'Fetching jobs…',exact:true}).waitFor();await page.getByText('Jobs fetched with some interruptions',{exact:true}).waitFor();state.slow=false
  pass('mocked fetching and partial-board failure preserve job browsing')
+ await page.getByText(/Explicit India locations: 4 India-based/).waitFor();await page.getByText(/Junior roles may require prior experience/).waitFor();pass('fetch coverage separates India eligibility, experience buckets and unknown geography')
  state.fetchError=true;await page.getByRole('button',{name:'Fetch Jobs',exact:true}).click();await page.getByText('Discovery rate limit reached',{exact:true}).waitFor();state.fetchError=false
  pass('discovery rate limit shown without automatic retry')
  await nav('Ask AI');await shot('05-ask-empty-desktop')

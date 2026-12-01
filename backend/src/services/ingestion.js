@@ -3,6 +3,7 @@ import { createGreenhouse } from './greenhouse.js'
 import { createIngestionStore } from '../db/ingestion.js'
 import { HttpError } from '../utils/httpError.js'
 import { requireUserId } from '../utils/tenant.js'
+import { discoveryCoverage } from '../utils/discoveryCoverage.js'
 
 export function createIngestionService({ pool, environment = process.env, store = createIngestionStore(pool),
   retrieve = createGreenhouse().retrieve, boards = () => greenhouseBoards(environment), now = () => new Date(), logger = console } = {}) {
@@ -24,9 +25,10 @@ export function createIngestionService({ pool, environment = process.env, store 
           summary.jobsRetrieved = companies.reduce((count, company) => count + company.retrieved, 0)
           summary.invalidRecords = companies.reduce((count, company) => count + company.invalid, 0)
           summary.relevantJobs = companies.reduce((count, company) => count + company.jobs.filter(job => job.relevant).length, 0)
+          summary.coverage = discoveryCoverage(companies.flatMap(company=>company.jobs))
           summary.companies = companies.map(company => ({ company: company.company, token: company.token, status: company.status,
             retrieved: company.retrieved, relevant: company.jobs.filter(job => job.relevant).length, invalid: company.invalid,
-            ...(company.error ? { error: company.error } : {}) }))
+            coverage:discoveryCoverage(company.jobs),...(company.error ? { error: company.error } : {}) }))
           const failStorage = () => {
             summary.status = 'failed'; summary.partialSuccess = summary.newJobsInserted + summary.existingJobsUpdated > 0
             summary.durationMs = now() - started

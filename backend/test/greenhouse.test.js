@@ -41,7 +41,7 @@ test('job classification preserves ambiguity and broad software disciplines with
   assert.equal(normalizeJob(raw(1, { title: 'Account Executive' }), company).relevant, false)
 })
 test('location relevance keeps uncertain remote jobs but excludes explicit foreign-only locations', () => {
-  assert.equal(classifyLocation('Bangalore'), 'india'); assert.equal(classifyLocation('Remote worldwide'), 'india_remote')
+  assert.equal(classifyLocation('Bangalore'), 'india'); assert.equal(classifyLocation('Remote worldwide'), 'unknown')
   assert.equal(classifyLocation('Remote - United States'), 'other'); assert.equal(classifyLocation('Remote - Germany'), 'other'); assert.equal(classifyLocation('Hybrid'), 'unknown'); assert.equal(classifyLocation('Remote'), 'unknown')
   assert.equal(classifyLocation('Remote', 'This remote role is open to India applicants.'), 'india_remote')
   assert.equal(normalizeJob(raw(1, { location: { name: 'New York' } }), company).relevant, false)

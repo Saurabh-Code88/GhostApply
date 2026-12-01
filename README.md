@@ -7,7 +7,7 @@ RAG, natural-language queries and grounded job citations are core product requir
 ## What works in this branch
 
 - Registration/sign-in with purpose-bound one-hour JWTs, bounded authentication rate limits and safe errors.
-- Public Greenhouse discovery from 14 verified configurable boards; native fetch, three-request concurrency and independent board failures.
+- Public Greenhouse discovery from a 100-board verified catalog; original 14-board default, curated early-career profiles, two fetch workers and independent board failures.
 - Owner-scoped ingestion with stable provider identity, URL deduplication and complete normalized plain-text descriptions.
 - Dashboard statistics, Fetch Jobs, search/metadata filters and default Fetched Today in Asia/Kolkata.
 - Optional PDF text upload with atomic invalidation of previous vectors. Upload does not call AI.
@@ -149,11 +149,25 @@ not described as an implemented RAG system.
 
 ## Greenhouse workflow and verification
 
-Sign in, use **Fetch Jobs**, then browse **Fetched Today (IST)** or **All Jobs**. The default
-watchlist is backend/src/config/greenhouseBoards.json; GREENHOUSE_BOARDS can select a
-comma-separated subset of configured enabled tokens. No credentials are required for public
+Sign in, use **Fetch Jobs**, then browse **Fetched Today (IST)** or **All Jobs**. The verified
+catalog is [greenhouseBoards.json](./backend/src/config/greenhouseBoards.json). `GREENHOUSE_BOARD_PROFILE`
+defaults to `baseline` (the original 14 boards); `fresher` selects eight observed internship/entry-level
+yield boards, and `early_career` selects 23 boards with observed early-career indications.
+`GREENHOUSE_BOARDS` explicitly overrides the profile with a comma-separated subset of configured
+enabled tokens. All application fetches are capped at 25 boards, with two concurrent board workers
+and the existing three-request process-wide ceiling. No credentials are required for public
 board GETs. Location/experience labels are transparent heuristics; unknown is never presented
 as entry-level or guaranteed India eligibility. Senior roles are retained for explicit filtering.
+Profiles select employers, not a guarantee that all their roles are early-career. Generic technology
+questions can still return senior roles; use explicit internship/entry/junior constraints when needed.
+See [Session 06B](./docs/SESSION_06B.md) and its time-bound public API inventory before a controlled fetch.
+
+Research does not ingest anything and requires an explicit request budget:
+
+```powershell
+# Read-only public board verification; no database, private .env, model or Groq use.
+node src/scripts/researchGreenhouse.js --public-read-only --limit 8 --profile fresher
+```
 
 Provider failures do not discard other boards. Identical documents refresh last-fetched time
 without changing first discovery or IDs; changed documents set embeddingStale while preserving

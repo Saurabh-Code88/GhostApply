@@ -25,6 +25,15 @@ import graph. Job listing does not read resume content or vector columns. The ap
 factory accepts explicit database/service dependencies for offline tests. Production
 wiring lives in src/index.js, not in a dependency-injection framework.
 
+Session 06B adds a 100-board verified catalog with bounded opt-in discovery profiles; the original
+14-board default remains unchanged. A shared pure classifier supplies both discovery metadata and
+retrieval eligibility, including required/preferred tenure, explicit junior titles, unknowns and
+country exclusions. Fetches retain only relevant normalized documents, use two board workers
+(three-request process-wide ceiling) and accept at most 25 boards. Existing ingestion ownership,
+deduplication, fingerprints and automatic indexing remain intact. Additive fetch-summary coverage
+separates confirmed-country experience buckets from unknown geography. Research and live ingestion
+are separate; see [Session 06B](./SESSION_06B.md) for verified yield and activation instructions.
+
 ## Implemented RAG boundary (Session 03)
 
 ```mermaid
