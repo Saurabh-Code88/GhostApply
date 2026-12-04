@@ -6,8 +6,8 @@ import { ragConfig } from '../config/rag.js'
 
 export function createAutomaticIndexer({pool,config=ragConfig(),queue=createAutomaticIndexStore(pool,config),
   store=createRagStore(pool,config),embeddings=createRagEmbeddings({config:{...config,concurrency:1},lowPriority:true}),
-  logger=console,intervalMs=2000,idleMs=15000,cooldownMs=60000}={}) {
-  let stopped=true,timer=null,inflight=null,owner=null,afterOwner='',unavailable=false,backoffUntil=0,idle=false
+  logger=console,intervalMs=2000,idleMs=15000,cooldownMs=60000,onDemand=false}={}) {
+  let stopped=true,timer=null,inflight=null,owner=null,afterOwner='',unavailable=false,backoffUntil=0,idle=false,wakeGeneration=0
   async function turn() {
     if(stopped || inflight || Date.now()<backoffUntil)return
     inflight=(async()=>{
@@ -31,11 +31,19 @@ export function createAutomaticIndexer({pool,config=ragConfig(),queue=createAuto
   }
   function schedule(delay=intervalMs) {
     clearTimeout(timer)
-    if(!stopped){timer=setTimeout(async()=>{await turn();schedule(idle?idleMs:intervalMs)},delay);timer.unref?.()}
+    if(!stopped){timer=setTimeout(async()=>{
+      const generation=wakeGeneration
+      await turn()
+      if(generation!==wakeGeneration){schedule(0);return}
+      if(onDemand&&idle&&!unavailable){
+        try {const retry=await queue.retryDelay();if(generation!==wakeGeneration)schedule(0);else if(retry!==null)schedule(Math.max(intervalMs,retry))}
+        catch {unavailable=true;schedule(cooldownMs)}
+      }else schedule(Math.max(idle?idleMs:intervalMs,backoffUntil-Date.now()))
+    },delay);timer.unref?.()}
   }
   return {
     start(){if(!stopped)return;stopped=false;schedule(0)},
-    wake(){if(!stopped&&!inflight)schedule(0)},
+    wake(){if(stopped)return;wakeGeneration++;if(!inflight)schedule(0)},
     async close(){stopped=true;clearTimeout(timer);await inflight},
     // Explicit single-turn driver used by disposable validation; production uses timers.
     async tick(){await turn()},

@@ -7,7 +7,7 @@ import { createRagEmbeddings } from '../src/services/ragEmbeddings.js'
 import { chunkDocument } from '../src/services/jobDocuments.js'
 import { ragConfig } from '../src/config/rag.js'
 export function cachedEmbeddings(config=ragConfig({}),{lowPriority=false}={}) {
-  const generate=createEmbeddingGenerator({environment:{EMBEDDING_CACHE_DIR:fileURLToPath(new URL('../.cache/models/',import.meta.url))},logger:{log(){},warn(){}}})
+  const generate=createEmbeddingGenerator({environment:{EMBEDDING_CACHE_DIR:process.env.EMBEDDING_CACHE_DIR||fileURLToPath(new URL('../.cache/models/',import.meta.url))},logger:{log(){},warn(){}}})
   const getPipeline=()=>generate.getLocalPipeline({localOnly:true})
   return {...createRagEmbeddings({config,getPipeline,lowPriority}),foreground:createRagEmbeddings({config,getPipeline})}
 }

@@ -16,8 +16,10 @@ export async function startServer({ env = process.env, loadDatabase = () => impo
       await (database.assertProductionSchema||assertProductionSchema)(database.default)
       const health=await database.getDBHealth()
       if(health.db!=='up'||health.vector!=='ready')throw Object.assign(new Error('Schema not ready'),{code:'MIGRATIONS_NOT_READY'})
+      // Warm the ORM before listening/background inference competes for a tiny CPU quota.
+      await database.prisma.$connect()
     }
-    indexWorker=createAutomaticIndexer({pool:database.default,config:ragConfig(env)})
+    indexWorker=createAutomaticIndexer({pool:database.default,config:ragConfig(env),onDemand:config.onDemandIndexing})
     const app = createApp({ ...database, pool: database.default, env, indexWorker })
     const server = await new Promise((resolve, reject) => {
       const http = app.listen(config.port, '0.0.0.0', () => resolve(http))

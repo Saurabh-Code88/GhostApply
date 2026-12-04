@@ -4,6 +4,8 @@ export function runtimeConfig(env = process.env) {
  try{return validate(env)}catch{throw Object.assign(new Error('Invalid runtime configuration: review NODE_ENV, DATABASE_URL, JWT_SECRET, FRONTEND_URL, TRUST_PROXY, REGISTRATION_ENABLED and RAG/Greenhouse settings'),{code:'CONFIGURATION_INVALID'})}
 }
 function validate(env) {
+  if(env.RAG_IDLE_MODE&&!['poll','on_demand'].includes(env.RAG_IDLE_MODE))throw new Error('Invalid RAG_IDLE_MODE')
+  if(env.HEALTHCHECK_MODE&&!['readiness','liveness'].includes(env.HEALTHCHECK_MODE))throw new Error('Invalid HEALTHCHECK_MODE')
   if(env.NODE_ENV&&!['development','test','production'].includes(env.NODE_ENV))throw new Error('Invalid NODE_ENV')
   const production=env.NODE_ENV==='production'
   if (typeof env.JWT_SECRET !== 'string' || Buffer.byteLength(env.JWT_SECRET) < 32 || /change-me|replace-me|your-secret/i.test(env.JWT_SECRET)) {
@@ -19,6 +21,7 @@ function validate(env) {
     if(!env.FRONTEND_URL)throw new Error('FRONTEND_URL is required')
     if(new Set(env.JWT_SECRET).size<12||/example|offline|test.secret|development/i.test(env.JWT_SECRET))throw new Error('Insecure JWT_SECRET')
     const database=new URL(env.DATABASE_URL)
+    if(database.hostname.endsWith('.neon.tech')&&database.hostname.includes('-pooler.'))throw new Error('Neon requires a direct session-affine endpoint')
     if(!['postgres:','postgresql:'].includes(database.protocol)||!database.hostname||!database.username||!database.password||database.pathname==='/')throw new Error('Invalid DATABASE_URL')
     if(env.DB_SSL_REJECT_UNAUTHORIZED==='false')throw new Error('TLS verification required')
     const local=['postgres','localhost','127.0.0.1','[::1]'].includes(database.hostname)
@@ -36,5 +39,5 @@ function validate(env) {
     if (!['http:', 'https:'].includes(url.protocol) || url.origin !== origin || url.username || url.password) throw new Error('FRONTEND_URL must contain exact HTTP(S) origins')
     if (env.NODE_ENV === 'production' && url.protocol !== 'https:' && !['localhost', '127.0.0.1'].includes(url.hostname)) throw new Error('Production FRONTEND_URL must use HTTPS')
   }
-  return { secret: env.JWT_SECRET, port, trustProxy, origins, production, registrationEnabled:env.REGISTRATION_ENABLED===undefined?!production:env.REGISTRATION_ENABLED==='true' }
+  return { secret: env.JWT_SECRET, port, trustProxy, origins, production, onDemandIndexing:env.RAG_IDLE_MODE==='on_demand', livenessHealth:env.HEALTHCHECK_MODE==='liveness', registrationEnabled:env.REGISTRATION_ENABLED===undefined?!production:env.REGISTRATION_ENABLED==='true' }
 }

@@ -1,5 +1,7 @@
 # GhostApply v3
 
+Selected hosting preparation: [Render Free + Neon Free runbook](docs/RENDER.md). Review the Session 07 constrained validation and release gates before deployment; no remote resources have been created.
+
 GhostApply discovers Greenhouse software vacancies, indexes current employer evidence locally, and provides authenticated hybrid search with optional source-validated Groq evidence selection. Candidate eligibility is conservative and compares explicit requirements only with confirmed candidate facts.
 
 ## Current architecture

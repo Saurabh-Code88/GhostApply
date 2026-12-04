@@ -17,6 +17,13 @@ export function createAutomaticIndexStore(pool, config) {
     OR a.processingversion<>$2 OR (NOT a.failed AND a.nextattemptat<=now()))`
   const join = 'FROM public.jobs j LEFT JOIN public.rag_index_attempts a ON a.jobid=j.id'
   return {
+    async retryDelay() {
+      // Sleep until real durable work is due; no periodic empty-database scans.
+      const {rows}=await query(`SELECT CASE WHEN min(a.nextattemptat) IS NULL THEN NULL ELSE greatest(0,extract(epoch FROM (min(a.nextattemptat)-now()))*1000)::float8 END AS delay
+        ${join} WHERE $1::text='' AND j.source='greenhouse' AND j.userid IS NOT NULL AND NOT ${ready}
+        AND NOT a.failed AND a.fingerprint=${sourceFingerprint} AND a.processingversion=$2`,['',config.processingVersion,config.model])
+      return rows[0]?.delay ?? null
+    },
     async next(afterOwner = '') {
       // Keyset owner rotation: one document per owner turn, no owner list in memory.
       const {rows} = await query(`WITH owners AS (

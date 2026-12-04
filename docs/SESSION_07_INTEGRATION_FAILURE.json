@@ -1,0 +1,71 @@
+{
+  "checkedAt": "2026-12-03T16:43:36.680Z",
+  "passed": false,
+  "stage": "full constrained API integration",
+  "database": "ghostapply_s07_1796315994964",
+  "errorCode": "ERR_ASSERTION",
+  "state": {
+    "Status": "running",
+    "Running": true,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 26479,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-03T16:42:51.353840587Z",
+    "FinishedAt": "2026-12-03T16:42:50.683468392Z",
+    "Health": {
+      "Status": "starting",
+      "FailingStreak": 0,
+      "Log": [
+        {
+          "Start": "2026-12-03T16:40:40.621742557Z",
+          "End": "2026-12-03T16:40:44.452972802Z",
+          "ExitCode": 7,
+          "Output": ""
+        },
+        {
+          "Start": "2026-12-03T16:41:30.668691973Z",
+          "End": "2026-12-03T16:41:34.663911344Z",
+          "ExitCode": 7,
+          "Output": ""
+        },
+        {
+          "Start": "2026-12-03T16:42:04.665608761Z",
+          "End": "2026-12-03T16:42:11.263176152Z",
+          "ExitCode": 28,
+          "Output": ""
+        },
+        {
+          "Start": "2026-12-03T16:42:41.264654262Z",
+          "End": "2026-12-03T16:42:44.866870243Z",
+          "ExitCode": 0,
+          "Output": ""
+        },
+        {
+          "Start": "2026-12-03T16:43:22.68958888Z",
+          "End": "2026-12-03T16:43:31.889969005Z",
+          "ExitCode": -1,
+          "Output": "Health check exceeded timeout (5s)"
+        }
+      ]
+    }
+  },
+  "limits": {
+    "memoryMiB": 512,
+    "cpu": 0.1,
+    "swap": false
+  },
+  "checks": [
+    "Unmigrated production startup fails with sanitized migration diagnostic",
+    "All seven migrations applied by ordinary Prisma migrate deploy to a fresh unique fixture database",
+    "Non-root Linux backend, pgvector health, real fixture login, private registration, profile owner isolation, LLM-free strict-company search and idle worker",
+    "Real cached Linux MiniLM automatic fixture indexing, health availability during indexing, cited cohort conflict, missing-Groq retrieval fallback and unchanged-refetch vector preservation",
+    "Real authenticated fetch route with eight mocked boards runs concurrently with hybrid retrieval inside the constrained application process",
+    "Backend restart preserves schema readiness"
+  ],
+  "supersededBy": "SESSION_07_INTEGRATION.json",
+  "resolution": "Initial constrained attempt retained for transparency. Native curl health probe, explicit Prisma connection before listening, pool_timeout=10 and bounded restart-readiness polling; final constrained integration passes."
+}

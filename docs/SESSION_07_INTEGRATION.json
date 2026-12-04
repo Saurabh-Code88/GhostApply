@@ -1,0 +1,255 @@
+{
+  "checkedAt": "2026-12-04T06:55:29.181Z",
+  "mode": "synthetic disposable Linux production validation",
+  "database": "ghostapply_s07_1796367047534",
+  "image": "ghostapply-s07-backend:local",
+  "checks": [
+    "Unmigrated production startup fails with sanitized migration diagnostic",
+    "All seven migrations applied by ordinary Prisma migrate deploy to a fresh unique fixture database",
+    "Non-root Linux backend, pgvector health, real fixture login, private registration, profile owner isolation, LLM-free strict-company search and idle worker",
+    "Real cached Linux MiniLM automatic fixture indexing, health availability during indexing, cited cohort conflict, missing-Groq retrieval fallback and unchanged-refetch vector preservation",
+    "Real authenticated fetch route with eight mocked boards runs concurrently with hybrid retrieval inside the constrained application process",
+    "Backend restart preserves schema readiness",
+    "SIGTERM drains HTTP/index worker and exits zero without forced kill"
+  ],
+  "memoryLimitMiB": 512,
+  "cpuQuota": 0.1,
+  "swapAllowed": false,
+  "cgroupPeakMiB": 127.5390625,
+  "startupMs": 51429.6644,
+  "idleMemory": "36.75MiB / 512MiB",
+  "warmMemory": "122.5MiB / 512MiB",
+  "indexingMs": 89597.62539999999,
+  "concurrentMs": 15637.218399999983,
+  "fetchSummary": {
+    "status": "success",
+    "partialSuccess": false,
+    "companiesAttempted": 8,
+    "companiesSucceeded": 8,
+    "companiesFailed": 0,
+    "jobsRetrieved": 32,
+    "relevantJobs": 32,
+    "newJobsInserted": 32,
+    "existingJobsUpdated": 0,
+    "duplicatesSkipped": 0,
+    "invalidRecords": 0,
+    "durationMs": 14988,
+    "companies": [
+      {
+        "company": "CloudSEK",
+        "token": "cloudsek",
+        "status": "success",
+        "retrieved": 4,
+        "relevant": 4,
+        "invalid": 0,
+        "coverage": {
+          "relevantEngineering": 4,
+          "india": 4,
+          "remoteIndia": 0,
+          "unknownGeography": 0,
+          "declaredInternships": 4,
+          "indiaExperience": {
+            "internship": 4,
+            "entry_level": 0,
+            "junior": 0,
+            "experienced": 0,
+            "senior": 0,
+            "unknown": 0
+          }
+        }
+      },
+      {
+        "company": "Enterpret",
+        "token": "enterpret",
+        "status": "success",
+        "retrieved": 4,
+        "relevant": 4,
+        "invalid": 0,
+        "coverage": {
+          "relevantEngineering": 4,
+          "india": 4,
+          "remoteIndia": 0,
+          "unknownGeography": 0,
+          "declaredInternships": 4,
+          "indiaExperience": {
+            "internship": 4,
+            "entry_level": 0,
+            "junior": 0,
+            "experienced": 0,
+            "senior": 0,
+            "unknown": 0
+          }
+        }
+      },
+      {
+        "company": "HackerRank",
+        "token": "hackerrank",
+        "status": "success",
+        "retrieved": 4,
+        "relevant": 4,
+        "invalid": 0,
+        "coverage": {
+          "relevantEngineering": 4,
+          "india": 4,
+          "remoteIndia": 0,
+          "unknownGeography": 0,
+          "declaredInternships": 4,
+          "indiaExperience": {
+            "internship": 4,
+            "entry_level": 0,
+            "junior": 0,
+            "experienced": 0,
+            "senior": 0,
+            "unknown": 0
+          }
+        }
+      },
+      {
+        "company": "Karya",
+        "token": "karya",
+        "status": "success",
+        "retrieved": 4,
+        "relevant": 4,
+        "invalid": 0,
+        "coverage": {
+          "relevantEngineering": 4,
+          "india": 4,
+          "remoteIndia": 0,
+          "unknownGeography": 0,
+          "declaredInternships": 4,
+          "indiaExperience": {
+            "internship": 4,
+            "entry_level": 0,
+            "junior": 0,
+            "experienced": 0,
+            "senior": 0,
+            "unknown": 0
+          }
+        }
+      },
+      {
+        "company": "NK Securities Research",
+        "token": "nksecuritiesresearch",
+        "status": "success",
+        "retrieved": 4,
+        "relevant": 4,
+        "invalid": 0,
+        "coverage": {
+          "relevantEngineering": 4,
+          "india": 4,
+          "remoteIndia": 0,
+          "unknownGeography": 0,
+          "declaredInternships": 4,
+          "indiaExperience": {
+            "internship": 4,
+            "entry_level": 0,
+            "junior": 0,
+            "experienced": 0,
+            "senior": 0,
+            "unknown": 0
+          }
+        }
+      },
+      {
+        "company": "Rubrik",
+        "token": "rubrik",
+        "status": "success",
+        "retrieved": 4,
+        "relevant": 4,
+        "invalid": 0,
+        "coverage": {
+          "relevantEngineering": 4,
+          "india": 4,
+          "remoteIndia": 0,
+          "unknownGeography": 0,
+          "declaredInternships": 4,
+          "indiaExperience": {
+            "internship": 4,
+            "entry_level": 0,
+            "junior": 0,
+            "experienced": 0,
+            "senior": 0,
+            "unknown": 0
+          }
+        }
+      },
+      {
+        "company": "Schrödinger",
+        "token": "schrdinger",
+        "status": "success",
+        "retrieved": 4,
+        "relevant": 4,
+        "invalid": 0,
+        "coverage": {
+          "relevantEngineering": 4,
+          "india": 4,
+          "remoteIndia": 0,
+          "unknownGeography": 0,
+          "declaredInternships": 4,
+          "indiaExperience": {
+            "internship": 4,
+            "entry_level": 0,
+            "junior": 0,
+            "experienced": 0,
+            "senior": 0,
+            "unknown": 0
+          }
+        }
+      },
+      {
+        "company": "TrueFoundry",
+        "token": "truefoundry",
+        "status": "success",
+        "retrieved": 4,
+        "relevant": 4,
+        "invalid": 0,
+        "coverage": {
+          "relevantEngineering": 4,
+          "india": 4,
+          "remoteIndia": 0,
+          "unknownGeography": 0,
+          "declaredInternships": 4,
+          "indiaExperience": {
+            "internship": 4,
+            "entry_level": 0,
+            "junior": 0,
+            "experienced": 0,
+            "senior": 0,
+            "unknown": 0
+          }
+        }
+      }
+    ],
+    "coverage": {
+      "relevantEngineering": 32,
+      "india": 32,
+      "remoteIndia": 0,
+      "unknownGeography": 0,
+      "declaredInternships": 32,
+      "indiaExperience": {
+        "internship": 32,
+        "entry_level": 0,
+        "junior": 0,
+        "experienced": 0,
+        "senior": 0,
+        "unknown": 0
+      }
+    }
+  },
+  "healthLatencies": [
+    38.524600000004284,
+    99.77980000001844,
+    100.49189999999362
+  ],
+  "syntheticIndexedChunks": 4,
+  "observedDatabaseConnections": 4,
+  "configuredRawPoolMaximum": 6,
+  "configuredPrismaPoolMaximum": 2,
+  "shutdownMs": 23136.35029999999,
+  "imageBytes": 1192289263,
+  "frontendImageBytes": null,
+  "liveGreenhouseRequests": 0,
+  "liveGroqRequests": 0,
+  "originalDatabaseWrites": 0,
+  "disposableDatabaseRetained": true
+}

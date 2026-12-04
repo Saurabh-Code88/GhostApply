@@ -32,6 +32,7 @@ export function createApp({ prisma, pool, getDBHealth, saveResumeEmbedding, env 
   const requireAuth = createRequireAuth(prisma, config.secret)
   const profiles=candidateProfiles||createCandidateProfileStore(pool)
   app.get('/health', asyncRoute(async (req, res) => {
+    if(config.livenessHealth)return res.json({status:'alive',checks:'liveness',database:'not_probed',vector:'not_probed'})
     const health = await getDBHealth()
     res.status(health.db === 'up' && health.vector === 'ready' ? 200 : 503).json({ ...health })
   }))

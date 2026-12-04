@@ -1,0 +1,31 @@
+{
+  "checkedAt": "2026-12-03T16:43:04.094Z",
+  "memoryLimitMiB": 512,
+  "cpuQuota": 0.1,
+  "swap": false,
+  "network": "none",
+  "bundledAssets": true,
+  "mode": "synthetic cached-only Linux inference; no provider calls or database",
+  "node": "v24.23.0",
+  "architecture": "x64",
+  "idleRssMiB": 70.82421875,
+  "modelInitializationMs": 14800.707257999999,
+  "batchMs": 8397.681611,
+  "textsPerSecond": 0.4763219404222778,
+  "foregroundDuringBackgroundMs": 1898.6451229999948,
+  "combinedMs": 8502.766379,
+  "totalMs": 71500.2792,
+  "rssMiB": 178.890625,
+  "peakRssMiB": 178.890625,
+  "cgroupCurrentMiB": 112.19140625,
+  "cgroupPeakMiB": 112.44140625,
+  "syntheticExpandedFetch": {
+    "boards": 23,
+    "vacancies": 1840,
+    "retainedDocuments": 1840,
+    "requests": 23,
+    "peakNetworkConcurrency": 2,
+    "durationMs": 39293.835971
+  },
+  "networkRequests": 0
+}

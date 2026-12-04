@@ -1,5 +1,7 @@
 # GhostApply production deployment and rollback runbook
 
+For the selected zero-cost Render/Neon target, use the [Session 07 provider runbook](./RENDER.md) and its measured limitations. The persistent-cache and 1 GiB recommendations below describe the earlier generic baseline.
+
 Session 06D prepares artifacts only. No provider, account, paid resource, remote database or deployment was created. Session 07 must resolve the release gates in [the readiness report](./SESSION_06D.md).
 
 ## Proposed architecture
