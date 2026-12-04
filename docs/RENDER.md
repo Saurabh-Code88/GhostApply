@@ -1,6 +1,6 @@
 # Render Free + Neon Free preparation
 
-The latest [repository release gate](./RELEASE_GATE.md) supersedes the Session 07 dependency/image-security assessment. Do not push or deploy while its blocking image findings remain unresolved.
+Read the latest [runtime image security assessment](./RUNTIME_SECURITY.md), which supersedes the historical [repository release gate](./RELEASE_GATE.md). Deployment still requires the provider checks below.
 
 This runbook prepares a fresh private beta. It does not authorize deployment or transfer of the local database. Review [Session 07 results](./SESSION_07.md) before release. The earlier [provider-independent runbook](./DEPLOYMENT.md) still covers backups, rollback and security. No Redis or external embedding service is needed.
 
@@ -22,7 +22,10 @@ Build from repository root:
 
 ```powershell
 docker build -t ghostapply-release -f backend/Dockerfile backend
+docker build --target operator -t ghostapply-operator -f backend/Dockerfile backend
 ```
+
+The default final target is the non-root Node 24 Debian Trixie **runtime**. It has no npm, npx, Yarn, Corepack, Prisma migration CLI or Node build headers. Its health probe uses Node HTTP instead of curl. Runtime setuid/setgid bits are removed. Build the **operator** target from the same reviewed commit for migrations; never select that target for the public Render service. It retains package tooling for a short-lived trusted operator command and is not an internet-facing application image. Do not mount uploads or untrusted archives into it. Both targets preserve the same generated native Prisma client and bundled MiniLM assets.
 
 The image downloads exactly four public files from the immutable Xenova MiniLM revision in [the manifest](../backend/models/manifest.json). Each SHA-256 must match before the build succeeds. The quantized ONNX file is 22,972,370 bytes; no other model variants, private cache or training data are copied. The model card declares Apache-2.0; its pinned card and license text are included under `/app/models`. Existing model identifier, q8 inference, 384 dimensions and processing version remain unchanged.
 
@@ -42,10 +45,10 @@ DATABASE_URL=postgresql://USER:PASSWORD@DIRECT_HOST/FRESH_DATABASE?sslmode=requi
 
 Do not echo the file or put the URL in shell history. Keep CA verification enabled; never set `DB_SSL_REJECT_UNAUTHORIZED=false`, `NODE_TLS_REJECT_UNAUTHORIZED=0`, or the local plaintext fixture exception. The existing raw-pg configuration enforces certificate/hostname verification; Prisma uses `sslaccept=strict`. Real Neon TLS connectivity is a release gate until tested with the approved fresh database.
 
-Run the ordinary migration command from the exact release image on the operator's workstation or an explicitly approved CI job. Render Free has no shell, one-off jobs or pre-deploy hook. **Never put migration execution in the application start command.**
+Run the ordinary migration command from the **operator target built from the exact release commit** on the operator's workstation or an explicitly approved CI job. Render Free has no shell, one-off jobs or pre-deploy hook. **Never put migration execution in the application start command.** The default runtime intentionally cannot run npm/Prisma migration commands.
 
 ```powershell
-docker run --rm --env-file C:/PRIVATE/neon-migration.env ghostapply-release npm run db:migrate
+docker run --rm --env-file C:/PRIVATE/neon-migration.env ghostapply-operator npm run db:migrate
 ```
 
 Review all seven migration directories before execution. They initialize a fresh schema and pgvector; do not use reset/db push. If a migration fails, stop and inspect its sanitized diagnostic; do not retry destructive recovery commands. Verify in Neon's SQL editor:

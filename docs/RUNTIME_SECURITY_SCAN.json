@@ -1,0 +1,4517 @@
+{
+  "checkedAt": "2026-12-04T18:49:28.754Z",
+  "decision": "GO_PERSONAL_PRIVATE_BETA",
+  "scope": "Personal private-beta single-replica non-root deployment; no public registration, arbitrary tool execution, untrusted archive tooling or production dev servers",
+  "image": {
+    "configDigest": "sha256:80bea25b4adc05cca9dc36f0dbf9c845e32a58fecdd8b95dc9218b3b399ae078",
+    "tag": "ghostapply-runtime:local",
+    "base": "node:24-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143",
+    "localOciIndexDigest": "sha256:bdc1a140bbea4fd90cc36e92130739eb64329089510c9fe05af9ac6876ad3ac7",
+    "nodeVersion": "24.23.0"
+  },
+  "scanner": {
+    "name": "Aqua Trivy",
+    "version": "0.77.0",
+    "digest": "sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36",
+    "database": {
+      "Version": 2,
+      "NextUpdate": "2026-12-05T07:08:40.772872228Z",
+      "UpdatedAt": "2026-12-04T07:08:40.772872489Z",
+      "DownloadedAt": "2026-12-04T08:44:26.963001242Z"
+    },
+    "mode": "Local exported image archive; final scan network disabled, offline-scan and skip-db-update; no image upload or daemon socket mount",
+    "suppressedFindings": 0
+  },
+  "baselineHighOccurrences": {
+    "os": 83,
+    "node": 19,
+    "uniqueOs": 26,
+    "uniqueNode": 19
+  },
+  "finalCounts": [
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "severities": {
+        "LOW": 72,
+        "HIGH": 46,
+        "MEDIUM": 68,
+        "UNKNOWN": 12
+      },
+      "uniqueAdvisories": 91
+    },
+    {
+      "target": "Node.js",
+      "severities": {},
+      "uniqueAdvisories": 0
+    }
+  ],
+  "highAdvisoryGroups": [
+    {
+      "id": "CVE-2023-2953",
+      "category": "removed LDAP dependency",
+      "applicability": "No LDAP authentication or libldap API; curl dependency removed. Trixie vendor fix available if reintroduced.",
+      "availableFix": "openldap >=2.5.16+dfsg-1 (unstable), Trixie 2.6.10+dfsg-1 fixed",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2023-2953",
+      "baseline": [
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2023-2953",
+          "package": "libldap-2.5-0",
+          "installed": "2.5.13+dfsg-5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "openldap: null pointer dereference in  ber_memalloc_x  function",
+          "url": "https://avd.aquasec.com/nvd/cve-2023-2953"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2023-45853",
+      "category": "vendor false positive in baseline; updated base",
+      "applicability": "Bookworm did not build affected contrib/minizip. Trixie zlib is vendor-fixed; MiniZip packages absent.",
+      "availableFix": "zlib >=1:1.3.dfsg-2",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2023-45853",
+      "baseline": [
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2023-45853",
+          "package": "zlib1g",
+          "installed": "1:1.2.13.dfsg-1+deb12u1",
+          "fixed": null,
+          "status": "will_not_fix",
+          "severity": "CRITICAL",
+          "title": "zlib: integer overflow and resultant heap-based buffer overflow in zipOpenNewFileInZip4_6",
+          "url": "https://avd.aquasec.com/nvd/cve-2023-45853"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2025-69720",
+      "category": "unreachable CLI",
+      "applicability": "Affected code is infocmp analyze_string, not ncurses terminfo data/libtinfo API. No terminal tools or subprocess invocation in request handling; no attacker-controlled terminfo is consumed. Native ONNX and Prisma linkage exclude ncurses/libtinfo.",
+      "availableFix": "No Trixie fix; upstream 6.5-20251213, Debian unstable 6.6+20251231-1; stable no-dsa minor issue",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2025-69720",
+      "baseline": [
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2025-69720",
+          "package": "libtinfo6",
+          "installed": "6.4-4",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
+          "url": "https://avd.aquasec.com/nvd/cve-2025-69720"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2025-69720",
+          "package": "ncurses-base",
+          "installed": "6.4-4",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
+          "url": "https://avd.aquasec.com/nvd/cve-2025-69720"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2025-69720",
+          "package": "ncurses-bin",
+          "installed": "6.4-4",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
+          "url": "https://avd.aquasec.com/nvd/cve-2025-69720"
+        }
+      ],
+      "final": [
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2025-69720",
+          "package": "libtinfo6",
+          "installed": "6.5+20250216-2",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
+          "url": "https://avd.aquasec.com/nvd/cve-2025-69720"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2025-69720",
+          "package": "ncurses-base",
+          "installed": "6.5+20250216-2",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
+          "url": "https://avd.aquasec.com/nvd/cve-2025-69720"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2025-69720",
+          "package": "ncurses-bin",
+          "installed": "6.5+20250216-2",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
+          "url": "https://avd.aquasec.com/nvd/cve-2025-69720"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-107364",
+      "category": "removed Kerberos dependency",
+      "applicability": "KDC/kadmind/CAMMAC paths. No Kerberos services or GSS authentication; curl dependency removed. Node pg uses password/TLS.",
+      "availableFix": "krb5 1.21.3-5+deb13u2 in Trixie security",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-107364",
+      "baseline": [
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-107364",
+          "package": "libgssapi-krb5-2",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: Unauthenticated KDC DoS based on ASN.1 decoder read overrun",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-107364"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-107364",
+          "package": "libk5crypto3",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: Unauthenticated KDC DoS based on ASN.1 decoder read overrun",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-107364"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-107364",
+          "package": "libkrb5-3",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: Unauthenticated KDC DoS based on ASN.1 decoder read overrun",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-107364"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-107364",
+          "package": "libkrb5support0",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: Unauthenticated KDC DoS based on ASN.1 decoder read overrun",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-107364"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-112315",
+      "category": "removed Kerberos dependency",
+      "applicability": "KDC/kadmind/CAMMAC paths. No Kerberos services or GSS authentication; curl dependency removed. Node pg uses password/TLS.",
+      "availableFix": "krb5 1.21.3-5+deb13u2 in Trixie security",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-112315",
+      "baseline": [
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112315",
+          "package": "libgssapi-krb5-2",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind unauthenticated memory leak DoS in RPCSEC_GSS buffer decode failure",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112315"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112315",
+          "package": "libk5crypto3",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind unauthenticated memory leak DoS in RPCSEC_GSS buffer decode failure",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112315"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112315",
+          "package": "libkrb5-3",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind unauthenticated memory leak DoS in RPCSEC_GSS buffer decode failure",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112315"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112315",
+          "package": "libkrb5support0",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind unauthenticated memory leak DoS in RPCSEC_GSS buffer decode failure",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112315"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-112316",
+      "category": "removed Kerberos dependency",
+      "applicability": "KDC/kadmind/CAMMAC paths. No Kerberos services or GSS authentication; curl dependency removed. Node pg uses password/TLS.",
+      "availableFix": "krb5 1.21.3-5+deb13u2 in Trixie security",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-112316",
+      "baseline": [
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112316",
+          "package": "libgssapi-krb5-2",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind authenticated memory leak DoS in xdr_krb5_tl_data() decode failure",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112316"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112316",
+          "package": "libk5crypto3",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind authenticated memory leak DoS in xdr_krb5_tl_data() decode failure",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112316"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112316",
+          "package": "libkrb5-3",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind authenticated memory leak DoS in xdr_krb5_tl_data() decode failure",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112316"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112316",
+          "package": "libkrb5support0",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind authenticated memory leak DoS in xdr_krb5_tl_data() decode failure",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112316"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-112317",
+      "category": "removed Kerberos dependency",
+      "applicability": "KDC/kadmind/CAMMAC paths. No Kerberos services or GSS authentication; curl dependency removed. Node pg uses password/TLS.",
+      "availableFix": "krb5 1.21.3-5+deb13u2 in Trixie security",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-112317",
+      "baseline": [
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112317",
+          "package": "libgssapi-krb5-2",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 KDC unauthenticated memory leak DoS in KDB keytab key decryption error path",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112317"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112317",
+          "package": "libk5crypto3",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 KDC unauthenticated memory leak DoS in KDB keytab key decryption error path",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112317"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112317",
+          "package": "libkrb5-3",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 KDC unauthenticated memory leak DoS in KDB keytab key decryption error path",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112317"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112317",
+          "package": "libkrb5support0",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 KDC unauthenticated memory leak DoS in KDB keytab key decryption error path",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112317"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-112318",
+      "category": "removed Kerberos dependency",
+      "applicability": "KDC/kadmind/CAMMAC paths. No Kerberos services or GSS authentication; curl dependency removed. Node pg uses password/TLS.",
+      "availableFix": "krb5 1.21.3-5+deb13u2 in Trixie security",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-112318",
+      "baseline": [
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112318",
+          "package": "libgssapi-krb5-2",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind authenticated DoS exploiting dereference of null policy name pointers",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112318"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112318",
+          "package": "libk5crypto3",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind authenticated DoS exploiting dereference of null policy name pointers",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112318"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112318",
+          "package": "libkrb5-3",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind authenticated DoS exploiting dereference of null policy name pointers",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112318"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112318",
+          "package": "libkrb5support0",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind authenticated DoS exploiting dereference of null policy name pointers",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112318"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-112319",
+      "category": "removed Kerberos dependency",
+      "applicability": "KDC/kadmind/CAMMAC paths. No Kerberos services or GSS authentication; curl dependency removed. Node pg uses password/TLS.",
+      "availableFix": "krb5 1.21.3-5+deb13u2 in Trixie security",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-112319",
+      "baseline": [
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112319",
+          "package": "libgssapi-krb5-2",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind authenticated memory exhaustion DoS via unbounded RPC XDR allocation",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112319"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112319",
+          "package": "libk5crypto3",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind authenticated memory exhaustion DoS via unbounded RPC XDR allocation",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112319"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112319",
+          "package": "libkrb5-3",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind authenticated memory exhaustion DoS via unbounded RPC XDR allocation",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112319"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112319",
+          "package": "libkrb5support0",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind authenticated memory exhaustion DoS via unbounded RPC XDR allocation",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112319"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-112320",
+      "category": "removed Kerberos dependency",
+      "applicability": "KDC/kadmind/CAMMAC paths. No Kerberos services or GSS authentication; curl dependency removed. Node pg uses password/TLS.",
+      "availableFix": "krb5 1.21.3-5+deb13u2 in Trixie security",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-112320",
+      "baseline": [
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112320",
+          "package": "libgssapi-krb5-2",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind unauthenticated memory leak DoS via GSS-RPC auth flavor switching",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112320"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112320",
+          "package": "libk5crypto3",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind unauthenticated memory leak DoS via GSS-RPC auth flavor switching",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112320"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112320",
+          "package": "libkrb5-3",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind unauthenticated memory leak DoS via GSS-RPC auth flavor switching",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112320"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112320",
+          "package": "libkrb5support0",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind unauthenticated memory leak DoS via GSS-RPC auth flavor switching",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112320"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-112321",
+      "category": "removed Kerberos dependency",
+      "applicability": "KDC/kadmind/CAMMAC paths. No Kerberos services or GSS authentication; curl dependency removed. Node pg uses password/TLS.",
+      "availableFix": "krb5 1.21.3-5+deb13u2 in Trixie security",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-112321",
+      "baseline": [
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112321",
+          "package": "libgssapi-krb5-2",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind unauthenticated memory leak DoS via AUTH_GSSAPI_INIT error paths",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112321"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112321",
+          "package": "libk5crypto3",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind unauthenticated memory leak DoS via AUTH_GSSAPI_INIT error paths",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112321"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112321",
+          "package": "libkrb5-3",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind unauthenticated memory leak DoS via AUTH_GSSAPI_INIT error paths",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112321"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112321",
+          "package": "libkrb5support0",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind unauthenticated memory leak DoS via AUTH_GSSAPI_INIT error paths",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112321"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-112322",
+      "category": "removed Kerberos dependency",
+      "applicability": "KDC/kadmind/CAMMAC paths. No Kerberos services or GSS authentication; curl dependency removed. Node pg uses password/TLS.",
+      "availableFix": "krb5 1.21.3-5+deb13u2 in Trixie security",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-112322",
+      "baseline": [
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112322",
+          "package": "libgssapi-krb5-2",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind unauthenticated CPU DoS via AUTH_GSSAPI client states cleanup",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112322"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112322",
+          "package": "libk5crypto3",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind unauthenticated CPU DoS via AUTH_GSSAPI client states cleanup",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112322"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112322",
+          "package": "libkrb5-3",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind unauthenticated CPU DoS via AUTH_GSSAPI client states cleanup",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112322"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112322",
+          "package": "libkrb5support0",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind unauthenticated CPU DoS via AUTH_GSSAPI client states cleanup",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112322"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-112323",
+      "category": "removed Kerberos dependency",
+      "applicability": "KDC/kadmind/CAMMAC paths. No Kerberos services or GSS authentication; curl dependency removed. Node pg uses password/TLS.",
+      "availableFix": "krb5 1.21.3-5+deb13u2 in Trixie security",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-112323",
+      "baseline": [
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112323",
+          "package": "libgssapi-krb5-2",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind unauthenticated memory exhaustion via failed AUTH_GSSAPI_INIT requests",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112323"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112323",
+          "package": "libk5crypto3",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind unauthenticated memory exhaustion via failed AUTH_GSSAPI_INIT requests",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112323"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112323",
+          "package": "libkrb5-3",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind unauthenticated memory exhaustion via failed AUTH_GSSAPI_INIT requests",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112323"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-112323",
+          "package": "libkrb5support0",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 kadmind unauthenticated memory exhaustion via failed AUTH_GSSAPI_INIT requests",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-112323"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-118380",
+      "category": "removed Kerberos dependency",
+      "applicability": "KDC/kadmind/CAMMAC paths. No Kerberos services or GSS authentication; curl dependency removed. Node pg uses password/TLS.",
+      "availableFix": "krb5 1.21.3-5+deb13u2 in Trixie security",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-118380",
+      "baseline": [
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-118380",
+          "package": "libgssapi-krb5-2",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: kadmind: request alteration and protected information disclosure",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-118380"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-118380",
+          "package": "libk5crypto3",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: kadmind: request alteration and protected information disclosure",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-118380"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-118380",
+          "package": "libkrb5-3",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: kadmind: request alteration and protected information disclosure",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-118380"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-118380",
+          "package": "libkrb5support0",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: kadmind: request alteration and protected information disclosure",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-118380"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-119079",
+      "category": "removed Kerberos dependency",
+      "applicability": "KDC/kadmind/CAMMAC paths. No Kerberos services or GSS authentication; curl dependency removed. Node pg uses password/TLS.",
+      "availableFix": "krb5 1.21.3-5+deb13u2 in Trixie security",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-119079",
+      "baseline": [
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-119079",
+          "package": "libgssapi-krb5-2",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 KDC unauthenticated CPU DoS via quadratic ASN.1 SEQUENCE OF decoding",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-119079"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-119079",
+          "package": "libk5crypto3",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 KDC unauthenticated CPU DoS via quadratic ASN.1 SEQUENCE OF decoding",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-119079"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-119079",
+          "package": "libkrb5-3",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 KDC unauthenticated CPU DoS via quadratic ASN.1 SEQUENCE OF decoding",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-119079"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-119079",
+          "package": "libkrb5support0",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: MIT krb5 KDC unauthenticated CPU DoS via quadratic ASN.1 SEQUENCE OF decoding",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-119079"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-119373",
+      "category": "unreachable SQLite functionality",
+      "applicability": "FTS5 malicious indexes or session changesets require SQLite access. GhostApply uses PostgreSQL/pgvector exclusively, accepts no SQLite database/changeset files, imports no SQLite modules and exposes no SQLite operations. ONNX loaded-library map and generated Prisma engine dynamic linkage exclude OS libsqlite3. Node built-in SQLite is not imported by application.",
+      "availableFix": "No Trixie fix; SQLite 3.54.0 upstream / Debian unstable 3.54.1-1; stable no-dsa minor issue",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-119373",
+      "baseline": [],
+      "final": [
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-119373",
+          "package": "libsqlite3-0",
+          "installed": "3.46.1-7+deb13u2",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "sqlite: sqlite: Denial of service via heap-based buffer overflow in FTS5",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-119373"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-119374",
+      "category": "unreachable SQLite functionality",
+      "applicability": "FTS5 malicious indexes or session changesets require SQLite access. GhostApply uses PostgreSQL/pgvector exclusively, accepts no SQLite database/changeset files, imports no SQLite modules and exposes no SQLite operations. ONNX loaded-library map and generated Prisma engine dynamic linkage exclude OS libsqlite3. Node built-in SQLite is not imported by application.",
+      "availableFix": "No Trixie fix; SQLite 3.54.0 upstream / Debian unstable 3.54.1-1; stable no-dsa minor issue",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-119374",
+      "baseline": [],
+      "final": [
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-119374",
+          "package": "libsqlite3-0",
+          "installed": "3.46.1-7+deb13u2",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "sqlite: sqlite: Arbitrary code execution via corrupted FTS5 index",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-119374"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-119379",
+      "category": "unreachable SQLite functionality",
+      "applicability": "FTS5 malicious indexes or session changesets require SQLite access. GhostApply uses PostgreSQL/pgvector exclusively, accepts no SQLite database/changeset files, imports no SQLite modules and exposes no SQLite operations. ONNX loaded-library map and generated Prisma engine dynamic linkage exclude OS libsqlite3. Node built-in SQLite is not imported by application.",
+      "availableFix": "No Trixie fix; SQLite 3.54.0 upstream / Debian unstable 3.54.1-1; stable no-dsa minor issue",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-119379",
+      "baseline": [],
+      "final": [
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-119379",
+          "package": "libsqlite3-0",
+          "installed": "3.46.1-7+deb13u2",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "sqlite: sqlite: Arbitrary code execution via crafted session changesets",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-119379"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-12064",
+      "category": "removed curl tooling",
+      "applicability": "Curl replaced by Node HTTP health probe. No curl/libcurl dependency needed by API, native ONNX or generated Prisma engine.",
+      "availableFix": "No Bookworm fix in baseline scanner; remove unused dependency",
+      "baseline": [
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-12064",
+          "package": "curl",
+          "installed": "7.88.1-10+deb12u15",
+          "fixed": null,
+          "status": "fix_deferred",
+          "severity": "HIGH",
+          "title": "curl: curl: SSH host verification bypass when using schemeless URLs with SFTP/SCP",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-12064"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-12064",
+          "package": "libcurl4",
+          "installed": "7.88.1-10+deb12u15",
+          "fixed": null,
+          "status": "fix_deferred",
+          "severity": "HIGH",
+          "title": "curl: curl: SSH host verification bypass when using schemeless URLs with SFTP/SCP",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-12064"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-140230",
+      "category": "removed runtime tooling",
+      "applicability": "Separate global npm tar removed, including npm/npx. Application ONNX tar remains patched 8.0.2 and CUDA installer skipped.",
+      "availableFix": "tar >=8.0.0",
+      "baseline": [
+        {
+          "target": "Node.js",
+          "id": "CVE-2026-140230",
+          "package": "tar",
+          "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+          "installed": "7.5.22",
+          "fixed": "8.0.0",
+          "status": "fixed",
+          "severity": "HIGH",
+          "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-140230"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-140231",
+      "category": "removed runtime tooling",
+      "applicability": "Separate global npm tar removed, including npm/npx. Application ONNX tar remains patched 8.0.2 and CUDA installer skipped.",
+      "availableFix": "tar >=8.0.0",
+      "baseline": [
+        {
+          "target": "Node.js",
+          "id": "CVE-2026-140231",
+          "package": "tar",
+          "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+          "installed": "7.5.22",
+          "fixed": "8.0.0",
+          "status": "fixed",
+          "severity": "HIGH",
+          "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-140231"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-140234",
+      "category": "removed runtime tooling",
+      "applicability": "Separate global npm tar removed, including npm/npx. Application ONNX tar remains patched 8.0.2 and CUDA installer skipped.",
+      "availableFix": "tar >=8.0.0",
+      "baseline": [
+        {
+          "target": "Node.js",
+          "id": "CVE-2026-140234",
+          "package": "tar",
+          "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+          "installed": "7.5.22",
+          "fixed": "8.0.0",
+          "status": "fixed",
+          "severity": "HIGH",
+          "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-140234"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-140235",
+      "category": "removed runtime tooling",
+      "applicability": "Separate global npm tar removed, including npm/npx. Application ONNX tar remains patched 8.0.2 and CUDA installer skipped.",
+      "availableFix": "tar >=8.0.0",
+      "baseline": [
+        {
+          "target": "Node.js",
+          "id": "CVE-2026-140235",
+          "package": "tar",
+          "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+          "installed": "7.5.22",
+          "fixed": "8.0.0",
+          "status": "fixed",
+          "severity": "HIGH",
+          "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.0 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-140235"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-140236",
+      "category": "removed runtime tooling",
+      "applicability": "Separate global npm tar removed, including npm/npx. Application ONNX tar remains patched 8.0.2 and CUDA installer skipped.",
+      "availableFix": "tar >=8.0.0",
+      "baseline": [
+        {
+          "target": "Node.js",
+          "id": "CVE-2026-140236",
+          "package": "tar",
+          "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+          "installed": "7.5.22",
+          "fixed": "8.0.0",
+          "status": "fixed",
+          "severity": "HIGH",
+          "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-140236"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-140238",
+      "category": "removed runtime tooling",
+      "applicability": "Separate global npm tar removed, including npm/npx. Application ONNX tar remains patched 8.0.2 and CUDA installer skipped.",
+      "availableFix": "tar >=8.0.0",
+      "baseline": [
+        {
+          "target": "Node.js",
+          "id": "CVE-2026-140238",
+          "package": "tar",
+          "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+          "installed": "7.5.22",
+          "fixed": "8.0.0",
+          "status": "fixed",
+          "severity": "HIGH",
+          "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-140238"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-140239",
+      "category": "removed runtime tooling",
+      "applicability": "Separate global npm tar removed, including npm/npx. Application ONNX tar remains patched 8.0.2 and CUDA installer skipped.",
+      "availableFix": "tar >=8.0.0",
+      "baseline": [
+        {
+          "target": "Node.js",
+          "id": "CVE-2026-140239",
+          "package": "tar",
+          "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+          "installed": "7.5.22",
+          "fixed": "8.0.0",
+          "status": "fixed",
+          "severity": "HIGH",
+          "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-140239"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-140240",
+      "category": "removed runtime tooling",
+      "applicability": "Separate global npm tar removed, including npm/npx. Application ONNX tar remains patched 8.0.2 and CUDA installer skipped.",
+      "availableFix": "tar >=8.0.2",
+      "baseline": [
+        {
+          "target": "Node.js",
+          "id": "CVE-2026-140240",
+          "package": "tar",
+          "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+          "installed": "7.5.22",
+          "fixed": "8.0.2",
+          "status": "fixed",
+          "severity": "HIGH",
+          "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-140240"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-140241",
+      "category": "removed runtime tooling",
+      "applicability": "Separate global npm tar removed, including npm/npx. Application ONNX tar remains patched 8.0.2 and CUDA installer skipped.",
+      "availableFix": "tar >=8.0.0",
+      "baseline": [
+        {
+          "target": "Node.js",
+          "id": "CVE-2026-140241",
+          "package": "tar",
+          "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+          "installed": "7.5.22",
+          "fixed": "8.0.0",
+          "status": "fixed",
+          "severity": "HIGH",
+          "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.2 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-140241"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-140242",
+      "category": "removed runtime tooling",
+      "applicability": "Separate global npm tar removed, including npm/npx. Application ONNX tar remains patched 8.0.2 and CUDA installer skipped.",
+      "availableFix": "tar >=7.5.24",
+      "baseline": [
+        {
+          "target": "Node.js",
+          "id": "CVE-2026-140242",
+          "package": "tar",
+          "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+          "installed": "7.5.22",
+          "fixed": "7.5.24",
+          "status": "fixed",
+          "severity": "HIGH",
+          "title": "node-tar is a tar archive manipulation library for Node.js. From 7.0.0 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-140242"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-140244",
+      "category": "removed runtime tooling",
+      "applicability": "Separate global npm tar removed, including npm/npx. Application ONNX tar remains patched 8.0.2 and CUDA installer skipped.",
+      "availableFix": "tar >=8.0.0",
+      "baseline": [
+        {
+          "target": "Node.js",
+          "id": "CVE-2026-140244",
+          "package": "tar",
+          "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+          "installed": "7.5.22",
+          "fixed": "8.0.0",
+          "status": "fixed",
+          "severity": "HIGH",
+          "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-140244"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-140245",
+      "category": "removed runtime tooling",
+      "applicability": "Separate global npm tar removed, including npm/npx. Application ONNX tar remains patched 8.0.2 and CUDA installer skipped.",
+      "availableFix": "tar >=8.0.0",
+      "baseline": [
+        {
+          "target": "Node.js",
+          "id": "CVE-2026-140245",
+          "package": "tar",
+          "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+          "installed": "7.5.22",
+          "fixed": "8.0.0",
+          "status": "fixed",
+          "severity": "HIGH",
+          "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.5 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-140245"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-140246",
+      "category": "removed runtime tooling",
+      "applicability": "Separate global npm tar removed, including npm/npx. Application ONNX tar remains patched 8.0.2 and CUDA installer skipped.",
+      "availableFix": "tar >=8.0.0",
+      "baseline": [
+        {
+          "target": "Node.js",
+          "id": "CVE-2026-140246",
+          "package": "tar",
+          "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+          "installed": "7.5.22",
+          "fixed": "8.0.0",
+          "status": "fixed",
+          "severity": "HIGH",
+          "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-140246"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-140247",
+      "category": "removed runtime tooling",
+      "applicability": "Separate global npm tar removed, including npm/npx. Application ONNX tar remains patched 8.0.2 and CUDA installer skipped.",
+      "availableFix": "tar >=8.0.0",
+      "baseline": [
+        {
+          "target": "Node.js",
+          "id": "CVE-2026-140247",
+          "package": "tar",
+          "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+          "installed": "7.5.22",
+          "fixed": "8.0.0",
+          "status": "fixed",
+          "severity": "HIGH",
+          "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-140247"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-140248",
+      "category": "removed runtime tooling",
+      "applicability": "Separate global npm tar removed, including npm/npx. Application ONNX tar remains patched 8.0.2 and CUDA installer skipped.",
+      "availableFix": "tar >=8.0.0",
+      "baseline": [
+        {
+          "target": "Node.js",
+          "id": "CVE-2026-140248",
+          "package": "tar",
+          "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+          "installed": "7.5.22",
+          "fixed": "8.0.0",
+          "status": "fixed",
+          "severity": "HIGH",
+          "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.2 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-140248"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-140249",
+      "category": "removed runtime tooling",
+      "applicability": "Separate global npm tar removed, including npm/npx. Application ONNX tar remains patched 8.0.2 and CUDA installer skipped.",
+      "availableFix": "tar >=8.0.0",
+      "baseline": [
+        {
+          "target": "Node.js",
+          "id": "CVE-2026-140249",
+          "package": "tar",
+          "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+          "installed": "7.5.22",
+          "fixed": "8.0.0",
+          "status": "fixed",
+          "severity": "HIGH",
+          "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.5 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-140249"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-140250",
+      "category": "removed runtime tooling",
+      "applicability": "Separate global npm tar removed, including npm/npx. Application ONNX tar remains patched 8.0.2 and CUDA installer skipped.",
+      "availableFix": "tar >=8.0.0",
+      "baseline": [
+        {
+          "target": "Node.js",
+          "id": "CVE-2026-140250",
+          "package": "tar",
+          "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+          "installed": "7.5.22",
+          "fixed": "8.0.0",
+          "status": "fixed",
+          "severity": "HIGH",
+          "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.5 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-140250"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-140251",
+      "category": "removed runtime tooling",
+      "applicability": "Separate global npm tar removed, including npm/npx. Application ONNX tar remains patched 8.0.2 and CUDA installer skipped.",
+      "availableFix": "tar >=8.0.0",
+      "baseline": [
+        {
+          "target": "Node.js",
+          "id": "CVE-2026-140251",
+          "package": "tar",
+          "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+          "installed": "7.5.22",
+          "fixed": "8.0.0",
+          "status": "fixed",
+          "severity": "HIGH",
+          "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.2 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-140251"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-140252",
+      "category": "removed runtime tooling",
+      "applicability": "Separate global npm tar removed, including npm/npx. Application ONNX tar remains patched 8.0.2 and CUDA installer skipped.",
+      "availableFix": "tar >=8.0.0",
+      "baseline": [
+        {
+          "target": "Node.js",
+          "id": "CVE-2026-140252",
+          "package": "tar",
+          "path": "usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+          "installed": "7.5.22",
+          "fixed": "8.0.0",
+          "status": "fixed",
+          "severity": "HIGH",
+          "title": "node-tar is a tar archive manipulation library for Node.js. From 7.5.2 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-140252"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-16742",
+      "category": "unreachable affected component",
+      "applicability": "Affected systemd-homed is absent and not running; source-package match on libraries does not establish affected homed code. Single non-root Node process; no managed interactive users.",
+      "availableFix": "No Trixie fix; upstream systemd 261.2; Debian no-dsa minor issue",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-16742",
+      "baseline": [
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-16742",
+          "package": "libsystemd0",
+          "installed": "252.39-1~deb12u2",
+          "fixed": null,
+          "status": "fix_deferred",
+          "severity": "HIGH",
+          "title": "systemd: systemd-homed: Local privilege escalation via missing home-record signature verification",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-16742"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-16742",
+          "package": "libudev1",
+          "installed": "252.39-1~deb12u2",
+          "fixed": null,
+          "status": "fix_deferred",
+          "severity": "HIGH",
+          "title": "systemd: systemd-homed: Local privilege escalation via missing home-record signature verification",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-16742"
+        }
+      ],
+      "final": [
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-16742",
+          "package": "libsystemd0",
+          "installed": "257.13-1~deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "systemd: systemd-homed: Local privilege escalation via missing home-record signature verification",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-16742"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-16742",
+          "package": "libudev1",
+          "installed": "257.13-1~deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "systemd: systemd-homed: Local privilege escalation via missing home-record signature verification",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-16742"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-41992",
+      "category": "updated base",
+      "applicability": "CLI LZW/LZH chained decompression, not Node HTTP zlib. Trixie vendor fix available.",
+      "availableFix": "gzip 1.13-1+deb13u1",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-41992",
+      "baseline": [
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-41992",
+          "package": "gzip",
+          "installed": "1.12-1",
+          "fixed": null,
+          "status": "fix_deferred",
+          "severity": "HIGH",
+          "title": "gzip: gzip: Information disclosure via global buffer overflow in LZH decompression",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-41992"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-53613",
+      "category": "updated base",
+      "applicability": "Mount path race; no application mount API, no runtime setuid bits. Trixie vendor fix available.",
+      "availableFix": "util-linux 2.41.5-0+deb13u1",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-53613",
+      "baseline": [
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-53613",
+          "package": "bsdutils",
+          "installed": "1:2.38.1-5+deb12u3",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: TOCTOU in the mount program via ancestor directory swap on target path",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-53613"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-53613",
+          "package": "libblkid1",
+          "installed": "2.38.1-5+deb12u3",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: TOCTOU in the mount program via ancestor directory swap on target path",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-53613"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-53613",
+          "package": "libmount1",
+          "installed": "2.38.1-5+deb12u3",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: TOCTOU in the mount program via ancestor directory swap on target path",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-53613"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-53613",
+          "package": "libsmartcols1",
+          "installed": "2.38.1-5+deb12u3",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: TOCTOU in the mount program via ancestor directory swap on target path",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-53613"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-53613",
+          "package": "libuuid1",
+          "installed": "2.38.1-5+deb12u3",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: TOCTOU in the mount program via ancestor directory swap on target path",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-53613"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-53613",
+          "package": "mount",
+          "installed": "2.38.1-5+deb12u3",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: TOCTOU in the mount program via ancestor directory swap on target path",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-53613"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-53613",
+          "package": "util-linux",
+          "installed": "2.38.1-5+deb12u3",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: TOCTOU in the mount program via ancestor directory swap on target path",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-53613"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-53613",
+          "package": "util-linux-extra",
+          "installed": "2.38.1-5+deb12u3",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: TOCTOU in the mount program via ancestor directory swap on target path",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-53613"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-54369",
+      "category": "unreachable privileged ACL operation",
+      "applicability": "Requires privileged caller using attacker-controlled ACL file paths. Non-root API does not invoke ACL operations or child processes, affected library not linked by ONNX/Prisma, and runtime setuid/setgid bits removed.",
+      "availableFix": "No stable backport; acl 2.4.0 adds ABI; Debian stable no-dsa/postponed minor issue",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-54369",
+      "baseline": [
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-54369",
+          "package": "libacl1",
+          "installed": "2.3.1-3",
+          "fixed": null,
+          "status": "fix_deferred",
+          "severity": "HIGH",
+          "title": "acl: Symlink traversal privilege escalation via libacl functions",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-54369"
+        }
+      ],
+      "final": [
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-54369",
+          "package": "libacl1",
+          "installed": "2.3.2-2+b1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "acl: Symlink traversal privilege escalation via libacl functions",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-54369"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-6276",
+      "category": "removed curl tooling",
+      "applicability": "Curl replaced by Node HTTP health probe. No curl/libcurl dependency needed by API, native ONNX or generated Prisma engine.",
+      "availableFix": "No Bookworm fix in baseline scanner; remove unused dependency",
+      "baseline": [
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-6276",
+          "package": "curl",
+          "installed": "7.88.1-10+deb12u15",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "curl: libcurl: Information disclosure due to cookie leak when reusing connections with custom Host headers",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-6276"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-6276",
+          "package": "libcurl4",
+          "installed": "7.88.1-10+deb12u15",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "curl: libcurl: Information disclosure due to cookie leak when reusing connections with custom Host headers",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-6276"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-71199",
+      "category": "removed Kerberos dependency",
+      "applicability": "KDC/kadmind/CAMMAC paths. No Kerberos services or GSS authentication; curl dependency removed. Node pg uses password/TLS.",
+      "availableFix": "krb5 1.21.3-5+deb13u2 in Trixie security",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-71199",
+      "baseline": [
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-71199",
+          "package": "libgssapi-krb5-2",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: Alteration of authentication indicators in CAMMAC container",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-71199"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-71199",
+          "package": "libk5crypto3",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: Alteration of authentication indicators in CAMMAC container",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-71199"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-71199",
+          "package": "libkrb5-3",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: Alteration of authentication indicators in CAMMAC container",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-71199"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-71199",
+          "package": "libkrb5support0",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: Alteration of authentication indicators in CAMMAC container",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-71199"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-71200",
+      "category": "removed Kerberos dependency",
+      "applicability": "KDC/kadmind/CAMMAC paths. No Kerberos services or GSS authentication; curl dependency removed. Node pg uses password/TLS.",
+      "availableFix": "krb5 1.21.3-5+deb13u2 in Trixie security",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-71200",
+      "baseline": [
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-71200",
+          "package": "libgssapi-krb5-2",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: Unauthenticated KDC NULL pointer dereference KDC DoS via crafted PKINIT pre-auth request",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-71200"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-71200",
+          "package": "libk5crypto3",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: Unauthenticated KDC NULL pointer dereference KDC DoS via crafted PKINIT pre-auth request",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-71200"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-71200",
+          "package": "libkrb5-3",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: Unauthenticated KDC NULL pointer dereference KDC DoS via crafted PKINIT pre-auth request",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-71200"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-71200",
+          "package": "libkrb5support0",
+          "installed": "1.20.1-2+deb12u5",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "krb5: Unauthenticated KDC NULL pointer dereference KDC DoS via crafted PKINIT pre-auth request",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-71200"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-76642",
+      "category": "unreachable privileged mount tools",
+      "applicability": "Mount post-hooks, root nsenter --join-cgroup or authorized fstab mount operations require privilege. Runtime UID 1000 has zero effective capabilities, all setuid/setgid bits removed, no privileged mounts or host namespace access, and application never invokes these tools. Source-package matches duplicated across nine packages per advisory.",
+      "availableFix": "No Trixie fix; upstream/Debian unstable 2.42.3; stable no-dsa minor issue",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-76642",
+      "baseline": [],
+      "final": [
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-76642",
+          "package": "bsdutils",
+          "installed": "1:2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-76642"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-76642",
+          "package": "libblkid1",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-76642"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-76642",
+          "package": "liblastlog2-2",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-76642"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-76642",
+          "package": "libmount1",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-76642"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-76642",
+          "package": "libsmartcols1",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-76642"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-76642",
+          "package": "libuuid1",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-76642"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-76642",
+          "package": "login",
+          "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-76642"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-76642",
+          "package": "mount",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-76642"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-76642",
+          "package": "util-linux",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-76642"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-78408",
+      "category": "unreachable privileged mount tools",
+      "applicability": "Mount post-hooks, root nsenter --join-cgroup or authorized fstab mount operations require privilege. Runtime UID 1000 has zero effective capabilities, all setuid/setgid bits removed, no privileged mounts or host namespace access, and application never invokes these tools. Source-package matches duplicated across nine packages per advisory.",
+      "availableFix": "No Trixie fix; upstream/Debian unstable 2.42.4",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-78408",
+      "baseline": [],
+      "final": [
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-78408",
+          "package": "bsdutils",
+          "installed": "1:2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78408"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-78408",
+          "package": "libblkid1",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78408"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-78408",
+          "package": "liblastlog2-2",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78408"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-78408",
+          "package": "libmount1",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78408"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-78408",
+          "package": "libsmartcols1",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78408"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-78408",
+          "package": "libuuid1",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78408"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-78408",
+          "package": "login",
+          "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78408"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-78408",
+          "package": "mount",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78408"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-78408",
+          "package": "util-linux",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78408"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-78409",
+      "category": "unreachable privileged mount tools",
+      "applicability": "Mount post-hooks, root nsenter --join-cgroup or authorized fstab mount operations require privilege. Runtime UID 1000 has zero effective capabilities, all setuid/setgid bits removed, no privileged mounts or host namespace access, and application never invokes these tools. Source-package matches duplicated across nine packages per advisory.",
+      "availableFix": "No Trixie fix; upstream/Debian unstable 2.42.3; stable no-dsa minor issue",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-78409",
+      "baseline": [],
+      "final": [
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-78409",
+          "package": "bsdutils",
+          "installed": "1:2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78409"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-78409",
+          "package": "libblkid1",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78409"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-78409",
+          "package": "liblastlog2-2",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78409"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-78409",
+          "package": "libmount1",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78409"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-78409",
+          "package": "libsmartcols1",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78409"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-78409",
+          "package": "libuuid1",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78409"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-78409",
+          "package": "login",
+          "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78409"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-78409",
+          "package": "mount",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78409"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-78409",
+          "package": "util-linux",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78409"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-78410",
+      "category": "unreachable privileged mount tools",
+      "applicability": "Mount post-hooks, root nsenter --join-cgroup or authorized fstab mount operations require privilege. Runtime UID 1000 has zero effective capabilities, all setuid/setgid bits removed, no privileged mounts or host namespace access, and application never invokes these tools. Source-package matches duplicated across nine packages per advisory.",
+      "availableFix": "No Trixie fix; upstream/Debian unstable 2.42.3; stable no-dsa minor issue",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-78410",
+      "baseline": [],
+      "final": [
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-78410",
+          "package": "bsdutils",
+          "installed": "1:2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78410"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-78410",
+          "package": "libblkid1",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78410"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-78410",
+          "package": "liblastlog2-2",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78410"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-78410",
+          "package": "libmount1",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78410"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-78410",
+          "package": "libsmartcols1",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78410"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-78410",
+          "package": "libuuid1",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78410"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-78410",
+          "package": "login",
+          "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78410"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-78410",
+          "package": "mount",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78410"
+        },
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-78410",
+          "package": "util-linux",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null,
+          "status": "affected",
+          "severity": "HIGH",
+          "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78410"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-8286",
+      "category": "removed curl tooling",
+      "applicability": "Curl replaced by Node HTTP health probe. No curl/libcurl dependency needed by API, native ONNX or generated Prisma engine.",
+      "availableFix": "No Bookworm fix in baseline scanner; remove unused dependency",
+      "baseline": [
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-8286",
+          "package": "curl",
+          "installed": "7.88.1-10+deb12u15",
+          "fixed": null,
+          "status": "fix_deferred",
+          "severity": "HIGH",
+          "title": "curl: curl: Insecure connection establishment due to TLS configuration mismatch",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-8286"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-8286",
+          "package": "libcurl4",
+          "installed": "7.88.1-10+deb12u15",
+          "fixed": null,
+          "status": "fix_deferred",
+          "severity": "HIGH",
+          "title": "curl: curl: Insecure connection establishment due to TLS configuration mismatch",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-8286"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-8458",
+      "category": "removed curl tooling",
+      "applicability": "Curl replaced by Node HTTP health probe. No curl/libcurl dependency needed by API, native ONNX or generated Prisma engine.",
+      "availableFix": "No Bookworm fix in baseline scanner; remove unused dependency",
+      "baseline": [
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-8458",
+          "package": "curl",
+          "installed": "7.88.1-10+deb12u15",
+          "fixed": null,
+          "status": "fix_deferred",
+          "severity": "HIGH",
+          "title": "curl: libcurl: Unauthorized connection reuse due to a logical error",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-8458"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-8458",
+          "package": "libcurl4",
+          "installed": "7.88.1-10+deb12u15",
+          "fixed": null,
+          "status": "fix_deferred",
+          "severity": "HIGH",
+          "title": "curl: libcurl: Unauthorized connection reuse due to a logical error",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-8458"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-8927",
+      "category": "removed curl tooling",
+      "applicability": "Curl replaced by Node HTTP health probe. No curl/libcurl dependency needed by API, native ONNX or generated Prisma engine.",
+      "availableFix": "No Bookworm fix in baseline scanner; remove unused dependency",
+      "baseline": [
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-8927",
+          "package": "curl",
+          "installed": "7.88.1-10+deb12u15",
+          "fixed": null,
+          "status": "fix_deferred",
+          "severity": "HIGH",
+          "title": "curl: Information disclosure due to uncleared proxy authentication state",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-8927"
+        },
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-8927",
+          "package": "libcurl4",
+          "installed": "7.88.1-10+deb12u15",
+          "fixed": null,
+          "status": "fix_deferred",
+          "severity": "HIGH",
+          "title": "curl: Information disclosure due to uncleared proxy authentication state",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-8927"
+        }
+      ],
+      "final": []
+    },
+    {
+      "id": "CVE-2026-9538",
+      "category": "unreachable Perl archive parser",
+      "applicability": "Archive::Tar parsing is not used. Minimal perl-base does not ship the affected module (verified in final image); no Perl/archive execution in request paths.",
+      "availableFix": "Archive::Tar 3.10 / Debian unstable perl 5.42.3-1; no Trixie fix",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-9538",
+      "baseline": [
+        {
+          "target": "/scan/final.tar (debian 12.15)",
+          "id": "CVE-2026-9538",
+          "package": "perl-base",
+          "installed": "5.36.0-7+deb12u4",
+          "fixed": null,
+          "status": "fix_deferred",
+          "severity": "HIGH",
+          "title": "perl-Archive-Tar: perl-Archive-Tar: Denial of Service via crafted tar header with large entry size",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-9538"
+        }
+      ],
+      "final": [
+        {
+          "target": "/scan/runtime-final.tar (debian 13.8)",
+          "id": "CVE-2026-9538",
+          "package": "perl-base",
+          "installed": "5.40.1-6+deb13u1",
+          "fixed": null,
+          "status": "fix_deferred",
+          "severity": "HIGH",
+          "title": "perl-Archive-Tar: perl-Archive-Tar: Denial of Service via crafted tar header with large entry size",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-9538"
+        }
+      ]
+    }
+  ],
+  "unreviewedHighRiskBlockers": [],
+  "finalFindings": [
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2011-3374",
+      "package": "apt",
+      "installed": "3.0.4",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "It was found that apt-key in apt, all versions, do not correctly valid ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2011-3374"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "TEMP-0841856-B18BAF",
+      "package": "bash",
+      "installed": "5.2.37-2+b10",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "[Privilege escalation possible to other user than root]",
+      "url": "https://security-tracker.debian.org/tracker/TEMP-0841856-B18BAF"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-76642",
+      "package": "bsdutils",
+      "installed": "1:2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-76642"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-78408",
+      "package": "bsdutils",
+      "installed": "1:2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78408"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-78409",
+      "package": "bsdutils",
+      "installed": "1:2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78409"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-78410",
+      "package": "bsdutils",
+      "installed": "1:2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78410"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-3184",
+      "package": "bsdutils",
+      "installed": "1:2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "util-linux: util-linux: Access control bypass due to improper hostname canonicalization",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-3184"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2022-0563",
+      "package": "bsdutils",
+      "installed": "1:2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "util-linux: partial disclosure of arbitrary files in chfn and chsh when compiled with libreadline",
+      "url": "https://avd.aquasec.com/nvd/cve-2022-0563"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2017-18018",
+      "package": "coreutils",
+      "installed": "9.7-3",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "coreutils: race condition vulnerability in chown and chgrp",
+      "url": "https://avd.aquasec.com/nvd/cve-2017-18018"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2025-5278",
+      "package": "coreutils",
+      "installed": "9.7-3",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "coreutils: Heap Buffer Under-Read in GNU Coreutils sort via Key Specification",
+      "url": "https://avd.aquasec.com/nvd/cve-2025-5278"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-56391",
+      "package": "coreutils",
+      "installed": "9.7-3",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "coreutils: GNU coreutils uniq: Denial of Service and information disclosure via out-of-bounds read with multibyte input",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-56391"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-56392",
+      "package": "coreutils",
+      "installed": "9.7-3",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "coreutils: GNU coreutils unexpand: Denial of Service via crafted tab stop values",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-56392"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-102473",
+      "package": "dash",
+      "installed": "0.5.12-12",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "dash: dash: Super-polynomial backtracking in pmatch when libc fnmatch is disabled",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-102473"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-102474",
+      "package": "dash",
+      "installed": "0.5.12-12",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "dash: dash: Heap out-of-bounds write in conv_escape via undersized Unicode escape reservation",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-102474"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-53910",
+      "package": "diffutils",
+      "installed": "1:3.10-4",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "diffutils: heap‑based buffer overflow due to multiple signed integer overflows in line‑mapping calculations",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-53910"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-91094",
+      "package": "dpkg",
+      "installed": "1.22.22",
+      "fixed": null,
+      "status": "affected",
+      "severity": "UNKNOWN",
+      "title": "A directory traversal bug was discovered when unpacking 3.0 (quilt) so ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-91094"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-102010",
+      "package": "gcc-14-base",
+      "installed": "14.2.0-19",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "gcc-toolset-15-gcc: gcc: gcc-toolset-16: gcc: Denial of Service via use-after-free in binary heap erase_if",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-102010"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-114690",
+      "package": "gcc-14-base",
+      "installed": "14.2.0-19",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "gcc: Confirmed out-of-bounds read/write in libstdc++ parallel `std",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-114690"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-114691",
+      "package": "gcc-14-base",
+      "installed": "14.2.0-19",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "gcc: Integer wrap in `std",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-114691"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-115455",
+      "package": "gcc-14-base",
+      "installed": "14.2.0-19",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "gcc: Stack overflow in std::bitset on libstdc++",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-115455"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-125709",
+      "package": "gcc-14-base",
+      "installed": "14.2.0-19",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "libstdc++: overflow leaves streambuf in inconsistent state on I/O error.",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-125709"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-95619",
+      "package": "gcc-14-base",
+      "installed": "14.2.0-19",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "gcc: libstdc++ integer overflow in `new` operator",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-95619"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-115456",
+      "package": "gcc-14-base",
+      "installed": "14.2.0-19",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "gcc: Out-of-bounds read in std::from_chars",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-115456"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-54369",
+      "package": "libacl1",
+      "installed": "2.3.2-2+b1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "acl: Symlink traversal privilege escalation via libacl functions",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-54369"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-54370",
+      "package": "libacl1",
+      "installed": "2.3.2-2+b1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "acl: TOCTOU Symlink Traversal via getfacl/setfacl",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-54370"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2011-3374",
+      "package": "libapt-pkg7.0",
+      "installed": "3.0.4",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "It was found that apt-key in apt, all versions, do not correctly valid ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2011-3374"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-54371",
+      "package": "libattr1",
+      "installed": "1:2.5.2-3",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "attr: attr: Symlink Traversal Privilege Escalation via getfattr and setfattr",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-54371"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-76642",
+      "package": "libblkid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-76642"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-78408",
+      "package": "libblkid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78408"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-78409",
+      "package": "libblkid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78409"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-78410",
+      "package": "libblkid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78410"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-3184",
+      "package": "libblkid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "util-linux: util-linux: Access control bypass due to improper hostname canonicalization",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-3184"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2022-0563",
+      "package": "libblkid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "util-linux: partial disclosure of arbitrary files in chfn and chsh when compiled with libreadline",
+      "url": "https://avd.aquasec.com/nvd/cve-2022-0563"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-42250",
+      "package": "libbz2-1.0",
+      "installed": "1.0.8-6",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "bzip2: bzip2: Denial of Service in bzip2recover via a specially crafted file",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-42250"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-115819",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "glibc: glibc: Memory corruption via out-of-bounds write in wide scanf functions",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-115819"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-121757",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "glibc: glibc: Denial of Service via out-of-bounds read in CP949 character conversion",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-121757"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-121758",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "glibc: glibc: Denial of Service via out-of-bounds read in ISO-2022-CN-EXT decoder",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-121758"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-124024",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "Converting crafted input from UCS-4 to IBM1390 or IBM1399 character en ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-124024"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-84243",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "glibc: glibc: Arbitrary code execution via directory traversal in LANGUAGE environment variable",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-84243"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2010-4756",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "glibc: glob implementation can cause excessive CPU and memory consumption due to crafted glob expressions",
+      "url": "https://avd.aquasec.com/nvd/cve-2010-4756"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2018-20796",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c",
+      "url": "https://avd.aquasec.com/nvd/cve-2018-20796"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2019-1010022",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "glibc: stack guard protection bypass",
+      "url": "https://avd.aquasec.com/nvd/cve-2019-1010022"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2019-1010023",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "glibc: running ldd on malicious ELF leads to code execution because of wrong size computation",
+      "url": "https://avd.aquasec.com/nvd/cve-2019-1010023"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2019-1010024",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "glibc: ASLR bypass using cache of thread stack and heap",
+      "url": "https://avd.aquasec.com/nvd/cve-2019-1010024"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2019-1010025",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "glibc: information disclosure of heap addresses of pthread_created thread",
+      "url": "https://avd.aquasec.com/nvd/cve-2019-1010025"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2019-9192",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c",
+      "url": "https://avd.aquasec.com/nvd/cve-2019-9192"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-100290",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "glibc: glibc: Denial of Service via memory allocation failure during regular expression processing",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-100290"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-126765",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "glibc: glibc: Denial of Service via double free in glob functions",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-126765"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-115819",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "glibc: glibc: Memory corruption via out-of-bounds write in wide scanf functions",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-115819"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-121757",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "glibc: glibc: Denial of Service via out-of-bounds read in CP949 character conversion",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-121757"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-121758",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "glibc: glibc: Denial of Service via out-of-bounds read in ISO-2022-CN-EXT decoder",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-121758"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-124024",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "Converting crafted input from UCS-4 to IBM1390 or IBM1399 character en ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-124024"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-84243",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "glibc: glibc: Arbitrary code execution via directory traversal in LANGUAGE environment variable",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-84243"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2010-4756",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "glibc: glob implementation can cause excessive CPU and memory consumption due to crafted glob expressions",
+      "url": "https://avd.aquasec.com/nvd/cve-2010-4756"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2018-20796",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c",
+      "url": "https://avd.aquasec.com/nvd/cve-2018-20796"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2019-1010022",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "glibc: stack guard protection bypass",
+      "url": "https://avd.aquasec.com/nvd/cve-2019-1010022"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2019-1010023",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "glibc: running ldd on malicious ELF leads to code execution because of wrong size computation",
+      "url": "https://avd.aquasec.com/nvd/cve-2019-1010023"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2019-1010024",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "glibc: ASLR bypass using cache of thread stack and heap",
+      "url": "https://avd.aquasec.com/nvd/cve-2019-1010024"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2019-1010025",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "glibc: information disclosure of heap addresses of pthread_created thread",
+      "url": "https://avd.aquasec.com/nvd/cve-2019-1010025"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2019-9192",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c",
+      "url": "https://avd.aquasec.com/nvd/cve-2019-9192"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-100290",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "glibc: glibc: Denial of Service via memory allocation failure during regular expression processing",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-100290"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-126765",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "glibc: glibc: Denial of Service via double free in glob functions",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-126765"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-102010",
+      "package": "libgcc-s1",
+      "installed": "14.2.0-19",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "gcc-toolset-15-gcc: gcc: gcc-toolset-16: gcc: Denial of Service via use-after-free in binary heap erase_if",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-102010"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-114690",
+      "package": "libgcc-s1",
+      "installed": "14.2.0-19",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "gcc: Confirmed out-of-bounds read/write in libstdc++ parallel `std",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-114690"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-114691",
+      "package": "libgcc-s1",
+      "installed": "14.2.0-19",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "gcc: Integer wrap in `std",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-114691"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-115455",
+      "package": "libgcc-s1",
+      "installed": "14.2.0-19",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "gcc: Stack overflow in std::bitset on libstdc++",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-115455"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-125709",
+      "package": "libgcc-s1",
+      "installed": "14.2.0-19",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "libstdc++: overflow leaves streambuf in inconsistent state on I/O error.",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-125709"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-95619",
+      "package": "libgcc-s1",
+      "installed": "14.2.0-19",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "gcc: libstdc++ integer overflow in `new` operator",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-95619"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-115456",
+      "package": "libgcc-s1",
+      "installed": "14.2.0-19",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "gcc: Out-of-bounds read in std::from_chars",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-115456"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-102010",
+      "package": "libgomp1",
+      "installed": "14.2.0-19",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "gcc-toolset-15-gcc: gcc: gcc-toolset-16: gcc: Denial of Service via use-after-free in binary heap erase_if",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-102010"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-114690",
+      "package": "libgomp1",
+      "installed": "14.2.0-19",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "gcc: Confirmed out-of-bounds read/write in libstdc++ parallel `std",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-114690"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-114691",
+      "package": "libgomp1",
+      "installed": "14.2.0-19",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "gcc: Integer wrap in `std",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-114691"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-115455",
+      "package": "libgomp1",
+      "installed": "14.2.0-19",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "gcc: Stack overflow in std::bitset on libstdc++",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-115455"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-125709",
+      "package": "libgomp1",
+      "installed": "14.2.0-19",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "libstdc++: overflow leaves streambuf in inconsistent state on I/O error.",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-125709"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-95619",
+      "package": "libgomp1",
+      "installed": "14.2.0-19",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "gcc: libstdc++ integer overflow in `new` operator",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-95619"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-115456",
+      "package": "libgomp1",
+      "installed": "14.2.0-19",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "gcc: Out-of-bounds read in std::from_chars",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-115456"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-76642",
+      "package": "liblastlog2-2",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-76642"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-78408",
+      "package": "liblastlog2-2",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78408"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-78409",
+      "package": "liblastlog2-2",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78409"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-78410",
+      "package": "liblastlog2-2",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78410"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-3184",
+      "package": "liblastlog2-2",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "util-linux: util-linux: Access control bypass due to improper hostname canonicalization",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-3184"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2022-0563",
+      "package": "liblastlog2-2",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "util-linux: partial disclosure of arbitrary files in chfn and chsh when compiled with libreadline",
+      "url": "https://avd.aquasec.com/nvd/cve-2022-0563"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "TEMP-0000000-071C74",
+      "package": "liblzma5",
+      "installed": "5.8.1-1+deb13u2",
+      "fixed": null,
+      "status": "affected",
+      "severity": "UNKNOWN",
+      "title": "[GHSA-vhhh-g38j-pr8q: LZMA2 encoder data corruption]",
+      "url": "https://security-tracker.debian.org/tracker/TEMP-0000000-071C74"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "TEMP-0000000-6EAC3E",
+      "package": "liblzma5",
+      "installed": "5.8.1-1+deb13u2",
+      "fixed": null,
+      "status": "affected",
+      "severity": "UNKNOWN",
+      "title": "[GHSA-6237-3fq8-r2hg: x86 filter deadlock and data corruption]",
+      "url": "https://security-tracker.debian.org/tracker/TEMP-0000000-6EAC3E"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "TEMP-0000000-BA0480",
+      "package": "liblzma5",
+      "installed": "5.8.1-1+deb13u2",
+      "fixed": null,
+      "status": "affected",
+      "severity": "UNKNOWN",
+      "title": "[GHSA-jvh7-x64f-69mg: Threaded encoder reinitialization bugs]",
+      "url": "https://security-tracker.debian.org/tracker/TEMP-0000000-BA0480"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-76642",
+      "package": "libmount1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-76642"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-78408",
+      "package": "libmount1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78408"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-78409",
+      "package": "libmount1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78409"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-78410",
+      "package": "libmount1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78410"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-3184",
+      "package": "libmount1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "util-linux: util-linux: Access control bypass due to improper hostname canonicalization",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-3184"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2022-0563",
+      "package": "libmount1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "util-linux: partial disclosure of arbitrary files in chfn and chsh when compiled with libreadline",
+      "url": "https://avd.aquasec.com/nvd/cve-2022-0563"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-54411",
+      "package": "libpam-modules",
+      "installed": "1.7.0-5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "linux-pam: Plaintext password recovery via timing discrepancy in pam_userdb module",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-54411"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-137898",
+      "package": "libpam-modules",
+      "installed": "1.7.0-5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "pam: Linux-PAM pam_econf local privilege escalation via relative \"(null)\" config directory from empty vendor directory handling",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-137898"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-54411",
+      "package": "libpam-modules-bin",
+      "installed": "1.7.0-5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "linux-pam: Plaintext password recovery via timing discrepancy in pam_userdb module",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-54411"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-137898",
+      "package": "libpam-modules-bin",
+      "installed": "1.7.0-5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "pam: Linux-PAM pam_econf local privilege escalation via relative \"(null)\" config directory from empty vendor directory handling",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-137898"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-54411",
+      "package": "libpam-runtime",
+      "installed": "1.7.0-5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "linux-pam: Plaintext password recovery via timing discrepancy in pam_userdb module",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-54411"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-137898",
+      "package": "libpam-runtime",
+      "installed": "1.7.0-5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "pam: Linux-PAM pam_econf local privilege escalation via relative \"(null)\" config directory from empty vendor directory handling",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-137898"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-54411",
+      "package": "libpam0g",
+      "installed": "1.7.0-5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "linux-pam: Plaintext password recovery via timing discrepancy in pam_userdb module",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-54411"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-137898",
+      "package": "libpam0g",
+      "installed": "1.7.0-5",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "pam: Linux-PAM pam_econf local privilege escalation via relative \"(null)\" config directory from empty vendor directory handling",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-137898"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "TEMP-0000000-402D17",
+      "package": "libseccomp2",
+      "installed": "2.6.0-2",
+      "fixed": null,
+      "status": "affected",
+      "severity": "UNKNOWN",
+      "title": "[GHSA-4q85-33p6-j5g6: Incorrect 64-bit comparison merge in libseccomp can weaken seccomp filters]",
+      "url": "https://security-tracker.debian.org/tracker/TEMP-0000000-402D17"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "TEMP-0000000-414660",
+      "package": "libseccomp2",
+      "installed": "2.6.0-2",
+      "fixed": null,
+      "status": "affected",
+      "severity": "UNKNOWN",
+      "title": "[GHSA-35x7-vh54-jvqf: Incorrect accumulator reloads when comparing arguments can lead to erroneous actions]",
+      "url": "https://security-tracker.debian.org/tracker/TEMP-0000000-414660"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "TEMP-0000000-43231F",
+      "package": "libseccomp2",
+      "installed": "2.6.0-2",
+      "fixed": null,
+      "status": "affected",
+      "severity": "UNKNOWN",
+      "title": "[GHSA-2hqh-5c36-grrm: Oversized seccomp filters can trigger libseccomp heap corruption]",
+      "url": "https://security-tracker.debian.org/tracker/TEMP-0000000-43231F"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "TEMP-0000000-AE2C66",
+      "package": "libseccomp2",
+      "installed": "2.6.0-2",
+      "fixed": null,
+      "status": "affected",
+      "severity": "UNKNOWN",
+      "title": "[GHSA-84vx-jqqr-h4f2: Unmatched seccomp transaction rejections can result in a segmentation fault]",
+      "url": "https://security-tracker.debian.org/tracker/TEMP-0000000-AE2C66"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "TEMP-0000000-ED49F3",
+      "package": "libseccomp2",
+      "installed": "2.6.0-2",
+      "fixed": null,
+      "status": "affected",
+      "severity": "UNKNOWN",
+      "title": "[GHSA-q75f-27j4-2h7j: Missing syscall-number load in BPF filter can bypass seccomp restrictions]",
+      "url": "https://security-tracker.debian.org/tracker/TEMP-0000000-ED49F3"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "TEMP-0000000-F88C7E",
+      "package": "libseccomp2",
+      "installed": "2.6.0-2",
+      "fixed": null,
+      "status": "affected",
+      "severity": "UNKNOWN",
+      "title": "[GHSA-qxh5-4cq9-6mjx: Crafted seccomp rules can trigger an infinite loop in libseccomp]",
+      "url": "https://security-tracker.debian.org/tracker/TEMP-0000000-F88C7E"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "TEMP-0000000-FCA4C0",
+      "package": "libseccomp2",
+      "installed": "2.6.0-2",
+      "fixed": null,
+      "status": "affected",
+      "severity": "UNKNOWN",
+      "title": "[GHSA-46fr-jh49-xvhx: Oversized seccomp filters can trigger libseccomp double free]",
+      "url": "https://security-tracker.debian.org/tracker/TEMP-0000000-FCA4C0"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-76642",
+      "package": "libsmartcols1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-76642"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-78408",
+      "package": "libsmartcols1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78408"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-78409",
+      "package": "libsmartcols1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78409"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-78410",
+      "package": "libsmartcols1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78410"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-3184",
+      "package": "libsmartcols1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "util-linux: util-linux: Access control bypass due to improper hostname canonicalization",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-3184"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2022-0563",
+      "package": "libsmartcols1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "util-linux: partial disclosure of arbitrary files in chfn and chsh when compiled with libreadline",
+      "url": "https://avd.aquasec.com/nvd/cve-2022-0563"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-119373",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "sqlite: sqlite: Denial of service via heap-based buffer overflow in FTS5",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-119373"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-119374",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "sqlite: sqlite: Arbitrary code execution via corrupted FTS5 index",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-119374"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-119379",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "sqlite: sqlite: Arbitrary code execution via crafted session changesets",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-119379"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-119371",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "sqlite: sqlite: Denial of Service via stack exhaustion from deeply nested Common Table Expressions",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-119371"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-119372",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "sqlite: sqlite: Denial of Service via use-after-free in full-text search",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-119372"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-119375",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "sqlite: sqlite: Information disclosure via undersized WAL page size",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-119375"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-119376",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "sqlite: sqlite: Denial of Service via stack exhaustion from chained COLLATE operators",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-119376"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-119378",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "sqlite: sqlite: Denial of Service via use-after-free in R-Tree extension",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-119378"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-119591",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "sqlite: sqlite: Denial of Service via stack exhaustion in countOfViewOptimization()",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-119591"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-50812",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "sqlite: SQLite: Denial of Service via malformed changeset in Session Extension",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-50812"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-50813",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "sqlite: SQLite: Information disclosure via Session Extension changeset merge path",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-50813"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2021-45346",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "sqlite: crafted SQL query allows a malicious user to obtain sensitive information",
+      "url": "https://avd.aquasec.com/nvd/cve-2021-45346"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2025-70873",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "sqlite: SQLite: Information Disclosure via Crafted ZIP File",
+      "url": "https://avd.aquasec.com/nvd/cve-2025-70873"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-119377",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "sqlite: sqlite: Authorization bypass via USING clause in JOIN queries",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-119377"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-95690",
+      "package": "libssl3t64",
+      "installed": "3.5.10-1~deb13u1",
+      "fixed": null,
+      "status": "fix_deferred",
+      "severity": "MEDIUM",
+      "title": "openssl: openssl: Denial of service via crafted out-of-sequence DTLS handshake fragments",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-95690"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-121481",
+      "package": "libssl3t64",
+      "installed": "3.5.10-1~deb13u1",
+      "fixed": null,
+      "status": "fix_deferred",
+      "severity": "LOW",
+      "title": "openssl: openssl: Out-of-bounds write via integer overflow in EVP_EncodeBlock()",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-121481"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-102010",
+      "package": "libstdc++6",
+      "installed": "14.2.0-19",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "gcc-toolset-15-gcc: gcc: gcc-toolset-16: gcc: Denial of Service via use-after-free in binary heap erase_if",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-102010"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-114690",
+      "package": "libstdc++6",
+      "installed": "14.2.0-19",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "gcc: Confirmed out-of-bounds read/write in libstdc++ parallel `std",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-114690"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-114691",
+      "package": "libstdc++6",
+      "installed": "14.2.0-19",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "gcc: Integer wrap in `std",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-114691"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-115455",
+      "package": "libstdc++6",
+      "installed": "14.2.0-19",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "gcc: Stack overflow in std::bitset on libstdc++",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-115455"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-125709",
+      "package": "libstdc++6",
+      "installed": "14.2.0-19",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "libstdc++: overflow leaves streambuf in inconsistent state on I/O error.",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-125709"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-95619",
+      "package": "libstdc++6",
+      "installed": "14.2.0-19",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "gcc: libstdc++ integer overflow in `new` operator",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-95619"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-115456",
+      "package": "libstdc++6",
+      "installed": "14.2.0-19",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "gcc: Out-of-bounds read in std::from_chars",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-115456"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-16742",
+      "package": "libsystemd0",
+      "installed": "257.13-1~deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "systemd: systemd-homed: Local privilege escalation via missing home-record signature verification",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-16742"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-15059",
+      "package": "libsystemd0",
+      "installed": "257.13-1~deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "systemd: systemd-oomd: Unprivileged users can terminate arbitrary processes via IPC API",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-15059"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2013-4392",
+      "package": "libsystemd0",
+      "installed": "257.13-1~deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "systemd: TOCTOU race condition when updating file permissions and SELinux security contexts",
+      "url": "https://avd.aquasec.com/nvd/cve-2013-4392"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2023-31437",
+      "package": "libsystemd0",
+      "installed": "257.13-1~deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "An issue was discovered in systemd 253. An attacker can modify a seale ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2023-31437"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2023-31438",
+      "package": "libsystemd0",
+      "installed": "257.13-1~deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "An issue was discovered in systemd 253. An attacker can truncate a sea ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2023-31438"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2023-31439",
+      "package": "libsystemd0",
+      "installed": "257.13-1~deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "An issue was discovered in systemd 253. An attacker can modify the con ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2023-31439"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2025-69720",
+      "package": "libtinfo6",
+      "installed": "6.5+20250216-2",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
+      "url": "https://avd.aquasec.com/nvd/cve-2025-69720"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2025-6141",
+      "package": "libtinfo6",
+      "installed": "6.5+20250216-2",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "gnu-ncurses: ncurses Stack Buffer Overflow",
+      "url": "https://avd.aquasec.com/nvd/cve-2025-6141"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-16742",
+      "package": "libudev1",
+      "installed": "257.13-1~deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "systemd: systemd-homed: Local privilege escalation via missing home-record signature verification",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-16742"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-15059",
+      "package": "libudev1",
+      "installed": "257.13-1~deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "systemd: systemd-oomd: Unprivileged users can terminate arbitrary processes via IPC API",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-15059"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2013-4392",
+      "package": "libudev1",
+      "installed": "257.13-1~deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "systemd: TOCTOU race condition when updating file permissions and SELinux security contexts",
+      "url": "https://avd.aquasec.com/nvd/cve-2013-4392"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2023-31437",
+      "package": "libudev1",
+      "installed": "257.13-1~deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "An issue was discovered in systemd 253. An attacker can modify a seale ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2023-31437"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2023-31438",
+      "package": "libudev1",
+      "installed": "257.13-1~deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "An issue was discovered in systemd 253. An attacker can truncate a sea ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2023-31438"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2023-31439",
+      "package": "libudev1",
+      "installed": "257.13-1~deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "An issue was discovered in systemd 253. An attacker can modify the con ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2023-31439"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-76642",
+      "package": "libuuid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-76642"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-78408",
+      "package": "libuuid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78408"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-78409",
+      "package": "libuuid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78409"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-78410",
+      "package": "libuuid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78410"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-3184",
+      "package": "libuuid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "util-linux: util-linux: Access control bypass due to improper hostname canonicalization",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-3184"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2022-0563",
+      "package": "libuuid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "util-linux: partial disclosure of arbitrary files in chfn and chsh when compiled with libreadline",
+      "url": "https://avd.aquasec.com/nvd/cve-2022-0563"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-76642",
+      "package": "login",
+      "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-76642"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-78408",
+      "package": "login",
+      "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78408"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-78409",
+      "package": "login",
+      "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78409"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-78410",
+      "package": "login",
+      "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78410"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-3184",
+      "package": "login",
+      "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "util-linux: util-linux: Access control bypass due to improper hostname canonicalization",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-3184"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2022-0563",
+      "package": "login",
+      "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "util-linux: partial disclosure of arbitrary files in chfn and chsh when compiled with libreadline",
+      "url": "https://avd.aquasec.com/nvd/cve-2022-0563"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2007-5686",
+      "package": "login.defs",
+      "installed": "1:4.17.4-2+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "initscripts in rPath Linux 1 sets insecure permissions for the /var/lo ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2007-5686"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2024-56433",
+      "package": "login.defs",
+      "installed": "1:4.17.4-2+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "shadow-utils: Default subordinate ID configuration in /etc/login.defs could lead to compromise",
+      "url": "https://avd.aquasec.com/nvd/cve-2024-56433"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "TEMP-0628843-DBAD28",
+      "package": "login.defs",
+      "installed": "1:4.17.4-2+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "[more related to CVE-2005-4890]",
+      "url": "https://security-tracker.debian.org/tracker/TEMP-0628843-DBAD28"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-76642",
+      "package": "mount",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-76642"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-78408",
+      "package": "mount",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78408"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-78409",
+      "package": "mount",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78409"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-78410",
+      "package": "mount",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78410"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-3184",
+      "package": "mount",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "util-linux: util-linux: Access control bypass due to improper hostname canonicalization",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-3184"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2022-0563",
+      "package": "mount",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "util-linux: partial disclosure of arbitrary files in chfn and chsh when compiled with libreadline",
+      "url": "https://avd.aquasec.com/nvd/cve-2022-0563"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2025-69720",
+      "package": "ncurses-base",
+      "installed": "6.5+20250216-2",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
+      "url": "https://avd.aquasec.com/nvd/cve-2025-69720"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2025-6141",
+      "package": "ncurses-base",
+      "installed": "6.5+20250216-2",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "gnu-ncurses: ncurses Stack Buffer Overflow",
+      "url": "https://avd.aquasec.com/nvd/cve-2025-6141"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2025-69720",
+      "package": "ncurses-bin",
+      "installed": "6.5+20250216-2",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
+      "url": "https://avd.aquasec.com/nvd/cve-2025-69720"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2025-6141",
+      "package": "ncurses-bin",
+      "installed": "6.5+20250216-2",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "gnu-ncurses: ncurses Stack Buffer Overflow",
+      "url": "https://avd.aquasec.com/nvd/cve-2025-6141"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-95690",
+      "package": "openssl",
+      "installed": "3.5.10-1~deb13u1",
+      "fixed": null,
+      "status": "fix_deferred",
+      "severity": "MEDIUM",
+      "title": "openssl: openssl: Denial of service via crafted out-of-sequence DTLS handshake fragments",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-95690"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-121481",
+      "package": "openssl",
+      "installed": "3.5.10-1~deb13u1",
+      "fixed": null,
+      "status": "fix_deferred",
+      "severity": "LOW",
+      "title": "openssl: openssl: Out-of-bounds write via integer overflow in EVP_EncodeBlock()",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-121481"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-95690",
+      "package": "openssl-provider-legacy",
+      "installed": "3.5.10-1~deb13u1",
+      "fixed": null,
+      "status": "fix_deferred",
+      "severity": "MEDIUM",
+      "title": "openssl: openssl: Denial of service via crafted out-of-sequence DTLS handshake fragments",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-95690"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-121481",
+      "package": "openssl-provider-legacy",
+      "installed": "3.5.10-1~deb13u1",
+      "fixed": null,
+      "status": "fix_deferred",
+      "severity": "LOW",
+      "title": "openssl: openssl: Out-of-bounds write via integer overflow in EVP_EncodeBlock()",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-121481"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2007-5686",
+      "package": "passwd",
+      "installed": "1:4.17.4-2+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "initscripts in rPath Linux 1 sets insecure permissions for the /var/lo ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2007-5686"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2024-56433",
+      "package": "passwd",
+      "installed": "1:4.17.4-2+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "shadow-utils: Default subordinate ID configuration in /etc/login.defs could lead to compromise",
+      "url": "https://avd.aquasec.com/nvd/cve-2024-56433"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "TEMP-0628843-DBAD28",
+      "package": "passwd",
+      "installed": "1:4.17.4-2+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "[more related to CVE-2005-4890]",
+      "url": "https://security-tracker.debian.org/tracker/TEMP-0628843-DBAD28"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-9538",
+      "package": "perl-base",
+      "installed": "5.40.1-6+deb13u1",
+      "fixed": null,
+      "status": "fix_deferred",
+      "severity": "HIGH",
+      "title": "perl-Archive-Tar: perl-Archive-Tar: Denial of Service via crafted tar header with large entry size",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-9538"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-15534",
+      "package": "perl-base",
+      "installed": "5.40.1-6+deb13u1",
+      "fixed": null,
+      "status": "fix_deferred",
+      "severity": "MEDIUM",
+      "title": "perl: Perl: Arbitrary code execution via out-of-bounds memory access in regular expression engine.",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-15534"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-82560",
+      "package": "perl-base",
+      "installed": "5.40.1-6+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "Pod::Text versions before 6.1.1 for Perl allow CPU and memory exhausti ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-82560"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2011-4116",
+      "package": "perl-base",
+      "installed": "5.40.1-6+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "perl: File:: Temp insecure temporary file handling",
+      "url": "https://avd.aquasec.com/nvd/cve-2011-4116"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-40558",
+      "package": "perl-base",
+      "installed": "5.40.1-6+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "UNKNOWN",
+      "title": "Net::FTP versions before 3.17 for Perl connect the passive data channe ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-40558"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "TEMP-0517018-A83CE6",
+      "package": "sysvinit-utils",
+      "installed": "3.14-4",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "[sysvinit: no-root option in expert installer exposes locally exploitable security flaw]",
+      "url": "https://security-tracker.debian.org/tracker/TEMP-0517018-A83CE6"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-18477",
+      "package": "tar",
+      "installed": "1.35+dfsg-3.1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "tar: tar: TOCTOU in incremental dumpdir 'X' rename handling allows restore path escape",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-18477"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-18508",
+      "package": "tar",
+      "installed": "1.35+dfsg-3.1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "tar: tar: --one-top-level hardlink targets not confined to top-level directory enabling arbitrary file overwrite",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-18508"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-5704",
+      "package": "tar",
+      "installed": "1.35+dfsg-3.1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "tar: tar: Hidden file injection via crafted archives",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-5704"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2005-2541",
+      "package": "tar",
+      "installed": "1.35+dfsg-3.1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "tar: does not properly warn the user when extracting setuid or setgid files",
+      "url": "https://avd.aquasec.com/nvd/cve-2005-2541"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "TEMP-0290435-0B57B5",
+      "package": "tar",
+      "installed": "1.35+dfsg-3.1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "[tar's rmt command may have undesired side effects]",
+      "url": "https://security-tracker.debian.org/tracker/TEMP-0290435-0B57B5"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-76642",
+      "package": "util-linux",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-76642"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-78408",
+      "package": "util-linux",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78408"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-78409",
+      "package": "util-linux",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78409"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-78410",
+      "package": "util-linux",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "HIGH",
+      "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-78410"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2026-3184",
+      "package": "util-linux",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "MEDIUM",
+      "title": "util-linux: util-linux: Access control bypass due to improper hostname canonicalization",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-3184"
+    },
+    {
+      "target": "/scan/runtime-final.tar (debian 13.8)",
+      "id": "CVE-2022-0563",
+      "package": "util-linux",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "status": "affected",
+      "severity": "LOW",
+      "title": "util-linux: partial disclosure of arbitrary files in chfn and chsh when compiled with libreadline",
+      "url": "https://avd.aquasec.com/nvd/cve-2022-0563"
+    }
+  ],
+  "exceptionsPolicy": "No scanner suppression. Explicit reachability exceptions apply only to this image and current application. Re-review on changed native dependencies, subprocess/terminal/archive features, privileged execution or additional exposed services.",
+  "operatorBoundary": "Separate operator target retains npm/Prisma CLI and may retain tooling advisories. Trusted local short-lived migration command only, no internet-facing service and no untrusted artifacts. Bootstrap uses final runtime with loopback port and normal registration. Global operator npm tar remains 7.5.22; never run npm install/extract against untrusted inputs. The migration command executes the local pinned Prisma CLI only.",
+  "limitations": "Local vulnerability DB snapshot; not a penetration test or guarantee. Private-beta quotas and in-process PDF/model resource limits remain. Provider TLS/origins/quotas require actual deployment acceptance.",
+  "decisionBasis": "No unresolved high-risk reachable release blocker in the current private-beta threat model. All remaining HIGHs have component-specific exceptions, not severity suppression. Constrained runtime, health recovery, native inference and original-data preservation validated.",
+  "nativeEvidence": [
+    {
+      "onnx": "1.21.0",
+      "transformers": "3.8.1",
+      "tar": "8.0.2",
+      "cudaInstaller": "skipped",
+      "offlineCpuInference": true,
+      "dimensions": 384,
+      "runtimeTarParserLoaded": false
+    },
+    {
+      "runtimeUser": 1000,
+      "effectiveCapabilities": "0000000000000000",
+      "removedTools": [
+        "/usr/local/bin/npm",
+        "/usr/local/bin/npx",
+        "/usr/local/bin/yarn",
+        "/usr/local/bin/corepack",
+        "/usr/local/lib/node_modules",
+        "/usr/local/include/node",
+        "/app/node_modules/prisma",
+        "/app/node_modules/@prisma/engines",
+        "/usr/bin/curl"
+      ],
+      "noSetuidSetgid": true,
+      "loadedNativeLibraries": [
+        "/app/node_modules/@img/sharp-linux-x64/lib/../../sharp-libvips-linux-x64/lib/libvips-cpp.so.8.18.7",
+        "/app/node_modules/@img/sharp-linux-x64/lib/sharp-linux-x64-0.35.5.node",
+        "/app/node_modules/onnxruntime-node/bin/napi-v3/linux/x64/libonnxruntime.so.1",
+        "/app/node_modules/onnxruntime-node/bin/napi-v3/linux/x64/onnxruntime_binding.node",
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib/x86_64-linux-gnu/libdl.so.2",
+        "/lib/x86_64-linux-gnu/libgcc_s.so.1",
+        "/lib/x86_64-linux-gnu/libm.so.6",
+        "/lib/x86_64-linux-gnu/libpthread.so.0",
+        "/lib/x86_64-linux-gnu/libresolv.so.2",
+        "/lib/x86_64-linux-gnu/librt.so.1",
+        "/lib/x86_64-linux-gnu/libstdc++.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ],
+      "prismaLinkage": "\tlinux-vdso.so.1 (<address>)\n\tlibssl.so.3 => /lib/x86_64-linux-gnu/libssl.so.3 (<address>)\n\tlibcrypto.so.3 => /lib/x86_64-linux-gnu/libcrypto.so.3 (<address>)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (<address>)\n\tlibrt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (<address>)\n\tlibpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (<address>)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (<address>)\n\tlibdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (<address>)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (<address>)\n\t/lib64/ld-linux-x86-64.so.2 (<address>)\n\tlibz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (<address>)\n\tlibzstd.so.1 => /lib/x86_64-linux-gnu/libzstd.so.1 (<address>)\n",
+      "nativeInferenceLoadsAffectedOsLibraries": false
+    }
+  ],
+  "integrationReport": "RUNTIME_SECURITY_INTEGRATION.json",
+  "preservationReport": "RUNTIME_SECURITY_PRESERVATION.json",
+  "acceptedHighExceptions": [
+    {
+      "id": "CVE-2025-69720",
+      "category": "unreachable CLI",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2025-69720",
+      "reviewTrigger": "Reassess on native dependency changes, SQLite/terminal/archive/subprocess features, privileged execution or new exposed services"
+    },
+    {
+      "id": "CVE-2026-119373",
+      "category": "unreachable SQLite functionality",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-119373",
+      "reviewTrigger": "Reassess on native dependency changes, SQLite/terminal/archive/subprocess features, privileged execution or new exposed services"
+    },
+    {
+      "id": "CVE-2026-119374",
+      "category": "unreachable SQLite functionality",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-119374",
+      "reviewTrigger": "Reassess on native dependency changes, SQLite/terminal/archive/subprocess features, privileged execution or new exposed services"
+    },
+    {
+      "id": "CVE-2026-119379",
+      "category": "unreachable SQLite functionality",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-119379",
+      "reviewTrigger": "Reassess on native dependency changes, SQLite/terminal/archive/subprocess features, privileged execution or new exposed services"
+    },
+    {
+      "id": "CVE-2026-16742",
+      "category": "unreachable affected component",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-16742",
+      "reviewTrigger": "Reassess on native dependency changes, SQLite/terminal/archive/subprocess features, privileged execution or new exposed services"
+    },
+    {
+      "id": "CVE-2026-54369",
+      "category": "unreachable privileged ACL operation",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-54369",
+      "reviewTrigger": "Reassess on native dependency changes, SQLite/terminal/archive/subprocess features, privileged execution or new exposed services"
+    },
+    {
+      "id": "CVE-2026-76642",
+      "category": "unreachable privileged mount tools",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-76642",
+      "reviewTrigger": "Reassess on native dependency changes, SQLite/terminal/archive/subprocess features, privileged execution or new exposed services"
+    },
+    {
+      "id": "CVE-2026-78408",
+      "category": "unreachable privileged mount tools",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-78408",
+      "reviewTrigger": "Reassess on native dependency changes, SQLite/terminal/archive/subprocess features, privileged execution or new exposed services"
+    },
+    {
+      "id": "CVE-2026-78409",
+      "category": "unreachable privileged mount tools",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-78409",
+      "reviewTrigger": "Reassess on native dependency changes, SQLite/terminal/archive/subprocess features, privileged execution or new exposed services"
+    },
+    {
+      "id": "CVE-2026-78410",
+      "category": "unreachable privileged mount tools",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-78410",
+      "reviewTrigger": "Reassess on native dependency changes, SQLite/terminal/archive/subprocess features, privileged execution or new exposed services"
+    },
+    {
+      "id": "CVE-2026-9538",
+      "category": "unreachable Perl archive parser",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-9538",
+      "reviewTrigger": "Reassess on native dependency changes, SQLite/terminal/archive/subprocess features, privileged execution or new exposed services"
+    }
+  ]
+}

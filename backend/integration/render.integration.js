@@ -27,14 +27,21 @@ const dockerTarget=new URL(target);dockerTarget.hostname='postgres';dockerTarget
 const privateEnv=new URL('s07-fixture.env',cache)
  await writeFile(privateEnv,`DATABASE_URL=${dockerTarget.href}\nJWT_SECRET=${randomBytes(48).toString('base64url')}\nNODE_ENV=production\nFRONTEND_URL=https://app.example.invalid\nREGISTRATION_ENABLED=false\nDB_ALLOW_INSECURE_LOCAL=true\nTRUST_PROXY=0\nRAG_IDLE_MODE=on_demand\nHEALTHCHECK_MODE=liveness\nGREENHOUSE_BOARD_PROFILE=fresher\n`,{mode:0o600})
 const image=process.env.S07_IMAGE||'ghostapply-s07-backend:local',checks=[]
+const operatorImage=process.env.S07_OPERATOR_IMAGE||image
+const keepContainers=process.env.S07_KEEP_CONTAINERS==='true'
+const ephemeral=keepContainers?[]:['--rm']
+const reportPrefix=process.env.S07_REPORT_PREFIX||'SESSION_07'
+assert.match(reportPrefix,/^[A-Z0-9_]+$/)
 const docker=async args=>(await exec('docker',args,{cwd:root,timeout:180000,maxBuffer:4*1024*1024})).stdout.trim()
 const common=['--add-host','postgres:host-gateway','--env-file',fileURLToPath(privateEnv)]
 let started=false,frontStarted=false,networkCreated=false,measurements={}
+const healthProbeMs=[]
+const probe=async()=>{const begin=performance.now();await docker(['exec',container,'node','src/scripts/healthcheck.js']);const elapsed=performance.now()-begin;healthProbeMs.push(elapsed);assert.ok(elapsed<15000,'Local probe must complete within Docker health timeout at 0.1 CPU')}
 try{
  let missing=''
- try{await docker(['run','--rm',...common,image]);assert.fail('Unmigrated production startup must fail')}catch(e){missing=String(e.stdout||'')+String(e.stderr||'')}
+ try{await docker(['run',...ephemeral,...(keepContainers?['--name',container+'-unmigrated']:[]),...common,image]);assert.fail('Unmigrated production startup must fail')}catch(e){missing=String(e.stdout||'')+String(e.stderr||'')}
  assert.match(missing,/MIGRATIONS_NOT_READY/);checks.push('Unmigrated production startup fails with sanitized migration diagnostic')
- await docker(['run','--rm',...common,image,'npm','run','db:migrate'])
+ await docker(['run',...ephemeral,...(keepContainers?['--name',container+'-migration']:[]),...common,operatorImage,'npm','run','db:migrate'])
  assert.equal((await fixture.query('SELECT count(*)::int AS n FROM _prisma_migrations WHERE finished_at IS NOT NULL')).rows[0].n,7)
  checks.push('All seven migrations applied by ordinary Prisma migrate deploy to a fresh unique fixture database')
  const users=['u_1700000000000_s07alice','u_1700000000000_s07bob'],password='synthetic-password-only'
@@ -46,6 +53,7 @@ try{
  let health
  for(let i=0;i<600;i++){try{health=await fetch(base+'/health',{signal:AbortSignal.timeout(5000)});if(health.ok)break}catch{}await new Promise(r=>setTimeout(r,100))}
  assert.ok(health?.ok);const startupMs=performance.now()-begin;assert.equal((await health.json()).checks,'liveness')
+ await probe()
  measurements.startupMs=startupMs
  const post=async(path,body,token)=>fetch(base+path,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body)})
  assert.equal((await post('/auth/register',{email:'not-created@example.invalid',password})).status,403)
@@ -102,6 +110,16 @@ try{
  let recovered
  for(let i=0;i<30;i++){const r=await fetch(base+'/api/rag/status',{headers:{Authorization:'Bearer '+tokens[0]}});const body=await r.json();if(r.ok){recovered=body;break}await new Promise(r=>setTimeout(r,2000))}
  assert.ok(recovered?.indexedDocuments>=1)
+ await probe()
+ let runtimeHealth
+ for(let i=0;i<30;i++){
+  runtimeHealth=JSON.parse(await docker(['inspect','--format','{{json .State.Health}}',container]))
+  if(runtimeHealth.Status==='healthy')break
+  await new Promise(resolve=>setTimeout(resolve,1000))
+ }
+ assert.equal(runtimeHealth.Status,'healthy','Scheduled Docker health checks must recover to healthy')
+ assert.equal(runtimeHealth.FailingStreak,0)
+ assert.equal(runtimeHealth.Log.at(-1)?.ExitCode,0)
  const cgroupPeakMiB=Math.max(peakBeforeRestart,Number(await docker(['exec',container,'cat','/sys/fs/cgroup/memory.peak']))/1048576)
  const stopStart=performance.now();await docker(['stop','--time','50',container]);const shutdownMs=performance.now()-stopStart
  const state=JSON.parse(await docker(['inspect','--format','{{json .State}}',container]));assert.equal(state.ExitCode,0);assert.equal(state.OOMKilled,false)
@@ -110,19 +128,19 @@ try{
  const frontendImageBytes=null
 
  const report={checkedAt:new Date().toISOString(),mode:'synthetic disposable Linux production validation',database:name,image,checks,memoryLimitMiB:512,cpuQuota:0.1,swapAllowed:false,cgroupPeakMiB,startupMs,idleMemory,warmMemory,indexingMs,concurrentMs,fetchSummary,healthLatencies,syntheticIndexedChunks:manifest.n,observedDatabaseConnections:connections,configuredRawPoolMaximum:6,configuredPrismaPoolMaximum:2,shutdownMs,imageBytes,frontendImageBytes,liveGreenhouseRequests:0,liveGroqRequests:0,originalDatabaseWrites:0,disposableDatabaseRetained:true}
- await writeFile(new URL('../../docs/SESSION_07_INTEGRATION.json',import.meta.url),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2))
+ await writeFile(new URL('../../docs/'+reportPrefix+'_INTEGRATION.json',import.meta.url),JSON.stringify({...report,operatorImage,runtimeHealth,healthProbeMs,validationContainersRetained:keepContainers,validationContainer:container},null,2)+'\n');console.log(JSON.stringify(report,null,2))
 }catch(error){
  if(started){
   const state=JSON.parse(await docker(['inspect','--format','{{json .State}}',container]))
   const logs=await docker(['logs',container]).catch(()=> 'Logs unavailable')
   await writeFile(new URL('s07-failure.log',cache),logs)
   const failure={checkedAt:new Date().toISOString(),passed:false,stage:'full constrained API integration',database:name,errorCode:error.code||error.cause?.code||error.name,state,limits:{memoryMiB:512,cpu:0.1,swap:false},checks,measurements}
-  console.log(JSON.stringify(failure,null,2));await writeFile(new URL('../../docs/SESSION_07_INTEGRATION_FAILURE.json',import.meta.url),JSON.stringify(failure,null,2)+'\n')
+  console.log(JSON.stringify(failure,null,2));await writeFile(new URL('../../docs/'+reportPrefix+'_INTEGRATION_FAILURE.json',import.meta.url),JSON.stringify(failure,null,2)+'\n')
  }
  throw error
 }finally{
- if(frontStarted){await docker(['stop','--time','10',frontend]).catch(()=>{});await docker(['rm',frontend]).catch(()=>{})}
- if(started){await docker(['stop','--time','50',container]).catch(()=>{});await docker(['rm',container]).catch(()=>{})}
- if(networkCreated)await docker(['network','rm',network]).catch(()=>{})
+ if(frontStarted){await docker(['stop','--time','10',frontend]).catch(()=>{});if(!keepContainers)await docker(['rm',frontend]).catch(()=>{})}
+ if(started){await docker(['stop','--time','50',container]).catch(()=>{});if(!keepContainers)await docker(['rm',container]).catch(()=>{})}
+ if(networkCreated&&!keepContainers)await docker(['network','rm',network]).catch(()=>{})
  await fixture.end();await unlink(privateEnv)
 }

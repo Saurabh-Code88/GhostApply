@@ -1,0 +1,110 @@
+{
+  "checkedAt": "2026-12-04T18:55:53.848Z",
+  "decision": "GO_PERSONAL_PRIVATE_BETA",
+  "backend": {
+    "passed": 262,
+    "failed": 0,
+    "environment": "Exact final Linux runtime image, network disabled"
+  },
+  "frontend": {
+    "passed": 12,
+    "failed": 0,
+    "productionBuild": true,
+    "reusedCompletedChecks": true
+  },
+  "browser": {
+    "passed": 40,
+    "errors": [],
+    "liveProviderCalls": 0,
+    "reusedCompletedChecks": true
+  },
+  "offline": [
+    {
+      "onnx": "1.21.0",
+      "transformers": "3.8.1",
+      "tar": "8.0.2",
+      "cudaInstaller": "skipped",
+      "offlineCpuInference": true,
+      "dimensions": 384,
+      "runtimeTarParserLoaded": false
+    },
+    {
+      "runtimeUser": 1000,
+      "effectiveCapabilities": "0000000000000000",
+      "removedTools": [
+        "/usr/local/bin/npm",
+        "/usr/local/bin/npx",
+        "/usr/local/bin/yarn",
+        "/usr/local/bin/corepack",
+        "/usr/local/lib/node_modules",
+        "/usr/local/include/node",
+        "/app/node_modules/prisma",
+        "/app/node_modules/@prisma/engines",
+        "/usr/bin/curl"
+      ],
+      "noSetuidSetgid": true,
+      "loadedNativeLibraries": [
+        "/app/node_modules/@img/sharp-linux-x64/lib/../../sharp-libvips-linux-x64/lib/libvips-cpp.so.8.18.7",
+        "/app/node_modules/@img/sharp-linux-x64/lib/sharp-linux-x64-0.35.5.node",
+        "/app/node_modules/onnxruntime-node/bin/napi-v3/linux/x64/libonnxruntime.so.1",
+        "/app/node_modules/onnxruntime-node/bin/napi-v3/linux/x64/onnxruntime_binding.node",
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib/x86_64-linux-gnu/libdl.so.2",
+        "/lib/x86_64-linux-gnu/libgcc_s.so.1",
+        "/lib/x86_64-linux-gnu/libm.so.6",
+        "/lib/x86_64-linux-gnu/libpthread.so.0",
+        "/lib/x86_64-linux-gnu/libresolv.so.2",
+        "/lib/x86_64-linux-gnu/librt.so.1",
+        "/lib/x86_64-linux-gnu/libstdc++.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ],
+      "prismaLinkage": "\tlinux-vdso.so.1 (<address>)\n\tlibssl.so.3 => /lib/x86_64-linux-gnu/libssl.so.3 (<address>)\n\tlibcrypto.so.3 => /lib/x86_64-linux-gnu/libcrypto.so.3 (<address>)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (<address>)\n\tlibrt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (<address>)\n\tlibpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (<address>)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (<address>)\n\tlibdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (<address>)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (<address>)\n\t/lib64/ld-linux-x86-64.so.2 (<address>)\n\tlibz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (<address>)\n\tlibzstd.so.1 => /lib/x86_64-linux-gnu/libzstd.so.1 (<address>)\n",
+      "nativeInferenceLoadsAffectedOsLibraries": false
+    }
+  ],
+  "renderBlueprint": "Validated against official current schema cached during release gate; no Blueprint changes",
+  "runtime": {
+    "memoryMiB": 512,
+    "cpu": 0.1,
+    "swap": false,
+    "startupMs": 27007.515799999997,
+    "peakMiB": 131.98828125,
+    "indexingMs": 41460.2295,
+    "concurrentFetchSearchMs": 2802.9140000000043,
+    "shutdownMs": 621.0715999999957,
+    "healthProbeMs": [
+      3304.7886,
+      6221.082999999999
+    ],
+    "dockerHealth": {
+      "Status": "healthy",
+      "FailingStreak": 0,
+      "Log": [
+        {
+          "Start": "2026-12-04T18:51:45.980936487Z",
+          "End": "2026-12-04T18:51:52.597007861Z",
+          "ExitCode": 0,
+          "Output": ""
+        },
+        {
+          "Start": "2026-12-04T18:52:25.410209104Z",
+          "End": "2026-12-04T18:52:31.789237527Z",
+          "ExitCode": 0,
+          "Output": ""
+        },
+        {
+          "Start": "2026-12-04T18:53:19.933329584Z",
+          "End": "2026-12-04T18:53:21.764386908Z",
+          "ExitCode": 0,
+          "Output": ""
+        }
+      ]
+    },
+    "probeTimeoutSeconds": 15,
+    "httpTimeoutSeconds": 4
+  },
+  "originalDatabaseWrites": 0,
+  "liveGreenhouseRequests": 0,
+  "liveGroqRequests": 0,
+  "temporaryContainers": "Stopped and retained, with disposable fixture databases; no existing containers/volumes deleted"
+}
