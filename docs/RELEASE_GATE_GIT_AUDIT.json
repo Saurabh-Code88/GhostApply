@@ -1,0 +1,102 @@
+{
+  "checkedAt": "2026-12-04T09:05:55.570Z",
+  "scope": "All HEAD tracked files plus outgoing objects absent from locally available remote refs and non-ignored current working files; no fetch",
+  "outgoingCommits": 15,
+  "uniqueBlobsScanned": 401,
+  "trackedFiles": 219,
+  "workingFilesScanned": 226,
+  "findings": [],
+  "databaseUrlReview": [
+    {
+      "path": "backend/test/foundation.test.js",
+      "type": "database_url_review",
+      "blob": "b6095cf70478c038f99b10c3e20845d970908837",
+      "review": "local defaults or explicit synthetic/placeholder URL"
+    },
+    {
+      "path": "backend/test/production.test.js",
+      "type": "database_url_review",
+      "blob": "c3efadd4614692de4823b5845e5553d9011b99eb",
+      "review": "local defaults or explicit synthetic/placeholder URL"
+    },
+    {
+      "path": "backend/test/render.test.js",
+      "type": "database_url_review",
+      "blob": "2ae561533602ac67b011f310e8158dae418d026d",
+      "review": "local defaults or explicit synthetic/placeholder URL"
+    },
+    {
+      "path": "docker-compose.yml",
+      "type": "database_url_review",
+      "blob": "0143c7d92a5f12d9a9e02f29c402b02e511d2ff8",
+      "review": "local defaults or explicit synthetic/placeholder URL"
+    },
+    {
+      "path": "docs/RENDER.md",
+      "type": "database_url_review",
+      "blob": "ce1d91608e580fdfd807870f3704b3b876168ae6",
+      "review": "local defaults or explicit synthetic/placeholder URL"
+    },
+    {
+      "path": "backend/test/foundation.test.js",
+      "type": "database_url_review",
+      "blob": "bcb99dd023d190f81685401e04d2781762bfaa00",
+      "review": "local defaults or explicit synthetic/placeholder URL"
+    },
+    {
+      "path": "docker-compose.yml",
+      "type": "database_url_review",
+      "blob": "4479b168097898304e31e24a74cd423a169bbcd3",
+      "review": "local defaults or explicit synthetic/placeholder URL"
+    },
+    {
+      "path": "docker-compose.yml",
+      "type": "database_url_review",
+      "blob": "ff0f060596d0ccc9f69b8c2758f7d77c7d534882",
+      "review": "local defaults or explicit synthetic/placeholder URL"
+    },
+    {
+      "path": "docker-compose.yml",
+      "type": "database_url_review",
+      "blob": "eb730f098629df1f8d00cb94e0285e6951090789",
+      "review": "local defaults or explicit synthetic/placeholder URL"
+    },
+    {
+      "path": "README.md",
+      "type": "database_url_review",
+      "blob": "c05e0b01dbfe2f1defcd5120692281e1dac800b1",
+      "review": "local defaults or explicit synthetic/placeholder URL"
+    },
+    {
+      "path": "backend/.env.example",
+      "type": "database_url_review",
+      "blob": "f57e2b8e66d755c7d4135ab24e289250e450c39d",
+      "review": "local defaults or explicit synthetic/placeholder URL"
+    },
+    {
+      "path": "docker-compose.yml",
+      "type": "database_url_review",
+      "blob": "34c5d9d7180a23c7108905b9e9ea37c1d80e1609",
+      "review": "local defaults or explicit synthetic/placeholder URL"
+    },
+    {
+      "path": "README.md",
+      "type": "database_url_review",
+      "blob": "81b97c321f13fd4a3d7939e23c38a7375026970c",
+      "review": "local defaults or explicit synthetic/placeholder URL"
+    },
+    {
+      "path": "backend/.env.example",
+      "type": "database_url_review",
+      "blob": "942b64272b5f50096bcc0917069a899a1627933a",
+      "review": "local defaults or explicit synthetic/placeholder URL"
+    },
+    {
+      "path": "backend/test/dbConfig.test.js",
+      "type": "database_url_review",
+      "blob": "58895188c655c0e1f65f84a89646ba083d7b8933",
+      "review": "local defaults or explicit synthetic/placeholder URL"
+    }
+  ],
+  "limitations": "Heuristic scan cannot prove absence of secrets or identify every personal fact. Public job evidence and synthetic profiles need contextual review. No private .env read, no network or matched values emitted."
+}

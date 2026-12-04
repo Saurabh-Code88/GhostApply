@@ -1,0 +1,35 @@
+{
+  "checkedAt": "2026-12-04T09:04:04.525Z",
+  "backend": {
+    "passed": 260,
+    "failed": 0,
+    "environment": "Final Linux production image, network disabled"
+  },
+  "frontend": {
+    "passed": 12,
+    "failed": 0,
+    "productionBuild": true
+  },
+  "browser": {
+    "passed": 40,
+    "errors": [],
+    "providers": "mocked"
+  },
+  "offlineModel": {
+    "network": false,
+    "memoryMiB": 512,
+    "cpu": 0.1,
+    "swap": false,
+    "onnx": "1.21.0",
+    "transformers": "3.8.1",
+    "tar": "8.0.2",
+    "dimensions": 384,
+    "cudaInstaller": "skipped",
+    "runtimeTarParserLoaded": false
+  },
+  "renderBlueprint": "Validated against current official Render JSON schema; no Blueprint source change required",
+  "integrationReport": "RELEASE_GATE_INTEGRATION.json",
+  "preservationReport": "RELEASE_GATE_PRESERVATION.json",
+  "securityReport": "RELEASE_GATE_SECURITY.json",
+  "releaseDecision": "BLOCKED: no push or deployment"
+}

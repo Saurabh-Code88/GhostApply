@@ -1,5 +1,7 @@
 # Render Free + Neon Free preparation
 
+The latest [repository release gate](./RELEASE_GATE.md) supersedes the Session 07 dependency/image-security assessment. Do not push or deploy while its blocking image findings remain unresolved.
+
 This runbook prepares a fresh private beta. It does not authorize deployment or transfer of the local database. Review [Session 07 results](./SESSION_07.md) before release. The earlier [provider-independent runbook](./DEPLOYMENT.md) still covers backups, rollback and security. No Redis or external embedding service is needed.
 
 ## Architecture and limits
@@ -25,6 +27,8 @@ docker build -t ghostapply-release -f backend/Dockerfile backend
 The image downloads exactly four public files from the immutable Xenova MiniLM revision in [the manifest](../backend/models/manifest.json). Each SHA-256 must match before the build succeeds. The quantized ONNX file is 22,972,370 bytes; no other model variants, private cache or training data are copied. The model card declares Apache-2.0; its pinned card and license text are included under `/app/models`. Existing model identifier, q8 inference, 384 dimensions and processing version remain unchanged.
 
 `EMBEDDING_CACHE_DIR=/opt/ghostapply-models` is image-bundled and readable by the non-root runtime. Runtime local inference is cached-only; no model initialization occurs for an empty/ready knowledge base. `/app/data` and temporary uploads are ephemeral. Saved resume text/vectors live in PostgreSQL; temporary upload files are removed. Never mount or upload the local private cache, backups, resumes or environment into the build.
+
+This is a CPU-only image: `ONNXRUNTIME_NODE_INSTALL_CUDA=skip` remains set during installation and at runtime. A narrowly scoped ONNX dependency override pins `tar` to patched `8.0.2`, with Node 24, Transformers 3.8.1 and ONNX 1.21.0 unchanged. Tar 8 changed its stream API; the unused CUDA downloader is **not** compatible with it. Do not enable that installer without a separately reviewed upstream ONNX change. CPU installation and offline native inference are validated separately; no GPU support is implied.
 
 ## Fresh Neon initialization (instructions only)
 

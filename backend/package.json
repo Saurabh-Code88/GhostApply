@@ -39,6 +39,9 @@
     "node": "24.x"
   },
   "overrides": {
+    "onnxruntime-node": {
+      "tar": "8.0.2"
+    },
     "@huggingface/transformers": {
       "sharp": "0.35.5"
     }

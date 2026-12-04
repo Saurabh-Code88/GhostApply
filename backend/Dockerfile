@@ -1,7 +1,7 @@
 FROM node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
 # Native ONNX inference needs glibc. Only pinned public q8 model assets are bundled.
-RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 ca-certificates openssl dumb-init curl && rm -rf /var/lib/apt/lists/*
-ENV NODE_ENV=production DATA_DIR=/app/data EMBEDDING_CACHE_DIR=/opt/ghostapply-models
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 ca-certificates openssl dumb-init curl && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends --only-upgrade zlib1g libzstd1 libpam0g libpam-modules libpam-modules-bin libpam-runtime && rm -rf /var/lib/apt/lists/*
+ENV NODE_ENV=production DATA_DIR=/app/data EMBEDDING_CACHE_DIR=/opt/ghostapply-models ONNXRUNTIME_NODE_INSTALL_CUDA=skip
 WORKDIR /app
 COPY package*.json ./
 COPY prisma ./prisma
