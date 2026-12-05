@@ -216,6 +216,8 @@ model CompanySource {
   canonicalKey String @map("canonicalkey")
   label String?
   provenance String @default("user_supplied")
+    sourceUrl String? @map("sourceurl")
+    sourceEvidence Json? @map("sourceevidence")
   enabled Boolean @default(true)
   revision Int @default(1)
   removedAt DateTime? @db.Timestamptz @map("removedat")

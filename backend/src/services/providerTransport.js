@@ -6,13 +6,15 @@ export class ProviderError extends Error {
   constructor(code) { super(code); this.code = code }
 }
 export const providerMessages = { CAPACITY: 'Fetch document budget exceeded; this board was not ingested. Retry with fewer configured boards', TIMEOUT: 'Public board request timed out', NETWORK: 'Public board could not be reached', RATE_LIMITED: 'Provider rate limit; retry later', HTTP_ERROR: 'Public board returned an unsuccessful status', INVALID_RESPONSE: 'Public board response is invalid', TOO_LARGE: 'Public board exceeded the response limit', BUSY: 'Provider request queue is busy' }
-const hosts = Object.freeze({greenhouse:'boards-api.greenhouse.io',ashby:'api.ashbyhq.com'})
+const hosts = Object.freeze({greenhouse:'boards-api.greenhouse.io',ashby:'api.ashbyhq.com',smartrecruiters:'api.smartrecruiters.com'})
 const leverHosts=Object.freeze({global:'api.lever.co',eu:'api.eu.lever.co'})
 export function validateEndpoint(provider, value, region='global') {
   let url
   try { url=new URL(value) } catch { throw new ProviderError('INVALID_RESPONSE') }
   const host=provider==='lever'&&Object.hasOwn(leverHosts,region)?leverHosts[region]:hosts[provider]
-  const pathValid=provider==='lever'
+  const pathValid=provider==='smartrecruiters'
+    ? region==='global'&&!/^https:\/\/[^/?#]*[:@]/i.test(value)&&/^\/v1\/companies\/[a-zA-Z0-9_-]{1,80}\/postings(?:\/[a-zA-Z0-9_-]{1,128})?$/.test(url.pathname)&&(/\/postings$/.test(url.pathname)?/^\?limit=100&offset=(?:0|[1-9]\d{0,3})$/.test(url.search)&&Number(url.searchParams.get('offset'))<=1900:!url.search)
+    : provider==='lever'
     ? !/^https:\/\/[^/?#]*[:@]/i.test(value)&&/^\/v0\/postings\/[a-zA-Z0-9_-]{1,80}$/.test(url.pathname)&&/^\?mode=json&skip=(?:0|[1-9]\d{0,3})&limit=100$/.test(url.search)&&Number(url.searchParams.get('skip'))<=1900
     : provider==='ashby'
       ? region==='global'&&!/^https:\/\/[^/?#]*[:@]/i.test(value)&&/^\/posting-api\/job-board\/[a-zA-Z0-9_-]{1,80}$/.test(url.pathname)&&url.search==='?includeCompensation=false'
@@ -61,7 +63,7 @@ async function limited(work,signal){
 }
 export function createProviderTransport({provider='greenhouse',region='global',sourceSignal,request=restrictedRequest,now=Date.now,timeoutMs=15000,maxBytes=32*1024*1024,
   cooldown={get:()=>cooldowns.get(provider+':'+region)||0,set:value=>cooldowns.set(provider+':'+region,value)}}={}) {
-  if(!(['greenhouse','ashby'].includes(provider)&&region==='global'||provider==='lever'&&Object.hasOwn(leverHosts,region))||!Number.isInteger(maxBytes)||maxBytes<1||maxBytes>32*1024*1024||!Number.isInteger(timeoutMs)||timeoutMs<1||timeoutMs>15000)throw new Error('Invalid provider transport budget')
+  if(!(['greenhouse','ashby','smartrecruiters'].includes(provider)&&region==='global'||provider==='lever'&&Object.hasOwn(leverHosts,region))||!Number.isInteger(maxBytes)||maxBytes<1||maxBytes>32*1024*1024||!Number.isInteger(timeoutMs)||timeoutMs<1||timeoutMs>15000)throw new Error('Invalid provider transport budget')
   return {async json(value,{signal,maxBytes:remainingBytes=maxBytes}={}){
     signal=sourceSignal&&signal?AbortSignal.any([sourceSignal,signal]):sourceSignal||signal
     if(!Number.isInteger(remainingBytes)||remainingBytes<1||remainingBytes>maxBytes)throw new ProviderError('TOO_LARGE')

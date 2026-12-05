@@ -1,6 +1,8 @@
 import {createGreenhouse} from './greenhouse.js'
 import {createLever} from './lever.js'
 import {createAshby} from './ashby.js'
+import {createSmartRecruiters} from './smartrecruiters.js'
+import {createCustomCareers} from './customCareers.js'
 import {HttpError} from '../utils/httpError.js'
 
 // Separate from the active v3 registry. These adapters are used only by source
@@ -8,17 +10,17 @@ import {HttpError} from '../utils/httpError.js'
 export function createHuntProviders(options={}){
  const sourceBudget=options.maxDurationMs??60000
  if(!Number.isSafeInteger(sourceBudget)||sourceBudget<1||sourceBudget>60000)throw Error('Invalid unified source duration budget')
- const adapters={greenhouse:createGreenhouse({...options,concurrency:1}),lever:createLever(options),ashby:createAshby(options)}
+ const adapters={greenhouse:createGreenhouse({...options,concurrency:1}),lever:createLever(options),ashby:createAshby(options),smartrecruiters:createSmartRecruiters(options),custom:createCustomCareers(options)}
  return {
   identify(value){for(const adapter of Object.values(adapters)){const board=adapter.parseSupportedUrl(value);if(board)return board}throw new HttpError(400,'UNSUPPORTED_SOURCE','Use a supported direct ATS board URL')},
   async retrieve(source,{signal}={}){
    if(!Object.hasOwn(adapters,source.provider))throw new HttpError(400,'UNSUPPORTED_SOURCE','Unsupported provider')
    // Each adapter enforces its own budget in addition to coordinator cancellation.
-   const factory={greenhouse:createGreenhouse,lever:createLever,ashby:createAshby}[source.provider]
+   const factory={greenhouse:createGreenhouse,lever:createLever,ashby:createAshby,smartrecruiters:createSmartRecruiters,custom:createCustomCareers}[source.provider]
    const controller=new AbortController(),started=Date.now(),timer=setTimeout(()=>controller.abort(),sourceBudget)
    try{
     const adapter=factory({...options,concurrency:1,sourceSignal:signal?AbortSignal.any([signal,controller.signal]):controller.signal})
-    let [result]=await adapter.retrieve([{token:source.boardtoken??source.token,region:source.region,name:source.label??source.name??undefined,verifiedEmployer:source.provenance==='legacy_configured_catalog'}])
+    let [result]=await adapter.retrieve([{token:source.boardtoken??source.token,region:source.region,name:source.label??source.name??undefined,sourceurl:source.sourceurl??source.sourceUrl,verifiedEmployer:source.provenance==='legacy_configured_catalog'}])
     if(controller.signal.aborted||Date.now()-started>=sourceBudget)result={...result,status:'failed',jobs:[],error:{code:'TIMEOUT',message:'Source execution budget exceeded'},snapshot:{...result.snapshot,enumerationComplete:false,budgetFailure:'DURATION'}}
     return standardizeFetch(source,result)
    }finally{clearTimeout(timer)}
@@ -37,7 +39,7 @@ export function standardizeFetch(source,result){
   seen.add(job.providerJobId)
   jobs.push({...job,source:provider,provider,region,boardIdentity:`${provider}:${region}:${token}`,boardToken:token,company:job.company??null,team:job.team??null,postedAt:job.postedAt??null,providerUpdatedAt:job.providerUpdatedAt??null,
    hostedUrl:job.hostedUrl??job.url??null,applicationUrl:job.applicationUrl??null,
-   employer:{name:job.company??null,provenance:source.provenance==='legacy_configured_catalog'?'configured_verified_catalog':job.company?'configured_label':'unknown'},
+   employer:job.employer??{name:job.company??null,provenance:source.provenance==='legacy_configured_catalog'?'configured_verified_catalog':job.company?'configured_label':'unknown'},
    locationMetadata:{secondary:[],country:null,workplaceType:'unknown',...job.locationMetadata,primary:job.locationMetadata?.primary||job.location||null,workplaceType:job.locationMetadata?.workplaceType==='on-site'?'onsite':job.locationMetadata?.workplaceType??'unknown'},
    providerMetadata:{...job.providerMetadata,publicationSemantics:provider==='ashby'?'last_published':provider==='greenhouse'?'first_published':'unknown'}})
  }

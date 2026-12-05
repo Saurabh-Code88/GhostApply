@@ -1,0 +1,24 @@
+name: ghostapply-v4-personal
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    pull_policy: never
+    container_name: ghostapply-v4-personal-postgres
+    environment:
+      POSTGRES_USER: ghostapply_v4
+      POSTGRES_DB: ghostapply_v4_personal
+      POSTGRES_PASSWORD: ${V4_POSTGRES_PASSWORD:?Run localV4.mjs init first}
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - personal_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ghostapply_v4 -d ghostapply_v4_personal"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+volumes:
+  personal_data:
+    name: ghostapply_v4_personal_data
+    external: true

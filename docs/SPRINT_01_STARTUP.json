@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "loopback": true,
+  "port": 3002,
+  "startupMs": 189,
+  "health": {
+    "db": "up",
+    "vector": "ready"
+  },
+  "closed": true
+}

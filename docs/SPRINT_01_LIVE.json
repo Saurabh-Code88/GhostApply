@@ -1,0 +1,1309 @@
+{
+  "checkedAt": "2026-12-05T23:11:31.743Z",
+  "passed": true,
+  "mode": "Live public APIs and permitted static career pages; real cached MiniLM; synthetic personal-v4 demo account; no application submissions or paid generation",
+  "resolutions": [
+    {
+      "inputUrl": "https://job-boards.greenhouse.io/rubrik",
+      "status": "resolved",
+      "confidence": "high",
+      "sources": [
+        {
+          "provider": "greenhouse",
+          "region": "global",
+          "token": "rubrik",
+          "key": "greenhouse:global:rubrik"
+        }
+      ],
+      "evidence": [
+        {
+          "method": "direct_supported_url",
+          "url": "https://job-boards.greenhouse.io/rubrik"
+        }
+      ]
+    },
+    {
+      "inputUrl": "https://hevodata.com/careers/",
+      "status": "resolved",
+      "confidence": "high",
+      "sources": [
+        {
+          "provider": "lever",
+          "region": "global",
+          "token": "hevodata",
+          "key": "lever:global:hevodata"
+        }
+      ],
+      "evidence": [
+        {
+          "method": "official_link",
+          "url": "https://jobs.lever.co/hevodata/5e3fb7c5-94ae-4848-9068-a362bf103746",
+          "from": "https://hevodata.com/careers/"
+        }
+      ]
+    },
+    {
+      "inputUrl": "https://jobs.ashbyhq.com/sarvam",
+      "status": "resolved",
+      "confidence": "high",
+      "sources": [
+        {
+          "provider": "ashby",
+          "region": "global",
+          "token": "sarvam",
+          "key": "ashby:global:sarvam"
+        }
+      ],
+      "evidence": [
+        {
+          "method": "direct_supported_url",
+          "url": "https://jobs.ashbyhq.com/sarvam"
+        }
+      ]
+    },
+    {
+      "inputUrl": "https://www.freshworks.com/company/careers/",
+      "status": "resolved",
+      "confidence": "high",
+      "sources": [
+        {
+          "provider": "smartrecruiters",
+          "region": "global",
+          "token": "freshworks",
+          "key": "smartrecruiters:global:freshworks"
+        }
+      ],
+      "evidence": [
+        {
+          "method": "official_link",
+          "url": "https://careers.smartrecruiters.com/Freshworks",
+          "from": "https://www.freshworks.com/company/careers/"
+        }
+      ]
+    },
+    {
+      "inputUrl": "https://newstreettech.com/careers/software-engineer-android",
+      "status": "unsupported",
+      "code": "UNSUPPORTED_CAREER_PAGE",
+      "sources": [],
+      "evidence": []
+    },
+    {
+      "inputUrl": "https://razorpay.com/careers/",
+      "status": "resolved",
+      "confidence": "high",
+      "sources": [
+        {
+          "provider": "greenhouse",
+          "region": "global",
+          "token": "razorpaysoftwareprivatelimited",
+          "key": "greenhouse:global:razorpaysoftwareprivatelimited"
+        }
+      ],
+      "evidence": [
+        {
+          "method": "official_link",
+          "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited",
+          "from": "https://razorpay.com/careers/"
+        }
+      ]
+    },
+    {
+      "inputUrl": "https://jobs.lever.co/drivetrain",
+      "status": "resolved",
+      "confidence": "high",
+      "sources": [
+        {
+          "provider": "lever",
+          "region": "global",
+          "token": "drivetrain",
+          "key": "lever:global:drivetrain"
+        }
+      ],
+      "evidence": [
+        {
+          "method": "direct_supported_url",
+          "url": "https://jobs.lever.co/drivetrain"
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "provider": "lever",
+      "label": "Drivetrain",
+      "status": "success",
+      "counts": {
+        "retrieved": 37,
+        "invalid": 1,
+        "normalizedRelevant": 9,
+        "duplicateIdentities": 0,
+        "unlisted": 0
+      },
+      "durationMs": 3927,
+      "snapshot": {
+        "enumerationComplete": true,
+        "identityComplete": true,
+        "invalidRecords": 1,
+        "duplicateIdentities": 0,
+        "pages": 1,
+        "bytes": 659690,
+        "truncated": false,
+        "storageFailure": false,
+        "lifecycleAuthoritative": false,
+        "reportedTotal": null,
+        "terminal": true,
+        "transportFailure": null,
+        "budgetFailure": null,
+        "consistencyWarnings": [
+          "NON_ATOMIC_PAGINATION",
+          "INVALID_RECORDS"
+        ],
+        "identityCount": 37
+      },
+      "error": null
+    },
+    {
+      "provider": "greenhouse",
+      "label": "Razorpay",
+      "status": "success",
+      "counts": {
+        "retrieved": 16,
+        "invalid": 0,
+        "normalizedRelevant": 0,
+        "duplicateIdentities": 0,
+        "unlisted": 0
+      },
+      "durationMs": 1389,
+      "snapshot": {
+        "enumerationComplete": true,
+        "identityComplete": true,
+        "invalidRecords": 0,
+        "duplicateIdentities": 0,
+        "pages": 1,
+        "bytes": 245209,
+        "truncated": false,
+        "storageFailure": false,
+        "lifecycleAuthoritative": false,
+        "reportedTotal": 16,
+        "terminal": true,
+        "transportFailure": null,
+        "budgetFailure": null,
+        "consistencyWarnings": [],
+        "identityCount": 16
+      },
+      "error": null
+    },
+    {
+      "provider": "ashby",
+      "label": "Sarvam AI",
+      "status": "success",
+      "counts": {
+        "retrieved": 47,
+        "invalid": 0,
+        "normalizedRelevant": 19,
+        "duplicateIdentities": 0,
+        "unlisted": 0
+      },
+      "durationMs": 411,
+      "snapshot": {
+        "enumerationComplete": true,
+        "identityComplete": true,
+        "invalidRecords": 0,
+        "duplicateIdentities": 0,
+        "pages": 1,
+        "bytes": 471876,
+        "truncated": false,
+        "storageFailure": false,
+        "lifecycleAuthoritative": false,
+        "unlistedRecords": 0,
+        "unknownVisibilityRecords": 0,
+        "reportedTotal": null,
+        "terminal": true,
+        "transportFailure": null,
+        "budgetFailure": null,
+        "consistencyWarnings": [],
+        "identityCount": 47
+      },
+      "error": null
+    },
+    {
+      "provider": "greenhouse",
+      "label": "Rubrik",
+      "status": "success",
+      "counts": {
+        "retrieved": 230,
+        "invalid": 0,
+        "normalizedRelevant": 17,
+        "duplicateIdentities": 0,
+        "unlisted": 0
+      },
+      "durationMs": 2178,
+      "snapshot": {
+        "enumerationComplete": true,
+        "identityComplete": true,
+        "invalidRecords": 0,
+        "duplicateIdentities": 0,
+        "pages": 1,
+        "bytes": 3092013,
+        "truncated": false,
+        "storageFailure": false,
+        "lifecycleAuthoritative": false,
+        "reportedTotal": 230,
+        "terminal": true,
+        "transportFailure": null,
+        "budgetFailure": null,
+        "consistencyWarnings": [],
+        "identityCount": 230
+      },
+      "error": null
+    },
+    {
+      "provider": "smartrecruiters",
+      "label": "Freshworks",
+      "status": "success",
+      "counts": {
+        "retrieved": 111,
+        "invalid": 0,
+        "normalizedRelevant": 5,
+        "duplicateIdentities": 0,
+        "unlisted": 0
+      },
+      "durationMs": 2232,
+      "snapshot": {
+        "enumerationComplete": true,
+        "identityComplete": true,
+        "invalidRecords": 0,
+        "duplicateIdentities": 0,
+        "pages": 2,
+        "bytes": 166310,
+        "truncated": false,
+        "storageFailure": false,
+        "lifecycleAuthoritative": false,
+        "consistencyWarnings": [
+          "NON_ATOMIC_PAGINATION"
+        ],
+        "reportedTotal": 111,
+        "identityCount": 111
+      },
+      "error": null
+    },
+    {
+      "provider": "lever",
+      "label": "Hevo Data",
+      "status": "success",
+      "counts": {
+        "retrieved": 42,
+        "invalid": 0,
+        "normalizedRelevant": 10,
+        "duplicateIdentities": 0,
+        "unlisted": 0
+      },
+      "durationMs": 3372,
+      "snapshot": {
+        "enumerationComplete": true,
+        "identityComplete": true,
+        "invalidRecords": 0,
+        "duplicateIdentities": 0,
+        "pages": 1,
+        "bytes": 718344,
+        "truncated": false,
+        "storageFailure": false,
+        "lifecycleAuthoritative": false,
+        "reportedTotal": null,
+        "terminal": true,
+        "transportFailure": null,
+        "budgetFailure": null,
+        "consistencyWarnings": [
+          "NON_ATOMIC_PAGINATION"
+        ],
+        "identityCount": 42
+      },
+      "error": null
+    }
+  ],
+  "queries": [
+    {
+      "query": "Backend developer jobs in India for freshers.",
+      "intent": {
+        "experienceLevel": "entry_level",
+        "maxExperienceYears": 0,
+        "locationEligibility": "india",
+        "roleCategory": "backend"
+      },
+      "count": 0,
+      "constraintSummary": {
+        "confirmed": 0,
+        "uncertain": 1,
+        "excluded": 59,
+        "reasons": {
+          "ROLE_CONFLICT": 58,
+          "EXPERIENCE_UNKNOWN": 22,
+          "EXPERIENCE_CONFLICT": 30,
+          "CONSTRAINT_CONFLICT": 1
+        },
+        "scope": "Owned current indexed metadata candidates before ranking; confirmation concerns search constraints, not all candidate qualifications"
+      },
+      "retrieval": {
+        "sessionId": "da06e46b-1013-4533-8c0e-c3d53a799890",
+        "mode": "hybrid",
+        "degradedReason": null,
+        "metadataCandidates": 60,
+        "eligibleCandidates": 0,
+        "vectorCandidateChunks": 0,
+        "keywordCandidateChunks": 0,
+        "ranking": {
+          "candidateChunksPerMethod": 60,
+          "chunksPerCandidateJob": 2,
+          "rrfK": 60,
+          "vectorWeight": 1,
+          "keywordWeight": 1,
+          "resumeWeight": 0.25,
+          "maxJobs": 10,
+          "chunksPerResult": 2
+        },
+        "elapsedMs": 80
+      },
+      "results": []
+    },
+    {
+      "query": "Software engineering internships in India.",
+      "intent": {
+        "employmentType": "internship",
+        "locationEligibility": "india",
+        "roleCategories": [
+          "software",
+          "backend",
+          "frontend",
+          "full_stack"
+        ]
+      },
+      "count": 2,
+      "constraintSummary": {
+        "confirmed": 2,
+        "uncertain": 0,
+        "excluded": 58,
+        "reasons": {
+          "ROLE_CONFLICT": 26,
+          "CONSTRAINT_CONFLICT": 31,
+          "EXPERIENCE_CONFLICT": 1
+        },
+        "scope": "Owned current indexed metadata candidates before ranking; confirmation concerns search constraints, not all candidate qualifications"
+      },
+      "retrieval": {
+        "sessionId": "f5cde45a-7e83-43a9-82b6-4c967048838d",
+        "mode": "hybrid",
+        "degradedReason": null,
+        "metadataCandidates": 60,
+        "eligibleCandidates": 2,
+        "vectorCandidateChunks": 4,
+        "keywordCandidateChunks": 4,
+        "ranking": {
+          "candidateChunksPerMethod": 60,
+          "chunksPerCandidateJob": 2,
+          "rrfK": 60,
+          "vectorWeight": 1,
+          "keywordWeight": 1,
+          "resumeWeight": 0.25,
+          "maxJobs": 10,
+          "chunksPerResult": 2
+        },
+        "elapsedMs": 188
+      },
+      "results": [
+        {
+          "title": "Software Engineer (UI) - Winter Intern",
+          "company": "Rubrik",
+          "provider": "greenhouse",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+          "review": {
+            "experience": "internship",
+            "minimumYears": null,
+            "maximumYears": null,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": false,
+            "workplaceConflict": false,
+            "workplaceType": "onsite",
+            "geographicConflict": false,
+            "locationEvidence": {
+              "structuredWorkplace": null,
+              "textualWorkplace": "onsite",
+              "storedGeography": "india",
+              "textualGeography": "india"
+            }
+          }
+        },
+        {
+          "title": "Associate Software Development Engineer (SDE) Intern",
+          "company": "Hevo Data",
+          "provider": "lever",
+          "applicationUrl": "https://jobs.lever.co/hevodata/993a3ed3-3014-432f-b0f4-28d300d58d9a/apply",
+          "review": {
+            "experience": "internship",
+            "minimumYears": null,
+            "maximumYears": null,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": false,
+            "workplaceConflict": false,
+            "workplaceType": "unknown",
+            "geographicConflict": false,
+            "locationEvidence": {
+              "structuredWorkplace": null,
+              "textualWorkplace": null,
+              "storedGeography": "india",
+              "textualGeography": "india"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "query": "AI engineering internships.",
+      "intent": {
+        "employmentType": "internship",
+        "roleCategory": "ai_ml"
+      },
+      "count": 1,
+      "constraintSummary": {
+        "confirmed": 1,
+        "uncertain": 0,
+        "excluded": 59,
+        "reasons": {
+          "ROLE_CONFLICT": 49,
+          "CONSTRAINT_CONFLICT": 10,
+          "EXPERIENCE_CONFLICT": 1
+        },
+        "scope": "Owned current indexed metadata candidates before ranking; confirmation concerns search constraints, not all candidate qualifications"
+      },
+      "retrieval": {
+        "sessionId": "9e25f9a7-e3b1-4d5a-9b98-b6daa5093aae",
+        "mode": "hybrid",
+        "degradedReason": null,
+        "metadataCandidates": 60,
+        "eligibleCandidates": 1,
+        "vectorCandidateChunks": 2,
+        "keywordCandidateChunks": 2,
+        "ranking": {
+          "candidateChunksPerMethod": 60,
+          "chunksPerCandidateJob": 2,
+          "rrfK": 60,
+          "vectorWeight": 1,
+          "keywordWeight": 1,
+          "resumeWeight": 0.25,
+          "maxJobs": 10,
+          "chunksPerResult": 2
+        },
+        "elapsedMs": 111
+      },
+      "results": [
+        {
+          "title": "Engineering Intern – Gen AI for FP&A Platform",
+          "company": "Drivetrain",
+          "provider": "lever",
+          "applicationUrl": "https://jobs.lever.co/drivetrain/bc1c17bc-86ac-4f00-a1e3-0eb85aae4fdc/apply",
+          "review": {
+            "experience": "internship",
+            "minimumYears": null,
+            "maximumYears": null,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": true,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india_remote",
+            "remote": true,
+            "workplaceConflict": false,
+            "workplaceType": "remote",
+            "geographicConflict": false,
+            "locationEvidence": {
+              "structuredWorkplace": "remote",
+              "textualWorkplace": null,
+              "storedGeography": "india_remote",
+              "textualGeography": "india"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "query": "Junior full-stack developer roles requiring up to two years of experience.",
+      "intent": {
+        "experienceLevel": "junior",
+        "maxExperienceYears": 2,
+        "roleCategory": "full_stack"
+      },
+      "count": 0,
+      "constraintSummary": {
+        "confirmed": 0,
+        "uncertain": 0,
+        "excluded": 60,
+        "reasons": {
+          "ROLE_CONFLICT": 56,
+          "EXPERIENCE_UNKNOWN": 22,
+          "EXPERIENCE_CONFLICT": 30
+        },
+        "scope": "Owned current indexed metadata candidates before ranking; confirmation concerns search constraints, not all candidate qualifications"
+      },
+      "retrieval": {
+        "sessionId": "770fe954-5d89-4a4a-84e8-0f7f65cc54bc",
+        "mode": "hybrid",
+        "degradedReason": null,
+        "metadataCandidates": 60,
+        "eligibleCandidates": 0,
+        "vectorCandidateChunks": 0,
+        "keywordCandidateChunks": 0,
+        "ranking": {
+          "candidateChunksPerMethod": 60,
+          "chunksPerCandidateJob": 2,
+          "rrfK": 60,
+          "vectorWeight": 1,
+          "keywordWeight": 1,
+          "resumeWeight": 0.25,
+          "maxJobs": 10,
+          "chunksPerResult": 2
+        },
+        "elapsedMs": 65
+      },
+      "results": []
+    },
+    {
+      "query": "Remote software jobs explicitly accepting candidates in India.",
+      "intent": {
+        "locationEligibility": "india_remote",
+        "remote": true,
+        "workplaceType": "remote",
+        "roleCategories": [
+          "software",
+          "backend",
+          "frontend",
+          "full_stack"
+        ]
+      },
+      "count": 4,
+      "constraintSummary": {
+        "confirmed": 4,
+        "uncertain": 0,
+        "excluded": 56,
+        "reasons": {
+          "ROLE_CONFLICT": 26,
+          "WORKPLACE_UNKNOWN": 31,
+          "CONSTRAINT_CONFLICT": 12,
+          "EXPERIENCE_CONFLICT": 1
+        },
+        "scope": "Owned current indexed metadata candidates before ranking; confirmation concerns search constraints, not all candidate qualifications"
+      },
+      "retrieval": {
+        "sessionId": "8e96c13f-05d9-4d9c-b338-683cd1a671b2",
+        "mode": "hybrid",
+        "degradedReason": null,
+        "metadataCandidates": 60,
+        "eligibleCandidates": 4,
+        "vectorCandidateChunks": 8,
+        "keywordCandidateChunks": 6,
+        "ranking": {
+          "candidateChunksPerMethod": 60,
+          "chunksPerCandidateJob": 2,
+          "rrfK": 60,
+          "vectorWeight": 1,
+          "keywordWeight": 1,
+          "resumeWeight": 0.25,
+          "maxJobs": 10,
+          "chunksPerResult": 2
+        },
+        "elapsedMs": 182
+      },
+      "results": [
+        {
+          "title": "Software Engineer (Data Engineering)",
+          "company": "Drivetrain",
+          "provider": "lever",
+          "applicationUrl": "https://jobs.lever.co/drivetrain/c677fe8d-8f9d-483e-b523-62c77e1a0fb7/apply",
+          "review": {
+            "experience": "junior",
+            "minimumYears": 1,
+            "maximumYears": null,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india_remote",
+            "remote": true,
+            "workplaceConflict": false,
+            "workplaceType": "remote",
+            "geographicConflict": false,
+            "locationEvidence": {
+              "structuredWorkplace": "remote",
+              "textualWorkplace": null,
+              "storedGeography": "india_remote",
+              "textualGeography": "india"
+            }
+          }
+        },
+        {
+          "title": "Frontend Engineer",
+          "company": "Drivetrain",
+          "provider": "lever",
+          "applicationUrl": "https://jobs.lever.co/drivetrain/cd39cc4e-056e-444c-8c17-9f97e34ddbce/apply",
+          "review": {
+            "experience": "junior",
+            "minimumYears": 1,
+            "maximumYears": 3,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india_remote",
+            "remote": true,
+            "workplaceConflict": false,
+            "workplaceType": "remote",
+            "geographicConflict": false,
+            "locationEvidence": {
+              "structuredWorkplace": "remote",
+              "textualWorkplace": null,
+              "storedGeography": "india_remote",
+              "textualGeography": "india"
+            }
+          }
+        },
+        {
+          "title": "Backend Engineer",
+          "company": "Drivetrain",
+          "provider": "lever",
+          "applicationUrl": "https://jobs.lever.co/drivetrain/e2aafad8-a785-4515-9e3f-2b4981b727b8/apply",
+          "review": {
+            "experience": "experienced",
+            "minimumYears": 3,
+            "maximumYears": null,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india_remote",
+            "remote": true,
+            "workplaceConflict": false,
+            "workplaceType": "remote",
+            "geographicConflict": false,
+            "locationEvidence": {
+              "structuredWorkplace": "remote",
+              "textualWorkplace": null,
+              "storedGeography": "india_remote",
+              "textualGeography": "india"
+            }
+          }
+        },
+        {
+          "title": "Security Engineer",
+          "company": "Drivetrain",
+          "provider": "lever",
+          "applicationUrl": "https://jobs.lever.co/drivetrain/c34d9b57-56ac-41e0-986c-ccdb88ea6a85/apply",
+          "review": {
+            "experience": "unknown",
+            "minimumYears": null,
+            "maximumYears": null,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": false,
+            "geography": "india_remote",
+            "remote": true,
+            "workplaceConflict": false,
+            "workplaceType": "remote",
+            "geographicConflict": false,
+            "locationEvidence": {
+              "structuredWorkplace": "remote",
+              "textualWorkplace": null,
+              "storedGeography": "india_remote",
+              "textualGeography": "india"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "query": "Jobs exclusively from SmartRecruiters.",
+      "intent": {
+        "provider": "smartrecruiters"
+      },
+      "count": 5,
+      "constraintSummary": {
+        "confirmed": 5,
+        "uncertain": 0,
+        "excluded": 0,
+        "reasons": {},
+        "scope": "Owned current indexed metadata candidates before ranking; confirmation concerns search constraints, not all candidate qualifications"
+      },
+      "retrieval": {
+        "sessionId": "9382e59c-9973-48f6-a267-6c6767a04a4f",
+        "mode": "hybrid",
+        "degradedReason": null,
+        "metadataCandidates": 5,
+        "eligibleCandidates": 5,
+        "vectorCandidateChunks": 10,
+        "keywordCandidateChunks": 0,
+        "ranking": {
+          "candidateChunksPerMethod": 60,
+          "chunksPerCandidateJob": 2,
+          "rrfK": 60,
+          "vectorWeight": 1,
+          "keywordWeight": 1,
+          "resumeWeight": 0.25,
+          "maxJobs": 10,
+          "chunksPerResult": 2
+        },
+        "elapsedMs": 113
+      },
+      "results": [
+        {
+          "title": "Staff Engineer - Full Stack",
+          "company": "Freshworks",
+          "provider": "smartrecruiters",
+          "applicationUrl": "https://jobs.smartrecruiters.com/Freshworks/744000154351019-staff-engineer-full-stack?oga=true",
+          "review": {
+            "experience": "senior",
+            "minimumYears": 10,
+            "maximumYears": null,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": false,
+            "workplaceConflict": false,
+            "workplaceType": "unknown",
+            "geographicConflict": false,
+            "locationEvidence": {
+              "structuredWorkplace": null,
+              "textualWorkplace": null,
+              "storedGeography": "india",
+              "textualGeography": "india"
+            }
+          }
+        },
+        {
+          "title": "Staff Engineer - Full Stack",
+          "company": "Freshworks",
+          "provider": "smartrecruiters",
+          "applicationUrl": "https://jobs.smartrecruiters.com/Freshworks/744000134600399-staff-engineer-full-stack?oga=true",
+          "review": {
+            "experience": "senior",
+            "minimumYears": 10,
+            "maximumYears": null,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": false,
+            "workplaceConflict": false,
+            "workplaceType": "unknown",
+            "geographicConflict": false,
+            "locationEvidence": {
+              "structuredWorkplace": null,
+              "textualWorkplace": null,
+              "storedGeography": "india",
+              "textualGeography": "india"
+            }
+          }
+        },
+        {
+          "title": "Senior Staff Engineer - Site Reliability",
+          "company": "Freshworks",
+          "provider": "smartrecruiters",
+          "applicationUrl": "https://jobs.smartrecruiters.com/Freshworks/744000163810609-senior-staff-engineer-site-reliability?oga=true",
+          "review": {
+            "experience": "senior",
+            "minimumYears": 10,
+            "maximumYears": 15,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": false,
+            "workplaceConflict": false,
+            "workplaceType": "unknown",
+            "geographicConflict": false,
+            "locationEvidence": {
+              "structuredWorkplace": null,
+              "textualWorkplace": null,
+              "storedGeography": "india",
+              "textualGeography": "india"
+            }
+          }
+        },
+        {
+          "title": "Lead Software Engineer - Full Stack",
+          "company": "Freshworks",
+          "provider": "smartrecruiters",
+          "applicationUrl": "https://jobs.smartrecruiters.com/Freshworks/744000150608630-lead-software-engineer-full-stack?oga=true",
+          "review": {
+            "experience": "senior",
+            "minimumYears": 5,
+            "maximumYears": 8,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": false,
+            "workplaceConflict": false,
+            "workplaceType": "unknown",
+            "geographicConflict": false,
+            "locationEvidence": {
+              "structuredWorkplace": null,
+              "textualWorkplace": null,
+              "storedGeography": "india",
+              "textualGeography": "india"
+            }
+          }
+        },
+        {
+          "title": "Lead Software Engineer - Full Stack",
+          "company": "Freshworks",
+          "provider": "smartrecruiters",
+          "applicationUrl": "https://jobs.smartrecruiters.com/Freshworks/744000137424679-lead-software-engineer-full-stack?oga=true",
+          "review": {
+            "experience": "senior",
+            "minimumYears": 5,
+            "maximumYears": 8,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": false,
+            "workplaceConflict": false,
+            "workplaceType": "unknown",
+            "geographicConflict": false,
+            "locationEvidence": {
+              "structuredWorkplace": null,
+              "textualWorkplace": null,
+              "storedGeography": "india",
+              "textualGeography": "india"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    "screenshots/sprint01/05-synthetic-resume.png",
+    "screenshots/sprint01/00-starter-catalog.png",
+    "screenshots/sprint01/01-bulk-resolution.png",
+    "screenshots/sprint01/02-live-hunt-progress.png",
+    "screenshots/sprint01/03-live-results.png",
+    "screenshots/sprint01/04-search-relevance.png"
+  ],
+  "persistentResources": {
+    "project": "ghostapply-v4-personal",
+    "container": "ghostapply-v4-personal-postgres",
+    "volume": "ghostapply_v4_personal_data",
+    "database": "ghostapply_v4_personal",
+    "port": 5434,
+    "retained": true
+  },
+  "resumeUpload": {
+    "status": 201,
+    "synthetic": true,
+    "saved": true
+  },
+  "savedSources": [
+    {
+      "id": "cb374dfd-55d5-40b6-bf41-9a1a112e6e64",
+      "provider": "greenhouse",
+      "label": "Rubrik",
+      "region": "global",
+      "canonicalkey": "greenhouse:global:rubrik"
+    },
+    {
+      "id": "717c30a1-b99b-4d0b-be99-bd726b2f9f97",
+      "provider": "lever",
+      "label": "Hevo Data",
+      "region": "global",
+      "canonicalkey": "lever:global:hevodata"
+    },
+    {
+      "id": "9ce03b65-5688-4829-8da5-bfd44fc5458a",
+      "provider": "ashby",
+      "label": "Sarvam AI",
+      "region": "global",
+      "canonicalkey": "ashby:global:sarvam"
+    },
+    {
+      "id": "73a7e22b-a446-4304-b004-38365d18fed1",
+      "provider": "smartrecruiters",
+      "label": "Freshworks",
+      "region": "global",
+      "canonicalkey": "smartrecruiters:global:freshworks"
+    },
+    {
+      "id": "4679aae9-da4a-48c8-a8c9-b37269dd8778",
+      "provider": "greenhouse",
+      "label": "Razorpay",
+      "region": "global",
+      "canonicalkey": "greenhouse:global:razorpaysoftwareprivatelimited"
+    },
+    {
+      "id": "47a134fd-bd3f-43dd-b8b2-5dc61a417bce",
+      "provider": "lever",
+      "label": "Drivetrain",
+      "region": "global",
+      "canonicalkey": "lever:global:drivetrain"
+    }
+  ],
+  "hunt": {
+    "id": "b8119e1f-4936-45a8-bf0d-5c4f77ff7114",
+    "status": "partial",
+    "durationMs": 24071,
+    "sources": [
+      {
+        "id": "2e25e6d8-f4b5-44b5-a103-7f78c09c00b1",
+        "huntid": "b8119e1f-4936-45a8-bf0d-5c4f77ff7114",
+        "sourceid": "47a134fd-bd3f-43dd-b8b2-5dc61a417bce",
+        "userid": "u_1796509263411_b82813d88ef3",
+        "revision": 1,
+        "status": "failed",
+        "attempts": 1,
+        "retrieved": 37,
+        "invalid": 1,
+        "snapshot": {
+          "bytes": 659690,
+          "pages": 1,
+          "terminal": true,
+          "truncated": false,
+          "budgetFailure": null,
+          "reportedTotal": null,
+          "invalidRecords": 1,
+          "storageFailure": false,
+          "identityComplete": true,
+          "transportFailure": null,
+          "consistencyWarnings": [
+            "NON_ATOMIC_PAGINATION",
+            "INVALID_RECORDS"
+          ],
+          "duplicateIdentities": 0,
+          "enumerationComplete": true,
+          "lifecycleAuthoritative": false,
+          "observedIdentityCount": 37
+        },
+        "failurecode": "INVALID_RECORDS",
+        "startedat": "2026-12-05T23:11:43.325Z",
+        "finishedat": "2026-12-05T23:11:49.966Z",
+        "progress": {
+          "inserted": 9
+        }
+      },
+      {
+        "id": "54011d55-0092-4e2b-b9cf-331b93da7194",
+        "huntid": "b8119e1f-4936-45a8-bf0d-5c4f77ff7114",
+        "sourceid": "4679aae9-da4a-48c8-a8c9-b37269dd8778",
+        "userid": "u_1796509263411_b82813d88ef3",
+        "revision": 1,
+        "status": "succeeded",
+        "attempts": 1,
+        "retrieved": 16,
+        "invalid": 0,
+        "snapshot": {
+          "bytes": 245209,
+          "pages": 1,
+          "terminal": true,
+          "truncated": false,
+          "budgetFailure": null,
+          "reportedTotal": 16,
+          "invalidRecords": 0,
+          "storageFailure": false,
+          "identityComplete": true,
+          "transportFailure": null,
+          "consistencyWarnings": [],
+          "duplicateIdentities": 0,
+          "enumerationComplete": true,
+          "lifecycleAuthoritative": false,
+          "observedIdentityCount": 16
+        },
+        "failurecode": null,
+        "startedat": "2026-12-05T23:11:50.021Z",
+        "finishedat": "2026-12-05T23:11:51.473Z",
+        "progress": {}
+      },
+      {
+        "id": "8aa5d184-7560-4869-b6ce-0dfec0f067ad",
+        "huntid": "b8119e1f-4936-45a8-bf0d-5c4f77ff7114",
+        "sourceid": "9ce03b65-5688-4829-8da5-bfd44fc5458a",
+        "userid": "u_1796509263411_b82813d88ef3",
+        "revision": 1,
+        "status": "succeeded",
+        "attempts": 1,
+        "retrieved": 47,
+        "invalid": 0,
+        "snapshot": {
+          "bytes": 471876,
+          "pages": 1,
+          "terminal": true,
+          "truncated": false,
+          "budgetFailure": null,
+          "reportedTotal": null,
+          "invalidRecords": 0,
+          "storageFailure": false,
+          "unlistedRecords": 0,
+          "identityComplete": true,
+          "transportFailure": null,
+          "consistencyWarnings": [],
+          "duplicateIdentities": 0,
+          "enumerationComplete": true,
+          "lifecycleAuthoritative": false,
+          "unknownVisibilityRecords": 0,
+          "observedIdentityCount": 47
+        },
+        "failurecode": null,
+        "startedat": "2026-12-05T23:11:51.595Z",
+        "finishedat": "2026-12-05T23:11:54.471Z",
+        "progress": {
+          "inserted": 19
+        }
+      },
+      {
+        "id": "c21e1424-aa1f-45f3-b597-fa43f38852b6",
+        "huntid": "b8119e1f-4936-45a8-bf0d-5c4f77ff7114",
+        "sourceid": "cb374dfd-55d5-40b6-bf41-9a1a112e6e64",
+        "userid": "u_1796509263411_b82813d88ef3",
+        "revision": 1,
+        "status": "succeeded",
+        "attempts": 1,
+        "retrieved": 230,
+        "invalid": 0,
+        "snapshot": {
+          "bytes": 3092013,
+          "pages": 1,
+          "terminal": true,
+          "truncated": false,
+          "budgetFailure": null,
+          "reportedTotal": 230,
+          "invalidRecords": 0,
+          "storageFailure": false,
+          "identityComplete": true,
+          "transportFailure": null,
+          "consistencyWarnings": [],
+          "duplicateIdentities": 0,
+          "enumerationComplete": true,
+          "lifecycleAuthoritative": false,
+          "observedIdentityCount": 230
+        },
+        "failurecode": null,
+        "startedat": "2026-12-05T23:11:54.850Z",
+        "finishedat": "2026-12-05T23:11:58.650Z",
+        "progress": {
+          "inserted": 17
+        }
+      },
+      {
+        "id": "d0de288e-b189-4b36-8f7b-f2b4f73182a2",
+        "huntid": "b8119e1f-4936-45a8-bf0d-5c4f77ff7114",
+        "sourceid": "73a7e22b-a446-4304-b004-38365d18fed1",
+        "userid": "u_1796509263411_b82813d88ef3",
+        "revision": 1,
+        "status": "succeeded",
+        "attempts": 1,
+        "retrieved": 111,
+        "invalid": 0,
+        "snapshot": {
+          "bytes": 166310,
+          "pages": 2,
+          "truncated": false,
+          "reportedTotal": 111,
+          "invalidRecords": 0,
+          "storageFailure": false,
+          "identityComplete": true,
+          "consistencyWarnings": [
+            "NON_ATOMIC_PAGINATION"
+          ],
+          "duplicateIdentities": 0,
+          "enumerationComplete": true,
+          "lifecycleAuthoritative": false,
+          "observedIdentityCount": 111
+        },
+        "failurecode": null,
+        "startedat": "2026-12-05T23:11:58.675Z",
+        "finishedat": "2026-12-05T23:12:01.735Z",
+        "progress": {
+          "inserted": 5
+        }
+      },
+      {
+        "id": "d209cef5-4e9b-4de4-bb88-4b17c6c83e76",
+        "huntid": "b8119e1f-4936-45a8-bf0d-5c4f77ff7114",
+        "sourceid": "717c30a1-b99b-4d0b-be99-bd726b2f9f97",
+        "userid": "u_1796509263411_b82813d88ef3",
+        "revision": 1,
+        "status": "succeeded",
+        "attempts": 1,
+        "retrieved": 42,
+        "invalid": 0,
+        "snapshot": {
+          "bytes": 718344,
+          "pages": 1,
+          "terminal": true,
+          "truncated": false,
+          "budgetFailure": null,
+          "reportedTotal": null,
+          "invalidRecords": 0,
+          "storageFailure": false,
+          "identityComplete": true,
+          "transportFailure": null,
+          "consistencyWarnings": [
+            "NON_ATOMIC_PAGINATION"
+          ],
+          "duplicateIdentities": 0,
+          "enumerationComplete": true,
+          "lifecycleAuthoritative": false,
+          "observedIdentityCount": 42
+        },
+        "failurecode": null,
+        "startedat": "2026-12-05T23:12:01.784Z",
+        "finishedat": "2026-12-05T23:12:06.800Z",
+        "progress": {
+          "inserted": 10
+        }
+      }
+    ]
+  },
+  "indexing": {
+    "availableDocuments": 60,
+    "indexedDocuments": 60,
+    "pendingDocuments": 0,
+    "staleDocuments": 0,
+    "failedDocuments": 0,
+    "failuresTracked": true,
+    "validChunks": 375,
+    "activeEmbeddingModel": "Xenova/all-MiniLM-L6-v2",
+    "embeddingDimension": 384,
+    "processingVersion": "rag-v1-04eaebe99a6b80b830b2efc5b526d84a1740e5d54ecc0d6d1c19ba7781f0cdfa",
+    "ready": true,
+    "statusLoadsModel": false,
+    "indexingReadiness": {
+      "storage": "ready",
+      "model": "not_checked",
+      "requiresExplicitCommand": false
+    },
+    "automaticIndexing": true,
+    "workerAvailable": true,
+    "indexingState": "ready",
+    "indexingDocuments": 0,
+    "coolingDocuments": 0,
+    "durationFromFirstCommitMs": 141914,
+    "documentEmbeddingCalls": 375
+  },
+  "opportunities": {
+    "retained": 60,
+    "providers": {
+      "smartrecruiters": 5,
+      "lever": 19,
+      "ashby": 19,
+      "greenhouse": 17
+    },
+    "geography": {
+      "india": 52,
+      "india_remote": 8
+    },
+    "experience": {
+      "senior": 29,
+      "unknown": 15,
+      "junior": 6,
+      "internship": 4,
+      "entry_level": 1,
+      "experienced": 5
+    },
+    "employment": {
+      "full_time": 41,
+      "internship": 3,
+      "unknown": 16
+    },
+    "confirmedZeroExperience": 1,
+    "internships": 4
+  },
+  "applicationEvidence": [
+    {
+      "provider": "smartrecruiters",
+      "title": "Staff Engineer - Full Stack",
+      "company": "Freshworks",
+      "hostedUrl": "https://jobs.smartrecruiters.com/Freshworks/744000154351019-staff-engineer-full-stack?oga=true",
+      "applicationUrl": "https://jobs.smartrecruiters.com/Freshworks/744000154351019-staff-engineer-full-stack?oga=true",
+      "missingApplicationUrl": false,
+      "check": {
+        "status": "not_verified",
+        "reason": "RESTRICTED",
+        "kind": "application"
+      },
+      "submitted": false
+    },
+    {
+      "provider": "lever",
+      "title": "SDE (Automation & Quality Focus)",
+      "company": "Drivetrain",
+      "hostedUrl": "https://jobs.lever.co/drivetrain/6a56a48c-32e0-43ee-ac4b-b6638c83f81f",
+      "applicationUrl": "https://jobs.lever.co/drivetrain/6a56a48c-32e0-43ee-ac4b-b6638c83f81f/apply",
+      "missingApplicationUrl": false,
+      "check": {
+        "status": "public_http_200",
+        "url": "https://jobs.lever.co/drivetrain/6a56a48c-32e0-43ee-ac4b-b6638c83f81f/apply",
+        "kind": "application"
+      },
+      "submitted": false
+    },
+    {
+      "provider": "ashby",
+      "title": "Backend Engineer - API Team",
+      "company": "Sarvam AI",
+      "hostedUrl": "https://jobs.ashbyhq.com/sarvam/f46a00ea-a25b-478d-92b9-7a2deb129f5b",
+      "applicationUrl": "https://jobs.ashbyhq.com/sarvam/f46a00ea-a25b-478d-92b9-7a2deb129f5b/application",
+      "missingApplicationUrl": false,
+      "check": {
+        "status": "public_http_200",
+        "url": "https://jobs.ashbyhq.com/sarvam/f46a00ea-a25b-478d-92b9-7a2deb129f5b/application",
+        "kind": "application"
+      },
+      "submitted": false
+    },
+    {
+      "provider": "greenhouse",
+      "title": "Senior AI Engineer - Enterprise Agentic Systems",
+      "company": "Rubrik",
+      "hostedUrl": "https://www.rubrik.com/company/careers/departments/job.8273724?gh_jid=8273724",
+      "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8273724?gh_jid=8273724",
+      "missingApplicationUrl": false,
+      "check": {
+        "status": "public_http_200",
+        "url": "https://www.rubrik.com/company/careers/departments/job.8273724?gh_jid=8273724",
+        "kind": "application"
+      },
+      "submitted": false
+    }
+  ],
+  "noOpPreservation": {
+    "beforeHash": "cc4629f4661512221c93d9896b7dfef0ee60fb6b942ec428c8089d16aefbf583",
+    "afterHash": "cc4629f4661512221c93d9896b7dfef0ee60fb6b942ec428c8089d16aefbf583",
+    "embeddingCalls": 0,
+    "unchanged": true
+  },
+  "browserErrors": [],
+  "peakProcessRssMiB": 389.15,
+  "memoryScope": "Acceptance process including model/backend/Vite; excludes PostgreSQL and browser children, not constrained production validation"
+}

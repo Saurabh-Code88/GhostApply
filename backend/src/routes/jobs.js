@@ -1,3 +1,4 @@
+import {DISCOVERY_PROVIDERS} from '../config/discoveryProviders.js'
 import {visibleJobWhere} from '../db/jobVisibility.js'
 import express from 'express'
 import { HttpError, asyncRoute } from '../utils/httpError.js'
@@ -47,7 +48,7 @@ export function createJobsRouter(prisma, { ingestion, fetchLimits = {}, indexWor
     }
     const page = number('page', 1, 100000), limit = number('limit', 20, 100)
     const q = text('q'), source = text('provider')??text('source'), location = text('location'), companySourceId=text('companySourceId'),workplaceType=text('workplaceType')
-    if(source&&!['greenhouse','lever','ashby'].includes(source)||workplaceType&&!['remote','hybrid','onsite','unknown'].includes(workplaceType))throw new HttpError(400,'INVALID_QUERY','Invalid provider or workplace')
+    if(source&&!DISCOVERY_PROVIDERS.includes(source)||workplaceType&&!['remote','hybrid','onsite','unknown'].includes(workplaceType))throw new HttpError(400,'INVALID_QUERY','Invalid provider or workplace')
     if (req.query.today !== undefined && !['true', 'false'].includes(req.query.today)) throw new HttpError(400, 'INVALID_QUERY', 'today must be true or false')
     const metadata = {}
     for (const [name, values] of [['roleCategory', ROLE_CATEGORIES], ['experienceLevel', EXPERIENCE_LEVELS], ['employmentType', EMPLOYMENT_TYPES], ['locationEligibility', ['india', 'india_remote', 'unknown', 'other']]]) {

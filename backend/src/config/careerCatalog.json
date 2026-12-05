@@ -1,0 +1,502 @@
+[
+  {
+    "name": "6sense",
+    "careerUrl": "https://job-boards.greenhouse.io/6sense",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/6sense/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "Abnormal",
+    "careerUrl": "https://job-boards.greenhouse.io/abnormalsecurity",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/abnormalsecurity/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "AlphaSense",
+    "careerUrl": "https://job-boards.greenhouse.io/alphasense",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/alphasense/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "AppViewX",
+    "careerUrl": "https://job-boards.greenhouse.io/appviewx",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/appviewx/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "CloudSEK",
+    "careerUrl": "https://job-boards.greenhouse.io/cloudsek",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/cloudsek/jobs?content=true"
+    },
+    "focus": "Early career evidence previously observed"
+  },
+  {
+    "name": "CommerceIQ",
+    "careerUrl": "https://job-boards.greenhouse.io/commerceiq",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/commerceiq/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "Contentstack",
+    "careerUrl": "https://job-boards.greenhouse.io/contentstack",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/contentstack/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "Databricks",
+    "careerUrl": "https://www.databricks.com",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "Datadog",
+    "careerUrl": "https://www.datadoghq.com",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/datadog/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "DeepIntent",
+    "careerUrl": "https://job-boards.greenhouse.io/deepintent",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/deepintent/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "Druva",
+    "careerUrl": "https://www.druva.com",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/druva/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "Elastic",
+    "careerUrl": "https://www.elastic.co",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/elastic/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "Enterpret",
+    "careerUrl": "https://job-boards.greenhouse.io/enterpret",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/enterpret/jobs?content=true"
+    },
+    "focus": "Early career evidence previously observed"
+  },
+  {
+    "name": "Fivetran",
+    "careerUrl": "https://www.fivetran.com",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/fivetran/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "FourKites",
+    "careerUrl": "https://job-boards.greenhouse.io/fourkites",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/fourkites/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "Glance",
+    "careerUrl": "https://job-boards.greenhouse.io/glance",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/glance/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "GoGuardian",
+    "careerUrl": "https://job-boards.greenhouse.io/goguardian",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/goguardian/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "Graviton Research Capital",
+    "careerUrl": "https://job-boards.greenhouse.io/gravitonresearchcapital",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/gravitonresearchcapital/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "Groww",
+    "careerUrl": "https://job-boards.greenhouse.io/groww",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/groww/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "HackerRank",
+    "careerUrl": "https://job-boards.greenhouse.io/hackerrank",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/hackerrank/jobs?content=true"
+    },
+    "focus": "Early career evidence previously observed"
+  },
+  {
+    "name": "Harness",
+    "careerUrl": "https://www.harness.io",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/harnessinc/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "HighRadius",
+    "careerUrl": "https://job-boards.greenhouse.io/highradius",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/highradius/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "InMobi",
+    "careerUrl": "https://job-boards.greenhouse.io/inmobi",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/inmobi/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "Karya",
+    "careerUrl": "https://job-boards.greenhouse.io/karya",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/karya/jobs?content=true"
+    },
+    "focus": "Early career evidence previously observed"
+  },
+  {
+    "name": "MongoDB",
+    "careerUrl": "https://job-boards.greenhouse.io/mongodb",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/mongodb/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "Netradyne",
+    "careerUrl": "https://job-boards.greenhouse.io/netradyne",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/netradyne/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "Netskope",
+    "careerUrl": "https://job-boards.greenhouse.io/netskope",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/netskope/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "NK Securities Research",
+    "careerUrl": "https://job-boards.greenhouse.io/nksecuritiesresearch",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/nksecuritiesresearch/jobs?content=true"
+    },
+    "focus": "Early career evidence previously observed"
+  },
+  {
+    "name": "Observe.AI",
+    "careerUrl": "https://job-boards.greenhouse.io/observeai",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/observeai/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "Prodigal",
+    "careerUrl": "https://job-boards.greenhouse.io/prodigal",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/prodigal/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "Project44",
+    "careerUrl": "https://job-boards.greenhouse.io/project44",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/project44/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "PubMatic",
+    "careerUrl": "https://job-boards.greenhouse.io/pubmatic",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/pubmatic/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "Reltio",
+    "careerUrl": "https://job-boards.greenhouse.io/reltio",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/reltio/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "Sahaj Software",
+    "careerUrl": "https://job-boards.greenhouse.io/sahajsoftware",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/sahajsoftware/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "SingleStore",
+    "careerUrl": "https://job-boards.greenhouse.io/singlestore",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/singlestore/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "StarTree",
+    "careerUrl": "https://job-boards.greenhouse.io/startree",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/startree/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "Sumo Logic",
+    "careerUrl": "https://job-boards.greenhouse.io/sumologic",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/sumologic/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "Careers at Tide",
+    "careerUrl": "https://job-boards.greenhouse.io/tide",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/tide/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "Tower Research Capital",
+    "careerUrl": "https://job-boards.greenhouse.io/towerresearchcapital",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/towerresearchcapital/jobs?content=true"
+    },
+    "focus": "India technology discovery candidate; current suitability unconfirmed"
+  },
+  {
+    "name": "TrueFoundry",
+    "careerUrl": "https://job-boards.greenhouse.io/truefoundry",
+    "verification": {
+      "kind": "historical_public_ATS_API",
+      "at": "2026-12-01T14:03:15.041Z",
+      "evidenceUrl": "https://boards-api.greenhouse.io/v1/boards/truefoundry/jobs?content=true"
+    },
+    "focus": "Early career evidence previously observed"
+  },
+  {
+    "name": "Razorpay",
+    "careerUrl": "https://razorpay.com/careers/",
+    "verification": {
+      "kind": "Session_01G1_official_page_and_public_feed",
+      "at": "2026-12-05",
+      "evidenceUrl": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited"
+    },
+    "focus": "India software discovery candidate; current availability unconfirmed"
+  },
+  {
+    "name": "Rubrik",
+    "careerUrl": "https://www.rubrik.com/company/careers",
+    "verification": {
+      "kind": "Session_01G1_official_page_and_public_feed",
+      "at": "2026-12-05",
+      "evidenceUrl": "https://job-boards.greenhouse.io/rubrik"
+    },
+    "focus": "India software discovery candidate; current availability unconfirmed"
+  },
+  {
+    "name": "Hevo Data",
+    "careerUrl": "https://hevodata.com/careers/",
+    "verification": {
+      "kind": "Session_01G1_official_page_and_public_feed",
+      "at": "2026-12-05",
+      "evidenceUrl": "https://jobs.lever.co/hevodata"
+    },
+    "focus": "India software discovery candidate; current availability unconfirmed"
+  },
+  {
+    "name": "Sarvam AI",
+    "careerUrl": "https://www.sarvam.ai/careers",
+    "verification": {
+      "kind": "Session_01G1_official_page_and_public_feed",
+      "at": "2026-12-05",
+      "evidenceUrl": "https://jobs.ashbyhq.com/sarvam"
+    },
+    "focus": "India software discovery candidate; current availability unconfirmed"
+  },
+  {
+    "name": "Composio",
+    "careerUrl": "https://composio.dev/careers",
+    "verification": {
+      "kind": "Session_01G1_official_page_and_public_feed",
+      "at": "2026-12-05",
+      "evidenceUrl": "https://jobs.ashbyhq.com/composio"
+    },
+    "focus": "India software discovery candidate; current availability unconfirmed"
+  },
+  {
+    "name": "Drivetrain",
+    "careerUrl": "https://jobs.lever.co/drivetrain",
+    "verification": {
+      "kind": "Session_01G1_official_page_and_public_feed",
+      "at": "2026-12-05",
+      "evidenceUrl": "https://jobs.lever.co/drivetrain"
+    },
+    "focus": "India software discovery candidate; current availability unconfirmed"
+  },
+  {
+    "name": "Meesho",
+    "careerUrl": "https://jobs.lever.co/meesho",
+    "verification": {
+      "kind": "Session_01G1_official_page_and_public_feed",
+      "at": "2026-12-05",
+      "evidenceUrl": "https://jobs.lever.co/meesho"
+    },
+    "focus": "India software discovery candidate; current availability unconfirmed"
+  },
+  {
+    "name": "Freshworks",
+    "careerUrl": "https://www.freshworks.com/company/careers/",
+    "verification": {
+      "kind": "official_career_page_resolved",
+      "at": "2026-12-05T22:09:09.301Z",
+      "evidenceUrl": "https://careers.smartrecruiters.com/Freshworks"
+    },
+    "focus": "India technology discovery candidate; confirm current suitability and application evidence"
+  },
+  {
+    "name": "Bosch Group",
+    "careerUrl": "https://careers.smartrecruiters.com/BoschGroup",
+    "verification": {
+      "kind": "bounded_public_posting_API_read",
+      "at": "2026-12-05T22:09:09.303Z",
+      "evidenceUrl": "https://api.smartrecruiters.com/v1/companies/boschgroup/postings?limit=100&offset=0"
+    },
+    "focus": "India technology discovery candidate; confirm current suitability and application evidence"
+  },
+  {
+    "name": "New Street Technologies",
+    "careerUrl": "https://newstreettech.com/careers/software-engineer-android",
+    "verification": {
+      "kind": "official_job_detail_HTML_read",
+      "at": "2026-12-05T22:09:09.303Z",
+      "evidenceUrl": "https://newstreettech.com/careers/software-engineer-android"
+    },
+    "focus": "India technology discovery candidate; confirm current suitability and application evidence"
+  }
+]

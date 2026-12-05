@@ -1,0 +1,22 @@
+{
+  "checkedAt": "2026-12-05T22:21:02.855Z",
+  "passed": false,
+  "mode": "Live public APIs and permitted static career pages; real cached MiniLM; synthetic personal-v4 demo account; no application submissions or paid generation",
+  "resolutions": [],
+  "observations": [],
+  "queries": [],
+  "screenshots": [],
+  "persistentResources": {
+    "project": "ghostapply-v4-personal",
+    "container": "ghostapply-v4-personal-postgres",
+    "volume": "ghostapply_v4_personal_data",
+    "database": "ghostapply_v4_personal",
+    "port": 5434,
+    "retained": true
+  },
+  "failure": {
+    "code": "TimeoutError"
+  },
+  "peakProcessRssMiB": 277.8,
+  "memoryScope": "Acceptance process including model/backend/Vite; excludes PostgreSQL and browser children, not constrained production validation"
+}

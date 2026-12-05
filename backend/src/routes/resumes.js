@@ -13,7 +13,9 @@ export function createResumesRouter({ prisma, resumes, profile, candidateProfile
     destination: (req, file, done) => { mkdir(uploadDirectory, { recursive: true }).then(() => done(null, uploadDirectory), done) },
     filename: (req, file, done) => done(null, randomUUID())
   })
-  const upload = multer({ storage, limits: { fileSize: 5 * 1024 * 1024, files: 1, fields: 0, parts: 1, fieldNameSize: 100, headerPairs: 32 }, fileFilter: pdfFileFilter })
+  // Busboy emits partsLimit at the boundary after its last accepted part.
+  // files/fields still enforce exactly one file and no text fields.
+  const upload = multer({ storage, limits: { fileSize: 5 * 1024 * 1024, files: 1, fields: 0, parts: 2, fieldNameSize: 100, headerPairs: 32 }, fileFilter: pdfFileFilter })
   router.get('/', asyncRoute(async (req, res) => {
     const resume = await prisma.resume.findFirst({ where: { userId: req.user.userId }, select: { id: true, createdAt: true, updatedAt: true } })
     res.json({ resume })

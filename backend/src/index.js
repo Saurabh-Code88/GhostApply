@@ -5,7 +5,7 @@ import { createAutomaticIndexer } from './services/automaticIndex.js'
 import { ragConfig } from './config/rag.js'
 import {assertProductionSchema,startupDiagnostic} from './config/startup.js'
 
-export async function startServer({ env = process.env, loadDatabase = () => import('./db/client.js') } = {}) {
+export async function startServer({ env = process.env, loadDatabase = () => import('./db/client.js'),host='0.0.0.0' } = {}) {
   const config = runtimeConfig(env)
   if (!env.DATABASE_URL) throw new Error('DATABASE_URL is required')
   const database = await loadDatabase()
@@ -22,7 +22,7 @@ export async function startServer({ env = process.env, loadDatabase = () => impo
     indexWorker=createAutomaticIndexer({pool:database.default,config:ragConfig(env),onDemand:config.onDemandIndexing})
     const app = createApp({ ...database, pool: database.default, env, indexWorker })
     const server = await new Promise((resolve, reject) => {
-      const http = app.listen(config.port, '0.0.0.0', () => resolve(http))
+      const http = app.listen(config.port, host, () => resolve(http))
       http.once('error', reject)
     })
     const close = async () => {

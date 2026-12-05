@@ -1,3 +1,4 @@
+import {DISCOVERY_PROVIDERS} from '../config/discoveryProviders.js'
 import { HttpError } from '../utils/httpError.js'
 import { ROLE_CATEGORIES, EXPERIENCE_LEVELS, EMPLOYMENT_TYPES } from '../utils/jobDocument.js'
 import { verifiedEmployers } from '../config/greenhouse.js'
@@ -26,7 +27,7 @@ export function understandQuery(input,employers=verifiedEmployers) {
   if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).some(k=>!['query','filters','limit','useResume'].includes(k)))throw new HttpError(400,'INVALID_QUERY','Unsupported search request')
   const {query,filters={},limit=5,useResume=false}=input
   if(typeof query!=='string'||!query.trim()||query.length>800||!Number.isInteger(limit)||limit<1||limit>10||typeof useResume!=='boolean'||!filters||typeof filters!=='object'||Array.isArray(filters))throw new HttpError(400,'INVALID_QUERY','Use a question up to 800 characters, limit 1-10 and valid filters')
-  const enums={provider:['greenhouse','lever','ashby'],workplaceType:['remote','hybrid','onsite','unknown'],roleCategory:ROLE_CATEGORIES,experienceLevel:EXPERIENCE_LEVELS,employmentType:EMPLOYMENT_TYPES,locationEligibility:['india','india_remote','other','unknown']}
+  const enums={provider:DISCOVERY_PROVIDERS,workplaceType:['remote','hybrid','onsite','unknown'],roleCategory:ROLE_CATEGORIES,experienceLevel:EXPERIENCE_LEVELS,employmentType:EMPLOYMENT_TYPES,locationEligibility:['india','india_remote','other','unknown']}
   const allowed=[...Object.keys(enums),'roleCategories','location','company','companySourceId','remote','minExperienceYears','maxExperienceYears','fetchedWithinDays']
   for(const [name,value] of Object.entries(filters)){
     if(!allowed.includes(name))throw new HttpError(400,'INVALID_QUERY','Unsupported filter')

@@ -1,4 +1,5 @@
 import {validateUnifiedFlow} from './unifiedFlow.mjs'
+import {validateCareerFlow} from './careerFlow.mjs'
 // Disposable DB only. Never loads .env or an operator connection string.
 import assert from 'node:assert/strict'
 import {execFile} from 'node:child_process'
@@ -21,7 +22,8 @@ const report={checkedAt:new Date().toISOString(),checks:[],resources:{created:[]
 const docker=async args=>(await exec('docker',args,{timeout:120000,maxBuffer:4*1024*1024})).stdout.trim()
 const check=(name)=>{report.checks.push(name);console.log('PASS '+name)}
 let pool,service,server
-const cache=new URL('../.cache/',import.meta.url),reportUrl=new URL('../../docs/SESSION_01F_INTEGRATION.json',import.meta.url)
+const cache=new URL('../.cache/',import.meta.url),reportUrl=new URL('../../docs/'+(process.env.VALIDATION_REPORT_PREFIX||'SESSION_01F')+'_INTEGRATION.json',import.meta.url)
+report.screenshotDirectory=process.env.VALIDATION_REPORT_PREFIX?'screenshots/sprint01-integration/':'screenshots/session01f/'
 await mkdir(cache,{recursive:true})
 try{
  await docker(['image','inspect','pgvector/pgvector:pg16'])
@@ -197,6 +199,7 @@ try{
  assert.equal(response.status,503);assert.equal((await response.json()).error.code,'HUNT_ACTIVATION_GATED')
  check('Default application cannot activate multi-source hunts or leak provider rows into existing workflows')
  await validateUnifiedFlow({pool,check,report})
+ if(process.env.VALIDATION_REPORT_PREFIX==='SPRINT_01')await validateCareerFlow({pool,check,report})
  report.passed=true
 }catch(error){report.failureCode=error.code||error.name;await writeFile(new URL(prefix+'-error.log',cache),String(error.stack||error));process.exitCode=1}
 finally{

@@ -1,0 +1,45 @@
+{
+  "checkedAt": "2026-12-05T22:04:31.347Z",
+  "results": [
+    {
+      "url": "https://www.freshworks.com/company/careers/",
+      "status": "resolved",
+      "sources": [
+        {
+          "provider": "smartrecruiters",
+          "region": "global",
+          "token": "freshworks",
+          "key": "smartrecruiters:global:freshworks"
+        }
+      ],
+      "evidence": [
+        {
+          "method": "official_link",
+          "url": "https://careers.smartrecruiters.com/Freshworks",
+          "from": "https://www.freshworks.com/company/careers/"
+        }
+      ]
+    },
+    {
+      "url": "https://newstreettech.com/careers/software-engineer-android",
+      "status": "unsupported",
+      "code": "UNSUPPORTED_CAREER_PAGE",
+      "sources": [],
+      "evidence": []
+    },
+    {
+      "url": "https://avancerpi.com/careers/",
+      "status": "unsupported",
+      "code": "UNSUPPORTED_CAREER_PAGE",
+      "sources": [],
+      "evidence": []
+    },
+    {
+      "url": "https://dview.io/careers",
+      "status": "unsupported",
+      "code": "UNSUPPORTED_CAREER_PAGE",
+      "sources": [],
+      "evidence": []
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "checkedAt": "2026-12-05T23:16:59.735Z",
+  "checks": [
+    "Additive migration preserves all legacy column values, vectors, chunks, histories and unowned ownership",
+    "Owner source uniqueness, cross-owner rejection, revisions, enable/disable and explicit idempotent configured-catalog import",
+    "Mixed-provider serial hunt, regional identity isolation, public listing visibility, durable per-source progress and idempotency keys",
+    "Provider-neutral refetch preserves existing Greenhouse ID, application history, document/hash/index markers and embedding bytes",
+    "Rate limiting affects one source without discarding another source success",
+    "URL collisions are explicit durable outcomes and never transfer application state or overwrite another vacancy",
+    "Expired lease recovery fences stale writers and resumes per-job observations idempotently",
+    "Startup recovery resumes abandoned work without idle polling; expired run deadlines settle durably",
+    "Configuration changes invalidate in-flight writes; queued cancellation durably settles all progress",
+    "Lifecycle rejects unsafe observations; trusted synthetic authority needs two observations 24h apart; reappearance resets evidence without status changes",
+    "Soft removal prevents selection and retains attributed historical jobs",
+    "Authenticated HTTP 202 returns before completion; durable progress, global concurrent rejection, active cancellation and CORS methods are correct",
+    "Default application cannot activate multi-source hunts or leak provider rows into existing workflows",
+    "Unified HTTP source creation and 202 hunt persist all providers, separate Lever regions, and exclude unlisted Ashby jobs",
+    "Actual automatic indexing covers four sources; unchanged refetch preserves IDs, hashes and every chunk vector without embedding calls",
+    "Mixed vector/lexical/hybrid and personalized retrieval, strict filters, owned company intent, hybrid geography, original links and citation rejection pass",
+    "Changed documents index incrementally; independent provider 429 leaves partial success and existing searchable data intact",
+    "Legacy synchronous discovery and durable hunts reject concurrent admission in both directions",
+    "Real browser adds a source, starts a durable hunt, restores it after refresh, renders unified jobs and original links at desktop/mobile widths",
+    "Career resolver proofs are owner-bound; bulk source saving and duplicate detection persist both new provider types"
+  ],
+  "resources": {
+    "created": [
+      "ghostapply-01f-1796512619735-network",
+      "ghostapply-01f-1796512619735-data",
+      "ghostapply-01f-1796512619735-postgres"
+    ],
+    "removed": [
+      "ghostapply-01f-1796512619735-postgres",
+      "ghostapply-01f-1796512619735-data",
+      "ghostapply-01f-1796512619735-network"
+    ]
+  },
+  "passed": false,
+  "screenshotDirectory": "screenshots/sprint01-integration/",
+  "migrationPreservation": {
+    "legacyColumnProjectionSha256": "d05d5b1014918cb0ee5d3891ed58bb869ddc5fb810d0b6211b1fad1b838e8381",
+    "matching": true,
+    "tables": 9
+  },
+  "screenshots": [
+    "screenshots/sprint01-integration/01-watchlist-desktop.png",
+    "screenshots/sprint01-integration/02-hunt-progress-refresh.png",
+    "screenshots/sprint01-integration/03-unified-results-desktop.png",
+    "screenshots/sprint01-integration/04-watchlist-mobile.png",
+    "screenshots/sprint01-integration/05-personalized-search-citations.png"
+  ],
+  "unified": {
+    "indexedProviders": 3,
+    "regionalSources": 4,
+    "embeddingCalls": 13,
+    "externalEmployerRequests": 0,
+    "paidLlmRequests": 0
+  },
+  "failureCode": "ERR_ASSERTION"
+}

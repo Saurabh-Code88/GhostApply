@@ -3,6 +3,9 @@
 .watchlist-panel .section-heading{justify-content:space-between;flex-wrap:wrap}
 .watchlist-add{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto auto;align-items:end;gap:12px;margin:20px 0}
 .watchlist-sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.watchlist-panel>.watchlist-sources{max-height:28rem;overflow:auto}
+.watchlist-panel [aria-label="Bulk company onboarding"] .watchlist-sources{max-height:36rem;overflow:auto}
+.watchlist-panel textarea,.watchlist-panel select{max-width:100%;width:100%}
 .watchlist-source{min-width:0;border:1px solid var(--border);border-radius:8px;padding:16px;background:var(--background)}
 .source-select{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.source-select input{width:auto;margin:0}.source-select strong{font-size:13px}
 .watchlist-panel p,.watchlist-panel strong{overflow-wrap:anywhere}.watchlist-panel .composer-actions{flex-wrap:wrap;gap:8px;margin-top:14px}
