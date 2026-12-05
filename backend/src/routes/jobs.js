@@ -60,7 +60,7 @@ export function createJobsRouter(prisma, { ingestion, fetchLimits = {}, indexWor
       ...(req.query.today === 'true' ? { createdAt: indiaDayBounds() } : {}) }
     const [jobs, total] = await Promise.all([prisma.job.findMany({ where, select: selected,
       orderBy: [{ createdAt: 'desc' }, { id: 'desc' }], skip: (page - 1) * limit, take: limit }), prisma.job.count({ where })])
-    res.json({ jobs:jobs.map(job=>({...job,applicationUrl:job.applicationUrl??job.providerMetadata?.hostedUrl??job.url,hostedUrl:job.providerMetadata?.hostedUrl??job.url,workplaceType:job.providerMetadata?.location?.workplaceType??'unknown'})), total, page, limit, todayTimezone: 'Asia/Kolkata' })
+    res.json({ jobs:jobs.map(job=>({...job,applicationUrl:job.applicationUrl??(job.source==='greenhouse'?job.url:null),hostedUrl:job.providerMetadata?.hostedUrl??job.url,workplaceType:job.providerMetadata?.location?.workplaceType??'unknown'})), total, page, limit, todayTimezone: 'Asia/Kolkata' })
   }))
   router.get('/:id', asyncRoute(async (req, res) => {
     const job = await prisma.job.findFirst({ where: jobWhere(req.user.userId, req.params.id), select: selected })

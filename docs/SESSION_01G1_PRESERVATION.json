@@ -1,0 +1,48 @@
+{
+  "checkedAt": "2026-12-05T20:06:26.342Z",
+  "historicalCheckedAt": "2026-12-04T18:58:20.342Z",
+  "historicalSource": "RUNTIME_SECURITY_PRESERVATION.json",
+  "algorithm": "md5 of ordered concatenated md5(to_jsonb(row)::text)",
+  "tables": {
+    "_prisma_migrations": {
+      "count": 7,
+      "hash": "49455054766bef26ba33f9546325f6af"
+    },
+    "candidate_profiles": {
+      "count": 1,
+      "hash": "899429d11ab713237f1c365c59e8cba3"
+    },
+    "job_document_chunks": {
+      "count": 2113,
+      "hash": "459e9df7e0805cf1e2ec7ee5fa509ffc"
+    },
+    "jobs": {
+      "count": 575,
+      "hash": "ce8f61fbd5f95f3f9a8211e60b627a11"
+    },
+    "outreach_logs": {
+      "count": 0,
+      "hash": null
+    },
+    "rag_index_attempts": {
+      "count": 0,
+      "hash": null
+    },
+    "resumes": {
+      "count": 3,
+      "hash": "f61b5fa7ca665b8b962c3c93a0b0bd38"
+    },
+    "schedules": {
+      "count": 0,
+      "hash": null
+    },
+    "users": {
+      "count": 4,
+      "hash": "7b2b01025531a8c9b8b8c599f73f98c5"
+    }
+  },
+  "matchesHistorical": true,
+  "indexDefinitions": 20,
+  "indexDefinitionHash": "376d62a36f94a151ff3fd4ab5b0f2354c4743327f7055c7adc258cf3665b9c2e",
+  "indexesMatchHistorical": true
+}

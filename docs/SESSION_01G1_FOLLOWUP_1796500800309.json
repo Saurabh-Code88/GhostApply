@@ -1,0 +1,826 @@
+{
+  "checkedAt": "2026-12-05T20:00:00.319Z",
+  "purpose": "Complete UI and bounded representative refetch; first 64-document index remains separate evidence",
+  "resources": {
+    "created": [
+      "ghostapply-01g1-followup-1796500800309-network",
+      "ghostapply-01g1-followup-1796500800309-data",
+      "ghostapply-01g1-followup-1796500800309-postgres"
+    ],
+    "removed": [
+      "ghostapply-01g1-followup-1796500800309-postgres",
+      "ghostapply-01g1-followup-1796500800309-data",
+      "ghostapply-01g1-followup-1796500800309-network"
+    ]
+  },
+  "screenshots": [
+    "screenshots/session01g1/07-verified-replacement-board.png",
+    "screenshots/session01g1/04-lever-filter.png",
+    "screenshots/session01g1/05-internships.png",
+    "screenshots/session01g1/08-entry-level-job-details.png",
+    "screenshots/session01g1/06-personalized-live-search.png",
+    "screenshots/session01g1/09-cohort-citation.png"
+  ],
+  "observations": [
+    {
+      "phase": "baseline",
+      "identity": {
+        "provider": "ashby",
+        "region": "global",
+        "token": "sarvam",
+        "key": "ashby:global:sarvam"
+      },
+      "status": "success",
+      "counts": {
+        "retrieved": 47,
+        "invalid": 0,
+        "normalizedRelevant": 19,
+        "duplicateIdentities": 0,
+        "unlisted": 0
+      },
+      "error": null,
+      "durationMs": 532
+    },
+    {
+      "phase": "baseline",
+      "identity": {
+        "provider": "greenhouse",
+        "region": "global",
+        "token": "rubrik",
+        "key": "greenhouse:global:rubrik"
+      },
+      "status": "success",
+      "counts": {
+        "retrieved": 230,
+        "invalid": 0,
+        "normalizedRelevant": 17,
+        "duplicateIdentities": 0,
+        "unlisted": 0
+      },
+      "error": null,
+      "durationMs": 1427
+    },
+    {
+      "phase": "baseline",
+      "identity": {
+        "provider": "lever",
+        "region": "global",
+        "token": "hevodata",
+        "key": "lever:global:hevodata"
+      },
+      "status": "success",
+      "counts": {
+        "retrieved": 42,
+        "invalid": 0,
+        "normalizedRelevant": 10,
+        "duplicateIdentities": 0,
+        "unlisted": 0
+      },
+      "error": null,
+      "durationMs": 3169
+    },
+    {
+      "phase": "refetch",
+      "identity": {
+        "provider": "ashby",
+        "region": "global",
+        "token": "sarvam",
+        "key": "ashby:global:sarvam"
+      },
+      "status": "success",
+      "counts": {
+        "retrieved": 47,
+        "invalid": 0,
+        "normalizedRelevant": 19,
+        "duplicateIdentities": 0,
+        "unlisted": 0
+      },
+      "error": null,
+      "durationMs": 164
+    },
+    {
+      "phase": "refetch",
+      "identity": {
+        "provider": "lever",
+        "region": "global",
+        "token": "hevodata",
+        "key": "lever:global:hevodata"
+      },
+      "status": "success",
+      "counts": {
+        "retrieved": 42,
+        "invalid": 0,
+        "normalizedRelevant": 10,
+        "duplicateIdentities": 0,
+        "unlisted": 0
+      },
+      "error": null,
+      "durationMs": 2995
+    },
+    {
+      "phase": "refetch",
+      "identity": {
+        "provider": "greenhouse",
+        "region": "global",
+        "token": "rubrik",
+        "key": "greenhouse:global:rubrik"
+      },
+      "status": "success",
+      "counts": {
+        "retrieved": 230,
+        "invalid": 0,
+        "normalizedRelevant": 17,
+        "duplicateIdentities": 0,
+        "unlisted": 0
+      },
+      "error": null,
+      "durationMs": 1574
+    },
+    {
+      "phase": "replacement_validation",
+      "identity": {
+        "provider": "greenhouse",
+        "region": "global",
+        "token": "greenlandinvestmentmanagement",
+        "key": "greenhouse:global:greenlandinvestmentmanagement"
+      },
+      "status": "success",
+      "counts": {
+        "retrieved": 7,
+        "invalid": 0,
+        "normalizedRelevant": 2,
+        "duplicateIdentities": 0,
+        "unlisted": 0
+      },
+      "error": null,
+      "durationMs": 357
+    }
+  ],
+  "passed": true,
+  "baselineHunt": {
+    "id": "567dfcc8-3d4a-4181-91aa-f4e678f759ee",
+    "userid": "u_1700000000000_livefollowup",
+    "requestkey": "followup-baseline-1796500800309",
+    "selectionhash": "a9efaf7323d6c4610e74bc6a13a353fb402276cbb8047922b82bfe1d8e145017",
+    "status": "succeeded",
+    "cancelrequested": false,
+    "leaseuntil": null,
+    "attempts": 1,
+    "deadlineat": "2026-12-05T20:15:04.565Z",
+    "createdat": "2026-12-05T20:00:04.565Z",
+    "startedat": "2026-12-05T20:00:04.616Z",
+    "finishedat": "2026-12-05T20:00:12.051Z",
+    "failurecode": null,
+    "sources": [
+      {
+        "id": "ed9235cd-fb9b-4a70-b4db-0213394fa32a",
+        "huntid": "567dfcc8-3d4a-4181-91aa-f4e678f759ee",
+        "sourceid": "52294a08-d53f-410b-93ad-9709e737e464",
+        "userid": "u_1700000000000_livefollowup",
+        "revision": 1,
+        "status": "succeeded",
+        "attempts": 1,
+        "retrieved": 47,
+        "invalid": 0,
+        "snapshot": {
+          "bytes": 471876,
+          "pages": 1,
+          "terminal": true,
+          "truncated": false,
+          "budgetFailure": null,
+          "reportedTotal": null,
+          "invalidRecords": 0,
+          "storageFailure": false,
+          "unlistedRecords": 0,
+          "identityComplete": true,
+          "transportFailure": null,
+          "consistencyWarnings": [],
+          "duplicateIdentities": 0,
+          "enumerationComplete": true,
+          "lifecycleAuthoritative": false,
+          "unknownVisibilityRecords": 0,
+          "observedIdentityCount": 47
+        },
+        "failurecode": null,
+        "startedat": "2026-12-05T20:00:04.634Z",
+        "finishedat": "2026-12-05T20:00:05.690Z",
+        "progress": {
+          "duplicate": 19
+        }
+      },
+      {
+        "id": "ee734070-a78d-46fd-bf79-699abe4afac9",
+        "huntid": "567dfcc8-3d4a-4181-91aa-f4e678f759ee",
+        "sourceid": "35be2de0-9187-4c49-9e13-5839f11c5086",
+        "userid": "u_1700000000000_livefollowup",
+        "revision": 1,
+        "status": "succeeded",
+        "attempts": 1,
+        "retrieved": 230,
+        "invalid": 0,
+        "snapshot": {
+          "bytes": 3092013,
+          "pages": 1,
+          "terminal": true,
+          "truncated": false,
+          "budgetFailure": null,
+          "reportedTotal": 230,
+          "invalidRecords": 0,
+          "storageFailure": false,
+          "identityComplete": true,
+          "transportFailure": null,
+          "consistencyWarnings": [],
+          "duplicateIdentities": 0,
+          "enumerationComplete": true,
+          "lifecycleAuthoritative": false,
+          "observedIdentityCount": 230
+        },
+        "failurecode": null,
+        "startedat": "2026-12-05T20:00:05.717Z",
+        "finishedat": "2026-12-05T20:00:08.295Z",
+        "progress": {
+          "duplicate": 17
+        }
+      },
+      {
+        "id": "fea370cc-a7d7-479a-b52b-de001f991a4c",
+        "huntid": "567dfcc8-3d4a-4181-91aa-f4e678f759ee",
+        "sourceid": "bc1b925e-add6-40cc-a7ef-e4ab4f428f1c",
+        "userid": "u_1700000000000_livefollowup",
+        "revision": 1,
+        "status": "succeeded",
+        "attempts": 1,
+        "retrieved": 42,
+        "invalid": 0,
+        "snapshot": {
+          "bytes": 718344,
+          "pages": 1,
+          "terminal": true,
+          "truncated": false,
+          "budgetFailure": null,
+          "reportedTotal": null,
+          "invalidRecords": 0,
+          "storageFailure": false,
+          "identityComplete": true,
+          "transportFailure": null,
+          "consistencyWarnings": [
+            "NON_ATOMIC_PAGINATION"
+          ],
+          "duplicateIdentities": 0,
+          "enumerationComplete": true,
+          "lifecycleAuthoritative": false,
+          "observedIdentityCount": 42
+        },
+        "failurecode": null,
+        "startedat": "2026-12-05T20:00:08.320Z",
+        "finishedat": "2026-12-05T20:00:12.014Z",
+        "progress": {
+          "duplicate": 10
+        }
+      }
+    ]
+  },
+  "sampleIndexing": {
+    "dryRun": false,
+    "force": false,
+    "jobsConsidered": 63,
+    "jobsAlreadyIndexed": 0,
+    "jobsRequiringIndexing": 63,
+    "jobsSelected": 3,
+    "jobsSuccessfullyIndexed": 3,
+    "chunksGenerated": 15,
+    "embeddingsGenerated": 15,
+    "embeddingsReused": 0,
+    "failedJobs": 0,
+    "skippedJobs": 0,
+    "changedDuringIndexing": 0,
+    "remainingPendingJobs": 60,
+    "durationMs": 2355
+  },
+  "refetchHunt": {
+    "id": "d49919bc-c890-45c0-91f6-30e4a7ca9b78",
+    "userid": "u_1700000000000_livefollowup",
+    "requestkey": "followup-refetch-1796500800309",
+    "selectionhash": "a9efaf7323d6c4610e74bc6a13a353fb402276cbb8047922b82bfe1d8e145017",
+    "status": "succeeded",
+    "cancelrequested": false,
+    "leaseuntil": null,
+    "attempts": 1,
+    "deadlineat": "2026-12-05T20:15:16.113Z",
+    "createdat": "2026-12-05T20:00:16.113Z",
+    "startedat": "2026-12-05T20:00:16.141Z",
+    "finishedat": "2026-12-05T20:00:22.260Z",
+    "failurecode": null,
+    "sources": [
+      {
+        "id": "1a80515e-2a60-4b98-88a8-14ab7ebfffbf",
+        "huntid": "d49919bc-c890-45c0-91f6-30e4a7ca9b78",
+        "sourceid": "52294a08-d53f-410b-93ad-9709e737e464",
+        "userid": "u_1700000000000_livefollowup",
+        "revision": 1,
+        "status": "succeeded",
+        "attempts": 1,
+        "retrieved": 47,
+        "invalid": 0,
+        "snapshot": {
+          "bytes": 471876,
+          "pages": 1,
+          "terminal": true,
+          "truncated": false,
+          "budgetFailure": null,
+          "reportedTotal": null,
+          "invalidRecords": 0,
+          "storageFailure": false,
+          "unlistedRecords": 0,
+          "identityComplete": true,
+          "transportFailure": null,
+          "consistencyWarnings": [],
+          "duplicateIdentities": 0,
+          "enumerationComplete": true,
+          "lifecycleAuthoritative": false,
+          "unknownVisibilityRecords": 0,
+          "observedIdentityCount": 47
+        },
+        "failurecode": null,
+        "startedat": "2026-12-05T20:00:16.159Z",
+        "finishedat": "2026-12-05T20:00:16.840Z",
+        "progress": {
+          "duplicate": 19
+        }
+      },
+      {
+        "id": "3cfefb25-505a-4f6b-b27f-8022e144f3c7",
+        "huntid": "d49919bc-c890-45c0-91f6-30e4a7ca9b78",
+        "sourceid": "bc1b925e-add6-40cc-a7ef-e4ab4f428f1c",
+        "userid": "u_1700000000000_livefollowup",
+        "revision": 1,
+        "status": "succeeded",
+        "attempts": 1,
+        "retrieved": 42,
+        "invalid": 0,
+        "snapshot": {
+          "bytes": 718344,
+          "pages": 1,
+          "terminal": true,
+          "truncated": false,
+          "budgetFailure": null,
+          "reportedTotal": null,
+          "invalidRecords": 0,
+          "storageFailure": false,
+          "identityComplete": true,
+          "transportFailure": null,
+          "consistencyWarnings": [
+            "NON_ATOMIC_PAGINATION"
+          ],
+          "duplicateIdentities": 0,
+          "enumerationComplete": true,
+          "lifecycleAuthoritative": false,
+          "observedIdentityCount": 42
+        },
+        "failurecode": null,
+        "startedat": "2026-12-05T20:00:16.864Z",
+        "finishedat": "2026-12-05T20:00:20.141Z",
+        "progress": {
+          "duplicate": 10
+        }
+      },
+      {
+        "id": "d9f110e6-c55e-4725-84d2-aca26feba2e0",
+        "huntid": "d49919bc-c890-45c0-91f6-30e4a7ca9b78",
+        "sourceid": "35be2de0-9187-4c49-9e13-5839f11c5086",
+        "userid": "u_1700000000000_livefollowup",
+        "revision": 1,
+        "status": "succeeded",
+        "attempts": 1,
+        "retrieved": 230,
+        "invalid": 0,
+        "snapshot": {
+          "bytes": 3092013,
+          "pages": 1,
+          "terminal": true,
+          "truncated": false,
+          "budgetFailure": null,
+          "reportedTotal": 230,
+          "invalidRecords": 0,
+          "storageFailure": false,
+          "identityComplete": true,
+          "transportFailure": null,
+          "consistencyWarnings": [],
+          "duplicateIdentities": 0,
+          "enumerationComplete": true,
+          "lifecycleAuthoritative": false,
+          "observedIdentityCount": 230
+        },
+        "failurecode": null,
+        "startedat": "2026-12-05T20:00:20.164Z",
+        "finishedat": "2026-12-05T20:00:22.237Z",
+        "progress": {
+          "duplicate": 17
+        }
+      }
+    ]
+  },
+  "preservation": {
+    "scope": "Three freshly indexed representative vacancies in followup database; not a claim about the removed first database chunk bytes",
+    "sampleJobs": 3,
+    "beforeSha256": "3ac39ef72e9092cbabd3b59f4074001cd99aba6ce362b7f32ed8eec94d30acba",
+    "afterSha256": "3ac39ef72e9092cbabd3b59f4074001cd99aba6ce362b7f32ed8eec94d30acba",
+    "unchanged": true,
+    "beforeRows": 15,
+    "afterRows": 15,
+    "duplicateInsertions": 0,
+    "embeddingCallsDuringRefetch": 0,
+    "closureEnabled": false
+  },
+  "personalized": {
+    "count": 1,
+    "results": [
+      {
+        "jobId": "3a3a465a-70ea-49dc-922b-156bb4f9df91",
+        "title": "Software Engineer (UI) - Winter Intern",
+        "company": "Rubrik",
+        "provider": "greenhouse",
+        "candidateEligibility": {
+          "status": "known_conflict",
+          "label": "Known eligibility conflict",
+          "requirements": [
+            {
+              "field": "degree",
+              "expected": [
+                "bachelor",
+                "master"
+              ],
+              "candidateValue": "B.Tech",
+              "classification": "required",
+              "sourceIds": [
+                "J1-C2"
+              ],
+              "evidence": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+              "outcome": "unknown",
+              "reason": "Degree alternatives are acceptable routes; preferred degrees are not mandatory exclusions",
+              "citationUnavailable": false
+            },
+            {
+              "field": "fieldOfStudy",
+              "expected": [
+                "Computer Science"
+              ],
+              "candidateValue": "Computer Science and Engineering",
+              "classification": "required",
+              "sourceIds": [
+                "J1-C2"
+              ],
+              "evidence": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+              "outcome": "unknown",
+              "reason": "Field equivalence and related disciplines require verification",
+              "citationUnavailable": false
+            },
+            {
+              "field": "academicEnrollment",
+              "expected": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J1-C2"
+              ],
+              "evidence": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+              "outcome": "unknown",
+              "reason": "Enrollment status is unconfirmed; graduation year does not establish current enrollment",
+              "citationUnavailable": false
+            },
+            {
+              "field": "cgpa",
+              "expected": {
+                "minimum": 8,
+                "scale": null
+              },
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "CGPA 8 and above",
+              "outcome": "unknown",
+              "reason": "Employer grading scale is unstated; no scale or percentage conversion assumed",
+              "citationUnavailable": false
+            },
+            {
+              "field": "graduationYear",
+              "expected": [
+                2027
+              ],
+              "candidateValue": 2026,
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "2027 graduates of Circuital branches only",
+              "outcome": "conflict",
+              "reason": "Only explicit academic cohort years; dates alone are not graduation requirements",
+              "citationUnavailable": false
+            },
+            {
+              "field": "fieldOfStudy",
+              "expected": "2027 graduates of Circuital branches only",
+              "candidateValue": "Computer Science and Engineering",
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "2027 graduates of Circuital branches only",
+              "outcome": "unknown",
+              "reason": "Field equivalence and related disciplines require verification",
+              "citationUnavailable": false
+            },
+            {
+              "field": "internshipAvailable",
+              "expected": true,
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "unknown",
+              "reason": "General availability does not confirm a particular date range or full-time duration",
+              "citationUnavailable": false
+            },
+            {
+              "field": "internshipDates",
+              "expected": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "unknown",
+              "reason": "Specific internship dates are not confirmed by general internship availability",
+              "citationUnavailable": false
+            },
+            {
+              "field": "onsiteAvailable",
+              "expected": true,
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "unknown",
+              "reason": "Onsite availability does not establish relocation or work authorization",
+              "citationUnavailable": false
+            }
+          ],
+          "conflicts": [
+            {
+              "field": "graduationYear",
+              "expected": [
+                2027
+              ],
+              "candidateValue": 2026,
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "2027 graduates of Circuital branches only",
+              "outcome": "conflict",
+              "reason": "Only explicit academic cohort years; dates alone are not graduation requirements",
+              "citationUnavailable": false
+            }
+          ],
+          "unknowns": [
+            {
+              "field": "degree",
+              "expected": [
+                "bachelor",
+                "master"
+              ],
+              "candidateValue": "B.Tech",
+              "classification": "required",
+              "sourceIds": [
+                "J1-C2"
+              ],
+              "evidence": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+              "outcome": "unknown",
+              "reason": "Degree alternatives are acceptable routes; preferred degrees are not mandatory exclusions",
+              "citationUnavailable": false
+            },
+            {
+              "field": "fieldOfStudy",
+              "expected": [
+                "Computer Science"
+              ],
+              "candidateValue": "Computer Science and Engineering",
+              "classification": "required",
+              "sourceIds": [
+                "J1-C2"
+              ],
+              "evidence": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+              "outcome": "unknown",
+              "reason": "Field equivalence and related disciplines require verification",
+              "citationUnavailable": false
+            },
+            {
+              "field": "academicEnrollment",
+              "expected": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J1-C2"
+              ],
+              "evidence": "Currently pursuing a Bachelor’s or Master’s degree in Computer Science or a related field",
+              "outcome": "unknown",
+              "reason": "Enrollment status is unconfirmed; graduation year does not establish current enrollment",
+              "citationUnavailable": false
+            },
+            {
+              "field": "cgpa",
+              "expected": {
+                "minimum": 8,
+                "scale": null
+              },
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "CGPA 8 and above",
+              "outcome": "unknown",
+              "reason": "Employer grading scale is unstated; no scale or percentage conversion assumed",
+              "citationUnavailable": false
+            },
+            {
+              "field": "fieldOfStudy",
+              "expected": "2027 graduates of Circuital branches only",
+              "candidateValue": "Computer Science and Engineering",
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "2027 graduates of Circuital branches only",
+              "outcome": "unknown",
+              "reason": "Field equivalence and related disciplines require verification",
+              "citationUnavailable": false
+            },
+            {
+              "field": "internshipAvailable",
+              "expected": true,
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "unknown",
+              "reason": "General availability does not confirm a particular date range or full-time duration",
+              "citationUnavailable": false
+            },
+            {
+              "field": "internshipDates",
+              "expected": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "unknown",
+              "reason": "Specific internship dates are not confirmed by general internship availability",
+              "citationUnavailable": false
+            },
+            {
+              "field": "onsiteAvailable",
+              "expected": true,
+              "candidateValue": null,
+              "classification": "required",
+              "sourceIds": [
+                "J1-C1"
+              ],
+              "evidence": "Available from January 2027 to May 2027 in Bangalore for the onsite internship (No remote options)",
+              "outcome": "unknown",
+              "reason": "Onsite availability does not establish relocation or work authorization",
+              "citationUnavailable": false
+            }
+          ],
+          "confirmedSkillMatches": [],
+          "limitations": [
+            "Eligibility scans the full current employer document independently of displayed qualifications; uncitable requirements remain verification checks. This is not guaranteed eligibility or hiring probability.",
+            "Missing candidate skills are not confirmed mismatches. Only saved user-confirmed fields establish candidate facts."
+          ]
+        },
+        "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+        "hostedUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157"
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "J1-C1",
+        "retrievalSession": "90c574ab-269e-475c-85c9-2bd049217e65",
+        "jobId": "3a3a465a-70ea-49dc-922b-156bb4f9df91",
+        "chunkId": "12f88f8ab84f6f2535644d488417dbef99aba320e51a7ba3592dee12b25a0edc",
+        "documentHash": "463915445e0d84b6e83dbd9cb5efbcabf44621decb4633910dbfbbb2472b0920",
+        "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+        "hostedUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+        "provider": "greenhouse",
+        "region": "global",
+        "title": "Software Engineer (UI) - Winter Intern",
+        "company": "Rubrik"
+      },
+      {
+        "sourceId": "J1-C2",
+        "retrievalSession": "90c574ab-269e-475c-85c9-2bd049217e65",
+        "jobId": "3a3a465a-70ea-49dc-922b-156bb4f9df91",
+        "chunkId": "94f86483aaadaf994aa5eca2182cdc3f59948892100bdc37e773517c9982b0f5",
+        "documentHash": "463915445e0d84b6e83dbd9cb5efbcabf44621decb4633910dbfbbb2472b0920",
+        "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+        "hostedUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+        "provider": "greenhouse",
+        "region": "global",
+        "title": "Software Engineer (UI) - Winter Intern",
+        "company": "Rubrik"
+      },
+      {
+        "sourceId": "J1-R2",
+        "retrievalSession": "90c574ab-269e-475c-85c9-2bd049217e65",
+        "jobId": "3a3a465a-70ea-49dc-922b-156bb4f9df91",
+        "chunkId": "37816ef11706400892854ea65d77e502d5a4eca69ec5c9d5357def63d0c4acc5",
+        "documentHash": "463915445e0d84b6e83dbd9cb5efbcabf44621decb4633910dbfbbb2472b0920",
+        "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+        "hostedUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+        "provider": "greenhouse",
+        "region": "global",
+        "title": "Software Engineer (UI) - Winter Intern",
+        "company": "Rubrik"
+      }
+    ],
+    "candidateSummary": {
+      "enabled": true,
+      "profileState": "confirmed",
+      "ranking": "Eligibility orders a bounded relevance shortlist of up to ten vacancies; mandatory search filters remain unchanged",
+      "hiddenByEligibility": 0,
+      "lowerRanked": []
+    },
+    "resumeSummary": {
+      "used": true,
+      "skills": [
+        "Node.js",
+        "React",
+        "PostgreSQL",
+        "TypeScript",
+        "JavaScript",
+        "Python"
+      ],
+      "selectedPassages": 0,
+      "limitation": "Selected literal skills/project statements only; absence is not proof of lacking a skill. No sensitive attributes inferred."
+    }
+  },
+  "replacementValidation": {
+    "identity": {
+      "provider": "greenhouse",
+      "region": "global",
+      "token": "greenlandinvestmentmanagement",
+      "key": "greenhouse:global:greenlandinvestmentmanagement"
+    },
+    "status": "valid",
+    "counts": {
+      "retrieved": 7,
+      "invalid": 0,
+      "normalizedRelevant": 2,
+      "duplicateIdentities": 0,
+      "unlisted": 0
+    },
+    "error": null
+  },
+  "applicationNavigation": [
+    {
+      "provider": "greenhouse",
+      "jobId": "3a3a465a-70ea-49dc-922b-156bb4f9df91",
+      "expected": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+      "actual": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+      "httpStatus": 403,
+      "status": "opened",
+      "submitted": false
+    },
+    {
+      "provider": "lever",
+      "jobId": "3405d885-41f7-44a1-bab5-21d6b5099233",
+      "expected": "https://jobs.lever.co/hevodata/6cbbe304-e065-4711-bf3e-756795d2bc2a/apply",
+      "actual": "https://jobs.lever.co/hevodata/6cbbe304-e065-4711-bf3e-756795d2bc2a/apply",
+      "httpStatus": 200,
+      "status": "opened",
+      "submitted": false
+    },
+    {
+      "provider": "ashby",
+      "jobId": "bb9f1bc7-333f-46f7-991c-d68c9a0971c0",
+      "expected": "https://jobs.ashbyhq.com/sarvam/f46a00ea-a25b-478d-92b9-7a2deb129f5b/application",
+      "actual": "https://jobs.ashbyhq.com/sarvam/f46a00ea-a25b-478d-92b9-7a2deb129f5b/application",
+      "httpStatus": 200,
+      "status": "opened",
+      "submitted": false
+    }
+  ],
+  "browserErrors": [],
+  "embeddingCalls": 15
+}

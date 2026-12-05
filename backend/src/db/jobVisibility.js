@@ -7,7 +7,9 @@ export const visibleJob = `(j.source='greenhouse' OR (j.source IN ('lever','ashb
  AND EXISTS(SELECT 1 FROM public.company_sources cs WHERE cs.id=j.companysourceid
    AND cs.userid=j.userid AND cs.provider=j.source AND cs.region=j.providerregion AND cs.boardtoken=j.boardtoken)))
  AND j.availability NOT IN ('missing','closed')`
-export const applicationLink = `coalesce(j.applicationurl,j.providermetadata->>'hostedUrl',j.url)`
+// Greenhouse's documented absolute_url is its application page (including v3
+// rows). Other providers' optional apply URLs must remain unknown when absent.
+export const applicationLink = `CASE WHEN j.source='greenhouse' THEN coalesce(j.applicationurl,j.url) ELSE j.applicationurl END`
 export const hostedLink = `coalesce(j.providermetadata->>'hostedUrl',j.url)`
 export const workplace = `coalesce(j.providermetadata->'location'->>'workplaceType','unknown')`
 export const visibleJobWhere = {source:{in:['greenhouse','lever','ashby']},availability:{notIn:['missing','closed']}}

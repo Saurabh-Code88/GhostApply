@@ -1,0 +1,10 @@
+[
+ {"label":"Razorpay","url":"https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited","evidence":"https://razorpay.com/careers/","verification":"Employer's See All Jobs link points to this Greenhouse board."},
+ {"label":"Postman","url":"https://job-boards.greenhouse.io/postman","evidence":"https://www.postman.com/company/careers/","verification":"Employer careers page and previously verified public Greenhouse token; current API validation is recorded separately."},
+ {"label":"Rubrik","url":"https://job-boards.greenhouse.io/rubrik","evidence":"https://www.rubrik.com/company/careers","verification":"Employer careers page and previously verified public Greenhouse token; current API validation is recorded separately."},
+ {"label":"Hevo Data","url":"https://jobs.lever.co/hevodata","evidence":"https://hevodata.com/careers/","verification":"Employer Apply Here links point to jobs.lever.co/hevodata posting URLs."},
+ {"label":"Drivetrain","url":"https://jobs.lever.co/drivetrain","evidence":"https://jobs.lever.co/drivetrain/","verification":"Public employer ATS board lists India engineering roles; current documented API validation is recorded separately."},
+ {"label":"Meesho","url":"https://jobs.lever.co/meesho","evidence":"https://jobs.lever.co/meesho/","verification":"Public employer ATS board links to meesho.io and lists Bangalore engineering roles."},
+ {"label":"Sarvam AI","url":"https://jobs.ashbyhq.com/sarvam","evidence":"https://www.sarvam.ai/careers","verification":"Official employer careers page and public Ashby board; current public API/role correspondence is recorded separately."},
+ {"label":"Composio","url":"https://jobs.ashbyhq.com/composio","evidence":"https://composio.dev/careers","verification":"Employer careers URL redirects to jobs.ashbyhq.com/composio."}
+]

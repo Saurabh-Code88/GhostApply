@@ -1,0 +1,283 @@
+{
+  "checkedAt": "2026-12-05T20:11:39.928Z",
+  "checkpoint": "994a4252daf717161289fc3dc0628c26f9f649be",
+  "decision": "NO_GO_RELIABLE_DAILY_LOCAL_USE",
+  "production": "NO_GO",
+  "reasons": [
+    "Fresher plural intent permits manager results",
+    "India remote query permits onsite results",
+    "AI internship intent admits unrelated internships",
+    "Structured India-remote geography is lost in eligibility review"
+  ],
+  "primary": {
+    "passed": false,
+    "failure": {
+      "code": "Error"
+    },
+    "huntStatus": "partial",
+    "retrieved": 463,
+    "retained": 64,
+    "invalid": 2,
+    "indexing": {
+      "availableDocuments": 64,
+      "indexedDocuments": 64,
+      "pendingDocuments": 0,
+      "staleDocuments": 0,
+      "failedDocuments": 0,
+      "failuresTracked": true,
+      "validChunks": 418,
+      "activeEmbeddingModel": "Xenova/all-MiniLM-L6-v2",
+      "embeddingDimension": 384,
+      "processingVersion": "rag-v1-04eaebe99a6b80b830b2efc5b526d84a1740e5d54ecc0d6d1c19ba7781f0cdfa",
+      "ready": true,
+      "statusLoadsModel": false,
+      "indexingReadiness": {
+        "storage": "ready",
+        "model": "not_checked",
+        "requiresExplicitCommand": false
+      },
+      "automaticIndexing": true,
+      "workerAvailable": true,
+      "indexingState": "ready",
+      "indexingDocuments": 0,
+      "coolingDocuments": 0,
+      "elapsedFromFirstCommitMs": 226047,
+      "embeddingCount": 418,
+      "embeddingInferenceMs": 84967,
+      "embeddingsPerInferenceSecond": 4.92,
+      "peakProcessRssMiB": 369.83,
+      "measurementScope": "Node acceptance process: backend, MiniLM and Vite/harness; excludes Chromium child and PostgreSQL. Not constrained production acceptance."
+    },
+    "queries": [
+      {
+        "query": "Backend developer jobs in India for freshers.",
+        "count": 3,
+        "durationMs": 641,
+        "status": "success"
+      },
+      {
+        "query": "Software engineering internships in India.",
+        "count": 2,
+        "durationMs": 914,
+        "status": "success"
+      },
+      {
+        "query": "Junior full-stack developer roles requiring up to two years of experience.",
+        "count": 0,
+        "durationMs": 94,
+        "status": "success"
+      },
+      {
+        "query": "AI engineering internships.",
+        "count": 4,
+        "durationMs": 634,
+        "status": "success"
+      },
+      {
+        "query": "Remote software developer jobs that explicitly accept candidates in India.",
+        "count": 5,
+        "durationMs": 1111,
+        "status": "success"
+      },
+      {
+        "query": "Jobs from Rubrik.",
+        "count": 5,
+        "durationMs": 768,
+        "status": "success"
+      },
+      {
+        "query": "Jobs exclusively from Lever.",
+        "count": 5,
+        "durationMs": 510,
+        "status": "success"
+      },
+      {
+        "query": "Jobs exclusively from Ashby.",
+        "count": 5,
+        "durationMs": 415,
+        "status": "success"
+      }
+    ],
+    "opportunities": {
+      "retained": 64,
+      "byProvider": {
+        "ashby": 20,
+        "lever": 27,
+        "greenhouse": 17
+      },
+      "storedGeography": {
+        "india": 56,
+        "india_remote": 8
+      },
+      "reviewedGeography": {
+        "india": 64
+      },
+      "experience": {
+        "senior": 31,
+        "experienced": 7,
+        "internship": 4,
+        "junior": 6,
+        "unknown": 15,
+        "entry_level": 1
+      },
+      "employment": {
+        "full_time": 37,
+        "internship": 3,
+        "unknown": 24
+      },
+      "confirmedIndia": 64,
+      "confirmedIndiaRemote": 0,
+      "declaredInternshipsIndia": 4,
+      "explicitZeroToTwoYearsIndia": 9,
+      "uncertainExperienceIndia": 15,
+      "roleFamilies": {
+        "software": {
+          "confirmedIndia": 23,
+          "explicitZeroToTwoYearsIndia": 5
+        },
+        "backend": {
+          "confirmedIndia": 11,
+          "explicitZeroToTwoYearsIndia": 1
+        },
+        "fullStack": {
+          "confirmedIndia": 0,
+          "explicitZeroToTwoYearsIndia": 0
+        },
+        "ai": {
+          "confirmedIndia": 13,
+          "explicitZeroToTwoYearsIndia": 1
+        },
+        "machineLearning": {
+          "confirmedIndia": 1,
+          "explicitZeroToTwoYearsIndia": 0
+        },
+        "softwareIntern": {
+          "confirmedIndia": 4,
+          "explicitZeroToTwoYearsIndia": 0
+        }
+      }
+    }
+  },
+  "opportunityClarification": {
+    "minimumRequiredYearsAtMostTwo": 9,
+    "minimumZero": 1,
+    "minimumOne": 2,
+    "minimumTwo": 6,
+    "bothExplicitBoundsWithinZeroToTwo": 1,
+    "notGuaranteedCandidateEligibility": true
+  },
+  "followup": {
+    "passed": true,
+    "preservation": {
+      "scope": "Three freshly indexed representative vacancies in followup database; not a claim about the removed first database chunk bytes",
+      "sampleJobs": 3,
+      "beforeSha256": "3ac39ef72e9092cbabd3b59f4074001cd99aba6ce362b7f32ed8eec94d30acba",
+      "afterSha256": "3ac39ef72e9092cbabd3b59f4074001cd99aba6ce362b7f32ed8eec94d30acba",
+      "unchanged": true,
+      "beforeRows": 15,
+      "afterRows": 15,
+      "duplicateInsertions": 0,
+      "embeddingCallsDuringRefetch": 0,
+      "closureEnabled": false
+    },
+    "replacementValidation": {
+      "identity": {
+        "provider": "greenhouse",
+        "region": "global",
+        "token": "greenlandinvestmentmanagement",
+        "key": "greenhouse:global:greenlandinvestmentmanagement"
+      },
+      "status": "valid",
+      "counts": {
+        "retrieved": 7,
+        "invalid": 0,
+        "normalizedRelevant": 2,
+        "duplicateIdentities": 0,
+        "unlisted": 0
+      },
+      "error": null
+    },
+    "applicationNavigation": [
+      {
+        "provider": "greenhouse",
+        "jobId": "3a3a465a-70ea-49dc-922b-156bb4f9df91",
+        "expected": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+        "actual": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+        "httpStatus": 403,
+        "status": "opened",
+        "submitted": false
+      },
+      {
+        "provider": "lever",
+        "jobId": "3405d885-41f7-44a1-bab5-21d6b5099233",
+        "expected": "https://jobs.lever.co/hevodata/6cbbe304-e065-4711-bf3e-756795d2bc2a/apply",
+        "actual": "https://jobs.lever.co/hevodata/6cbbe304-e065-4711-bf3e-756795d2bc2a/apply",
+        "httpStatus": 200,
+        "status": "opened",
+        "submitted": false
+      },
+      {
+        "provider": "ashby",
+        "jobId": "bb9f1bc7-333f-46f7-991c-d68c9a0971c0",
+        "expected": "https://jobs.ashbyhq.com/sarvam/f46a00ea-a25b-478d-92b9-7a2deb129f5b/application",
+        "actual": "https://jobs.ashbyhq.com/sarvam/f46a00ea-a25b-478d-92b9-7a2deb129f5b/application",
+        "httpStatus": 200,
+        "status": "opened",
+        "submitted": false
+      }
+    ]
+  },
+  "regression": {
+    "backend": {
+      "passed": 342,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 77400.0416
+    },
+    "frontend": {
+      "passed": 15,
+      "failed": 0
+    },
+    "productionFrontendBuild": "passed after sandbox esbuild permission failure rerun",
+    "offlineBrowser": {
+      "passed": 40,
+      "liveProviderCalls": 0,
+      "browserErrors": []
+    }
+  },
+  "preservation": {
+    "tablesMatchHistorical": true,
+    "indexesMatchHistorical": true,
+    "tableCount": 9,
+    "indexDefinitions": 20,
+    "beforeAfterBaselineSha256": "B314489355C3C4F1A277CB1009AC5ECCC3BDC40A80B2E645B986CF75A785FA51"
+  },
+  "resources": {
+    "created": [
+      "ghostapply-01g1-1796500013181-network",
+      "ghostapply-01g1-1796500013181-data",
+      "ghostapply-01g1-1796500013181-postgres",
+      "ghostapply-01g1-followup-1796500800309-network",
+      "ghostapply-01g1-followup-1796500800309-data",
+      "ghostapply-01g1-followup-1796500800309-postgres"
+    ],
+    "removed": [
+      "ghostapply-01g1-1796500013181-postgres",
+      "ghostapply-01g1-1796500013181-data",
+      "ghostapply-01g1-1796500013181-network",
+      "ghostapply-01g1-followup-1796500800309-postgres",
+      "ghostapply-01g1-followup-1796500800309-data",
+      "ghostapply-01g1-followup-1796500800309-network"
+    ],
+    "finalInventoryNoSessionResources": true,
+    "existingPostgresAndRedisHealthy": true
+  },
+  "scope": {
+    "productionAccess": false,
+    "existingUserDatabaseWrites": false,
+    "newImageBuilds": 0,
+    "automatedClosure": false,
+    "paidGenerationCalls": 0,
+    "g1Committed": false
+  }
+}

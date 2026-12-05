@@ -1,0 +1,3132 @@
+{
+  "checkedAt": "2026-12-05T19:46:53.182Z",
+  "checkpoint": "994a4252daf717161289fc3dc0628c26f9f649be",
+  "mode": "Real public ATS APIs, real cached MiniLM, synthetic candidate, disposable PostgreSQL; no paid generation",
+  "resources": {
+    "created": [
+      "ghostapply-01g1-1796500013181-network",
+      "ghostapply-01g1-1796500013181-data",
+      "ghostapply-01g1-1796500013181-postgres"
+    ],
+    "removed": [
+      "ghostapply-01g1-1796500013181-postgres",
+      "ghostapply-01g1-1796500013181-data",
+      "ghostapply-01g1-1796500013181-network"
+    ]
+  },
+  "events": [
+    {
+      "at": "2026-12-05T19:47:05.400Z",
+      "name": "Xenova/all-MiniLM-L6-v2",
+      "processingVersion": "rag-v1-04eaebe99a6b80b830b2efc5b526d84a1740e5d54ecc0d6d1c19ba7781f0cdfa",
+      "dimension": 384,
+      "actualLocalInference": true,
+      "warmupMs": 2321,
+      "remoteModelRequests": 0
+    },
+    {
+      "at": "2026-12-05T19:47:15.879Z",
+      "name": "source_observation",
+      "phase": "validation",
+      "key": "greenhouse:global:razorpaysoftwareprivatelimited",
+      "status": "success",
+      "retrieved": 16,
+      "retained": 0,
+      "error": null
+    },
+    {
+      "at": "2026-12-05T19:47:15.930Z",
+      "name": "source_validated",
+      "company": "Razorpay",
+      "status": "valid"
+    },
+    {
+      "at": "2026-12-05T19:47:25.175Z",
+      "name": "source_observation",
+      "phase": "validation",
+      "key": "greenhouse:global:postman",
+      "status": "failed",
+      "retrieved": 0,
+      "retained": 0,
+      "error": "HTTP_ERROR"
+    },
+    {
+      "at": "2026-12-05T19:47:25.277Z",
+      "name": "source_validated",
+      "company": "Postman",
+      "status": "failed"
+    },
+    {
+      "at": "2026-12-05T19:47:36.466Z",
+      "name": "source_observation",
+      "phase": "validation",
+      "key": "greenhouse:global:rubrik",
+      "status": "success",
+      "retrieved": 230,
+      "retained": 17,
+      "error": null
+    },
+    {
+      "at": "2026-12-05T19:47:36.543Z",
+      "name": "source_validated",
+      "company": "Rubrik",
+      "status": "valid"
+    },
+    {
+      "at": "2026-12-05T19:47:48.857Z",
+      "name": "source_observation",
+      "phase": "validation",
+      "key": "lever:global:hevodata",
+      "status": "success",
+      "retrieved": 42,
+      "retained": 10,
+      "error": null
+    },
+    {
+      "at": "2026-12-05T19:47:48.906Z",
+      "name": "source_validated",
+      "company": "Hevo Data",
+      "status": "valid"
+    },
+    {
+      "at": "2026-12-05T19:48:02.049Z",
+      "name": "source_observation",
+      "phase": "validation",
+      "key": "lever:global:drivetrain",
+      "status": "success",
+      "retrieved": 37,
+      "retained": 9,
+      "error": null
+    },
+    {
+      "at": "2026-12-05T19:48:02.413Z",
+      "name": "source_validated",
+      "company": "Drivetrain",
+      "status": "partial"
+    },
+    {
+      "at": "2026-12-05T19:48:23.007Z",
+      "name": "source_observation",
+      "phase": "validation",
+      "key": "lever:global:meesho",
+      "status": "success",
+      "retrieved": 60,
+      "retained": 8,
+      "error": null
+    },
+    {
+      "at": "2026-12-05T19:48:23.105Z",
+      "name": "source_validated",
+      "company": "Meesho",
+      "status": "valid"
+    },
+    {
+      "at": "2026-12-05T19:48:32.533Z",
+      "name": "source_observation",
+      "phase": "validation",
+      "key": "ashby:global:sarvam",
+      "status": "success",
+      "retrieved": 47,
+      "retained": 19,
+      "error": null
+    },
+    {
+      "at": "2026-12-05T19:48:32.715Z",
+      "name": "source_validated",
+      "company": "Sarvam AI",
+      "status": "valid"
+    },
+    {
+      "at": "2026-12-05T19:48:42.217Z",
+      "name": "source_observation",
+      "phase": "validation",
+      "key": "ashby:global:composio",
+      "status": "success",
+      "retrieved": 31,
+      "retained": 1,
+      "error": null
+    },
+    {
+      "at": "2026-12-05T19:48:42.299Z",
+      "name": "source_validated",
+      "company": "Composio",
+      "status": "partial"
+    },
+    {
+      "at": "2026-12-05T19:48:52.314Z",
+      "name": "source_observation",
+      "phase": "hunt",
+      "key": "greenhouse:global:postman",
+      "status": "failed",
+      "retrieved": 0,
+      "retained": 0,
+      "error": "HTTP_ERROR"
+    },
+    {
+      "at": "2026-12-05T19:48:52.628Z",
+      "name": "source_observation",
+      "phase": "hunt",
+      "key": "ashby:global:sarvam",
+      "status": "success",
+      "retrieved": 47,
+      "retained": 19,
+      "error": null
+    },
+    {
+      "at": "2026-12-05T19:49:01.802Z",
+      "name": "source_observation",
+      "phase": "hunt",
+      "key": "lever:global:meesho",
+      "status": "success",
+      "retrieved": 60,
+      "retained": 8,
+      "error": null
+    },
+    {
+      "at": "2026-12-05T19:49:08.240Z",
+      "name": "source_observation",
+      "phase": "hunt",
+      "key": "greenhouse:global:rubrik",
+      "status": "success",
+      "retrieved": 230,
+      "retained": 17,
+      "error": null
+    },
+    {
+      "at": "2026-12-05T19:49:20.517Z",
+      "name": "source_observation",
+      "phase": "hunt",
+      "key": "lever:global:hevodata",
+      "status": "success",
+      "retrieved": 42,
+      "retained": 10,
+      "error": null
+    },
+    {
+      "at": "2026-12-05T19:49:25.518Z",
+      "name": "source_observation",
+      "phase": "hunt",
+      "key": "lever:global:drivetrain",
+      "status": "success",
+      "retrieved": 37,
+      "retained": 9,
+      "error": null
+    },
+    {
+      "at": "2026-12-05T19:49:27.779Z",
+      "name": "source_observation",
+      "phase": "hunt",
+      "key": "ashby:global:composio",
+      "status": "success",
+      "retrieved": 31,
+      "retained": 1,
+      "error": null
+    },
+    {
+      "at": "2026-12-05T19:49:29.361Z",
+      "name": "source_observation",
+      "phase": "hunt",
+      "key": "greenhouse:global:razorpaysoftwareprivatelimited",
+      "status": "success",
+      "retrieved": 16,
+      "retained": 0,
+      "error": null
+    },
+    {
+      "at": "2026-12-05T19:49:31.412Z",
+      "name": "hunt_settled",
+      "status": "partial",
+      "seconds": 40
+    },
+    {
+      "at": "2026-12-05T19:49:32.125Z",
+      "name": "index_progress",
+      "indexed": 20,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:49:39.305Z",
+      "name": "index_progress",
+      "indexed": 21,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:49:44.465Z",
+      "name": "index_progress",
+      "indexed": 22,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:49:49.655Z",
+      "name": "index_progress",
+      "indexed": 24,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:49:56.014Z",
+      "name": "index_progress",
+      "indexed": 25,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:50:01.170Z",
+      "name": "index_progress",
+      "indexed": 27,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:50:07.098Z",
+      "name": "index_progress",
+      "indexed": 28,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:50:12.946Z",
+      "name": "index_progress",
+      "indexed": 29,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:50:18.456Z",
+      "name": "index_progress",
+      "indexed": 30,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:50:23.588Z",
+      "name": "index_progress",
+      "indexed": 32,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:50:35.917Z",
+      "name": "index_progress",
+      "indexed": 33,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:50:43.833Z",
+      "name": "index_progress",
+      "indexed": 34,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:50:50.711Z",
+      "name": "index_progress",
+      "indexed": 35,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:50:56.943Z",
+      "name": "index_progress",
+      "indexed": 36,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:51:02.024Z",
+      "name": "index_progress",
+      "indexed": 38,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:51:07.162Z",
+      "name": "index_progress",
+      "indexed": 39,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:51:13.266Z",
+      "name": "index_progress",
+      "indexed": 40,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:51:18.630Z",
+      "name": "index_progress",
+      "indexed": 41,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:51:24.132Z",
+      "name": "index_progress",
+      "indexed": 42,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:51:29.260Z",
+      "name": "index_progress",
+      "indexed": 44,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:51:34.962Z",
+      "name": "index_progress",
+      "indexed": 45,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:51:40.050Z",
+      "name": "index_progress",
+      "indexed": 47,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:51:45.295Z",
+      "name": "index_progress",
+      "indexed": 48,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:51:50.446Z",
+      "name": "index_progress",
+      "indexed": 50,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:51:55.694Z",
+      "name": "index_progress",
+      "indexed": 52,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:52:00.860Z",
+      "name": "index_progress",
+      "indexed": 54,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:52:06.784Z",
+      "name": "index_progress",
+      "indexed": 55,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:52:12.583Z",
+      "name": "index_progress",
+      "indexed": 57,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:52:17.995Z",
+      "name": "index_progress",
+      "indexed": 58,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:52:23.112Z",
+      "name": "index_progress",
+      "indexed": 60,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:52:28.440Z",
+      "name": "index_progress",
+      "indexed": 61,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:52:33.570Z",
+      "name": "index_progress",
+      "indexed": 63,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:52:38.725Z",
+      "name": "index_progress",
+      "indexed": 64,
+      "available": 64,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-05T19:54:16.427Z",
+      "name": "acceptance_failed",
+      "code": "Error"
+    }
+  ],
+  "providerObservations": [
+    {
+      "phase": "validation",
+      "identity": {
+        "provider": "greenhouse",
+        "region": "global",
+        "token": "razorpaysoftwareprivatelimited",
+        "key": "greenhouse:global:razorpaysoftwareprivatelimited"
+      },
+      "status": "success",
+      "durationMs": 664,
+      "counts": {
+        "retrieved": 16,
+        "invalid": 0,
+        "normalizedRelevant": 0,
+        "duplicateIdentities": 0,
+        "unlisted": 0
+      },
+      "snapshot": {
+        "enumerationComplete": true,
+        "identityComplete": true,
+        "invalidRecords": 0,
+        "duplicateIdentities": 0,
+        "pages": 1,
+        "bytes": 245209,
+        "truncated": false,
+        "storageFailure": false,
+        "lifecycleAuthoritative": false,
+        "reportedTotal": 16,
+        "terminal": true,
+        "transportFailure": null,
+        "budgetFailure": null,
+        "consistencyWarnings": [],
+        "identityCount": 16
+      },
+      "error": null,
+      "classifications": {
+        "geography": {},
+        "experience": {},
+        "employment": {}
+      }
+    },
+    {
+      "phase": "validation",
+      "identity": {
+        "provider": "greenhouse",
+        "region": "global",
+        "token": "postman",
+        "key": "greenhouse:global:postman"
+      },
+      "status": "failed",
+      "durationMs": 299,
+      "counts": {
+        "retrieved": 0,
+        "invalid": 0,
+        "normalizedRelevant": 0,
+        "duplicateIdentities": 0,
+        "unlisted": 0
+      },
+      "snapshot": {
+        "enumerationComplete": false,
+        "identityComplete": false,
+        "invalidRecords": 0,
+        "duplicateIdentities": 0,
+        "pages": 0,
+        "bytes": 0,
+        "truncated": false,
+        "storageFailure": false,
+        "lifecycleAuthoritative": false,
+        "transportFailure": "HTTP_ERROR",
+        "budgetFailure": null,
+        "consistencyWarnings": [
+          "HTTP_ERROR"
+        ],
+        "identityCount": 0
+      },
+      "error": {
+        "code": "HTTP_ERROR",
+        "message": "Public board returned an unsuccessful status"
+      },
+      "classifications": {
+        "geography": {},
+        "experience": {},
+        "employment": {}
+      }
+    },
+    {
+      "phase": "validation",
+      "identity": {
+        "provider": "greenhouse",
+        "region": "global",
+        "token": "rubrik",
+        "key": "greenhouse:global:rubrik"
+      },
+      "status": "success",
+      "durationMs": 2268,
+      "counts": {
+        "retrieved": 230,
+        "invalid": 0,
+        "normalizedRelevant": 17,
+        "duplicateIdentities": 0,
+        "unlisted": 0
+      },
+      "snapshot": {
+        "enumerationComplete": true,
+        "identityComplete": true,
+        "invalidRecords": 0,
+        "duplicateIdentities": 0,
+        "pages": 1,
+        "bytes": 3092013,
+        "truncated": false,
+        "storageFailure": false,
+        "lifecycleAuthoritative": false,
+        "reportedTotal": 230,
+        "terminal": true,
+        "transportFailure": null,
+        "budgetFailure": null,
+        "consistencyWarnings": [],
+        "identityCount": 230
+      },
+      "error": null,
+      "classifications": {
+        "geography": {
+          "india": 17
+        },
+        "experience": {
+          "unknown": 3,
+          "senior": 12,
+          "junior": 1,
+          "internship": 1
+        },
+        "employment": {
+          "unknown": 16,
+          "internship": 1
+        }
+      }
+    },
+    {
+      "phase": "validation",
+      "identity": {
+        "provider": "lever",
+        "region": "global",
+        "token": "hevodata",
+        "key": "lever:global:hevodata"
+      },
+      "status": "success",
+      "durationMs": 3221,
+      "counts": {
+        "retrieved": 42,
+        "invalid": 0,
+        "normalizedRelevant": 10,
+        "duplicateIdentities": 0,
+        "unlisted": 0
+      },
+      "snapshot": {
+        "enumerationComplete": true,
+        "identityComplete": true,
+        "invalidRecords": 0,
+        "duplicateIdentities": 0,
+        "pages": 1,
+        "bytes": 718344,
+        "truncated": false,
+        "storageFailure": false,
+        "lifecycleAuthoritative": false,
+        "reportedTotal": null,
+        "terminal": true,
+        "transportFailure": null,
+        "budgetFailure": null,
+        "consistencyWarnings": [
+          "NON_ATOMIC_PAGINATION"
+        ],
+        "identityCount": 42
+      },
+      "error": null,
+      "classifications": {
+        "geography": {
+          "india": 10
+        },
+        "experience": {
+          "unknown": 3,
+          "internship": 1,
+          "junior": 1,
+          "entry_level": 1,
+          "experienced": 1,
+          "senior": 3
+        },
+        "employment": {
+          "full_time": 10
+        }
+      }
+    },
+    {
+      "phase": "validation",
+      "identity": {
+        "provider": "lever",
+        "region": "global",
+        "token": "drivetrain",
+        "key": "lever:global:drivetrain"
+      },
+      "status": "success",
+      "durationMs": 4041,
+      "counts": {
+        "retrieved": 37,
+        "invalid": 1,
+        "normalizedRelevant": 9,
+        "duplicateIdentities": 0,
+        "unlisted": 0
+      },
+      "snapshot": {
+        "enumerationComplete": true,
+        "identityComplete": true,
+        "invalidRecords": 1,
+        "duplicateIdentities": 0,
+        "pages": 1,
+        "bytes": 659690,
+        "truncated": false,
+        "storageFailure": false,
+        "lifecycleAuthoritative": false,
+        "reportedTotal": null,
+        "terminal": true,
+        "transportFailure": null,
+        "budgetFailure": null,
+        "consistencyWarnings": [
+          "NON_ATOMIC_PAGINATION",
+          "INVALID_RECORDS"
+        ],
+        "identityCount": 37
+      },
+      "error": null,
+      "classifications": {
+        "geography": {
+          "india_remote": 8,
+          "india": 1
+        },
+        "experience": {
+          "experienced": 1,
+          "internship": 2,
+          "junior": 2,
+          "unknown": 2,
+          "senior": 2
+        },
+        "employment": {
+          "full_time": 7,
+          "internship": 2
+        }
+      }
+    },
+    {
+      "phase": "validation",
+      "identity": {
+        "provider": "lever",
+        "region": "global",
+        "token": "meesho",
+        "key": "lever:global:meesho"
+      },
+      "status": "success",
+      "durationMs": 11525,
+      "counts": {
+        "retrieved": 60,
+        "invalid": 0,
+        "normalizedRelevant": 8,
+        "duplicateIdentities": 0,
+        "unlisted": 0
+      },
+      "snapshot": {
+        "enumerationComplete": true,
+        "identityComplete": true,
+        "invalidRecords": 0,
+        "duplicateIdentities": 0,
+        "pages": 1,
+        "bytes": 984751,
+        "truncated": false,
+        "storageFailure": false,
+        "lifecycleAuthoritative": false,
+        "reportedTotal": null,
+        "terminal": true,
+        "transportFailure": null,
+        "budgetFailure": null,
+        "consistencyWarnings": [
+          "NON_ATOMIC_PAGINATION"
+        ],
+        "identityCount": 60
+      },
+      "error": null,
+      "classifications": {
+        "geography": {
+          "india": 8
+        },
+        "experience": {
+          "experienced": 2,
+          "senior": 6
+        },
+        "employment": {
+          "unknown": 8
+        }
+      }
+    },
+    {
+      "phase": "validation",
+      "identity": {
+        "provider": "ashby",
+        "region": "global",
+        "token": "sarvam",
+        "key": "ashby:global:sarvam"
+      },
+      "status": "success",
+      "durationMs": 515,
+      "counts": {
+        "retrieved": 47,
+        "invalid": 0,
+        "normalizedRelevant": 19,
+        "duplicateIdentities": 0,
+        "unlisted": 0
+      },
+      "snapshot": {
+        "enumerationComplete": true,
+        "identityComplete": true,
+        "invalidRecords": 0,
+        "duplicateIdentities": 0,
+        "pages": 1,
+        "bytes": 471876,
+        "truncated": false,
+        "storageFailure": false,
+        "lifecycleAuthoritative": false,
+        "unlistedRecords": 0,
+        "unknownVisibilityRecords": 0,
+        "reportedTotal": null,
+        "terminal": true,
+        "transportFailure": null,
+        "budgetFailure": null,
+        "consistencyWarnings": [],
+        "identityCount": 47
+      },
+      "error": null,
+      "classifications": {
+        "geography": {
+          "india": 19
+        },
+        "experience": {
+          "unknown": 7,
+          "junior": 2,
+          "experienced": 3,
+          "senior": 7
+        },
+        "employment": {
+          "full_time": 19
+        }
+      }
+    },
+    {
+      "phase": "validation",
+      "identity": {
+        "provider": "ashby",
+        "region": "global",
+        "token": "composio",
+        "key": "ashby:global:composio"
+      },
+      "status": "success",
+      "durationMs": 400,
+      "counts": {
+        "retrieved": 31,
+        "invalid": 1,
+        "normalizedRelevant": 1,
+        "duplicateIdentities": 0,
+        "unlisted": 0
+      },
+      "snapshot": {
+        "enumerationComplete": true,
+        "identityComplete": true,
+        "invalidRecords": 1,
+        "duplicateIdentities": 0,
+        "pages": 1,
+        "bytes": 263053,
+        "truncated": false,
+        "storageFailure": false,
+        "lifecycleAuthoritative": false,
+        "unlistedRecords": 0,
+        "unknownVisibilityRecords": 0,
+        "reportedTotal": null,
+        "terminal": true,
+        "transportFailure": null,
+        "budgetFailure": null,
+        "consistencyWarnings": [
+          "INVALID_RECORDS"
+        ],
+        "identityCount": 31
+      },
+      "error": null,
+      "classifications": {
+        "geography": {
+          "india": 1
+        },
+        "experience": {
+          "senior": 1
+        },
+        "employment": {
+          "full_time": 1
+        }
+      }
+    },
+    {
+      "phase": "hunt",
+      "identity": {
+        "provider": "greenhouse",
+        "region": "global",
+        "token": "postman",
+        "key": "greenhouse:global:postman"
+      },
+      "status": "failed",
+      "durationMs": 360,
+      "counts": {
+        "retrieved": 0,
+        "invalid": 0,
+        "normalizedRelevant": 0,
+        "duplicateIdentities": 0,
+        "unlisted": 0
+      },
+      "snapshot": {
+        "enumerationComplete": false,
+        "identityComplete": false,
+        "invalidRecords": 0,
+        "duplicateIdentities": 0,
+        "pages": 0,
+        "bytes": 0,
+        "truncated": false,
+        "storageFailure": false,
+        "lifecycleAuthoritative": false,
+        "transportFailure": "HTTP_ERROR",
+        "budgetFailure": null,
+        "consistencyWarnings": [
+          "HTTP_ERROR"
+        ],
+        "identityCount": 0
+      },
+      "error": {
+        "code": "HTTP_ERROR",
+        "message": "Public board returned an unsuccessful status"
+      },
+      "classifications": {
+        "geography": {},
+        "experience": {},
+        "employment": {}
+      }
+    },
+    {
+      "phase": "hunt",
+      "identity": {
+        "provider": "ashby",
+        "region": "global",
+        "token": "sarvam",
+        "key": "ashby:global:sarvam"
+      },
+      "status": "success",
+      "durationMs": 208,
+      "counts": {
+        "retrieved": 47,
+        "invalid": 0,
+        "normalizedRelevant": 19,
+        "duplicateIdentities": 0,
+        "unlisted": 0
+      },
+      "snapshot": {
+        "enumerationComplete": true,
+        "identityComplete": true,
+        "invalidRecords": 0,
+        "duplicateIdentities": 0,
+        "pages": 1,
+        "bytes": 471876,
+        "truncated": false,
+        "storageFailure": false,
+        "lifecycleAuthoritative": false,
+        "unlistedRecords": 0,
+        "unknownVisibilityRecords": 0,
+        "reportedTotal": null,
+        "terminal": true,
+        "transportFailure": null,
+        "budgetFailure": null,
+        "consistencyWarnings": [],
+        "identityCount": 47
+      },
+      "error": null,
+      "classifications": {
+        "geography": {
+          "india": 19
+        },
+        "experience": {
+          "unknown": 7,
+          "junior": 2,
+          "experienced": 3,
+          "senior": 7
+        },
+        "employment": {
+          "full_time": 19
+        }
+      }
+    },
+    {
+      "phase": "hunt",
+      "identity": {
+        "provider": "lever",
+        "region": "global",
+        "token": "meesho",
+        "key": "lever:global:meesho"
+      },
+      "status": "success",
+      "durationMs": 3787,
+      "counts": {
+        "retrieved": 60,
+        "invalid": 0,
+        "normalizedRelevant": 8,
+        "duplicateIdentities": 0,
+        "unlisted": 0
+      },
+      "snapshot": {
+        "enumerationComplete": true,
+        "identityComplete": true,
+        "invalidRecords": 0,
+        "duplicateIdentities": 0,
+        "pages": 1,
+        "bytes": 984751,
+        "truncated": false,
+        "storageFailure": false,
+        "lifecycleAuthoritative": false,
+        "reportedTotal": null,
+        "terminal": true,
+        "transportFailure": null,
+        "budgetFailure": null,
+        "consistencyWarnings": [
+          "NON_ATOMIC_PAGINATION"
+        ],
+        "identityCount": 60
+      },
+      "error": null,
+      "classifications": {
+        "geography": {
+          "india": 8
+        },
+        "experience": {
+          "experienced": 2,
+          "senior": 6
+        },
+        "employment": {
+          "unknown": 8
+        }
+      }
+    },
+    {
+      "phase": "hunt",
+      "identity": {
+        "provider": "greenhouse",
+        "region": "global",
+        "token": "rubrik",
+        "key": "greenhouse:global:rubrik"
+      },
+      "status": "success",
+      "durationMs": 4164,
+      "counts": {
+        "retrieved": 230,
+        "invalid": 0,
+        "normalizedRelevant": 17,
+        "duplicateIdentities": 0,
+        "unlisted": 0
+      },
+      "snapshot": {
+        "enumerationComplete": true,
+        "identityComplete": true,
+        "invalidRecords": 0,
+        "duplicateIdentities": 0,
+        "pages": 1,
+        "bytes": 3092013,
+        "truncated": false,
+        "storageFailure": false,
+        "lifecycleAuthoritative": false,
+        "reportedTotal": 230,
+        "terminal": true,
+        "transportFailure": null,
+        "budgetFailure": null,
+        "consistencyWarnings": [],
+        "identityCount": 230
+      },
+      "error": null,
+      "classifications": {
+        "geography": {
+          "india": 17
+        },
+        "experience": {
+          "unknown": 3,
+          "senior": 12,
+          "junior": 1,
+          "internship": 1
+        },
+        "employment": {
+          "unknown": 16,
+          "internship": 1
+        }
+      }
+    },
+    {
+      "phase": "hunt",
+      "identity": {
+        "provider": "lever",
+        "region": "global",
+        "token": "hevodata",
+        "key": "lever:global:hevodata"
+      },
+      "status": "success",
+      "durationMs": 3470,
+      "counts": {
+        "retrieved": 42,
+        "invalid": 0,
+        "normalizedRelevant": 10,
+        "duplicateIdentities": 0,
+        "unlisted": 0
+      },
+      "snapshot": {
+        "enumerationComplete": true,
+        "identityComplete": true,
+        "invalidRecords": 0,
+        "duplicateIdentities": 0,
+        "pages": 1,
+        "bytes": 718344,
+        "truncated": false,
+        "storageFailure": false,
+        "lifecycleAuthoritative": false,
+        "reportedTotal": null,
+        "terminal": true,
+        "transportFailure": null,
+        "budgetFailure": null,
+        "consistencyWarnings": [
+          "NON_ATOMIC_PAGINATION"
+        ],
+        "identityCount": 42
+      },
+      "error": null,
+      "classifications": {
+        "geography": {
+          "india": 10
+        },
+        "experience": {
+          "unknown": 3,
+          "internship": 1,
+          "junior": 1,
+          "entry_level": 1,
+          "experienced": 1,
+          "senior": 3
+        },
+        "employment": {
+          "full_time": 10
+        }
+      }
+    },
+    {
+      "phase": "hunt",
+      "identity": {
+        "provider": "lever",
+        "region": "global",
+        "token": "drivetrain",
+        "key": "lever:global:drivetrain"
+      },
+      "status": "success",
+      "durationMs": 1863,
+      "counts": {
+        "retrieved": 37,
+        "invalid": 1,
+        "normalizedRelevant": 9,
+        "duplicateIdentities": 0,
+        "unlisted": 0
+      },
+      "snapshot": {
+        "enumerationComplete": true,
+        "identityComplete": true,
+        "invalidRecords": 1,
+        "duplicateIdentities": 0,
+        "pages": 1,
+        "bytes": 659690,
+        "truncated": false,
+        "storageFailure": false,
+        "lifecycleAuthoritative": false,
+        "reportedTotal": null,
+        "terminal": true,
+        "transportFailure": null,
+        "budgetFailure": null,
+        "consistencyWarnings": [
+          "NON_ATOMIC_PAGINATION",
+          "INVALID_RECORDS"
+        ],
+        "identityCount": 37
+      },
+      "error": null,
+      "classifications": {
+        "geography": {
+          "india_remote": 8,
+          "india": 1
+        },
+        "experience": {
+          "experienced": 1,
+          "internship": 2,
+          "junior": 2,
+          "unknown": 2,
+          "senior": 2
+        },
+        "employment": {
+          "full_time": 7,
+          "internship": 2
+        }
+      }
+    },
+    {
+      "phase": "hunt",
+      "identity": {
+        "provider": "ashby",
+        "region": "global",
+        "token": "composio",
+        "key": "ashby:global:composio"
+      },
+      "status": "success",
+      "durationMs": 123,
+      "counts": {
+        "retrieved": 31,
+        "invalid": 1,
+        "normalizedRelevant": 1,
+        "duplicateIdentities": 0,
+        "unlisted": 0
+      },
+      "snapshot": {
+        "enumerationComplete": true,
+        "identityComplete": true,
+        "invalidRecords": 1,
+        "duplicateIdentities": 0,
+        "pages": 1,
+        "bytes": 263053,
+        "truncated": false,
+        "storageFailure": false,
+        "lifecycleAuthoritative": false,
+        "unlistedRecords": 0,
+        "unknownVisibilityRecords": 0,
+        "reportedTotal": null,
+        "terminal": true,
+        "transportFailure": null,
+        "budgetFailure": null,
+        "consistencyWarnings": [
+          "INVALID_RECORDS"
+        ],
+        "identityCount": 31
+      },
+      "error": null,
+      "classifications": {
+        "geography": {
+          "india": 1
+        },
+        "experience": {
+          "senior": 1
+        },
+        "employment": {
+          "full_time": 1
+        }
+      }
+    },
+    {
+      "phase": "hunt",
+      "identity": {
+        "provider": "greenhouse",
+        "region": "global",
+        "token": "razorpaysoftwareprivatelimited",
+        "key": "greenhouse:global:razorpaysoftwareprivatelimited"
+      },
+      "status": "success",
+      "durationMs": 779,
+      "counts": {
+        "retrieved": 16,
+        "invalid": 0,
+        "normalizedRelevant": 0,
+        "duplicateIdentities": 0,
+        "unlisted": 0
+      },
+      "snapshot": {
+        "enumerationComplete": true,
+        "identityComplete": true,
+        "invalidRecords": 0,
+        "duplicateIdentities": 0,
+        "pages": 1,
+        "bytes": 245209,
+        "truncated": false,
+        "storageFailure": false,
+        "lifecycleAuthoritative": false,
+        "reportedTotal": 16,
+        "terminal": true,
+        "transportFailure": null,
+        "budgetFailure": null,
+        "consistencyWarnings": [],
+        "identityCount": 16
+      },
+      "error": null,
+      "classifications": {
+        "geography": {},
+        "experience": {},
+        "employment": {}
+      }
+    }
+  ],
+  "screenshots": [
+    "screenshots/session01g1/01-live-watchlist.png",
+    "screenshots/session01g1/02-live-hunt-progress.png",
+    "screenshots/session01g1/03-live-results.png",
+    "screenshots/session01g1/04-lever-filter.png"
+  ],
+  "queries": [
+    {
+      "query": "Backend developer jobs in India for freshers.",
+      "requestedFilters": {},
+      "status": "success",
+      "count": 3,
+      "intent": {
+        "locationEligibility": "india",
+        "roleCategory": "backend"
+      },
+      "retrieval": {
+        "sessionId": "8023b367-cb2f-432d-ac14-6cf8297fed49",
+        "mode": "hybrid",
+        "degradedReason": null,
+        "metadataCandidates": 3,
+        "eligibleCandidates": 3,
+        "vectorCandidateChunks": 6,
+        "keywordCandidateChunks": 6,
+        "ranking": {
+          "candidateChunksPerMethod": 60,
+          "chunksPerCandidateJob": 2,
+          "rrfK": 60,
+          "vectorWeight": 1,
+          "keywordWeight": 1,
+          "resumeWeight": 0.25,
+          "maxJobs": 10,
+          "chunksPerResult": 2
+        },
+        "elapsedMs": 284
+      },
+      "durationMs": 641,
+      "results": [
+        {
+          "jobId": "4c749236-f87b-4fe9-a972-3698e36530bb",
+          "title": "Backend Engineer",
+          "company": "Drivetrain",
+          "provider": "lever",
+          "region": "global",
+          "location": "India",
+          "applicationUrl": "https://jobs.lever.co/drivetrain/e2aafad8-a785-4515-9e3f-2b4981b727b8/apply",
+          "hostedUrl": "https://jobs.lever.co/drivetrain/e2aafad8-a785-4515-9e3f-2b4981b727b8",
+          "eligibility": {
+            "experience": "experienced",
+            "minimumYears": 3,
+            "maximumYears": null,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": true
+          }
+        },
+        {
+          "jobId": "d987a51a-2f83-43eb-84b2-67b98babf2ee",
+          "title": "Engineering Manager -Backend",
+          "company": "Meesho",
+          "provider": "lever",
+          "region": "global",
+          "location": "Bangalore, Karnataka",
+          "applicationUrl": "https://jobs.lever.co/meesho/cb16706c-296f-4567-a41f-86206a54ee29/apply",
+          "hostedUrl": "https://jobs.lever.co/meesho/cb16706c-296f-4567-a41f-86206a54ee29",
+          "eligibility": {
+            "experience": "senior",
+            "minimumYears": 7,
+            "maximumYears": null,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": false
+          }
+        },
+        {
+          "jobId": "bb9f1bc7-333f-46f7-991c-d68c9a0971c0",
+          "title": "Backend Engineer - API Team",
+          "company": "Sarvam AI",
+          "provider": "ashby",
+          "region": "global",
+          "location": "Bengaluru",
+          "applicationUrl": "https://jobs.ashbyhq.com/sarvam/f46a00ea-a25b-478d-92b9-7a2deb129f5b/application",
+          "hostedUrl": "https://jobs.ashbyhq.com/sarvam/f46a00ea-a25b-478d-92b9-7a2deb129f5b",
+          "eligibility": {
+            "experience": "unknown",
+            "minimumYears": null,
+            "maximumYears": null,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": false,
+            "geography": "india",
+            "remote": false
+          }
+        }
+      ],
+      "sourceCount": 11
+    },
+    {
+      "query": "Software engineering internships in India.",
+      "requestedFilters": {},
+      "status": "success",
+      "count": 2,
+      "intent": {
+        "employmentType": "internship",
+        "locationEligibility": "india",
+        "roleCategories": [
+          "software",
+          "backend",
+          "frontend",
+          "full_stack"
+        ]
+      },
+      "retrieval": {
+        "sessionId": "3410168d-ef17-4072-a770-5b20e1483ffd",
+        "mode": "hybrid",
+        "degradedReason": null,
+        "metadataCandidates": 37,
+        "eligibleCandidates": 2,
+        "vectorCandidateChunks": 4,
+        "keywordCandidateChunks": 4,
+        "ranking": {
+          "candidateChunksPerMethod": 60,
+          "chunksPerCandidateJob": 2,
+          "rrfK": 60,
+          "vectorWeight": 1,
+          "keywordWeight": 1,
+          "resumeWeight": 0.25,
+          "maxJobs": 10,
+          "chunksPerResult": 2
+        },
+        "elapsedMs": 599
+      },
+      "durationMs": 914,
+      "results": [
+        {
+          "jobId": "3a3a465a-70ea-49dc-922b-156bb4f9df91",
+          "title": "Software Engineer (UI) - Winter Intern",
+          "company": "Rubrik",
+          "provider": "greenhouse",
+          "region": "global",
+          "location": "Bangalore",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+          "hostedUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+          "eligibility": {
+            "experience": "internship",
+            "minimumYears": null,
+            "maximumYears": null,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": false
+          }
+        },
+        {
+          "jobId": "066fde6e-5f5d-4bb9-99bb-22ab39c83d87",
+          "title": "Associate Software Development Engineer (SDE) Intern",
+          "company": "Hevo Data",
+          "provider": "lever",
+          "region": "global",
+          "location": "Bangalore, India",
+          "applicationUrl": "https://jobs.lever.co/hevodata/993a3ed3-3014-432f-b0f4-28d300d58d9a/apply",
+          "hostedUrl": "https://jobs.lever.co/hevodata/993a3ed3-3014-432f-b0f4-28d300d58d9a",
+          "eligibility": {
+            "experience": "internship",
+            "minimumYears": null,
+            "maximumYears": null,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": false
+          }
+        }
+      ],
+      "sourceCount": 4
+    },
+    {
+      "query": "Junior full-stack developer roles requiring up to two years of experience.",
+      "requestedFilters": {},
+      "status": "success",
+      "count": 0,
+      "intent": {
+        "experienceLevel": "junior",
+        "maxExperienceYears": 2,
+        "roleCategory": "full_stack"
+      },
+      "retrieval": {
+        "sessionId": "464b8b02-8af3-4648-825e-d983d7ba9632",
+        "mode": "hybrid",
+        "degradedReason": null,
+        "metadataCandidates": 0,
+        "eligibleCandidates": 0,
+        "vectorCandidateChunks": 0,
+        "keywordCandidateChunks": 0,
+        "ranking": {
+          "candidateChunksPerMethod": 60,
+          "chunksPerCandidateJob": 2,
+          "rrfK": 60,
+          "vectorWeight": 1,
+          "keywordWeight": 1,
+          "resumeWeight": 0.25,
+          "maxJobs": 10,
+          "chunksPerResult": 2
+        },
+        "elapsedMs": 26
+      },
+      "durationMs": 94,
+      "results": [],
+      "sourceCount": 0
+    },
+    {
+      "query": "AI engineering internships.",
+      "requestedFilters": {},
+      "status": "success",
+      "count": 4,
+      "intent": {
+        "employmentType": "internship"
+      },
+      "retrieval": {
+        "sessionId": "519e9965-ef67-4a65-ad51-185f15d2f2ac",
+        "mode": "hybrid",
+        "degradedReason": null,
+        "metadataCandidates": 64,
+        "eligibleCandidates": 4,
+        "vectorCandidateChunks": 8,
+        "keywordCandidateChunks": 5,
+        "ranking": {
+          "candidateChunksPerMethod": 60,
+          "chunksPerCandidateJob": 2,
+          "rrfK": 60,
+          "vectorWeight": 1,
+          "keywordWeight": 1,
+          "resumeWeight": 0.25,
+          "maxJobs": 10,
+          "chunksPerResult": 2
+        },
+        "elapsedMs": 548
+      },
+      "durationMs": 634,
+      "results": [
+        {
+          "jobId": "149b0317-6dc3-49fe-892c-a9319324c5f1",
+          "title": "Engineering Intern – Gen AI for FP&A Platform",
+          "company": "Drivetrain",
+          "provider": "lever",
+          "region": "global",
+          "location": "India",
+          "applicationUrl": "https://jobs.lever.co/drivetrain/bc1c17bc-86ac-4f00-a1e3-0eb85aae4fdc/apply",
+          "hostedUrl": "https://jobs.lever.co/drivetrain/bc1c17bc-86ac-4f00-a1e3-0eb85aae4fdc",
+          "eligibility": {
+            "experience": "internship",
+            "minimumYears": null,
+            "maximumYears": null,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": true,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": true
+          }
+        },
+        {
+          "jobId": "3a3a465a-70ea-49dc-922b-156bb4f9df91",
+          "title": "Software Engineer (UI) - Winter Intern",
+          "company": "Rubrik",
+          "provider": "greenhouse",
+          "region": "global",
+          "location": "Bangalore",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+          "hostedUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+          "eligibility": {
+            "experience": "internship",
+            "minimumYears": null,
+            "maximumYears": null,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": false
+          }
+        },
+        {
+          "jobId": "066fde6e-5f5d-4bb9-99bb-22ab39c83d87",
+          "title": "Associate Software Development Engineer (SDE) Intern",
+          "company": "Hevo Data",
+          "provider": "lever",
+          "region": "global",
+          "location": "Bangalore, India",
+          "applicationUrl": "https://jobs.lever.co/hevodata/993a3ed3-3014-432f-b0f4-28d300d58d9a/apply",
+          "hostedUrl": "https://jobs.lever.co/hevodata/993a3ed3-3014-432f-b0f4-28d300d58d9a",
+          "eligibility": {
+            "experience": "internship",
+            "minimumYears": null,
+            "maximumYears": null,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": false
+          }
+        },
+        {
+          "jobId": "a5ffe141-8936-467d-a8b9-f4f4e0fc7585",
+          "title": "Quality Assurance Engineering (QAE) - Intern",
+          "company": "Drivetrain",
+          "provider": "lever",
+          "region": "global",
+          "location": "India",
+          "applicationUrl": "https://jobs.lever.co/drivetrain/edb8a8f7-16ac-4177-bf2e-99c36ab47d5f/apply",
+          "hostedUrl": "https://jobs.lever.co/drivetrain/edb8a8f7-16ac-4177-bf2e-99c36ab47d5f",
+          "eligibility": {
+            "experience": "internship",
+            "minimumYears": null,
+            "maximumYears": null,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": true
+          }
+        }
+      ],
+      "sourceCount": 9
+    },
+    {
+      "query": "Remote software developer jobs that explicitly accept candidates in India.",
+      "requestedFilters": {},
+      "status": "success",
+      "count": 5,
+      "intent": {
+        "locationEligibility": "india",
+        "roleCategories": [
+          "software",
+          "backend",
+          "frontend",
+          "full_stack"
+        ]
+      },
+      "retrieval": {
+        "sessionId": "5493a1da-9b6b-463b-9b42-3c7c3cdcc55c",
+        "mode": "hybrid",
+        "degradedReason": null,
+        "metadataCandidates": 37,
+        "eligibleCandidates": 26,
+        "vectorCandidateChunks": 52,
+        "keywordCandidateChunks": 44,
+        "ranking": {
+          "candidateChunksPerMethod": 60,
+          "chunksPerCandidateJob": 2,
+          "rrfK": 60,
+          "vectorWeight": 1,
+          "keywordWeight": 1,
+          "resumeWeight": 0.25,
+          "maxJobs": 10,
+          "chunksPerResult": 2
+        },
+        "elapsedMs": 1034
+      },
+      "durationMs": 1111,
+      "results": [
+        {
+          "jobId": "3a3a465a-70ea-49dc-922b-156bb4f9df91",
+          "title": "Software Engineer (UI) - Winter Intern",
+          "company": "Rubrik",
+          "provider": "greenhouse",
+          "region": "global",
+          "location": "Bangalore",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+          "hostedUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+          "eligibility": {
+            "experience": "internship",
+            "minimumYears": null,
+            "maximumYears": null,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": false
+          }
+        },
+        {
+          "jobId": "44e1cf75-be56-4a61-8c84-6fb9a5925d86",
+          "title": "Software Engineer - Enterprise Apps",
+          "company": "Rubrik",
+          "provider": "greenhouse",
+          "region": "global",
+          "location": "Bangalore",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8405589?gh_jid=8405589",
+          "hostedUrl": "https://www.rubrik.com/company/careers/departments/job.8405589?gh_jid=8405589",
+          "eligibility": {
+            "experience": "junior",
+            "minimumYears": 2,
+            "maximumYears": null,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": false
+          }
+        },
+        {
+          "jobId": "8c3bbeba-d2f3-41b6-89be-7917b198b536",
+          "title": "Senior Software Engineer - CPD",
+          "company": "Rubrik",
+          "provider": "greenhouse",
+          "region": "global",
+          "location": "Bengaluru",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8349850?gh_jid=8349850",
+          "hostedUrl": "https://www.rubrik.com/company/careers/departments/job.8349850?gh_jid=8349850",
+          "eligibility": {
+            "experience": "senior",
+            "minimumYears": null,
+            "maximumYears": null,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": true,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": false
+          }
+        },
+        {
+          "jobId": "8473cfd9-4624-440b-99bf-9618e5f08cd4",
+          "title": "Software Engineer - Model API Platform",
+          "company": "Sarvam AI",
+          "provider": "ashby",
+          "region": "global",
+          "location": "Bengaluru",
+          "applicationUrl": "https://jobs.ashbyhq.com/sarvam/0371342b-5cb8-487b-9310-4d0eb5b37f47/application",
+          "hostedUrl": "https://jobs.ashbyhq.com/sarvam/0371342b-5cb8-487b-9310-4d0eb5b37f47",
+          "eligibility": {
+            "experience": "experienced",
+            "minimumYears": 4,
+            "maximumYears": 6,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": false
+          }
+        },
+        {
+          "jobId": "58e76ffb-5493-44e2-a493-3b782a69797e",
+          "title": "Software Engineer",
+          "company": "Rubrik",
+          "provider": "greenhouse",
+          "region": "global",
+          "location": "bangalore",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8349847?gh_jid=8349847",
+          "hostedUrl": "https://www.rubrik.com/company/careers/departments/job.8349847?gh_jid=8349847",
+          "eligibility": {
+            "experience": "unknown",
+            "minimumYears": null,
+            "maximumYears": null,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": false,
+            "geography": "india",
+            "remote": false
+          }
+        }
+      ],
+      "sourceCount": 16
+    },
+    {
+      "query": "Jobs from Rubrik.",
+      "requestedFilters": {
+        "companySourceId": "35be2de0-9187-4c49-9e13-5839f11c5086"
+      },
+      "status": "success",
+      "count": 5,
+      "intent": {
+        "company": "Rubrik",
+        "companySourceId": "35be2de0-9187-4c49-9e13-5839f11c5086"
+      },
+      "retrieval": {
+        "sessionId": "91433d0c-8cc0-4729-aa6b-d5b59ae1435c",
+        "mode": "hybrid",
+        "degradedReason": null,
+        "metadataCandidates": 17,
+        "eligibleCandidates": 17,
+        "vectorCandidateChunks": 34,
+        "keywordCandidateChunks": 34,
+        "ranking": {
+          "candidateChunksPerMethod": 60,
+          "chunksPerCandidateJob": 2,
+          "rrfK": 60,
+          "vectorWeight": 1,
+          "keywordWeight": 1,
+          "resumeWeight": 0.25,
+          "maxJobs": 10,
+          "chunksPerResult": 2
+        },
+        "elapsedMs": 694
+      },
+      "durationMs": 768,
+      "results": [
+        {
+          "jobId": "c89c2feb-084f-4fab-b894-21b70672648d",
+          "title": "Database Reliability Engineer",
+          "company": "Rubrik",
+          "provider": "greenhouse",
+          "region": "global",
+          "location": "Bengaluru",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8161018?gh_jid=8161018",
+          "hostedUrl": "https://www.rubrik.com/company/careers/departments/job.8161018?gh_jid=8161018",
+          "eligibility": {
+            "experience": "unknown",
+            "minimumYears": null,
+            "maximumYears": null,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": true,
+            "conflicting": false,
+            "requiredExperienceKnown": false,
+            "geography": "india",
+            "remote": false
+          }
+        },
+        {
+          "jobId": "44e1cf75-be56-4a61-8c84-6fb9a5925d86",
+          "title": "Software Engineer - Enterprise Apps",
+          "company": "Rubrik",
+          "provider": "greenhouse",
+          "region": "global",
+          "location": "Bangalore",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8405589?gh_jid=8405589",
+          "hostedUrl": "https://www.rubrik.com/company/careers/departments/job.8405589?gh_jid=8405589",
+          "eligibility": {
+            "experience": "junior",
+            "minimumYears": 2,
+            "maximumYears": null,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": false
+          }
+        },
+        {
+          "jobId": "686dc63e-3a07-4582-8a2f-d68a45c62752",
+          "title": "Senior Software Engineer - Systems Engineering",
+          "company": "Rubrik",
+          "provider": "greenhouse",
+          "region": "global",
+          "location": "Bengaluru, India",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8405194?gh_jid=8405194",
+          "hostedUrl": "https://www.rubrik.com/company/careers/departments/job.8405194?gh_jid=8405194",
+          "eligibility": {
+            "experience": "senior",
+            "minimumYears": 5,
+            "maximumYears": 10,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": false
+          }
+        },
+        {
+          "jobId": "8c3bbeba-d2f3-41b6-89be-7917b198b536",
+          "title": "Senior Software Engineer - CPD",
+          "company": "Rubrik",
+          "provider": "greenhouse",
+          "region": "global",
+          "location": "Bengaluru",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8349850?gh_jid=8349850",
+          "hostedUrl": "https://www.rubrik.com/company/careers/departments/job.8349850?gh_jid=8349850",
+          "eligibility": {
+            "experience": "senior",
+            "minimumYears": null,
+            "maximumYears": null,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": true,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": false
+          }
+        },
+        {
+          "jobId": "f50bb7c8-4091-47d5-822b-5be2c42e4728",
+          "title": "Software Engineer - UI Test",
+          "company": "Rubrik",
+          "provider": "greenhouse",
+          "region": "global",
+          "location": "Bangalore, India",
+          "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8377184?gh_jid=8377184",
+          "hostedUrl": "https://www.rubrik.com/company/careers/departments/job.8377184?gh_jid=8377184",
+          "eligibility": {
+            "experience": "senior",
+            "minimumYears": 5,
+            "maximumYears": 8,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": false
+          }
+        }
+      ],
+      "sourceCount": 18
+    },
+    {
+      "query": "Jobs exclusively from Lever.",
+      "requestedFilters": {
+        "provider": "lever"
+      },
+      "status": "success",
+      "count": 5,
+      "intent": {
+        "provider": "lever"
+      },
+      "retrieval": {
+        "sessionId": "6e87df2c-de86-4f12-8649-a35e2bb97dfb",
+        "mode": "hybrid",
+        "degradedReason": null,
+        "metadataCandidates": 27,
+        "eligibleCandidates": 27,
+        "vectorCandidateChunks": 54,
+        "keywordCandidateChunks": 0,
+        "ranking": {
+          "candidateChunksPerMethod": 60,
+          "chunksPerCandidateJob": 2,
+          "rrfK": 60,
+          "vectorWeight": 1,
+          "keywordWeight": 1,
+          "resumeWeight": 0.25,
+          "maxJobs": 10,
+          "chunksPerResult": 2
+        },
+        "elapsedMs": 421
+      },
+      "durationMs": 510,
+      "results": [
+        {
+          "jobId": "447e6d71-0426-4c94-9bf5-58fb19b4694e",
+          "title": "Staff Platform Engineer",
+          "company": "Hevo Data",
+          "provider": "lever",
+          "region": "global",
+          "location": "Bangalore, India",
+          "applicationUrl": "https://jobs.lever.co/hevodata/272ae17d-2b06-4b62-b596-e3687b0f744d/apply",
+          "hostedUrl": "https://jobs.lever.co/hevodata/272ae17d-2b06-4b62-b596-e3687b0f744d",
+          "eligibility": {
+            "experience": "senior",
+            "minimumYears": null,
+            "maximumYears": null,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": true,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": false
+          }
+        },
+        {
+          "jobId": "c4e10bff-7696-4013-8649-8419e3371d73",
+          "title": "Customer Data engineer",
+          "company": "Hevo Data",
+          "provider": "lever",
+          "region": "global",
+          "location": "Bangalore, India",
+          "applicationUrl": "https://jobs.lever.co/hevodata/ac91f4b5-76a8-45a3-bed2-41859dc64d17/apply",
+          "hostedUrl": "https://jobs.lever.co/hevodata/ac91f4b5-76a8-45a3-bed2-41859dc64d17",
+          "eligibility": {
+            "experience": "junior",
+            "minimumYears": 2,
+            "maximumYears": 4,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": false
+          }
+        },
+        {
+          "jobId": "9b30daf5-1dc4-4af5-abbf-46d85189d22b",
+          "title": "Data Scientist III",
+          "company": "Meesho",
+          "provider": "lever",
+          "region": "global",
+          "location": "Bangalore, Karnataka",
+          "applicationUrl": "https://jobs.lever.co/meesho/489fe662-5d28-4305-953e-91ee21e8538c/apply",
+          "hostedUrl": "https://jobs.lever.co/meesho/489fe662-5d28-4305-953e-91ee21e8538c",
+          "eligibility": {
+            "experience": "experienced",
+            "minimumYears": 4,
+            "maximumYears": 7,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": false
+          }
+        },
+        {
+          "jobId": "bc06b5a1-d00c-41a8-ae56-265c3adbeeef",
+          "title": "Manager – GTM & Sales Strategy, Meesho AI Services (MAS)",
+          "company": "Meesho",
+          "provider": "lever",
+          "region": "global",
+          "location": "Mumbai, Maharashtra | Delhi NCR | Bangalore, Karnataka",
+          "applicationUrl": "https://jobs.lever.co/meesho/9401d014-8199-4861-8f65-42fda8160e0c/apply",
+          "hostedUrl": "https://jobs.lever.co/meesho/9401d014-8199-4861-8f65-42fda8160e0c",
+          "eligibility": {
+            "experience": "senior",
+            "minimumYears": null,
+            "maximumYears": null,
+            "preferredYears": 4,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": false
+          }
+        },
+        {
+          "jobId": "c8a60679-7776-4693-b7a5-2c601adeb79e",
+          "title": "Staff Software Engineer",
+          "company": "Hevo Data",
+          "provider": "lever",
+          "region": "global",
+          "location": "Bangalore, India",
+          "applicationUrl": "https://jobs.lever.co/hevodata/5a453311-2088-4916-812e-ec402e9c6a1c/apply",
+          "hostedUrl": "https://jobs.lever.co/hevodata/5a453311-2088-4916-812e-ec402e9c6a1c",
+          "eligibility": {
+            "experience": "senior",
+            "minimumYears": 8,
+            "maximumYears": null,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": false
+          }
+        }
+      ],
+      "sourceCount": 18
+    },
+    {
+      "query": "Jobs exclusively from Ashby.",
+      "requestedFilters": {
+        "provider": "ashby"
+      },
+      "status": "success",
+      "count": 5,
+      "intent": {
+        "provider": "ashby"
+      },
+      "retrieval": {
+        "sessionId": "8bddef82-8cc8-4b14-a5ed-d2f6c54604d6",
+        "mode": "hybrid",
+        "degradedReason": null,
+        "metadataCandidates": 20,
+        "eligibleCandidates": 20,
+        "vectorCandidateChunks": 40,
+        "keywordCandidateChunks": 0,
+        "ranking": {
+          "candidateChunksPerMethod": 60,
+          "chunksPerCandidateJob": 2,
+          "rrfK": 60,
+          "vectorWeight": 1,
+          "keywordWeight": 1,
+          "resumeWeight": 0.25,
+          "maxJobs": 10,
+          "chunksPerResult": 2
+        },
+        "elapsedMs": 344
+      },
+      "durationMs": 415,
+      "results": [
+        {
+          "jobId": "e389df14-ed81-4a1c-a365-b7919417c1bf",
+          "title": "Staff Engineer, Security Architecture",
+          "company": "Sarvam AI",
+          "provider": "ashby",
+          "region": "global",
+          "location": "Bengaluru",
+          "applicationUrl": "https://jobs.ashbyhq.com/sarvam/15f54391-eff9-4775-9846-76449ec615b4/application",
+          "hostedUrl": "https://jobs.ashbyhq.com/sarvam/15f54391-eff9-4775-9846-76449ec615b4",
+          "eligibility": {
+            "experience": "senior",
+            "minimumYears": null,
+            "maximumYears": null,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": true,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": false
+          }
+        },
+        {
+          "jobId": "a4ca744f-6d8e-4ea5-baea-343192b2eaa6",
+          "title": "Platform Engineer - AI Infrastructure",
+          "company": "Sarvam AI",
+          "provider": "ashby",
+          "region": "global",
+          "location": "Bengaluru | Chennai",
+          "applicationUrl": "https://jobs.ashbyhq.com/sarvam/fcb15601-6440-41f7-aa79-b9992057a4b2/application",
+          "hostedUrl": "https://jobs.ashbyhq.com/sarvam/fcb15601-6440-41f7-aa79-b9992057a4b2",
+          "eligibility": {
+            "experience": "senior",
+            "minimumYears": 5,
+            "maximumYears": null,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": false
+          }
+        },
+        {
+          "jobId": "bb9f1bc7-333f-46f7-991c-d68c9a0971c0",
+          "title": "Backend Engineer - API Team",
+          "company": "Sarvam AI",
+          "provider": "ashby",
+          "region": "global",
+          "location": "Bengaluru",
+          "applicationUrl": "https://jobs.ashbyhq.com/sarvam/f46a00ea-a25b-478d-92b9-7a2deb129f5b/application",
+          "hostedUrl": "https://jobs.ashbyhq.com/sarvam/f46a00ea-a25b-478d-92b9-7a2deb129f5b",
+          "eligibility": {
+            "experience": "unknown",
+            "minimumYears": null,
+            "maximumYears": null,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": false,
+            "geography": "india",
+            "remote": false
+          }
+        },
+        {
+          "jobId": "7180d160-5e3c-4684-8920-84b5496176c0",
+          "title": "Staff Engineer, API Platform",
+          "company": "Sarvam AI",
+          "provider": "ashby",
+          "region": "global",
+          "location": "Bengaluru",
+          "applicationUrl": "https://jobs.ashbyhq.com/sarvam/48b2c236-a7e7-475d-b98b-4eb942e85dc7/application",
+          "hostedUrl": "https://jobs.ashbyhq.com/sarvam/48b2c236-a7e7-475d-b98b-4eb942e85dc7",
+          "eligibility": {
+            "experience": "senior",
+            "minimumYears": 7,
+            "maximumYears": null,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": false
+          }
+        },
+        {
+          "jobId": "2032a1b6-a9f9-41bc-8823-ea95a0197c82",
+          "title": "Software Development Engineer 3 - Data Infrastructure",
+          "company": "Sarvam AI",
+          "provider": "ashby",
+          "region": "global",
+          "location": "Bengaluru",
+          "applicationUrl": "https://jobs.ashbyhq.com/sarvam/98a3eeee-68b8-4555-bdc6-3dd683980343/application",
+          "hostedUrl": "https://jobs.ashbyhq.com/sarvam/98a3eeee-68b8-4555-bdc6-3dd683980343",
+          "eligibility": {
+            "experience": "junior",
+            "minimumYears": 2,
+            "maximumYears": 5,
+            "preferredYears": null,
+            "projectOrInternshipAccepted": false,
+            "ambiguousYears": false,
+            "conflicting": false,
+            "requiredExperienceKnown": true,
+            "geography": "india",
+            "remote": false
+          }
+        }
+      ],
+      "sourceCount": 19
+    }
+  ],
+  "passed": false,
+  "migrationsApplied": 8,
+  "model": {
+    "name": "Xenova/all-MiniLM-L6-v2",
+    "processingVersion": "rag-v1-04eaebe99a6b80b830b2efc5b526d84a1740e5d54ecc0d6d1c19ba7781f0cdfa",
+    "dimension": 384,
+    "actualLocalInference": true,
+    "warmupMs": 2321,
+    "remoteModelRequests": 0
+  },
+  "boards": [
+    {
+      "label": "Razorpay",
+      "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited",
+      "evidence": "https://razorpay.com/careers/",
+      "verification": "Employer's See All Jobs link points to this Greenhouse board.",
+      "validation": {
+        "identity": {
+          "provider": "greenhouse",
+          "region": "global",
+          "token": "razorpaysoftwareprivatelimited",
+          "key": "greenhouse:global:razorpaysoftwareprivatelimited"
+        },
+        "status": "valid",
+        "counts": {
+          "retrieved": 16,
+          "invalid": 0,
+          "normalizedRelevant": 0,
+          "duplicateIdentities": 0,
+          "unlisted": 0
+        },
+        "error": null
+      }
+    },
+    {
+      "label": "Postman",
+      "url": "https://job-boards.greenhouse.io/postman",
+      "evidence": "https://www.postman.com/company/careers/",
+      "verification": "Employer careers page and previously verified public Greenhouse token; current API validation is recorded separately.",
+      "validation": {
+        "identity": {
+          "provider": "greenhouse",
+          "region": "global",
+          "token": "postman",
+          "key": "greenhouse:global:postman"
+        },
+        "status": "failed",
+        "counts": {
+          "retrieved": 0,
+          "invalid": 0,
+          "normalizedRelevant": 0,
+          "duplicateIdentities": 0,
+          "unlisted": 0
+        },
+        "error": {
+          "code": "HTTP_ERROR",
+          "message": "Public board returned an unsuccessful status"
+        }
+      }
+    },
+    {
+      "label": "Rubrik",
+      "url": "https://job-boards.greenhouse.io/rubrik",
+      "evidence": "https://www.rubrik.com/company/careers",
+      "verification": "Employer careers page and previously verified public Greenhouse token; current API validation is recorded separately.",
+      "validation": {
+        "identity": {
+          "provider": "greenhouse",
+          "region": "global",
+          "token": "rubrik",
+          "key": "greenhouse:global:rubrik"
+        },
+        "status": "valid",
+        "counts": {
+          "retrieved": 230,
+          "invalid": 0,
+          "normalizedRelevant": 17,
+          "duplicateIdentities": 0,
+          "unlisted": 0
+        },
+        "error": null
+      }
+    },
+    {
+      "label": "Hevo Data",
+      "url": "https://jobs.lever.co/hevodata",
+      "evidence": "https://hevodata.com/careers/",
+      "verification": "Employer Apply Here links point to jobs.lever.co/hevodata posting URLs.",
+      "validation": {
+        "identity": {
+          "provider": "lever",
+          "region": "global",
+          "token": "hevodata",
+          "key": "lever:global:hevodata"
+        },
+        "status": "valid",
+        "counts": {
+          "retrieved": 42,
+          "invalid": 0,
+          "normalizedRelevant": 10,
+          "duplicateIdentities": 0,
+          "unlisted": 0
+        },
+        "error": null
+      }
+    },
+    {
+      "label": "Drivetrain",
+      "url": "https://jobs.lever.co/drivetrain",
+      "evidence": "https://jobs.lever.co/drivetrain/",
+      "verification": "Public employer ATS board lists India engineering roles; current documented API validation is recorded separately.",
+      "validation": {
+        "identity": {
+          "provider": "lever",
+          "region": "global",
+          "token": "drivetrain",
+          "key": "lever:global:drivetrain"
+        },
+        "status": "partial",
+        "counts": {
+          "retrieved": 37,
+          "invalid": 1,
+          "normalizedRelevant": 9,
+          "duplicateIdentities": 0,
+          "unlisted": 0
+        },
+        "error": null
+      }
+    },
+    {
+      "label": "Meesho",
+      "url": "https://jobs.lever.co/meesho",
+      "evidence": "https://jobs.lever.co/meesho/",
+      "verification": "Public employer ATS board links to meesho.io and lists Bangalore engineering roles.",
+      "validation": {
+        "identity": {
+          "provider": "lever",
+          "region": "global",
+          "token": "meesho",
+          "key": "lever:global:meesho"
+        },
+        "status": "valid",
+        "counts": {
+          "retrieved": 60,
+          "invalid": 0,
+          "normalizedRelevant": 8,
+          "duplicateIdentities": 0,
+          "unlisted": 0
+        },
+        "error": null
+      }
+    },
+    {
+      "label": "Sarvam AI",
+      "url": "https://jobs.ashbyhq.com/sarvam",
+      "evidence": "https://www.sarvam.ai/careers",
+      "verification": "Official employer careers page and public Ashby board; current public API/role correspondence is recorded separately.",
+      "validation": {
+        "identity": {
+          "provider": "ashby",
+          "region": "global",
+          "token": "sarvam",
+          "key": "ashby:global:sarvam"
+        },
+        "status": "valid",
+        "counts": {
+          "retrieved": 47,
+          "invalid": 0,
+          "normalizedRelevant": 19,
+          "duplicateIdentities": 0,
+          "unlisted": 0
+        },
+        "error": null
+      }
+    },
+    {
+      "label": "Composio",
+      "url": "https://jobs.ashbyhq.com/composio",
+      "evidence": "https://composio.dev/careers",
+      "verification": "Employer careers URL redirects to jobs.ashbyhq.com/composio.",
+      "validation": {
+        "identity": {
+          "provider": "ashby",
+          "region": "global",
+          "token": "composio",
+          "key": "ashby:global:composio"
+        },
+        "status": "partial",
+        "counts": {
+          "retrieved": 31,
+          "invalid": 1,
+          "normalizedRelevant": 1,
+          "duplicateIdentities": 0,
+          "unlisted": 0
+        },
+        "error": null
+      }
+    }
+  ],
+  "huntId": "be6955dc-2047-4566-bbf4-c9bfa062533f",
+  "hunt": {
+    "status": "partial",
+    "durationMs": 39861,
+    "sources": [
+      {
+        "id": "084ad663-9ee8-4934-9148-1fe230324852",
+        "huntid": "be6955dc-2047-4566-bbf4-c9bfa062533f",
+        "sourceid": "8ea150c5-709e-4344-abd4-7869ca8be5d0",
+        "userid": "u_1700000000000_liveacceptance",
+        "revision": 1,
+        "status": "failed",
+        "attempts": 1,
+        "retrieved": 0,
+        "invalid": 0,
+        "snapshot": {
+          "bytes": 0,
+          "pages": 0,
+          "truncated": false,
+          "budgetFailure": null,
+          "invalidRecords": 0,
+          "storageFailure": false,
+          "identityComplete": false,
+          "transportFailure": "HTTP_ERROR",
+          "consistencyWarnings": [
+            "HTTP_ERROR"
+          ],
+          "duplicateIdentities": 0,
+          "enumerationComplete": false,
+          "lifecycleAuthoritative": false,
+          "observedIdentityCount": 0
+        },
+        "failurecode": "HTTP_ERROR",
+        "startedat": "2026-12-05T19:48:51.893Z",
+        "finishedat": "2026-12-05T19:48:52.322Z",
+        "progress": {}
+      },
+      {
+        "id": "0f2e0219-47ab-4df1-9e33-e87e8c85ec32",
+        "huntid": "be6955dc-2047-4566-bbf4-c9bfa062533f",
+        "sourceid": "52294a08-d53f-410b-93ad-9709e737e464",
+        "userid": "u_1700000000000_liveacceptance",
+        "revision": 1,
+        "status": "succeeded",
+        "attempts": 1,
+        "retrieved": 47,
+        "invalid": 0,
+        "snapshot": {
+          "bytes": 471876,
+          "pages": 1,
+          "terminal": true,
+          "truncated": false,
+          "budgetFailure": null,
+          "reportedTotal": null,
+          "invalidRecords": 0,
+          "storageFailure": false,
+          "unlistedRecords": 0,
+          "identityComplete": true,
+          "transportFailure": null,
+          "consistencyWarnings": [],
+          "duplicateIdentities": 0,
+          "enumerationComplete": true,
+          "lifecycleAuthoritative": false,
+          "unknownVisibilityRecords": 0,
+          "observedIdentityCount": 47
+        },
+        "failurecode": null,
+        "startedat": "2026-12-05T19:48:52.375Z",
+        "finishedat": "2026-12-05T19:48:57.941Z",
+        "progress": {
+          "inserted": 19
+        }
+      },
+      {
+        "id": "14912fe1-eb10-4989-9f8b-8338828e494b",
+        "huntid": "be6955dc-2047-4566-bbf4-c9bfa062533f",
+        "sourceid": "e4239058-438c-4148-9f73-8b5cd61fe607",
+        "userid": "u_1700000000000_liveacceptance",
+        "revision": 1,
+        "status": "succeeded",
+        "attempts": 1,
+        "retrieved": 60,
+        "invalid": 0,
+        "snapshot": {
+          "bytes": 984751,
+          "pages": 1,
+          "terminal": true,
+          "truncated": false,
+          "budgetFailure": null,
+          "reportedTotal": null,
+          "invalidRecords": 0,
+          "storageFailure": false,
+          "identityComplete": true,
+          "transportFailure": null,
+          "consistencyWarnings": [
+            "NON_ATOMIC_PAGINATION"
+          ],
+          "duplicateIdentities": 0,
+          "enumerationComplete": true,
+          "lifecycleAuthoritative": false,
+          "observedIdentityCount": 60
+        },
+        "failurecode": null,
+        "startedat": "2026-12-05T19:48:57.990Z",
+        "finishedat": "2026-12-05T19:49:03.995Z",
+        "progress": {
+          "inserted": 8
+        }
+      },
+      {
+        "id": "3903a020-eecf-4cff-b06e-0422bf2b6ee5",
+        "huntid": "be6955dc-2047-4566-bbf4-c9bfa062533f",
+        "sourceid": "35be2de0-9187-4c49-9e13-5839f11c5086",
+        "userid": "u_1700000000000_liveacceptance",
+        "revision": 1,
+        "status": "succeeded",
+        "attempts": 1,
+        "retrieved": 230,
+        "invalid": 0,
+        "snapshot": {
+          "bytes": 3092013,
+          "pages": 1,
+          "terminal": true,
+          "truncated": false,
+          "budgetFailure": null,
+          "reportedTotal": 230,
+          "invalidRecords": 0,
+          "storageFailure": false,
+          "identityComplete": true,
+          "transportFailure": null,
+          "consistencyWarnings": [],
+          "duplicateIdentities": 0,
+          "enumerationComplete": true,
+          "lifecycleAuthoritative": false,
+          "observedIdentityCount": 230
+        },
+        "failurecode": null,
+        "startedat": "2026-12-05T19:49:04.049Z",
+        "finishedat": "2026-12-05T19:49:16.952Z",
+        "progress": {
+          "inserted": 17
+        }
+      },
+      {
+        "id": "4eb69352-2128-4910-9964-ff1485464972",
+        "huntid": "be6955dc-2047-4566-bbf4-c9bfa062533f",
+        "sourceid": "bc1b925e-add6-40cc-a7ef-e4ab4f428f1c",
+        "userid": "u_1700000000000_liveacceptance",
+        "revision": 1,
+        "status": "succeeded",
+        "attempts": 1,
+        "retrieved": 42,
+        "invalid": 0,
+        "snapshot": {
+          "bytes": 718344,
+          "pages": 1,
+          "terminal": true,
+          "truncated": false,
+          "budgetFailure": null,
+          "reportedTotal": null,
+          "invalidRecords": 0,
+          "storageFailure": false,
+          "identityComplete": true,
+          "transportFailure": null,
+          "consistencyWarnings": [
+            "NON_ATOMIC_PAGINATION"
+          ],
+          "duplicateIdentities": 0,
+          "enumerationComplete": true,
+          "lifecycleAuthoritative": false,
+          "observedIdentityCount": 42
+        },
+        "failurecode": null,
+        "startedat": "2026-12-05T19:49:17.016Z",
+        "finishedat": "2026-12-05T19:49:22.632Z",
+        "progress": {
+          "inserted": 10
+        }
+      },
+      {
+        "id": "71e6dab3-20c4-47f1-83ca-2d02d7fb2b85",
+        "huntid": "be6955dc-2047-4566-bbf4-c9bfa062533f",
+        "sourceid": "0cbc4be3-71d9-4f14-9067-25fdce01df9d",
+        "userid": "u_1700000000000_liveacceptance",
+        "revision": 1,
+        "status": "failed",
+        "attempts": 1,
+        "retrieved": 37,
+        "invalid": 1,
+        "snapshot": {
+          "bytes": 659690,
+          "pages": 1,
+          "terminal": true,
+          "truncated": false,
+          "budgetFailure": null,
+          "reportedTotal": null,
+          "invalidRecords": 1,
+          "storageFailure": false,
+          "identityComplete": true,
+          "transportFailure": null,
+          "consistencyWarnings": [
+            "NON_ATOMIC_PAGINATION",
+            "INVALID_RECORDS"
+          ],
+          "duplicateIdentities": 0,
+          "enumerationComplete": true,
+          "lifecycleAuthoritative": false,
+          "observedIdentityCount": 37
+        },
+        "failurecode": "INVALID_RECORDS",
+        "startedat": "2026-12-05T19:49:23.629Z",
+        "finishedat": "2026-12-05T19:49:27.507Z",
+        "progress": {
+          "inserted": 9
+        }
+      },
+      {
+        "id": "9bf628fe-b938-4c55-b7b3-e6d7f1f5297a",
+        "huntid": "be6955dc-2047-4566-bbf4-c9bfa062533f",
+        "sourceid": "101ffbbd-927d-4a4f-b74f-3105a515a658",
+        "userid": "u_1700000000000_liveacceptance",
+        "revision": 1,
+        "status": "failed",
+        "attempts": 1,
+        "retrieved": 31,
+        "invalid": 1,
+        "snapshot": {
+          "bytes": 263053,
+          "pages": 1,
+          "terminal": true,
+          "truncated": false,
+          "budgetFailure": null,
+          "reportedTotal": null,
+          "invalidRecords": 1,
+          "storageFailure": false,
+          "unlistedRecords": 0,
+          "identityComplete": true,
+          "transportFailure": null,
+          "consistencyWarnings": [
+            "INVALID_RECORDS"
+          ],
+          "duplicateIdentities": 0,
+          "enumerationComplete": true,
+          "lifecycleAuthoritative": false,
+          "unknownVisibilityRecords": 0,
+          "observedIdentityCount": 31
+        },
+        "failurecode": "INVALID_RECORDS",
+        "startedat": "2026-12-05T19:49:27.605Z",
+        "finishedat": "2026-12-05T19:49:28.518Z",
+        "progress": {
+          "inserted": 1
+        }
+      },
+      {
+        "id": "d3ab8da8-cbb0-4e5c-be49-4ddcb0cf78e4",
+        "huntid": "be6955dc-2047-4566-bbf4-c9bfa062533f",
+        "sourceid": "b1e53e1f-9f61-4be9-be29-c788d03d6b76",
+        "userid": "u_1700000000000_liveacceptance",
+        "revision": 1,
+        "status": "succeeded",
+        "attempts": 1,
+        "retrieved": 16,
+        "invalid": 0,
+        "snapshot": {
+          "bytes": 245209,
+          "pages": 1,
+          "terminal": true,
+          "truncated": false,
+          "budgetFailure": null,
+          "reportedTotal": 16,
+          "invalidRecords": 0,
+          "storageFailure": false,
+          "identityComplete": true,
+          "transportFailure": null,
+          "consistencyWarnings": [],
+          "duplicateIdentities": 0,
+          "enumerationComplete": true,
+          "lifecycleAuthoritative": false,
+          "observedIdentityCount": 16
+        },
+        "failurecode": null,
+        "startedat": "2026-12-05T19:49:28.558Z",
+        "finishedat": "2026-12-05T19:49:29.363Z",
+        "progress": {}
+      }
+    ]
+  },
+  "indexing": {
+    "availableDocuments": 64,
+    "indexedDocuments": 64,
+    "pendingDocuments": 0,
+    "staleDocuments": 0,
+    "failedDocuments": 0,
+    "failuresTracked": true,
+    "validChunks": 418,
+    "activeEmbeddingModel": "Xenova/all-MiniLM-L6-v2",
+    "embeddingDimension": 384,
+    "processingVersion": "rag-v1-04eaebe99a6b80b830b2efc5b526d84a1740e5d54ecc0d6d1c19ba7781f0cdfa",
+    "ready": true,
+    "statusLoadsModel": false,
+    "indexingReadiness": {
+      "storage": "ready",
+      "model": "not_checked",
+      "requiresExplicitCommand": false
+    },
+    "automaticIndexing": true,
+    "workerAvailable": true,
+    "indexingState": "ready",
+    "indexingDocuments": 0,
+    "coolingDocuments": 0,
+    "elapsedFromFirstCommitMs": 226047,
+    "embeddingCount": 418,
+    "embeddingInferenceMs": 84967,
+    "embeddingsPerInferenceSecond": 4.92,
+    "peakProcessRssMiB": 369.83,
+    "measurementScope": "Node acceptance process: backend, MiniLM and Vite/harness; excludes Chromium child and PostgreSQL. Not constrained production acceptance."
+  },
+  "opportunities": {
+    "retained": 64,
+    "byProvider": {
+      "ashby": 20,
+      "lever": 27,
+      "greenhouse": 17
+    },
+    "storedGeography": {
+      "india": 56,
+      "india_remote": 8
+    },
+    "reviewedGeography": {
+      "india": 64
+    },
+    "experience": {
+      "senior": 31,
+      "experienced": 7,
+      "internship": 4,
+      "junior": 6,
+      "unknown": 15,
+      "entry_level": 1
+    },
+    "employment": {
+      "full_time": 37,
+      "internship": 3,
+      "unknown": 24
+    },
+    "confirmedIndia": 64,
+    "confirmedIndiaRemote": 0,
+    "declaredInternshipsIndia": 4,
+    "explicitZeroToTwoYearsIndia": 9,
+    "uncertainExperienceIndia": 15,
+    "roleFamilies": {
+      "software": {
+        "confirmedIndia": 23,
+        "explicitZeroToTwoYearsIndia": 5
+      },
+      "backend": {
+        "confirmedIndia": 11,
+        "explicitZeroToTwoYearsIndia": 1
+      },
+      "fullStack": {
+        "confirmedIndia": 0,
+        "explicitZeroToTwoYearsIndia": 0
+      },
+      "ai": {
+        "confirmedIndia": 13,
+        "explicitZeroToTwoYearsIndia": 1
+      },
+      "machineLearning": {
+        "confirmedIndia": 1,
+        "explicitZeroToTwoYearsIndia": 0
+      },
+      "softwareIntern": {
+        "confirmedIndia": 4,
+        "explicitZeroToTwoYearsIndia": 0
+      }
+    }
+  },
+  "examples": [
+    {
+      "jobId": "149b0317-6dc3-49fe-892c-a9319324c5f1",
+      "title": "Engineering Intern – Gen AI for FP&A Platform",
+      "company": "Drivetrain",
+      "provider": "lever",
+      "region": "global",
+      "location": "India",
+      "hostedUrl": "https://jobs.lever.co/drivetrain/bc1c17bc-86ac-4f00-a1e3-0eb85aae4fdc",
+      "applicationUrl": "https://jobs.lever.co/drivetrain/bc1c17bc-86ac-4f00-a1e3-0eb85aae4fdc/apply",
+      "experience": "internship",
+      "minimumYears": null,
+      "geography": "india",
+      "workplaceType": "remote",
+      "evidenceSnippet": "We are seeking highly motivated Computer Science engineering interns passionate about Generative AI to join our team."
+    },
+    {
+      "jobId": "a5ffe141-8936-467d-a8b9-f4f4e0fc7585",
+      "title": "Quality Assurance Engineering (QAE) - Intern",
+      "company": "Drivetrain",
+      "provider": "lever",
+      "region": "global",
+      "location": "India",
+      "hostedUrl": "https://jobs.lever.co/drivetrain/edb8a8f7-16ac-4177-bf2e-99c36ab47d5f",
+      "applicationUrl": "https://jobs.lever.co/drivetrain/edb8a8f7-16ac-4177-bf2e-99c36ab47d5f/apply",
+      "experience": "internship",
+      "minimumYears": null,
+      "geography": "india",
+      "workplaceType": "remote",
+      "evidenceSnippet": "Drivetrain is searching for a quality assurance engineer intern to work with our engineering teams."
+    },
+    {
+      "jobId": "3a7c4172-6e92-49b0-8d65-19fc66e63c53",
+      "title": "Associate SDE",
+      "company": "Hevo Data",
+      "provider": "lever",
+      "region": "global",
+      "location": "Bangalore, India",
+      "hostedUrl": "https://jobs.lever.co/hevodata/4eccaf98-ba19-42ea-b040-e0976d4dadfe",
+      "applicationUrl": "https://jobs.lever.co/hevodata/4eccaf98-ba19-42ea-b040-e0976d4dadfe/apply",
+      "experience": "unknown",
+      "minimumYears": null,
+      "geography": "india",
+      "workplaceType": "unknown",
+      "evidenceSnippet": "Build internal tools with AI for business teams to run their functions"
+    },
+    {
+      "jobId": "8e54036c-b262-4811-91ba-2a14c7c2680e",
+      "title": "Associate SDE- Pune",
+      "company": "Hevo Data",
+      "provider": "lever",
+      "region": "global",
+      "location": "Pune, Maharashtra",
+      "hostedUrl": "https://jobs.lever.co/hevodata/21fbe701-e71b-4f45-b865-a497a62a6482",
+      "applicationUrl": "https://jobs.lever.co/hevodata/21fbe701-e71b-4f45-b865-a497a62a6482/apply",
+      "experience": "unknown",
+      "minimumYears": null,
+      "geography": "india",
+      "workplaceType": "unknown",
+      "evidenceSnippet": "Build internal tools with AI for business teams to run their functions"
+    },
+    {
+      "jobId": "066fde6e-5f5d-4bb9-99bb-22ab39c83d87",
+      "title": "Associate Software Development Engineer (SDE) Intern",
+      "company": "Hevo Data",
+      "provider": "lever",
+      "region": "global",
+      "location": "Bangalore, India",
+      "hostedUrl": "https://jobs.lever.co/hevodata/993a3ed3-3014-432f-b0f4-28d300d58d9a",
+      "applicationUrl": "https://jobs.lever.co/hevodata/993a3ed3-3014-432f-b0f4-28d300d58d9a/apply",
+      "experience": "internship",
+      "minimumYears": null,
+      "geography": "india",
+      "workplaceType": "unknown",
+      "evidenceSnippet": ".Build internal tools with AI for business teams to run their functions"
+    },
+    {
+      "jobId": "3405d885-41f7-44a1-bab5-21d6b5099233",
+      "title": "SDE I",
+      "company": "Hevo Data",
+      "provider": "lever",
+      "region": "global",
+      "location": "Bangalore, India",
+      "hostedUrl": "https://jobs.lever.co/hevodata/6cbbe304-e065-4711-bf3e-756795d2bc2a",
+      "applicationUrl": "https://jobs.lever.co/hevodata/6cbbe304-e065-4711-bf3e-756795d2bc2a/apply",
+      "experience": "entry_level",
+      "minimumYears": 0,
+      "geography": "india",
+      "workplaceType": "unknown",
+      "evidenceSnippet": "0-1 years in software development, ideally with internships in integrations or data tools."
+    },
+    {
+      "jobId": "3a3a465a-70ea-49dc-922b-156bb4f9df91",
+      "title": "Software Engineer (UI) - Winter Intern",
+      "company": "Rubrik",
+      "provider": "greenhouse",
+      "region": "global",
+      "location": "Bangalore",
+      "hostedUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+      "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+      "experience": "internship",
+      "minimumYears": null,
+      "geography": "india",
+      "workplaceType": "unknown",
+      "evidenceSnippet": "Role: Software Engineer Intern - Core UI"
+    },
+    {
+      "jobId": "c89c2feb-084f-4fab-b894-21b70672648d",
+      "title": "Database Reliability Engineer",
+      "company": "Rubrik",
+      "provider": "greenhouse",
+      "region": "global",
+      "location": "Bengaluru",
+      "hostedUrl": "https://www.rubrik.com/company/careers/departments/job.8161018?gh_jid=8161018",
+      "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8161018?gh_jid=8161018",
+      "experience": "unknown",
+      "minimumYears": null,
+      "geography": "india",
+      "workplaceType": "unknown",
+      "evidenceSnippet": "We are seeking an experienced Database Reliability Engineer to own the reliability, performance, and scalability of our end-to-end database infrastructure."
+    },
+    {
+      "jobId": "62cac1d4-1e97-48b7-9f98-a5d03927326f",
+      "title": "Principal Engineer",
+      "company": "Rubrik",
+      "provider": "greenhouse",
+      "region": "global",
+      "location": "Bangalore",
+      "hostedUrl": "https://www.rubrik.com/company/careers/departments/job.7270376?gh_jid=7270376",
+      "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.7270376?gh_jid=7270376",
+      "experience": "senior",
+      "minimumYears": 15,
+      "geography": "india",
+      "workplaceType": "unknown",
+      "evidenceSnippet": "- Typically 15+ years in software engineering, with a significant focus on developer or internal platforms."
+    },
+    {
+      "jobId": "4c749236-f87b-4fe9-a972-3698e36530bb",
+      "title": "Backend Engineer",
+      "company": "Drivetrain",
+      "provider": "lever",
+      "region": "global",
+      "location": "India",
+      "hostedUrl": "https://jobs.lever.co/drivetrain/e2aafad8-a785-4515-9e3f-2b4981b727b8",
+      "applicationUrl": "https://jobs.lever.co/drivetrain/e2aafad8-a785-4515-9e3f-2b4981b727b8/apply",
+      "experience": "experienced",
+      "minimumYears": 3,
+      "geography": "india",
+      "workplaceType": "remote",
+      "evidenceSnippet": "Has at least 3 years of experience in software engineering."
+    },
+    {
+      "jobId": "8758d457-6760-4093-9cb2-ce4e03f2fad0",
+      "title": "Member Technical Staff - Applied AI Engineer (US Timing)",
+      "company": "Composio",
+      "provider": "ashby",
+      "region": "global",
+      "location": "Bangalore",
+      "hostedUrl": "https://jobs.ashbyhq.com/composio/a4046674-59ee-41fd-9045-2a7058a467e1",
+      "applicationUrl": "https://jobs.ashbyhq.com/composio/a4046674-59ee-41fd-9045-2a7058a467e1/application",
+      "experience": "senior",
+      "minimumYears": 2,
+      "geography": "india",
+      "workplaceType": "onsite",
+      "evidenceSnippet": "• Use frontier models, coding agents, and internal AI tools every day to multiply your own engineering output."
+    },
+    {
+      "jobId": "bb9f1bc7-333f-46f7-991c-d68c9a0971c0",
+      "title": "Backend Engineer - API Team",
+      "company": "Sarvam AI",
+      "provider": "ashby",
+      "region": "global",
+      "location": "Bengaluru",
+      "hostedUrl": "https://jobs.ashbyhq.com/sarvam/f46a00ea-a25b-478d-92b9-7a2deb129f5b",
+      "applicationUrl": "https://jobs.ashbyhq.com/sarvam/f46a00ea-a25b-478d-92b9-7a2deb129f5b/application",
+      "experience": "unknown",
+      "minimumYears": null,
+      "geography": "india",
+      "workplaceType": "onsite",
+      "evidenceSnippet": "• Strong proficiency in Python and hands-on experience with FastAPI, Django, Flask, or similar frameworks."
+    }
+  ],
+  "personalized": {
+    "status": "success",
+    "candidateSummary": {
+      "enabled": true,
+      "profileState": "confirmed",
+      "ranking": "Eligibility orders a bounded relevance shortlist of up to ten vacancies; mandatory search filters remain unchanged",
+      "hiddenByEligibility": 0,
+      "lowerRanked": []
+    },
+    "resumeSummary": {
+      "used": true,
+      "skills": [
+        "Node.js",
+        "React",
+        "PostgreSQL",
+        "TypeScript",
+        "JavaScript",
+        "Python"
+      ],
+      "selectedPassages": 0,
+      "limitation": "Selected literal skills/project statements only; absence is not proof of lacking a skill. No sensitive attributes inferred."
+    },
+    "retrieval": {
+      "sessionId": "6de0c48f-68de-48d2-a457-d0e2c8202d22",
+      "mode": "hybrid",
+      "degradedReason": null,
+      "metadataCandidates": 3,
+      "eligibleCandidates": 0,
+      "vectorCandidateChunks": 0,
+      "keywordCandidateChunks": 0,
+      "ranking": {
+        "candidateChunksPerMethod": 60,
+        "chunksPerCandidateJob": 2,
+        "rrfK": 60,
+        "vectorWeight": 1,
+        "keywordWeight": 1,
+        "resumeWeight": 0.25,
+        "maxJobs": 10,
+        "chunksPerResult": 2
+      },
+      "elapsedMs": 133
+    },
+    "results": [],
+    "generation": "Not requested; local deterministic retrieval only"
+  },
+  "citations": {
+    "references": 0,
+    "verified": 0,
+    "fabricatedRejected": true
+  },
+  "links": [
+    {
+      "provider": "lever",
+      "company": "Drivetrain",
+      "jobId": "149b0317-6dc3-49fe-892c-a9319324c5f1",
+      "hostedUrl": "https://jobs.lever.co/drivetrain/bc1c17bc-86ac-4f00-a1e3-0eb85aae4fdc",
+      "applicationUrl": "https://jobs.lever.co/drivetrain/bc1c17bc-86ac-4f00-a1e3-0eb85aae4fdc/apply",
+      "identityFromStoredVacancy": true,
+      "applicationSupplied": true
+    },
+    {
+      "provider": "lever",
+      "company": "Drivetrain",
+      "jobId": "a5ffe141-8936-467d-a8b9-f4f4e0fc7585",
+      "hostedUrl": "https://jobs.lever.co/drivetrain/edb8a8f7-16ac-4177-bf2e-99c36ab47d5f",
+      "applicationUrl": "https://jobs.lever.co/drivetrain/edb8a8f7-16ac-4177-bf2e-99c36ab47d5f/apply",
+      "identityFromStoredVacancy": true,
+      "applicationSupplied": true
+    },
+    {
+      "provider": "lever",
+      "company": "Hevo Data",
+      "jobId": "3a7c4172-6e92-49b0-8d65-19fc66e63c53",
+      "hostedUrl": "https://jobs.lever.co/hevodata/4eccaf98-ba19-42ea-b040-e0976d4dadfe",
+      "applicationUrl": "https://jobs.lever.co/hevodata/4eccaf98-ba19-42ea-b040-e0976d4dadfe/apply",
+      "identityFromStoredVacancy": true,
+      "applicationSupplied": true
+    },
+    {
+      "provider": "lever",
+      "company": "Hevo Data",
+      "jobId": "8e54036c-b262-4811-91ba-2a14c7c2680e",
+      "hostedUrl": "https://jobs.lever.co/hevodata/21fbe701-e71b-4f45-b865-a497a62a6482",
+      "applicationUrl": "https://jobs.lever.co/hevodata/21fbe701-e71b-4f45-b865-a497a62a6482/apply",
+      "identityFromStoredVacancy": true,
+      "applicationSupplied": true
+    },
+    {
+      "provider": "lever",
+      "company": "Hevo Data",
+      "jobId": "066fde6e-5f5d-4bb9-99bb-22ab39c83d87",
+      "hostedUrl": "https://jobs.lever.co/hevodata/993a3ed3-3014-432f-b0f4-28d300d58d9a",
+      "applicationUrl": "https://jobs.lever.co/hevodata/993a3ed3-3014-432f-b0f4-28d300d58d9a/apply",
+      "identityFromStoredVacancy": true,
+      "applicationSupplied": true
+    },
+    {
+      "provider": "lever",
+      "company": "Hevo Data",
+      "jobId": "3405d885-41f7-44a1-bab5-21d6b5099233",
+      "hostedUrl": "https://jobs.lever.co/hevodata/6cbbe304-e065-4711-bf3e-756795d2bc2a",
+      "applicationUrl": "https://jobs.lever.co/hevodata/6cbbe304-e065-4711-bf3e-756795d2bc2a/apply",
+      "identityFromStoredVacancy": true,
+      "applicationSupplied": true
+    },
+    {
+      "provider": "greenhouse",
+      "company": "Rubrik",
+      "jobId": "3a3a465a-70ea-49dc-922b-156bb4f9df91",
+      "hostedUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+      "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
+      "identityFromStoredVacancy": true,
+      "applicationSupplied": true
+    },
+    {
+      "provider": "greenhouse",
+      "company": "Rubrik",
+      "jobId": "c89c2feb-084f-4fab-b894-21b70672648d",
+      "hostedUrl": "https://www.rubrik.com/company/careers/departments/job.8161018?gh_jid=8161018",
+      "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.8161018?gh_jid=8161018",
+      "identityFromStoredVacancy": true,
+      "applicationSupplied": true
+    },
+    {
+      "provider": "greenhouse",
+      "company": "Rubrik",
+      "jobId": "62cac1d4-1e97-48b7-9f98-a5d03927326f",
+      "hostedUrl": "https://www.rubrik.com/company/careers/departments/job.7270376?gh_jid=7270376",
+      "applicationUrl": "https://www.rubrik.com/company/careers/departments/job.7270376?gh_jid=7270376",
+      "identityFromStoredVacancy": true,
+      "applicationSupplied": true
+    },
+    {
+      "provider": "lever",
+      "company": "Drivetrain",
+      "jobId": "4c749236-f87b-4fe9-a972-3698e36530bb",
+      "hostedUrl": "https://jobs.lever.co/drivetrain/e2aafad8-a785-4515-9e3f-2b4981b727b8",
+      "applicationUrl": "https://jobs.lever.co/drivetrain/e2aafad8-a785-4515-9e3f-2b4981b727b8/apply",
+      "identityFromStoredVacancy": true,
+      "applicationSupplied": true
+    },
+    {
+      "provider": "ashby",
+      "company": "Composio",
+      "jobId": "8758d457-6760-4093-9cb2-ce4e03f2fad0",
+      "hostedUrl": "https://jobs.ashbyhq.com/composio/a4046674-59ee-41fd-9045-2a7058a467e1",
+      "applicationUrl": "https://jobs.ashbyhq.com/composio/a4046674-59ee-41fd-9045-2a7058a467e1/application",
+      "identityFromStoredVacancy": true,
+      "applicationSupplied": true
+    },
+    {
+      "provider": "ashby",
+      "company": "Sarvam AI",
+      "jobId": "bb9f1bc7-333f-46f7-991c-d68c9a0971c0",
+      "hostedUrl": "https://jobs.ashbyhq.com/sarvam/f46a00ea-a25b-478d-92b9-7a2deb129f5b",
+      "applicationUrl": "https://jobs.ashbyhq.com/sarvam/f46a00ea-a25b-478d-92b9-7a2deb129f5b/application",
+      "identityFromStoredVacancy": true,
+      "applicationSupplied": true
+    }
+  ],
+  "failure": {
+    "code": "Error"
+  },
+  "peakProcessRssMiB": 369.83
+}
