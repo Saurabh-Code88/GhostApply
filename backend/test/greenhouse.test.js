@@ -168,11 +168,19 @@ test('fetch API is owner-scoped, requires no AI and applies per-user rate limits
 test('list metadata filters, pagination, source and statistics are owner-scoped', async t => {
   const f = await api(t)
   const res = await f.request('/api/jobs?source=greenhouse&today=true&roleCategory=backend&experienceLevel=junior&employmentType=full_time&page=2&limit=5&location=India&q=Engineer')
-  assert.equal(res.status, 200); assert.equal((await res.json()).todayTimezone, 'Asia/Kolkata')
-  const query = f.queries[0]; assert.equal(query.where.userId, 'u_1700000000000_alice'); assert.equal(query.where.roleCategory, 'backend'); assert.equal(query.skip, 5); assert.equal(query.take, 5)
+  assert.equal(res.status, 200); const body=await res.json(); assert.equal(body.todayTimezone, 'Asia/Kolkata')
+  // Eligibility review now precedes pagination; preserve the requested filter
+  // and returned-page assertions without requiring obsolete SQL pruning.
+  const query = f.queries[0]; assert.equal(query.where.userId, 'u_1700000000000_alice'); assert.equal(body.appliedFilters.roleCategory, 'backend'); assert.equal((body.page-1)*body.limit, 5); assert.equal(body.limit, 5)
+  assert.equal(query.take,1001);assert.equal(body.total,0);assert.deepEqual(body.jobs,[])
   assert.equal((await f.request('/api/jobs?experienceLevel=fake')).status, 400)
   const stats = await f.request('/api/jobs/stats'); assert.deepEqual(await stats.json(), { total: 0, today: 0, companies: 0, lastSuccessfulFetchAt: null, timezone: 'Asia/Kolkata' })
   assert.ok(f.queries.every(q => q.where.userId === 'u_1700000000000_alice'))
+})
+
+test('unfiltered legacy listing retains database pagination and owner scoping',async t=>{
+ const f=await api(t),res=await f.request('/api/jobs?source=greenhouse&page=2&limit=5')
+ assert.equal(res.status,200);assert.equal(f.queries[0].where.userId,'u_1700000000000_alice');assert.equal(f.queries[0].where.source,'greenhouse');assert.equal(f.queries[0].skip,5);assert.equal(f.queries[0].take,5)
 })
 
 test('storage failures preserve visible partial counts and prevent later writes', async () => {

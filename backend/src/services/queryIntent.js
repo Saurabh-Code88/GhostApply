@@ -44,29 +44,41 @@ export function understandQuery(input,employers=verifiedEmployers) {
   if(/\b(?:not|no|exclude|avoid)\s+(?:(?:looking for|interested in|a|an|any)\s+)?intern(?:ship)?s?\b/i.test(query))inferred.excludeInternships=true
   if(/\b(?:not|no|exclude|avoid)\s+(?:(?:looking for|interested in|any)\s+)?(?:senior|staff|principal|managerial)\b/i.test(query))inferred.excludeSenior=true
 
-  if(/\b(?:fresher|entry[ -]level|new grad(?:uate)?|graduate|no (?:professional )?experience|minimal (?:professional )?experience)\b/i.test(positive)){inferred.experienceLevel='entry_level';inferred.maxExperienceYears=0}
+  if(/\b(?:freshers?|(?:fresh|recent|new) graduates?|entry[ -]level|new grads?|graduate|no (?:professional )?experience|zero (?:years? of |professional )?experience|minimal (?:professional )?experience)\b/i.test(positive)){inferred.experienceLevel='entry_level';inferred.maxExperienceYears=0}
   else if(/\bjunior\b/i.test(positive)){inferred.experienceLevel='junior';inferred.maxExperienceYears=2}
   if(/\bintern(?:ship)?s?\b/i.test(positive))inferred.employmentType='internship'
-  if(/\bremote (?:from|in) india\b|\bindia[ -]remote\b/i.test(positive)){inferred.locationEligibility='india_remote';inferred.remote=true}
-  else if(/\bindia\b/i.test(positive))inferred.locationEligibility='india'
-  else if(/\bremote\b/i.test(positive))inferred.remote=true
+  // Geography and workplace are independent constraints, regardless of word order.
+  const remote=/\bremote\b|\bwork[ -]from[ -]home\b|\bwfh\b/i.test(positive)
+  if(/\bindia(?:n)?\b/i.test(positive))inferred.locationEligibility='india'
+  if(remote){inferred.remote=true;inferred.workplaceType='remote'}
+  if(/\bhybrid\b/i.test(positive)){inferred.workplaceType='hybrid';inferred.remote=false}
+  if(/\bon[ -]?site\b/i.test(positive)){inferred.workplaceType='onsite';inferred.remote=false}
+  if(remote&&inferred.locationEligibility==='india')inferred.locationEligibility='india_remote'
+  const city=positive.match(/\b(?:in|at)\s+(bengaluru|bangalore|noida|hyderabad|pune|chennai|mumbai|delhi|gurugram|gurgaon)\b/i)
+  if(city){inferred.location=city[1];inferred.locationEligibility=remote?'india_remote':'india'}
   if(/\b(?:not|no|avoid)\s+remote\b/i.test(query))inferred.remote=false
-  const max=positive.match(/\b(?:at most|up to|maximum|max)\s+(\d{1,2})\s+years?\b/i)
+  const numeric=positive.replace(/\b(zero|one|two)\b/gi,w=>({zero:'0',one:'1',two:'2'}[w.toLowerCase()]))
+  const max=numeric.match(/\b(?:at most|up to|maximum|max)\s+(\d{1,2})\s+years?\b/i)
   if(max)inferred.maxExperienceYears=Number(max[1])
-  const range=positive.match(/\b(\d{1,2})\s*(?:[-\u2013\u2014]|to)\s*(\d{1,2})\s+years?\b/i)
+  const range=numeric.match(/\b(\d{1,2})\s*(?:[-\u2013\u2014]|to)\s*(\d{1,2})\s+years?\b/i)
   if(range){inferred.minExperienceYears=Number(range[1]);inferred.maxExperienceYears=Number(range[2])}
+  if(/\b0\s+years?\s+(?:of\s+)?(?:professional\s+)?experience\b/i.test(numeric)){inferred.experienceLevel='entry_level';inferred.maxExperienceYears=0}
   if(/\b(?:today|last 24 hours)\b/i.test(positive))inferred.fetchedWithinDays=1
   const strict={...inferred,...filters}
   // An explicit experience selection replaces inferred experience AND its inferred numeric cap.
   if(Object.hasOwn(filters,'experienceLevel'))for(const k of ['minExperienceYears','maxExperienceYears'])if(!Object.hasOwn(filters,k))delete strict[k]
+  if(Object.hasOwn(filters,'workplaceType')&&!Object.hasOwn(filters,'remote'))delete strict.remote
+  if(Object.hasOwn(filters,'remote')&&!Object.hasOwn(filters,'workplaceType'))delete strict.workplaceType
+  // Derived India-remote is a conjunction, not an extra independent geography filter.
+  if((Object.hasOwn(filters,'remote')||Object.hasOwn(filters,'workplaceType'))&&!Object.hasOwn(filters,'locationEligibility')&&inferred.locationEligibility==='india_remote')strict.locationEligibility='india'
   if(Object.hasOwn(filters,'locationEligibility'))delete strict.excludeIndia
   if(Object.hasOwn(filters,'experienceLevel'))delete strict.excludeSenior
   if(filters.employmentType==='internship'||filters.experienceLevel==='internship')delete strict.excludeInternships
   for(const key of Object.keys(strict))if(strict[key]===null)delete strict[key]
-  const patterns={backend:/\bback[ -]?end\b/i,frontend:/\bfront[ -]?end\b/i,full_stack:/\bfull[ -]?stack\b/i,qa:/\bqa\b|\bquality (?:assurance|engineering|engineers?)\b|\bsoftware test(?:ing|ers?)?\b|\bsdet\b|\btest engineers?\b/i,devops:/\bdevops\b/i,ai_ml:/\bmachine learning\b|\bartificial intelligence\b|\bai\/ml\b/i,data:/\bdata engineer(?:ing|s)?\b/i}
+  const patterns={backend:/\bback[ -]?end\b/i,frontend:/\bfront[ -]?end\b/i,full_stack:/\bfull[ -]?stack\b/i,qa:/\bqa\b|\bquality (?:assurance|engineering|engineers?)\b|\bsoftware test(?:ing|ers?)?\b|\bsdet\b|\btest engineers?\b/i,devops:/\bdevops\b|\bsite reliability\b/i,ai_ml:/\bmachine learning\b|\bartificial intelligence\b|\bai(?:\/ml)?\b|\bgen[ -]?ai\b|\bgenerative ai\b|\bllms?\b|\brag\b/i,data:/\bdata engineer(?:ing|s)?\b/i}
   const roles=Object.entries(patterns).filter(([,pattern])=>pattern.test(positive)).map(([name])=>name)
   // General software intent spans software specializations, but does not erase a more specific QA/backend request.
-  if(!roles.length&&/\bsoftware (?:engineer(?:ing|s)?|develop(?:er|ment|ers))\b/i.test(positive))roles.push('software','backend','frontend','full_stack')
+  if(!roles.length&&/\bsoftware (?:engineer(?:ing|s)?|develop(?:er|ment|ers)|jobs?|roles?|opportunities)\b|\bdevelopers? (?:jobs?|roles?|opportunities)\b/i.test(positive))roles.push('software','backend','frontend','full_stack')
   if(Object.hasOwn(filters,'roleCategory')&&Object.hasOwn(filters,'roleCategories'))throw new HttpError(400,'INVALID_QUERY','Choose a single role or role alternatives')
   if(!Object.hasOwn(filters,'roleCategory')&&!Object.hasOwn(filters,'roleCategories')){
     if(roles.length===1)strict.roleCategory=roles[0]

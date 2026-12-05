@@ -5,6 +5,7 @@ import { rateLimit } from '../middleware/security.js'
 import { indiaDayBounds } from '../utils/jobDates.js'
 import { ROLE_CATEGORIES, EXPERIENCE_LEVELS, EMPLOYMENT_TYPES } from '../utils/jobDocument.js'
 import { jobWhere } from '../utils/tenant.js'
+import {assessConstraints} from '../services/jobEligibility.js'
 
 const selected = { id: true, title: true, company: true, location: true, salary: true,
   description: true, url: true, source: true, postedAt: true, createdAt: true, lastFetchedAt: true, providerUpdatedAt: true,
@@ -54,10 +55,20 @@ export function createJobsRouter(prisma, { ingestion, fetchLimits = {}, indexWor
       if (typeof req.query[name] !== 'string' || !values.includes(req.query[name])) throw new HttpError(400, 'INVALID_QUERY', `Invalid ${name}`)
       metadata[name] = req.query[name]
     }
-    const where = { ...visibleJobWhere,...metadata, ...(companySourceId?{companySourceId}:{}),...(workplaceType?{providerMetadata:{path:['location','workplaceType'],equals:workplaceType}}:{}), userId: req.user.userId, ...(source ? { source } : {}),
-      ...(location ? { location: { contains: location, mode: 'insensitive' } } : {}),
+    const where = { ...visibleJobWhere, ...(companySourceId?{companySourceId}:{}), userId: req.user.userId, ...(source ? { source } : {}),
       ...(q ? { OR: ['title', 'company', 'description'].map(field => ({ [field]: { contains: q, mode: 'insensitive' } })) } : {}),
       ...(req.query.today === 'true' ? { createdAt: indiaDayBounds() } : {}) }
+    // Derived filters share the evidence review used by Ask/search. Filtering
+    // before pagination preserves honest totals; bound the read rather than
+    // silently falling back to stale persisted classifications.
+    if(Object.keys(metadata).length||workplaceType||location){
+      const candidates=await prisma.job.findMany({where,select:selected,orderBy:[{createdAt:'desc'},{id:'desc'}],take:1001})
+      if(candidates.length>1000)throw new HttpError(422,'JOB_SCOPE_TOO_BROAD','Narrow provider, company source or text filters to at most 1000 jobs before applying eligibility filters')
+      const strict={...metadata,...(workplaceType?{workplaceType}:{}),...(location?{location}:{}),...(source?{provider:source}:{}),...(companySourceId?{companySourceId}:{})}
+      const reviewed=candidates.map(job=>({job,...assessConstraints({...job,provider:job.source},strict)})),accepted=reviewed.filter(r=>r.status==='confirmed')
+      const present=job=>({...job,applicationUrl:job.applicationUrl??(job.source==='greenhouse'?job.url:null),hostedUrl:job.providerMetadata?.hostedUrl??job.url,workplaceType:job.providerMetadata?.location?.workplaceType??'unknown'})
+      return res.json({jobs:accepted.slice((page-1)*limit,page*limit).map(r=>({...present(r.job),eligibilityReview:r.review})),total:accepted.length,page,limit,appliedFilters:strict,todayTimezone:'Asia/Kolkata',constraintSummary:{confirmed:accepted.length,uncertain:reviewed.filter(r=>r.status==='uncertain').length,excluded:reviewed.filter(r=>r.status==='excluded').length}})
+    }
     const [jobs, total] = await Promise.all([prisma.job.findMany({ where, select: selected,
       orderBy: [{ createdAt: 'desc' }, { id: 'desc' }], skip: (page - 1) * limit, take: limit }), prisma.job.count({ where })])
     res.json({ jobs:jobs.map(job=>({...job,applicationUrl:job.applicationUrl??(job.source==='greenhouse'?job.url:null),hostedUrl:job.providerMetadata?.hostedUrl??job.url,workplaceType:job.providerMetadata?.location?.workplaceType??'unknown'})), total, page, limit, todayTimezone: 'Asia/Kolkata' })

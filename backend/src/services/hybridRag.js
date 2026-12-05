@@ -6,7 +6,7 @@ import { createHybridStore } from '../db/hybrid.js'
 import { createRagEmbeddings } from './ragEmbeddings.js'
 import { createLlmService } from './llm.js'
 import { understandQuery } from './queryIntent.js'
-import { eligible,reviewEligibility } from './jobEligibility.js'
+import { assessConstraints } from './jobEligibility.js'
 import { fuseJobs,RETRIEVAL_LIMITS } from './ragRanking.js'
 import { buildContext,resumeEvidence } from './ragContext.js'
 import { createGroundedGenerator } from './ragGeneration.js'
@@ -16,6 +16,14 @@ import {analyzeCandidate} from './candidateEligibility.js'
 import {createCandidateProfileStore} from './candidateProfile.js'
 let active=0
 const allEvidence=job=>[...new Map([...job.evidence,...(job.eligibilityEvidence||[])].map(c=>[c.chunkId,c])).values()]
+function candidateReview(job,records,profile){
+ const review=analyzeCandidate(records,profile),location=job.eligibilityReview
+ if(location?.workplaceConflict||location?.geographicConflict){
+  if(review.status==='no_known_conflicts'){review.status='needs_verification';review.label='Needs verification'}
+  review.locationConflict={workplace:location.workplaceConflict,geography:location.geographicConflict,evidence:location.locationEvidence,reason:'Structured provider location and employer text conflict; geographic or workplace eligibility is not confirmed'}
+ }
+ return review
+}
 // Shared across service instances in this process; fail fast rather than queue CPU/Groq work.
 export async function ragWork(work){if(active>=1)throw new HttpError(503,'RAG_BUSY','Another AI search is active; retry shortly');active++;try{return await work()}finally{active--}}
 export function createHybridRag({pool,config=ragConfig(),environment=process.env,store=createHybridStore(pool,config),candidateProfiles=pool?createCandidateProfileStore(pool):null,embeddings=createRagEmbeddings({config}),getClient=createLlmService({environment}).getClient,generator=createGroundedGenerator({getClient,environment}),gate=ragWork}={}) {
@@ -30,7 +38,10 @@ export function createHybridRag({pool,config=ragConfig(),environment=process.env
  }
  async function retrieve(owner,input){
   requireUserId(owner);const intent=understandQuery(input,store.companies?await store.companies(owner):undefined),started=performance.now()
-  const candidates=await store.eligibleJobs(owner,intent.strict),jobs=candidates.filter(j=>eligible(j,intent.strict)).map(j=>({...j,eligibilityReview:reviewEligibility(j)}))
+  const candidates=await store.eligibleJobs(owner,intent.strict),assessments=candidates.map(job=>({job,...assessConstraints(job,intent.strict)}))
+  const jobs=assessments.filter(a=>a.status==='confirmed').map(a=>({...a.job,eligibilityReview:a.review}))
+  const constraintSummary={confirmed:jobs.length,uncertain:assessments.filter(a=>a.status==='uncertain').length,excluded:assessments.filter(a=>a.status==='excluded').length,reasons:{},scope:'Owned current indexed metadata candidates before ranking; confirmation concerns search constraints, not all candidate qualifications'}
+  for(const a of assessments)for(const reason of a.reasons)constraintSummary.reasons[reason]=(constraintSummary.reasons[reason]||0)+1
   let resume=null,candidate=null,profileState='not_requested'
   if(intent.useResume){
    if(candidateProfiles)try{candidate=await candidateProfiles.get(owner);profileState=candidate?'confirmed':'not_saved'}catch(error){if(!['CANDIDATE_PROFILE_NOT_ACTIVATED','CANDIDATE_PROFILE_UNAVAILABLE'].includes(error.code))throw error;profileState=error.code}
@@ -53,7 +64,7 @@ export function createHybridRag({pool,config=ragConfig(),environment=process.env
     const full=byId.get(job.jobId),selected=selectEligibilityEvidence(full,store.passages?passages:job.evidence)
     job.eligibilityEvidence=selected.sources
     eligibilityRecords.set(job.jobId,selected.records)
-    job.candidateEligibility=analyzeCandidate(selected.records,candidate)
+    job.candidateEligibility=candidateReview(job,selected.records,candidate)
    }
    const order={no_known_conflicts:0,needs_verification:1,known_conflict:2}
    ranked.sort((a,b)=>order[a.candidateEligibility.status]-order[b.candidateEligibility.status]||b.rrfScore-a.rrfScore)
@@ -67,13 +78,13 @@ export function createHybridRag({pool,config=ragConfig(),environment=process.env
    const ids=new Map(allEvidence(job).map(c=>[c.chunkId,c.sourceId]))
    eligibilityRecords.set(job.jobId,(eligibilityRecords.get(job.jobId)||[]).map(r=>({...r,sourceIds:r.sourceIds.map(id=>ids.get(id)).filter(Boolean)})))
   })
-  const result={owner,intent,jobs:ranked,sources:[],retrieval:{sessionId:randomUUID(),mode:degradedReason?'keyword_only':'hybrid',degradedReason,metadataCandidates:candidates.length,eligibleCandidates:jobs.length,
+  const result={owner,intent,jobs:ranked,sources:[],constraintSummary,retrieval:{sessionId:randomUUID(),mode:degradedReason?'keyword_only':'hybrid',degradedReason,metadataCandidates:candidates.length,eligibleCandidates:jobs.length,
    vectorCandidateChunks:lists.vector.length,keywordCandidateChunks:lists.keyword.length,ranking:RETRIEVAL_LIMITS,elapsedMs:0},generation:{status:'not_requested'},candidateSummary:{enabled:intent.useResume,profileState,ranking:'Eligibility orders a bounded relevance shortlist of up to ten vacancies; mandatory search filters remain unchanged',hiddenByEligibility:0,lowerRanked},resumeSummary:resume?{used:true,skills:resume.skills,selectedPassages:resume.passages.length,limitation:resume.limitation}:{used:false},answer:null}
   await verify(result)
   result.retrieval.elapsedMs=Math.round(performance.now()-started)
   if(!result.jobs.length){result.answer=jobs.length?'No current indexed evidence matched this query. Try different terms or review explicit filters.':'No current indexed vacancies satisfy these constraints. Unknown eligibility is not treated as a suitable match.';result.generation={status:'not_needed',reason:'NO_RESULTS'}}
   const context=buildContext(result,resume)
-  if(intent.useResume)for(const job of result.jobs)job.candidateEligibility=analyzeCandidate(eligibilityRecords.get(job.jobId)||[],candidate)
+  if(intent.useResume)for(const job of result.jobs)job.candidateEligibility=candidateReview(job,eligibilityRecords.get(job.jobId)||[],candidate)
   result.evidenceSummary=renderEvidence([...context.evidence.values()],intent,resume)
   return {result,resume,context,candidate,eligibilityRecords}
  }
@@ -90,7 +101,7 @@ export function createHybridRag({pool,config=ragConfig(),environment=process.env
    if(candidate)try{const latest=await candidateProfiles.get(owner);candidateChanged=!latest||String(latest.updatedAt)!==String(candidate.updatedAt)}catch{candidateChanged=true}
    const currentContext=buildContext(result,resumeChanged?null:resume)
    result.evidenceSummary=renderEvidence([...currentContext.evidence.values()],result.intent,resumeChanged?null:resume)
-   if(result.intent.useResume)for(const job of result.jobs)job.candidateEligibility=analyzeCandidate(eligibilityRecords.get(job.jobId)||[],candidateChanged?null:candidate)
+   if(result.intent.useResume)for(const job of result.jobs)job.candidateEligibility=candidateReview(job,eligibilityRecords.get(job.jobId)||[],candidateChanged?null:candidate)
    if(candidateChanged){result.candidateSummary.profileState='changed_during_request';result.candidateSummary.lowerRanked=[]}
    if(sourceChanged||resumeChanged){if(resumeChanged)result.resumeSummary={used:false,reason:'RESUME_CHANGED_DURING_REQUEST'};result.generation={status:'source_changed',reason:'SOURCES_CHANGED_DURING_GENERATION'};result.answer='Sources changed during this request. Showing only revalidated search results; retry the question.';return publicResult(result)}
    result.generation={...generation,contextCharacters:context.characters,contextSources:context.allowlist.size,citationVerification:'identity, ownership, current document and retrieval-session allowlist; not full semantic claim verification'}

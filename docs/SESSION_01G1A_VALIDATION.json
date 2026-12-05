@@ -1,0 +1,151 @@
+{
+  "checkedAt": "2026-12-05T20:46:32.562Z",
+  "branch": "feature/ghostapply-v4-agentic",
+  "g1Checkpoint": "54ade82367d4e10df549b1ec6b711330b2e0eda6",
+  "decision": "GO_LOCAL_DAILY_DISCOVERY_WITH_VALIDATED_CONSTRAINTS_AND_SOURCE_VERIFICATION",
+  "production": "NO_GO",
+  "regression": {
+    "backend": {
+      "tests": 355,
+      "passed": 355,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 42909.4837,
+      "serialized": true
+    },
+    "frontend": {
+      "passed": 15,
+      "failed": 0
+    },
+    "frontendBuild": {
+      "passed": true,
+      "modules": 53,
+      "javascriptKb": 214.81,
+      "javascriptGzipKb": 67.56,
+      "cssKb": 37.84
+    },
+    "browser": {
+      "checks": 40,
+      "liveProviderCalls": 0,
+      "browserErrors": []
+    }
+  },
+  "historicalReplay": {
+    "passed": true,
+    "documents": 64,
+    "queries": 16,
+    "hardConstraintViolations": 0,
+    "initialIndex": {
+      "dryRun": false,
+      "force": false,
+      "jobsConsidered": 64,
+      "jobsAlreadyIndexed": 0,
+      "jobsRequiringIndexing": 64,
+      "jobsSelected": 64,
+      "jobsSuccessfullyIndexed": 64,
+      "chunksGenerated": 418,
+      "embeddingsGenerated": 418,
+      "embeddingsReused": 0,
+      "failedJobs": 0,
+      "skippedJobs": 0,
+      "changedDuringIndexing": 0,
+      "remainingPendingJobs": 0,
+      "durationMs": 48575,
+      "embeddingCalls": 418
+    },
+    "preservation": {
+      "beforeHash": "7515d0abc49d5c8947e208fd4a18759415a5aa4f856a107d5c6b530df86b0f07",
+      "afterHash": "7515d0abc49d5c8947e208fd4a18759415a5aa4f856a107d5c6b530df86b0f07",
+      "embeddingCallsDuringNoopAndQueries": 0,
+      "unchanged": true,
+      "scope": "All replayed jobs and freshly generated test chunk vector bytes; original local DB checked separately"
+    },
+    "originalG1VectorsAvailable": false,
+    "liveEmployerRequests": 0,
+    "paidCalls": 0
+  },
+  "structuredIntegration": {
+    "passed": true,
+    "checks": [
+      "Eight migrations and all 64 captured public descriptions seeded only into unique disposable database",
+      "Actual Prisma/HTTP structured filters retain one genuine fresher, one AI intern and eight India-remote roles with exact totals and owner isolation"
+    ],
+    "queries": 6
+  },
+  "preservation": {
+    "tablesMatchHistorical": true,
+    "indexesMatchHistorical": true,
+    "tableCount": 9,
+    "indexDefinitions": 20,
+    "beforeAfterSha256": "B314489355C3C4F1A277CB1009AC5ECCC3BDC40A80B2E645B986CF75A785FA51"
+  },
+  "resources": {
+    "created": [
+      "ghostapply-01g1a-1796502481646-network",
+      "ghostapply-01g1a-1796502481646-data",
+      "ghostapply-01g1a-1796502481646-postgres",
+      "ghostapply-01g1a-1796502746370-network",
+      "ghostapply-01g1a-1796502746370-data",
+      "ghostapply-01g1a-1796502746370-postgres",
+      "ghostapply-01g1a-1796503109045-network",
+      "ghostapply-01g1a-1796503109045-data",
+      "ghostapply-01g1a-1796503109045-postgres",
+      "ghostapply-01g1a-1796503180581-network",
+      "ghostapply-01g1a-1796503180581-data",
+      "ghostapply-01g1a-1796503180581-postgres"
+    ],
+    "removed": [
+      "ghostapply-01g1a-1796502481646-postgres",
+      "ghostapply-01g1a-1796502481646-data",
+      "ghostapply-01g1a-1796502481646-network",
+      "ghostapply-01g1a-1796502746370-postgres",
+      "ghostapply-01g1a-1796502746370-data",
+      "ghostapply-01g1a-1796502746370-network",
+      "ghostapply-01g1a-1796503109045-postgres",
+      "ghostapply-01g1a-1796503109045-data",
+      "ghostapply-01g1a-1796503109045-network",
+      "ghostapply-01g1a-1796503180581-postgres",
+      "ghostapply-01g1a-1796503180581-data",
+      "ghostapply-01g1a-1796503180581-network"
+    ],
+    "finalInventoryNoSessionResources": true,
+    "existingPostgresAndRedisHealthy": true
+  },
+  "preservedRuns": [
+    {
+      "file": "SESSION_01G1A_REPLAY_1796502481646.json",
+      "passed": true,
+      "failure": null
+    },
+    {
+      "file": "SESSION_01G1A_REPLAY_1796502746370.json",
+      "passed": true,
+      "failure": null
+    },
+    {
+      "file": "SESSION_01G1A_STRUCTURED_1796503109045.json",
+      "passed": false,
+      "failure": {
+        "code": "ERR_ASSERTION"
+      }
+    },
+    {
+      "file": "SESSION_01G1A_STRUCTURED_1796503180581.json",
+      "passed": true,
+      "failure": null
+    }
+  ],
+  "retainedFailureNotes": [
+    "Structured integration first used an authenticated token without a saved synthetic second owner; auth returned 401 correctly. Fixture corrected, rerun passed.",
+    "Backend intermediate run: 353/354 passed; one test asserted obsolete SQL role/pagination plan. Behavioral assertions retained against appliedFilters/page response, legacy unfiltered SQL assertions covered separately; final 355/355 passed."
+  ],
+  "scope": {
+    "existingUserDatabaseWrites": false,
+    "existingUserDatabaseMigrations": false,
+    "newImageBuilds": 0,
+    "providerRequests": 0,
+    "productionAccess": false,
+    "g1aCommitted": false,
+    "pushed": false
+  }
+}

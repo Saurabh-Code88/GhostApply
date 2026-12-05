@@ -1,0 +1,160 @@
+{
+  "checkedAt": "2026-12-05T20:39:40.582Z",
+  "historical": true,
+  "checkpoint": "54ade82367d4e10df549b1ec6b711330b2e0eda6",
+  "resources": {
+    "created": [
+      "ghostapply-01g1a-1796503180581-network",
+      "ghostapply-01g1a-1796503180581-data",
+      "ghostapply-01g1a-1796503180581-postgres"
+    ],
+    "removed": [
+      "ghostapply-01g1a-1796503180581-postgres",
+      "ghostapply-01g1a-1796503180581-data",
+      "ghostapply-01g1a-1796503180581-network"
+    ]
+  },
+  "checks": [
+    "Eight migrations and all 64 captured public descriptions seeded only into unique disposable database",
+    "Actual Prisma/HTTP structured filters retain one genuine fresher, one AI intern and eight India-remote roles with exact totals and owner isolation"
+  ],
+  "queries": [],
+  "screenshots": [],
+  "liveEmployerRequests": 0,
+  "paidCalls": 0,
+  "passed": true,
+  "snapshot": {
+    "documents": 64,
+    "sha256": "cca3fa7b39e791f2ad9386c61bb102c62ef4a9d9a714f838cca20c185e27b59c",
+    "capturedAt": "2026-12-05T19:46:53.182Z",
+    "source": "Private retained public-job snapshot from Session 01G.1; not current listings",
+    "originalVectorsAvailable": false
+  },
+  "migrationsApplied": 8,
+  "structured": [
+    {
+      "query": "experienceLevel=entry_level",
+      "total": 1,
+      "constraintSummary": {
+        "confirmed": 1,
+        "uncertain": 18,
+        "excluded": 45
+      },
+      "results": [
+        {
+          "title": "SDE I",
+          "company": "Hevo Data",
+          "applicationUrl": "https://jobs.lever.co/hevodata/6cbbe304-e065-4711-bf3e-756795d2bc2a/apply"
+        }
+      ]
+    },
+    {
+      "query": "roleCategory=ai_ml&employmentType=internship",
+      "total": 1,
+      "constraintSummary": {
+        "confirmed": 1,
+        "uncertain": 0,
+        "excluded": 63
+      },
+      "results": [
+        {
+          "title": "Engineering Intern – Gen AI for FP&A Platform",
+          "company": "Drivetrain",
+          "applicationUrl": "https://jobs.lever.co/drivetrain/bc1c17bc-86ac-4f00-a1e3-0eb85aae4fdc/apply"
+        }
+      ]
+    },
+    {
+      "query": "workplaceType=remote&locationEligibility=india_remote",
+      "total": 8,
+      "constraintSummary": {
+        "confirmed": 8,
+        "uncertain": 0,
+        "excluded": 56
+      },
+      "results": [
+        {
+          "title": "Software Engineer (Data Engineering)",
+          "company": "Drivetrain",
+          "applicationUrl": "https://jobs.lever.co/drivetrain/c677fe8d-8f9d-483e-b523-62c77e1a0fb7/apply"
+        },
+        {
+          "title": "Site Reliability Engineer - SRE",
+          "company": "Drivetrain",
+          "applicationUrl": "https://jobs.lever.co/drivetrain/d1bc29ad-d0aa-47c8-8785-1094f279ccff/apply"
+        },
+        {
+          "title": "Security Engineer",
+          "company": "Drivetrain",
+          "applicationUrl": "https://jobs.lever.co/drivetrain/c34d9b57-56ac-41e0-986c-ccdb88ea6a85/apply"
+        },
+        {
+          "title": "SDE (Automation & Quality Focus)",
+          "company": "Drivetrain",
+          "applicationUrl": "https://jobs.lever.co/drivetrain/6a56a48c-32e0-43ee-ac4b-b6638c83f81f/apply"
+        },
+        {
+          "title": "Quality Assurance Engineering (QAE) - Intern",
+          "company": "Drivetrain",
+          "applicationUrl": "https://jobs.lever.co/drivetrain/edb8a8f7-16ac-4177-bf2e-99c36ab47d5f/apply"
+        },
+        {
+          "title": "Frontend Engineer",
+          "company": "Drivetrain",
+          "applicationUrl": "https://jobs.lever.co/drivetrain/cd39cc4e-056e-444c-8c17-9f97e34ddbce/apply"
+        },
+        {
+          "title": "Engineering Intern – Gen AI for FP&A Platform",
+          "company": "Drivetrain",
+          "applicationUrl": "https://jobs.lever.co/drivetrain/bc1c17bc-86ac-4f00-a1e3-0eb85aae4fdc/apply"
+        },
+        {
+          "title": "Backend Engineer",
+          "company": "Drivetrain",
+          "applicationUrl": "https://jobs.lever.co/drivetrain/e2aafad8-a785-4515-9e3f-2b4981b727b8/apply"
+        }
+      ]
+    },
+    {
+      "query": "workplaceType=remote&locationEligibility=india_remote&roleCategory=backend",
+      "total": 1,
+      "constraintSummary": {
+        "confirmed": 1,
+        "uncertain": 0,
+        "excluded": 63
+      },
+      "results": [
+        {
+          "title": "Backend Engineer",
+          "company": "Drivetrain",
+          "applicationUrl": "https://jobs.lever.co/drivetrain/e2aafad8-a785-4515-9e3f-2b4981b727b8/apply"
+        }
+      ]
+    },
+    {
+      "query": "workplaceType=hybrid&location=Bengaluru&roleCategory=backend",
+      "total": 0,
+      "constraintSummary": {
+        "confirmed": 0,
+        "uncertain": 1,
+        "excluded": 63
+      },
+      "results": []
+    },
+    {
+      "query": "provider=ashby&experienceLevel=entry_level",
+      "total": 0,
+      "constraintSummary": {
+        "confirmed": 0,
+        "uncertain": 6,
+        "excluded": 14
+      },
+      "results": []
+    }
+  ],
+  "preservation": {
+    "unchanged": true,
+    "beforeHash": "78240f34f52ede36f21e485ab0c4252a97ed3ae75e98d236183aea8af2543d67",
+    "embeddingCalls": 0
+  }
+}

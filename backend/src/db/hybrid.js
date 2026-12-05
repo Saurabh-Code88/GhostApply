@@ -19,9 +19,10 @@ export function createHybridStore(pool,config) {
     async companies(owner){return read(`SELECT DISTINCT j.company AS name FROM public.jobs j WHERE j.userid=$1 AND (${visibleJob}) ORDER BY j.company LIMIT 100`,[requireUserId(owner)])},
     async eligibleJobs(owner,strict){
       const values=args(owner),where=[]
-      for(const [key,column] of Object.entries({company:'company',location:'location',roleCategory:'rolecategory',provider:'source',companySourceId:'companysourceid'}))if(strict[key]){values.push(strict[key]);where.push(`j.${column}=$${values.length}`)}
-      if(strict.workplaceType){values.push(strict.workplaceType);where.push(`${workplace}=$${values.length}`)}
-      if(strict.roleCategories){values.push(strict.roleCategories);where.push(`j.rolecategory=ANY($${values.length}::text[])`)}
+      // Identity filters are exact SQL predicates. Derived role/workplace/location
+      // constraints use the shared evidence review before either candidate query;
+      // stale classifications must not discard legitimate LLM/RAG titles or cities.
+      for(const [key,column] of Object.entries({company:'company',provider:'source',companySourceId:'companysourceid'}))if(strict[key]){values.push(strict[key]);where.push(`j.${column}=$${values.length}`)}
       if(strict.employmentType&&strict.employmentType!=='internship'){values.push(strict.employmentType);where.push(`j.employmenttype=$${values.length}`)}
       if(strict.fetchedWithinDays!==undefined){values.push(strict.fetchedWithinDays);where.push(`j.lastfetchedat>=timezone('UTC',now())-($${values.length}::int * interval '1 day')`)}
       const rows=await read(`SELECT j.id AS "jobId",j.title,j.company,j.description,j.location,${applicationLink} AS "applicationUrl",${hostedLink} AS "hostedUrl",j.source AS provider,j.providerregion AS region,j.companysourceid AS "companySourceId",${workplace} AS "workplaceType",j.providermetadata AS "providerMetadata",j.ragindexedhash AS "documentHash",
