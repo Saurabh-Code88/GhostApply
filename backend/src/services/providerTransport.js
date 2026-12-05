@@ -59,10 +59,11 @@ async function limited(work,signal){
   }else running++
   try{return await work()}finally{const next=waiters.shift();if(next)next();else running--}
 }
-export function createProviderTransport({provider='greenhouse',region='global',request=restrictedRequest,now=Date.now,timeoutMs=15000,maxBytes=32*1024*1024,
+export function createProviderTransport({provider='greenhouse',region='global',sourceSignal,request=restrictedRequest,now=Date.now,timeoutMs=15000,maxBytes=32*1024*1024,
   cooldown={get:()=>cooldowns.get(provider+':'+region)||0,set:value=>cooldowns.set(provider+':'+region,value)}}={}) {
   if(!(['greenhouse','ashby'].includes(provider)&&region==='global'||provider==='lever'&&Object.hasOwn(leverHosts,region))||!Number.isInteger(maxBytes)||maxBytes<1||maxBytes>32*1024*1024||!Number.isInteger(timeoutMs)||timeoutMs<1||timeoutMs>15000)throw new Error('Invalid provider transport budget')
   return {async json(value,{signal,maxBytes:remainingBytes=maxBytes}={}){
+    signal=sourceSignal&&signal?AbortSignal.any([sourceSignal,signal]):sourceSignal||signal
     if(!Number.isInteger(remainingBytes)||remainingBytes<1||remainingBytes>maxBytes)throw new ProviderError('TOO_LARGE')
     const byteLimit=Math.min(maxBytes,remainingBytes),url=validateEndpoint(provider,value,region)
     return limited(async()=>{

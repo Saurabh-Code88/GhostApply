@@ -1,0 +1,32 @@
+{
+  "checkedAt": "2026-12-05T17:17:48.429Z",
+  "checks": [
+    "Additive migration preserves all legacy column values, vectors, chunks, histories and unowned ownership",
+    "Owner source uniqueness, cross-owner rejection, revisions, enable/disable and explicit idempotent configured-catalog import",
+    "Mixed-provider serial hunt, regional identity isolation, public listing visibility, durable per-source progress and idempotency keys",
+    "Provider-neutral refetch preserves existing Greenhouse ID, application history, document/hash/index markers and embedding bytes",
+    "Rate limiting affects one source without discarding another source success",
+    "URL collisions are explicit durable outcomes and never transfer application state or overwrite another vacancy",
+    "Expired lease recovery fences stale writers and resumes per-job observations idempotently",
+    "Configuration changes invalidate in-flight writes; queued cancellation durably settles all progress"
+  ],
+  "resources": {
+    "created": [
+      "ghostapply-01e-1796491068429-network",
+      "ghostapply-01e-1796491068429-data",
+      "ghostapply-01e-1796491068429-postgres"
+    ],
+    "removed": [
+      "ghostapply-01e-1796491068429-postgres",
+      "ghostapply-01e-1796491068429-data",
+      "ghostapply-01e-1796491068429-network"
+    ]
+  },
+  "passed": false,
+  "migrationPreservation": {
+    "legacyColumnProjectionSha256": "892846b1200fc53f82d504e3f32da35802b37817143c7dd09aaaf7bf871211c6",
+    "matching": true,
+    "tables": 8
+  },
+  "failureCode": "ERR_ASSERTION"
+}

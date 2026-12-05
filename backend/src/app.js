@@ -16,9 +16,11 @@ import { ragConfig } from './config/rag.js'
 import { createLlmService } from './services/llm.js'
 import { createCandidateProfileStore } from './services/candidateProfile.js'
 import { fileURLToPath } from 'node:url'
+import {createHuntService} from './services/hunts.js'
+import {createSourcesRouter,createHuntsRouter} from './routes/hunts.js'
 
 export function createApp({ prisma, pool, getDBHealth, saveResumeEmbedding, env = process.env,
-  resumeService, profile, candidateProfiles, authLimits, ingestion, fetchLimits, ragService, ragSearchService, ragLimits, indexWorker, uploadDirectory = fileURLToPath(new URL('../uploads/', import.meta.url)) }) {
+  resumeService, profile, candidateProfiles, authLimits, ingestion, fetchLimits, ragService, ragSearchService, ragLimits, indexWorker, huntService, allowHunts=false, uploadDirectory = fileURLToPath(new URL('../uploads/', import.meta.url)) }) {
   const config = runtimeConfig(env), app = express()
   app.disable('x-powered-by'); app.set('trust proxy', config.trustProxy)
   app.use(securityHeaders)
@@ -26,7 +28,7 @@ export function createApp({ prisma, pool, getDBHealth, saveResumeEmbedding, env 
     if (req.headers.origin && !config.origins.includes(req.headers.origin)) return next(new HttpError(403, 'ORIGIN_DENIED', 'Origin is not allowed'))
     next()
   })
-  app.use(cors({ origin: config.origins, credentials: false, allowedHeaders: ['Authorization', 'Content-Type'], methods: ['GET', 'POST'] }))
+  app.use(cors({ origin: config.origins, credentials: false, allowedHeaders: ['Authorization', 'Content-Type'], methods: ['GET', 'POST','PATCH','DELETE'] }))
   app.use(rateLimit({ maximum: 120, windowMs: 60000 }))
   app.use(express.json({ limit: '64kb', inflate:false }))
   const requireAuth = createRequireAuth(prisma, config.secret)
@@ -37,6 +39,10 @@ export function createApp({ prisma, pool, getDBHealth, saveResumeEmbedding, env 
     res.status(health.db === 'up' && health.vector === 'ready' ? 200 : 503).json({ ...health })
   }))
   app.use('/auth', createAuthRouter(prisma, config.secret, requireAuth, authLimits,config.registrationEnabled))
+  const hunts=()=>app.locals.huntService||=(huntService||createHuntService({pool,environment:env}))
+  app.use('/api/sources',requireAuth,createSourcesRouter(hunts))
+  app.use('/api/hunts',requireAuth,createHuntsRouter(hunts,allowHunts&&!config.production))
+  if(allowHunts&&!config.production)hunts().start()
   app.use('/api/jobs', requireAuth, createJobsRouter(prisma, { ingestion: ingestion || createIngestionService({ pool, environment: env }), fetchLimits, indexWorker }))
   let rag, hybrid
   const llm=createLlmService({environment:env})

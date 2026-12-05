@@ -101,7 +101,19 @@ model Job {
   ragChunkCount Int? @map("ragchunkcount")
   ragIndexedAt DateTime? @map("ragindexedat")
 
-  @@unique([userId, source, boardToken, providerJobId], map: "jobs_owner_provider_key")
+  companySourceId String? @map("companysourceid")
+  providerRegion String @default("global") @map("providerregion")
+  applicationUrl String? @map("applicationurl")
+  providerMetadata Json? @map("providermetadata")
+  firstSeenAt DateTime? @db.Timestamptz @map("firstseenat")
+  lastSeenAt DateTime? @db.Timestamptz @map("lastseenat")
+  availability String @default("unknown")
+  absenceCount Int @default(0) @map("absencecount")
+  firstAbsentAt DateTime? @db.Timestamptz @map("firstabsentat")
+  lastAbsentAt DateTime? @db.Timestamptz @map("lastabsentat")
+  lastAbsenceFetchId String? @map("lastabsencefetchid")
+  @@unique([companySourceId, providerJobId], map: "jobs_company_source_identity")
+  @@unique([userId, source, providerRegion, boardToken, providerJobId], map: "jobs_owner_provider_key")
   @@index([userId, source, createdAt], map: "jobs_owner_source_created_idx")
   @@unique([userId, url], map: "jobs_userid_url_key")
   @@index([userId, createdAt], map: "jobs_userid_createdat_idx")
@@ -191,4 +203,77 @@ model RagIndexAttempt {
   code String?
   updatedAt DateTime @default(now()) @db.Timestamptz @map("updatedat")
   @@map("rag_index_attempts")
+}
+
+// New coordinator uses parameterized pg transactions. Cross-owner composite
+// foreign keys, state checks and partial global admission index live in SQL.
+model CompanySource {
+  id String @id
+  userId String @map("userid")
+  provider String
+  region String @default("global")
+  boardToken String @map("boardtoken")
+  canonicalKey String @map("canonicalkey")
+  label String?
+  provenance String @default("user_supplied")
+  enabled Boolean @default(true)
+  revision Int @default(1)
+  removedAt DateTime? @db.Timestamptz @map("removedat")
+  validationStatus String @default("unvalidated") @map("validationstatus")
+  validatedAt DateTime? @db.Timestamptz @map("validatedat")
+  failureCode String? @map("failurecode")
+  lastSuccessAt DateTime? @db.Timestamptz @map("lastsuccessat")
+  lastNewJobs Int @default(0) @map("lastnewjobs")
+  createdAt DateTime @default(now()) @db.Timestamptz @map("createdat")
+  updatedAt DateTime @default(now()) @db.Timestamptz @map("updatedat")
+  @@unique([userId,provider,region,boardToken])
+  @@unique([id,userId])
+  @@map("company_sources")
+}
+model HuntRun {
+  id String @id
+  userId String @map("userid")
+  requestKey String @map("requestkey")
+  selectionHash String @map("selectionhash")
+  status String @default("queued")
+  cancelRequested Boolean @default(false) @map("cancelrequested")
+  leaseToken String? @map("leasetoken")
+  leaseUntil DateTime? @db.Timestamptz @map("leaseuntil")
+  attempts Int @default(0)
+  deadlineAt DateTime @default(dbgenerated("now() + interval '15 minutes'")) @db.Timestamptz @map("deadlineat")
+  createdAt DateTime @default(now()) @db.Timestamptz @map("createdat")
+  startedAt DateTime? @db.Timestamptz @map("startedat")
+  finishedAt DateTime? @db.Timestamptz @map("finishedat")
+  failureCode String? @map("failurecode")
+  @@unique([userId,requestKey])
+  @@unique([id,userId])
+  @@map("hunt_runs")
+}
+model SourceFetchRun {
+  id String @id
+  huntId String @map("huntid")
+  sourceId String @map("sourceid")
+  userId String @map("userid")
+  revision Int
+  status String @default("queued")
+  attempts Int @default(0)
+  retrieved Int @default(0)
+  invalid Int @default(0)
+  snapshot Json?
+  failureCode String? @map("failurecode")
+  startedAt DateTime? @db.Timestamptz @map("startedat")
+  finishedAt DateTime? @db.Timestamptz @map("finishedat")
+  @@unique([huntId,sourceId])
+  @@unique([id,userId])
+  @@map("source_fetch_runs")
+}
+model HuntObservation {
+  fetchId String @map("fetchid")
+  userId String @map("userid")
+  providerJobId String @map("providerjobid")
+  jobId String? @map("jobid")
+  outcome String
+  createdAt DateTime @default(now()) @db.Timestamptz @map("createdat")
+  @@id([fetchId,providerJobId])
+  @@map("hunt_observations")
 }

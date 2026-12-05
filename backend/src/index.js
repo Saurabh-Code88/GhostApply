@@ -26,6 +26,7 @@ export async function startServer({ env = process.env, loadDatabase = () => impo
       http.once('error', reject)
     })
     const close = async () => {
+      await app.locals.huntService?.close()
       await Promise.all([indexWorker.close(),new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()))])
       await Promise.all([database.prisma.$disconnect(), database.default.end()])
     }
