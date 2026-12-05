@@ -17,9 +17,9 @@ export function retrievalOptions(query, options = {}) {
   if (typeof query!=='string' || !query.trim() || query.length>2000 || !options || typeof options!=='object' || Array.isArray(options) || Object.keys(options).some(key=>!['topK','filters'].includes(key))) throw new HttpError(400,'INVALID_QUERY','Use a nonempty query up to 2000 characters')
   const {topK=5,filters={}}=options
   if (!Number.isInteger(topK)||topK<1||topK>20||!filters||typeof filters!=='object'||Array.isArray(filters)) throw new HttpError(400,'INVALID_QUERY','topK must be 1-20 and filters must be an object')
-  const enums={roleCategory:ROLE_CATEGORIES,experienceLevel:EXPERIENCE_LEVELS,employmentType:EMPLOYMENT_TYPES,locationEligibility:['india','india_remote','other','unknown']}
+  const enums={provider:['greenhouse','lever','ashby'],workplaceType:['remote','hybrid','onsite','unknown'],roleCategory:ROLE_CATEGORIES,experienceLevel:EXPERIENCE_LEVELS,employmentType:EMPLOYMENT_TYPES,locationEligibility:['india','india_remote','other','unknown']}
   for(const [key,value] of Object.entries(filters)) {
-    if(!['company','location',...Object.keys(enums)].includes(key)||typeof value!=='string'||!value.trim()||value.length>100||(enums[key]&&!enums[key].includes(value))) throw new HttpError(400,'INVALID_QUERY','Invalid retrieval metadata filter')
+    if(!['company','location','companySourceId','provider','workplaceType',...Object.keys(enums)].includes(key)||typeof value!=='string'||!value.trim()||value.length>100||(enums[key]&&!enums[key].includes(value))) throw new HttpError(400,'INVALID_QUERY','Invalid retrieval metadata filter')
   }
   return {query:query.replace(/\s+/g,' ').trim(),topK,filters}
 }

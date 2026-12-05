@@ -1,3 +1,4 @@
+import {visibleJobWhere} from '../db/jobVisibility.js'
 import { pipelineUserId } from './pipelineUser.js'
 import { jobWhere } from './tenant.js'
 import { validateEmbedding, cosineSimilarity, similarityToScore } from './embeddings.js'
@@ -42,14 +43,14 @@ export async function runMatching(userId, options, { prisma, pool, generateEmbed
       await saveResumeEmbedding(resume.id, resumeVector, userId)
       summary.embeddingsRepaired++
     }
-    summary.pendingAvailable = await prisma.job.count({ where: { userId, status: 'PENDING' } })
-    const pending = await prisma.job.findMany({ where: { userId, status: 'PENDING' },
+    summary.pendingAvailable = await prisma.job.count({ where: { userId, status: 'PENDING',...visibleJobWhere } })
+    const pending = await prisma.job.findMany({ where: { userId, status: 'PENDING',...visibleJobWhere },
       orderBy: [{ createdAt: 'desc' }, { id: 'desc' }], take: MAX_MATCH_JOBS })
     const fresh = new Set(options.freshJobIds || options.jobIds || [])
     const seen = new Set()
     const jobs = pending.filter(job => {
       if (job.userId !== userId) throw new Error('Job ownership validation failed')
-      const key = `${job.title.toLowerCase().trim()}::${job.company.toLowerCase().trim()}`
+      const key = job.id
       if (seen.has(key)) return false
       seen.add(key)
       return true

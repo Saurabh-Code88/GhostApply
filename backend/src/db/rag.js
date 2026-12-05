@@ -1,3 +1,4 @@
+import {visibleJob,applicationLink,hostedLink,workplace} from './jobVisibility.js'
 import { createHash } from 'node:crypto'
 import { requireUserId } from '../utils/tenant.js'
 import { HttpError } from '../utils/httpError.js'
@@ -26,7 +27,7 @@ function scoped(db, owner, config) {
         count(*) FILTER (WHERE ${ready})::int AS indexed,
         count(*) FILTER (WHERE j.ragindexedhash IS NOT NULL AND NOT ${ready})::int AS stale,
         coalesce(sum(CASE WHEN ${ready} THEN j.ragchunkcount ELSE 0 END),0)::int AS chunks
-        FROM public.jobs j WHERE j.userid=$1 AND j.source='greenhouse'`, values)
+        FROM public.jobs j WHERE j.userid=$1 AND (${visibleJob})`, values)
       const row = rows[0]
       return { availableDocuments: row.available, indexedDocuments: row.indexed, pendingDocuments: row.available-row.indexed,
         staleDocuments: row.stale, failedDocuments: null, failuresTracked: false, validChunks: row.chunks,
@@ -34,19 +35,19 @@ function scoped(db, owner, config) {
         ready: row.available > 0 && row.available === row.indexed, statusLoadsModel: false, indexingReadiness: { storage: 'ready', model: 'not_checked', requiresExplicitCommand: true } }
     },
     async candidates(limit, force) {
-      const { rows } = await db.query(`SELECT j.id FROM public.jobs j WHERE j.userid=$1 AND j.source='greenhouse'
+      const { rows } = await db.query(`SELECT j.id FROM public.jobs j WHERE j.userid=$1 AND (${visibleJob})
         AND ($4::boolean OR NOT ${ready}) ORDER BY j.createdat,j.id LIMIT $5`, [...values, force, limit])
       return rows.map(row => row.id)
     },
     async load(jobId) {
       const { rows } = await db.query(`SELECT j.id,j.title,j.company,j.description,${sourceFingerprint} AS snapshot,
-        ${ready} AS ready FROM public.jobs j WHERE j.userid=$1 AND j.source='greenhouse' AND j.id=$4`, [...values, jobId])
+        ${ready} AS ready FROM public.jobs j WHERE j.userid=$1 AND (${visibleJob}) AND j.id=$4`, [...values, jobId])
       if (!rows[0]) return null
       return rows[0]
     },
     async reusable(jobId) {
       const { rows } = await db.query(`SELECT c.contenthash,c.content,c.embedding::text AS vector FROM public.job_document_chunks c
-        JOIN public.jobs j ON j.id=c.jobid WHERE j.userid=$1 AND j.source='greenhouse' AND c.jobid=$4
+        JOIN public.jobs j ON j.id=c.jobid WHERE j.userid=$1 AND (${visibleJob}) AND c.jobid=$4
         AND c.processingversion=$2 AND c.embeddingmodel=$3`, [...values, jobId])
       return rows
     },
@@ -63,9 +64,9 @@ function scoped(db, owner, config) {
         await db.query("SET LOCAL lock_timeout='3s'")
         await db.query("SET LOCAL statement_timeout='30s'")
         const { rows } = await db.query(`SELECT ${sourceFingerprint} AS snapshot FROM public.jobs j
-          WHERE j.id=$1 AND j.userid=$2 AND j.source='greenhouse' FOR UPDATE`, [jobId, owner])
+          WHERE j.id=$1 AND j.userid=$2 AND (${visibleJob}) FOR UPDATE`, [jobId, owner])
         if (rows[0]?.snapshot !== snapshot) { await db.query('ROLLBACK'); return false }
-        await db.query(`DELETE FROM public.job_document_chunks c USING public.jobs j WHERE c.jobid=j.id AND j.id=$1 AND j.userid=$2 AND j.source='greenhouse'`, [jobId, owner])
+        await db.query(`DELETE FROM public.job_document_chunks c USING public.jobs j WHERE c.jobid=j.id AND j.id=$1 AND j.userid=$2 AND (${visibleJob})`, [jobId, owner])
         for (let start = 0; start < chunks.length; start += 100) {
           const batch = chunks.slice(start,start+100).map(chunk => ({ ...chunk,
             id: createHash('sha256').update(JSON.stringify([jobId,snapshot,config.processingVersion,chunk.chunkIndex,chunk.contentHash])).digest('hex'),
@@ -73,25 +74,25 @@ function scoped(db, owner, config) {
           await db.query(`INSERT INTO public.job_document_chunks(id,jobid,chunkindex,sectionlabel,content,contenthash,documenthash,embeddingmodel,processingversion,tokencount,embedding)
             SELECT b.id,j.id,b."chunkIndex",b."sectionLabel",b.content,b."contentHash",$3,$4,$5,b."tokenCount",b.vector::vector
             FROM jsonb_to_recordset($6::jsonb) AS b(id text,"chunkIndex" int,"sectionLabel" text,content text,"contentHash" text,"tokenCount" int,vector text)
-            CROSS JOIN public.jobs j WHERE j.id=$1 AND j.userid=$2 AND j.source='greenhouse'`,
+            CROSS JOIN public.jobs j WHERE j.id=$1 AND j.userid=$2 AND (${visibleJob})`,
           [jobId, owner, snapshot, config.model, config.processingVersion, JSON.stringify(batch)])
         }
         const result = await db.query(`UPDATE public.jobs j SET ragindexedhash=$3,ragindexedversion=$4,ragchunkcount=$5,ragindexedat=timezone('UTC',now()),embeddingstale=false
-          WHERE j.id=$1 AND j.userid=$2 AND j.source='greenhouse' AND ${sourceFingerprint}=$3`, [jobId,owner,snapshot,config.processingVersion,chunks.length])
+          WHERE j.id=$1 AND j.userid=$2 AND (${visibleJob}) AND ${sourceFingerprint}=$3`, [jobId,owner,snapshot,config.processingVersion,chunks.length])
         if (result.rowCount !== 1) throw new Error('Source changed while publishing')
         await db.query('COMMIT'); return true
       } catch (error) { await db.query('ROLLBACK'); throw error }
     },
     async search(vector, topK, filters) {
       const queryArgs = [...values, JSON.stringify(validateUnitVector(vector)), topK], clauses = []
-      const columns = { company: 'company', location: 'location', roleCategory: 'rolecategory', experienceLevel: 'experiencelevel', employmentType: 'employmenttype', locationEligibility: 'locationeligibility' }
-      for (const [name, value] of Object.entries(filters)) { queryArgs.push(value); clauses.push(`j.${columns[name]}=$${queryArgs.length}`) }
+      const columns = { company: 'company', location: 'location', roleCategory: 'rolecategory', experienceLevel: 'experiencelevel', employmentType: 'employmenttype', locationEligibility: 'locationeligibility',provider:'source',companySourceId:'companysourceid' }
+      for (const [name, value] of Object.entries(filters)) { queryArgs.push(value); clauses.push(`${name==='workplaceType'?workplace:'j.'+columns[name]}=$${queryArgs.length}`) }
       const { rows } = await db.query(`SELECT c.id AS "chunkId",c.jobid AS "jobId",c.chunkindex AS "chunkIndex",c.sectionlabel AS "sectionLabel",
         c.content AS text,c.contenthash AS "contentHash",c.documenthash AS "documentHash",c.embeddingmodel AS "embeddingModel",
-        c.processingversion AS "processingVersion",j.title,j.company,j.location,j.url AS "applicationUrl",
+        c.processingversion AS "processingVersion",j.title,j.company,j.location,${applicationLink} AS "applicationUrl",${hostedLink} AS "hostedUrl",j.source AS provider,j.providerregion AS region,j.companysourceid AS "companySourceId",${workplace} AS "workplaceType",j.providermetadata AS "providerMetadata",
         1-(c.embedding <=> $4::vector) AS similarity
         FROM public.job_document_chunks c JOIN public.jobs j ON j.id=c.jobid
-        WHERE j.userid=$1 AND j.source='greenhouse' AND ${ready} AND ${validChunk}
+        WHERE j.userid=$1 AND (${visibleJob}) AND ${ready} AND ${validChunk}
         ${clauses.length ? 'AND '+clauses.join(' AND ') : ''}
         ORDER BY c.embedding <=> $4::vector,c.id LIMIT $5`, queryArgs)
       return rows

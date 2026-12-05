@@ -15,6 +15,7 @@ export function createSourcesRouter(getService){
 export function createHuntsRouter(getService,enabled=false){
  const r=express.Router()
  r.use(rateLimit({maximum:30,windowMs:60000,key:req=>req.user.userId}))
+ r.get('/config',(req,res)=>res.json({enabled,providers:['greenhouse','lever','ashby'],maxSources:8}))
  r.post('/',asyncRoute(async(req,res)=>{if(!enabled)throw new HttpError(503,'HUNT_ACTIVATION_GATED','Hunts are gated until coordinated multi-source integration');res.status(202).json(await getService().create(req.user.userId,req.body))}))
  r.get('/:id',asyncRoute(async(req,res)=>res.json({hunt:await getService().get(req.user.userId,req.params.id)})))
  r.post('/:id/cancel',asyncRoute(async(req,res)=>res.json(await getService().cancel(req.user.userId,req.params.id))))

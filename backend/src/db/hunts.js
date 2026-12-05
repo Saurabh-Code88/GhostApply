@@ -29,6 +29,7 @@ export function createHuntStore(pool){
   async create(user,ids,key){
    const hash=createHash('sha256').update(JSON.stringify(ids?[...ids].sort():null)).digest('hex')
    try{return await tx(async c=>{await owner(c,user);const old=(await c.query('SELECT * FROM hunt_runs WHERE userid=$1 AND requestkey=$2',[user,key])).rows[0];if(old){if(old.selectionhash!==hash)throw new HttpError(409,'IDEMPOTENCY_CONFLICT','Request key was used for another selection');return old}
+    if(!(await c.query("SELECT pg_try_advisory_xact_lock(hashtext('hunt-admission'),0) locked")).rows[0].locked)throw new HttpError(409,'HUNT_BUSY','Legacy discovery is active')
     const selected=(await c.query('SELECT * FROM company_sources WHERE userid=$1 AND enabled AND removedat IS NULL AND ($2::text[] IS NULL OR id=ANY($2)) ORDER BY createdat,id FOR UPDATE',[user,ids])).rows
     if(!selected.length||selected.length>8||ids&&selected.length!==ids.length)throw new HttpError(400,'INVALID_SOURCE_SELECTION','Select one to eight enabled owned sources')
     const h=(await c.query('INSERT INTO hunt_runs(id,userid,requestkey,selectionhash) VALUES($1,$2,$3,$4) RETURNING *',[randomUUID(),user,key,hash])).rows[0]
@@ -85,10 +86,10 @@ export function createHuntStore(pool){
    else await c.query("UPDATE company_sources SET failurecode=$1,lastnewjobs=(SELECT count(*) FROM hunt_observations WHERE fetchid=$2 AND outcome='inserted') WHERE id=$3 AND userid=$4",[code,fetch.id,s.id,lease.owner])
    return status
   })},
-  async failSource(lease,fetch,code,snapshot=null){return tx(async c=>{
+  async failSource(lease,fetch,code,snapshot=null,counts=null){return tx(async c=>{
    const current=(await c.query("SELECT * FROM hunt_runs WHERE id=$1 AND userid=$2 AND leasetoken=$3 AND leaseuntil>now() AND status IN ('running','cancelling') FOR UPDATE",[lease.id,lease.owner,lease.token])).rows[0];if(!current)return
    if(current.cancelrequested)code='CANCELLED'
-   await c.query("UPDATE source_fetch_runs SET status=$1,failurecode=$2,snapshot=$3,finishedat=now() WHERE id=$4 AND userid=$5",[code==='SOURCE_CHANGED'?'skipped':code==='CANCELLED'?'cancelled':'failed',code,snapshot?JSON.stringify({...snapshot,lifecycleAuthoritative:false,storageFailure:code==='STORAGE_FAILED'}):null,fetch.id,lease.owner])
+   await c.query("UPDATE source_fetch_runs SET status=$1,failurecode=$2,snapshot=$3,retrieved=COALESCE($6,retrieved),invalid=COALESCE($7,invalid),finishedat=now() WHERE id=$4 AND userid=$5",[code==='SOURCE_CHANGED'?'skipped':code==='CANCELLED'?'cancelled':'failed',code,snapshot?JSON.stringify({...snapshot,lifecycleAuthoritative:false,storageFailure:snapshot.storageFailure===true||code==='STORAGE_FAILED'}):null,fetch.id,lease.owner,counts?.retrieved??null,counts?.invalid??null])
    await c.query("UPDATE company_sources SET failurecode=$1,lastnewjobs=(SELECT count(*) FROM hunt_observations WHERE fetchid=$2 AND outcome='inserted') WHERE id=$3 AND userid=$4",[code,fetch.id,fetch.sourceid,lease.owner])
   })},
   async finish(lease){return tx(async c=>{

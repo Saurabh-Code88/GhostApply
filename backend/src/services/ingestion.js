@@ -5,7 +5,7 @@ import { HttpError } from '../utils/httpError.js'
 import { requireUserId } from '../utils/tenant.js'
 import { discoveryCoverage } from '../utils/discoveryCoverage.js'
 
-export function createIngestionService({ pool, environment = process.env, store = createIngestionStore(pool),
+export function createIngestionService({ pool, environment = process.env, durableAdmission=false, store = createIngestionStore(pool,{durableAdmission}),
   retrieve = createProviderRegistry().retrieve, boards = () => greenhouseBoards(environment), now = () => new Date(), logger = console, onSnapshot = () => {} } = {}) {
   const active = new Set()
   return {

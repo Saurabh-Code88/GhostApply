@@ -1,0 +1,12 @@
+.watchlist-panel{padding:22px;margin:20px 0 24px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);min-width:0}
+.watchlist-panel>p,.watchlist-panel details{font-size:12px;color:var(--secondary);line-height:1.7}
+.watchlist-panel .section-heading{justify-content:space-between;flex-wrap:wrap}
+.watchlist-add{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto auto;align-items:end;gap:12px;margin:20px 0}
+.watchlist-sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.watchlist-source{min-width:0;border:1px solid var(--border);border-radius:8px;padding:16px;background:var(--background)}
+.source-select{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.source-select input{width:auto;margin:0}.source-select strong{font-size:13px}
+.watchlist-panel p,.watchlist-panel strong{overflow-wrap:anywhere}.watchlist-panel .composer-actions{flex-wrap:wrap;gap:8px;margin-top:14px}
+.hunt-progress{border-top:1px solid var(--border);padding-top:20px;margin-top:20px}.source-progress{font-size:12px;border-bottom:1px solid var(--border);padding:12px 0}.source-progress p{color:var(--secondary);margin:6px 0}
+.source-panel .application-link{margin-right:16px}
+@media(max-width:1000px){.watchlist-add{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.watchlist-panel{padding:15px}.watchlist-add,.watchlist-sources{grid-template-columns:minmax(0,1fr)}.watchlist-panel .composer-actions{display:flex}.watchlist-panel .composer-actions button{white-space:normal;max-width:100%}}

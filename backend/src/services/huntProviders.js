@@ -38,7 +38,7 @@ export function standardizeFetch(source,result){
   jobs.push({...job,source:provider,provider,region,boardIdentity:`${provider}:${region}:${token}`,boardToken:token,company:job.company??null,team:job.team??null,postedAt:job.postedAt??null,providerUpdatedAt:job.providerUpdatedAt??null,
    hostedUrl:job.hostedUrl??job.url??null,applicationUrl:job.applicationUrl??null,
    employer:{name:job.company??null,provenance:source.provenance==='legacy_configured_catalog'?'configured_verified_catalog':job.company?'configured_label':'unknown'},
-   locationMetadata:{secondary:[],country:null,workplaceType:'unknown',...job.locationMetadata,primary:job.locationMetadata?.primary||job.location||null},
+   locationMetadata:{secondary:[],country:null,workplaceType:'unknown',...job.locationMetadata,primary:job.locationMetadata?.primary||job.location||null,workplaceType:job.locationMetadata?.workplaceType==='on-site'?'onsite':job.locationMetadata?.workplaceType??'unknown'},
    providerMetadata:{...job.providerMetadata,publicationSemantics:provider==='ashby'?'last_published':provider==='greenhouse'?'first_published':'unknown'}})
  }
  return {identity:{provider,region,token,key:`${provider}:${region}:${token}`},status:result.status,jobs,snapshot,error:result.error??null,

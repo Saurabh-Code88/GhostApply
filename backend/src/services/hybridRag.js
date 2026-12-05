@@ -24,12 +24,12 @@ export function createHybridRag({pool,config=ragConfig(),environment=process.env
   const references=result.jobs.flatMap(allEvidence),current=await store.verify(result.owner,references),byId=new Map(current.map(r=>[r.chunkId,r]))
   const changed=result.jobs.some(j=>allEvidence(j).some(c=>!byId.has(c.chunkId)||byId.get(c.chunkId).documentHash!==c.documentHash||byId.get(c.chunkId).jobId!==j.jobId))
   result.jobs=result.jobs.filter(j=>allEvidence(j).every(c=>byId.has(c.chunkId)&&byId.get(c.chunkId).documentHash===c.documentHash&&byId.get(c.chunkId).jobId===j.jobId))
-  for(const job of result.jobs)job.applicationUrl=byId.get(job.evidence[0].chunkId).applicationUrl
-  result.sources=result.jobs.flatMap(j=>allEvidence(j).map(c=>({sourceId:c.sourceId,retrievalSession:result.retrieval.sessionId,jobId:j.jobId,chunkId:c.chunkId,documentHash:c.documentHash,applicationUrl:j.applicationUrl,title:j.title,company:j.company})))
+  for(const job of result.jobs){const stored=byId.get(job.evidence[0].chunkId);job.applicationUrl=stored.applicationUrl;job.hostedUrl=stored.hostedUrl??job.hostedUrl;job.provider=stored.provider??job.provider;job.region=stored.region??job.region}
+  result.sources=result.jobs.flatMap(j=>allEvidence(j).map(c=>({sourceId:c.sourceId,retrievalSession:result.retrieval.sessionId,jobId:j.jobId,chunkId:c.chunkId,documentHash:c.documentHash,applicationUrl:j.applicationUrl,hostedUrl:j.hostedUrl,provider:j.provider,region:j.region,title:j.title,company:j.company})))
   return changed
  }
  async function retrieve(owner,input){
-  requireUserId(owner);const intent=understandQuery(input),started=performance.now()
+  requireUserId(owner);const intent=understandQuery(input,store.companies?await store.companies(owner):undefined),started=performance.now()
   const candidates=await store.eligibleJobs(owner,intent.strict),jobs=candidates.filter(j=>eligible(j,intent.strict)).map(j=>({...j,eligibilityReview:reviewEligibility(j)}))
   let resume=null,candidate=null,profileState='not_requested'
   if(intent.useResume){

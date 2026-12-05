@@ -1,3 +1,4 @@
+import {visibleJobWhere} from '../db/jobVisibility.js'
 import express from 'express'
 import { HttpError, asyncRoute } from '../utils/httpError.js'
 import { rateLimit } from '../middleware/security.js'
@@ -7,8 +8,8 @@ import { jobWhere } from '../utils/tenant.js'
 
 const selected = { id: true, title: true, company: true, location: true, salary: true,
   description: true, url: true, source: true, postedAt: true, createdAt: true, lastFetchedAt: true, providerUpdatedAt: true,
-  department: true, employmentType: true, roleCategory: true, experienceLevel: true, locationEligibility: true, embeddingStale: true }
-export function createJobsRouter(prisma, { ingestion, fetchLimits = {}, indexWorker } = {}) {
+  department: true, employmentType: true, roleCategory: true, experienceLevel: true, locationEligibility: true, embeddingStale: true, applicationUrl:true,providerRegion:true,companySourceId:true,providerMetadata:true,availability:true }
+export function createJobsRouter(prisma, { ingestion, fetchLimits = {}, indexWorker,multiSource=false } = {}) {
   const router = express.Router()
   router.post('/fetch', rateLimit({ maximum: 2, windowMs: 15 * 60000, ...fetchLimits, key: req => req.user.userId }), asyncRoute(async (req, res) => {
     if (Object.keys(req.query).length || (req.body && (Array.isArray(req.body) || typeof req.body !== 'object' || Object.keys(req.body).length))) throw new HttpError(400, 'INVALID_INPUT', 'Fetch uses the configured watchlist; no request options are accepted')
@@ -17,16 +18,19 @@ export function createJobsRouter(prisma, { ingestion, fetchLimits = {}, indexWor
     res.status(summary.status === 'failed' ? 503 : 200).json({ ...(summary.status === 'failed' ? { error: { code: 'GREENHOUSE_UNAVAILABLE', message: 'No company boards could be retrieved; retry later' } } : {}), summary })
   }))
   router.get('/stats', asyncRoute(async (req, res) => {
-    const where = { userId: req.user.userId, source: 'greenhouse' }
-    const [total, today, companies, account] = await Promise.all([
+    const where = { userId: req.user.userId, ...visibleJobWhere }
+    const [total, today, companies, account,providers,sourceFetch] = await Promise.all([
       prisma.job.count({ where }), prisma.job.count({ where: { ...where, createdAt: indiaDayBounds() } }),
       prisma.job.groupBy({ by: ['company'], where }),
-      prisma.user.findUnique({ where: { id: req.user.userId }, select: { lastGreenhouseFetchAt: true } })
+      prisma.user.findUnique({ where: { id: req.user.userId }, select: { lastGreenhouseFetchAt: true } }),
+      multiSource?prisma.job.groupBy({by:['source'],where,_count:{_all:true}}):[],
+      multiSource?prisma.companySource?.aggregate({where:{userId:req.user.userId},_max:{lastSuccessAt:true}}):null
     ])
-    res.json({ total, today, companies: companies.length, lastSuccessfulFetchAt: account?.lastGreenhouseFetchAt || null, timezone: 'Asia/Kolkata' })
+    const dates=[account?.lastGreenhouseFetchAt,sourceFetch?._max?.lastSuccessAt].filter(Boolean).sort((a,b)=>new Date(b)-new Date(a))
+    res.json({ total, today, companies: companies.length,...(multiSource?{providers:providers.filter(p=>p.source).map(p=>({provider:p.source,count:p._count?._all??0}))}:{}),lastSuccessfulFetchAt:dates[0]||null, timezone: 'Asia/Kolkata' })
   }))
   router.get('/', asyncRoute(async (req, res) => {
-    const allowed = ['page', 'limit', 'q', 'source', 'location', 'today', 'roleCategory', 'experienceLevel', 'employmentType', 'locationEligibility']
+    const allowed = ['page', 'limit', 'q', 'source','provider','companySourceId','workplaceType', 'location', 'today', 'roleCategory', 'experienceLevel', 'employmentType', 'locationEligibility']
     if (Object.keys(req.query).some(key => !allowed.includes(key))) throw new HttpError(400, 'INVALID_QUERY', 'Unsupported job filter')
     const number = (name, fallback, maximum) => {
       const value = req.query[name]
@@ -41,7 +45,8 @@ export function createJobsRouter(prisma, { ingestion, fetchLimits = {}, indexWor
       return value.trim()
     }
     const page = number('page', 1, 100000), limit = number('limit', 20, 100)
-    const q = text('q'), source = text('source'), location = text('location')
+    const q = text('q'), source = text('provider')??text('source'), location = text('location'), companySourceId=text('companySourceId'),workplaceType=text('workplaceType')
+    if(source&&!['greenhouse','lever','ashby'].includes(source)||workplaceType&&!['remote','hybrid','onsite','unknown'].includes(workplaceType))throw new HttpError(400,'INVALID_QUERY','Invalid provider or workplace')
     if (req.query.today !== undefined && !['true', 'false'].includes(req.query.today)) throw new HttpError(400, 'INVALID_QUERY', 'today must be true or false')
     const metadata = {}
     for (const [name, values] of [['roleCategory', ROLE_CATEGORIES], ['experienceLevel', EXPERIENCE_LEVELS], ['employmentType', EMPLOYMENT_TYPES], ['locationEligibility', ['india', 'india_remote', 'unknown', 'other']]]) {
@@ -49,13 +54,13 @@ export function createJobsRouter(prisma, { ingestion, fetchLimits = {}, indexWor
       if (typeof req.query[name] !== 'string' || !values.includes(req.query[name])) throw new HttpError(400, 'INVALID_QUERY', `Invalid ${name}`)
       metadata[name] = req.query[name]
     }
-    const where = { ...metadata, userId: req.user.userId, ...(source ? { source } : {}),
+    const where = { ...visibleJobWhere,...metadata, ...(companySourceId?{companySourceId}:{}),...(workplaceType?{providerMetadata:{path:['location','workplaceType'],equals:workplaceType}}:{}), userId: req.user.userId, ...(source ? { source } : {}),
       ...(location ? { location: { contains: location, mode: 'insensitive' } } : {}),
       ...(q ? { OR: ['title', 'company', 'description'].map(field => ({ [field]: { contains: q, mode: 'insensitive' } })) } : {}),
       ...(req.query.today === 'true' ? { createdAt: indiaDayBounds() } : {}) }
     const [jobs, total] = await Promise.all([prisma.job.findMany({ where, select: selected,
       orderBy: [{ createdAt: 'desc' }, { id: 'desc' }], skip: (page - 1) * limit, take: limit }), prisma.job.count({ where })])
-    res.json({ jobs, total, page, limit, todayTimezone: 'Asia/Kolkata' })
+    res.json({ jobs:jobs.map(job=>({...job,applicationUrl:job.applicationUrl??job.providerMetadata?.hostedUrl??job.url,hostedUrl:job.providerMetadata?.hostedUrl??job.url,workplaceType:job.providerMetadata?.location?.workplaceType??'unknown'})), total, page, limit, todayTimezone: 'Asia/Kolkata' })
   }))
   router.get('/:id', asyncRoute(async (req, res) => {
     const job = await prisma.job.findFirst({ where: jobWhere(req.user.userId, req.params.id), select: selected })

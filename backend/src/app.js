@@ -39,11 +39,12 @@ export function createApp({ prisma, pool, getDBHealth, saveResumeEmbedding, env 
     res.status(health.db === 'up' && health.vector === 'ready' ? 200 : 503).json({ ...health })
   }))
   app.use('/auth', createAuthRouter(prisma, config.secret, requireAuth, authLimits,config.registrationEnabled))
-  const hunts=()=>app.locals.huntService||=(huntService||createHuntService({pool,environment:env}))
+  const huntsEnabled=(allowHunts||config.multiSource)&&!config.production
+  const hunts=()=>app.locals.huntService||=(huntService||createHuntService({pool,environment:env,onPersist:()=>indexWorker?.wake()}))
   app.use('/api/sources',requireAuth,createSourcesRouter(hunts))
-  app.use('/api/hunts',requireAuth,createHuntsRouter(hunts,allowHunts&&!config.production))
-  if(allowHunts&&!config.production)hunts().start()
-  app.use('/api/jobs', requireAuth, createJobsRouter(prisma, { ingestion: ingestion || createIngestionService({ pool, environment: env }), fetchLimits, indexWorker }))
+  app.use('/api/hunts',requireAuth,createHuntsRouter(hunts,huntsEnabled))
+  if(huntsEnabled)hunts().start()
+  app.use('/api/jobs', requireAuth, createJobsRouter(prisma, { ingestion: ingestion || createIngestionService({ pool, environment: env, durableAdmission:huntsEnabled }), fetchLimits, indexWorker,multiSource:huntsEnabled }))
   let rag, hybrid
   const llm=createLlmService({environment:env})
   const search=()=>{

@@ -1,7 +1,15 @@
 import { reviewExperience, reviewLocation } from '../utils/jobClassification.js'
 import { classifyRole } from '../utils/jobDocument.js'
 // Read-only conservative review. Never backfills or rewrites stored job metadata.
-export function reviewEligibility(job) { return { ...reviewExperience(job.title, job.description, job.experienceLevel || 'unknown'), ...reviewLocation(job.location, job.description) } }
+export function reviewEligibility(job) {
+ const review={...reviewExperience(job.title,job.description,job.experienceLevel||'unknown'),...reviewLocation(job.location,job.description)}
+ const metadata=job.providerMetadata?.location, mode=job.workplaceType??metadata?.workplaceType
+ if(mode==='hybrid'||mode==='onsite'){review.remote=false;if(review.geography==='india_remote')review.geography='india'}
+ if(mode==='remote')review.remote=true
+ // Structured adapter geography can restrict a textual inference; never promote unknown.
+ if(job.provider&&job.provider!=='greenhouse'&&['unknown','other'].includes(job.locationEligibility))review.geography=job.locationEligibility
+ return review
+}
 export function eligible(job,strict) {
   const role=job.roleCategory||classifyRole(job.title||'')
   if(strict.roleCategory&&role!==strict.roleCategory||strict.roleCategories&&!strict.roleCategories.includes(role))return false

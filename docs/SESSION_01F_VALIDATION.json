@@ -1,0 +1,156 @@
+{
+  "checkedAt": "2026-12-05T19:33:23.584Z",
+  "checkpoint": "f53dd41dfce94acd9176022f00644048ff4b9db9",
+  "backend": {
+    "tests": 341,
+    "passed": 341,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 73506.8028
+  },
+  "frontend": {
+    "tests": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 1215.9532
+  },
+  "frontendBuildPassed": true,
+  "mockedBrowser": {
+    "checks": 40,
+    "browserErrors": [],
+    "liveProviderCalls": 0
+  },
+  "integration": {
+    "passed": true,
+    "groups": 19,
+    "report": "SESSION_01F_INTEGRATION.json",
+    "screenshots": [
+      "screenshots/session01f/01-watchlist-desktop.png",
+      "screenshots/session01f/02-hunt-progress-refresh.png",
+      "screenshots/session01f/03-unified-results-desktop.png",
+      "screenshots/session01f/04-watchlist-mobile.png",
+      "screenshots/session01f/05-personalized-search-citations.png"
+    ],
+    "externalEmployerRequests": 0,
+    "paidLlmRequests": 0
+  },
+  "preservation": {
+    "tables": 9,
+    "indexes": 20,
+    "matchesHistorical": true,
+    "indexesMatchHistorical": true,
+    "beforeSha256": "b314489355c3c4f1a277cb1009ac5eccc3bdc40a80b2e645b986cf75a785fa51",
+    "afterSha256": "b314489355c3c4f1a277cb1009ac5eccc3bdc40a80b2e645b986cf75a785fa51",
+    "historicalSha256": "b314489355c3c4f1a277cb1009ac5eccc3bdc40a80b2e645b986cf75a785fa51"
+  },
+  "resources": {
+    "attempts": 10,
+    "successfulAttempts": 3,
+    "created": [
+      "ghostapply-01f-1796496664211-network",
+      "ghostapply-01f-1796496664211-data",
+      "ghostapply-01f-1796496664211-postgres",
+      "ghostapply-01f-1796496873937-network",
+      "ghostapply-01f-1796496873937-data",
+      "ghostapply-01f-1796496873937-postgres",
+      "ghostapply-01f-1796497047293-network",
+      "ghostapply-01f-1796497047293-data",
+      "ghostapply-01f-1796497047293-postgres",
+      "ghostapply-01f-1796497647872-network",
+      "ghostapply-01f-1796497647872-data",
+      "ghostapply-01f-1796497647872-postgres",
+      "ghostapply-01f-1796497770305-network",
+      "ghostapply-01f-1796497770305-data",
+      "ghostapply-01f-1796497770305-postgres",
+      "ghostapply-01f-1796497887299-network",
+      "ghostapply-01f-1796497887299-data",
+      "ghostapply-01f-1796497887299-postgres",
+      "ghostapply-01f-1796498063006-network",
+      "ghostapply-01f-1796498063006-data",
+      "ghostapply-01f-1796498063006-postgres",
+      "ghostapply-01f-1796498226767-network",
+      "ghostapply-01f-1796498226767-data",
+      "ghostapply-01f-1796498226767-postgres",
+      "ghostapply-01f-1796498534988-network",
+      "ghostapply-01f-1796498534988-data",
+      "ghostapply-01f-1796498534988-postgres",
+      "ghostapply-01f-1796498914184-network",
+      "ghostapply-01f-1796498914184-data",
+      "ghostapply-01f-1796498914184-postgres"
+    ],
+    "removed": [
+      "ghostapply-01f-1796496664211-postgres",
+      "ghostapply-01f-1796496664211-data",
+      "ghostapply-01f-1796496664211-network",
+      "ghostapply-01f-1796496873937-postgres",
+      "ghostapply-01f-1796496873937-data",
+      "ghostapply-01f-1796496873937-network",
+      "ghostapply-01f-1796497047293-postgres",
+      "ghostapply-01f-1796497047293-data",
+      "ghostapply-01f-1796497047293-network",
+      "ghostapply-01f-1796497647872-postgres",
+      "ghostapply-01f-1796497647872-data",
+      "ghostapply-01f-1796497647872-network",
+      "ghostapply-01f-1796497770305-postgres",
+      "ghostapply-01f-1796497770305-data",
+      "ghostapply-01f-1796497770305-network",
+      "ghostapply-01f-1796497887299-postgres",
+      "ghostapply-01f-1796497887299-data",
+      "ghostapply-01f-1796497887299-network",
+      "ghostapply-01f-1796498063006-postgres",
+      "ghostapply-01f-1796498063006-data",
+      "ghostapply-01f-1796498063006-network",
+      "ghostapply-01f-1796498226767-postgres",
+      "ghostapply-01f-1796498226767-data",
+      "ghostapply-01f-1796498226767-network",
+      "ghostapply-01f-1796498534988-postgres",
+      "ghostapply-01f-1796498534988-data",
+      "ghostapply-01f-1796498534988-network",
+      "ghostapply-01f-1796498914184-postgres",
+      "ghostapply-01f-1796498914184-data",
+      "ghostapply-01f-1796498914184-network"
+    ],
+    "cleanupComplete": true
+  },
+  "retainedFailures": [
+    {
+      "report": "SESSION_01F_INTEGRATION_1796496664211.json",
+      "failureCode": "ERR_ASSERTION"
+    },
+    {
+      "report": "SESSION_01F_INTEGRATION_1796496873937.json",
+      "failureCode": "ERR_ASSERTION"
+    },
+    {
+      "report": "SESSION_01F_INTEGRATION_1796497047293.json",
+      "failureCode": "42883"
+    },
+    {
+      "report": "SESSION_01F_INTEGRATION_1796497647872.json",
+      "failureCode": "ERR_MODULE_NOT_FOUND"
+    },
+    {
+      "report": "SESSION_01F_INTEGRATION_1796497770305.json",
+      "failureCode": "Error"
+    },
+    {
+      "report": "SESSION_01F_INTEGRATION_1796497887299.json",
+      "failureCode": "TimeoutError"
+    },
+    {
+      "report": "SESSION_01F_INTEGRATION_1796498063006.json",
+      "failureCode": "ERR_ASSERTION"
+    }
+  ],
+  "priorBackendFailure": {
+    "log": "ignored private cache: session01f-backend-final.log",
+    "reason": "Existing legacy statistics response assertion caught an added default field; implementation fixed, assertion unchanged"
+  },
+  "decision": {
+    "isolatedDevelopment": "GO",
+    "production": "NO_GO_PENDING_SESSION_01G",
+    "session01FCommitted": false,
+    "pushed": false
+  }
+}

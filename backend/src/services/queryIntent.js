@@ -1,11 +1,12 @@
 import { HttpError } from '../utils/httpError.js'
 import { ROLE_CATEGORIES, EXPERIENCE_LEVELS, EMPLOYMENT_TYPES } from '../utils/jobDocument.js'
 import { verifiedEmployers } from '../config/greenhouse.js'
-// Verified catalog names only, and only explicit employer syntax. Technology
-// mentions (for example "using Docker") never become employer constraints.
-const employers=verifiedEmployers
+// Explicit employer syntax only. The legacy catalog is the standalone fallback;
+// application searches pass owner-scoped stored labels, not legal-identity claims.
+// Technology mentions (for example "using Docker") never become constraints.
+
 const escapePattern=value=>value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
-export function companyIntent(query){
+export function companyIntent(query,employers=verifiedEmployers){
   const matches=employers.filter(({name})=>{
     const employer=escapePattern(name),positive=query.replace(new RegExp(`\\b(?:not|except|excluding|avoid|without)\\s+(?:(?:at|with|for|from)\\s+)?${employer}(?=$|[^\\p{L}\\p{N}])`,'giu'),' ')
     return new RegExp(`\\b(?:at|with|for|from)\\s+${employer}(?=$|[^\\p{L}\\p{N}])`,'iu').test(positive)
@@ -21,23 +22,23 @@ export const TECHNOLOGIES = {
 }
 export const skillsIn = text => Object.entries(TECHNOLOGIES).filter(([,pattern])=>pattern.test(text)).map(([name])=>name)
 export const technicalText = text => text.toLowerCase().replace(/c\+\+/g,'cpp').replace(/c#/g,'csharp').replace(/node\.js/g,'nodejs').replace(/react\.js/g,'reactjs')
-export function understandQuery(input) {
+export function understandQuery(input,employers=verifiedEmployers) {
   if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).some(k=>!['query','filters','limit','useResume'].includes(k)))throw new HttpError(400,'INVALID_QUERY','Unsupported search request')
   const {query,filters={},limit=5,useResume=false}=input
   if(typeof query!=='string'||!query.trim()||query.length>800||!Number.isInteger(limit)||limit<1||limit>10||typeof useResume!=='boolean'||!filters||typeof filters!=='object'||Array.isArray(filters))throw new HttpError(400,'INVALID_QUERY','Use a question up to 800 characters, limit 1-10 and valid filters')
-  const enums={roleCategory:ROLE_CATEGORIES,experienceLevel:EXPERIENCE_LEVELS,employmentType:EMPLOYMENT_TYPES,locationEligibility:['india','india_remote','other','unknown']}
-  const allowed=[...Object.keys(enums),'roleCategories','location','company','remote','minExperienceYears','maxExperienceYears','fetchedWithinDays']
+  const enums={provider:['greenhouse','lever','ashby'],workplaceType:['remote','hybrid','onsite','unknown'],roleCategory:ROLE_CATEGORIES,experienceLevel:EXPERIENCE_LEVELS,employmentType:EMPLOYMENT_TYPES,locationEligibility:['india','india_remote','other','unknown']}
+  const allowed=[...Object.keys(enums),'roleCategories','location','company','companySourceId','remote','minExperienceYears','maxExperienceYears','fetchedWithinDays']
   for(const [name,value] of Object.entries(filters)){
     if(!allowed.includes(name))throw new HttpError(400,'INVALID_QUERY','Unsupported filter')
     if(value===null)continue
     if(name==='roleCategories'){if(!Array.isArray(value)||!value.length||value.length>8||new Set(value).size!==value.length||value.some(v=>!ROLE_CATEGORIES.includes(v)))throw new HttpError(400,'INVALID_QUERY','Invalid role alternatives');continue}
-    if(enums[name]&&!enums[name].includes(value)||['location','company'].includes(name)&&(typeof value!=='string'||!value.trim()||value.length>100)||name==='remote'&&typeof value!=='boolean'||['minExperienceYears','maxExperienceYears','fetchedWithinDays'].includes(name)&&(!Number.isInteger(value)||value<0||value>(name==='fetchedWithinDays'?365:40)))throw new HttpError(400,'INVALID_QUERY','Invalid filter value')
+    if(enums[name]&&!enums[name].includes(value)||['location','company','companySourceId'].includes(name)&&(typeof value!=='string'||!value.trim()||value.length>100)||name==='remote'&&typeof value!=='boolean'||['minExperienceYears','maxExperienceYears','fetchedWithinDays'].includes(name)&&(!Number.isInteger(value)||value<0||value>(name==='fetchedWithinDays'?365:40)))throw new HttpError(400,'INVALID_QUERY','Invalid filter value')
   }
   // Excluded terms do not become positive ranking preferences. Preserve "no experience".
   const positive=query.replace(/\b(?:not|no|excluding|except|avoid)\s+(?:(?:in|from)\s+)?india\b/gi,' ').replace(/\bnon[ -]internship\b/gi,' ').replace(/\b(?:not|no|exclude|excluding|avoid|without)\s+(?:(?:looking for|interested in|any|a|an|the)\s+)?(?:internships?|junior|senior|backend|frontend|full[ -]?stack|remote|python|react(?:\.js)?|node(?:\.js)?|java|typescript|c\+\+|c#)\b/gi,' ')
   if(!/[\p{L}\p{N}]/u.test(positive))throw new HttpError(400,'INVALID_QUERY','Add positive search terms in addition to exclusions')
   const inferred={}
-  const company=companyIntent(positive)
+  const company=companyIntent(positive,employers)
   if(company)inferred.company=company
   if(/\b(?:not|no|excluding|except|avoid)\s+(?:(?:in|from)\s+)?india\b/i.test(query))inferred.excludeIndia=true
   if(/\b(?:not|no|exclude|avoid)\s+(?:(?:looking for|interested in|a|an|any)\s+)?intern(?:ship)?s?\b/i.test(query))inferred.excludeInternships=true

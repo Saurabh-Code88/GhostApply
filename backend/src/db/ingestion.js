@@ -2,12 +2,13 @@ import { randomUUID } from 'node:crypto'
 import { HttpError } from '../utils/httpError.js'
 import { requireUserId } from '../utils/tenant.js'
 
-export function createIngestionStore(pool) {
+export function createIngestionStore(pool,{durableAdmission=false}={}) {
   return {
     async withOwner(userId, work) {
       requireUserId(userId)
-      const client = await pool.connect(); let locked = false, broken = false
+      const client = await pool.connect(); let locked = false, globalLocked=false, broken = false
       try {
+        if(durableAdmission){globalLocked=(await client.query("SELECT pg_try_advisory_lock(hashtext('hunt-admission'),0) AS locked")).rows[0]?.locked===true;if(!globalLocked)throw new HttpError(409,'HUNT_BUSY','Discovery is active');if((await client.query("SELECT id FROM hunt_runs WHERE status IN ('queued','running','cancelling') LIMIT 1")).rowCount)throw new HttpError(409,'HUNT_BUSY','Discovery is active')}
         const result = await client.query('SELECT pg_try_advisory_lock(hashtext($1), hashtext($2)) AS locked', ['greenhouse-ingestion', userId])
         locked = result.rows[0]?.locked === true
         if (!locked) throw new HttpError(409, 'FETCH_IN_PROGRESS', 'A fetch is already running for this account')
@@ -51,6 +52,7 @@ export function createIngestionStore(pool) {
         })
       } finally {
         if (locked) { try { await client.query('SELECT pg_advisory_unlock(hashtext($1), hashtext($2))', ['greenhouse-ingestion', userId]) } catch { broken = true } }
+        if(globalLocked)try{await client.query("SELECT pg_advisory_unlock(hashtext('hunt-admission'),0)")}catch{broken=true}
         client.release(broken)
       }
     }

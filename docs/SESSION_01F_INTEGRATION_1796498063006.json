@@ -1,0 +1,42 @@
+{
+  "checkedAt": "2026-12-05T19:14:23.006Z",
+  "checks": [
+    "Additive migration preserves all legacy column values, vectors, chunks, histories and unowned ownership",
+    "Owner source uniqueness, cross-owner rejection, revisions, enable/disable and explicit idempotent configured-catalog import",
+    "Mixed-provider serial hunt, regional identity isolation, public listing visibility, durable per-source progress and idempotency keys",
+    "Provider-neutral refetch preserves existing Greenhouse ID, application history, document/hash/index markers and embedding bytes",
+    "Rate limiting affects one source without discarding another source success",
+    "URL collisions are explicit durable outcomes and never transfer application state or overwrite another vacancy",
+    "Expired lease recovery fences stale writers and resumes per-job observations idempotently",
+    "Startup recovery resumes abandoned work without idle polling; expired run deadlines settle durably",
+    "Configuration changes invalidate in-flight writes; queued cancellation durably settles all progress",
+    "Lifecycle rejects unsafe observations; trusted synthetic authority needs two observations 24h apart; reappearance resets evidence without status changes",
+    "Soft removal prevents selection and retains attributed historical jobs",
+    "Authenticated HTTP 202 returns before completion; durable progress, global concurrent rejection, active cancellation and CORS methods are correct",
+    "Default application cannot activate multi-source hunts or leak provider rows into existing workflows",
+    "Unified HTTP source creation and 202 hunt persist all providers, separate Lever regions, and exclude unlisted Ashby jobs",
+    "Actual automatic indexing covers four sources; unchanged refetch preserves IDs, hashes and every chunk vector without embedding calls",
+    "Mixed vector/lexical/hybrid and personalized retrieval, strict filters, owned company intent, hybrid geography, original links and citation rejection pass",
+    "Changed documents index incrementally; independent provider 429 leaves partial success and existing searchable data intact",
+    "Legacy synchronous discovery and durable hunts reject concurrent admission in both directions"
+  ],
+  "resources": {
+    "created": [
+      "ghostapply-01f-1796498063006-network",
+      "ghostapply-01f-1796498063006-data",
+      "ghostapply-01f-1796498063006-postgres"
+    ],
+    "removed": [
+      "ghostapply-01f-1796498063006-postgres",
+      "ghostapply-01f-1796498063006-data",
+      "ghostapply-01f-1796498063006-network"
+    ]
+  },
+  "passed": false,
+  "migrationPreservation": {
+    "legacyColumnProjectionSha256": "ad30778d72db2252861033f0b8c1072f0a26f74e196e4cb029d1136fa1dc89c1",
+    "matching": true,
+    "tables": 9
+  },
+  "failureCode": "ERR_ASSERTION"
+}

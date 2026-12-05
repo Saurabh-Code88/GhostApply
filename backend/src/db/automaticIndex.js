@@ -1,3 +1,4 @@
+import {visibleJob,applicationLink,hostedLink,workplace} from './jobVisibility.js'
 import { ready, sourceFingerprint } from './rag.js'
 export function createAutomaticIndexStore(pool, config) {
   async function query(text,values) {
@@ -20,19 +21,19 @@ export function createAutomaticIndexStore(pool, config) {
     async retryDelay() {
       // Sleep until real durable work is due; no periodic empty-database scans.
       const {rows}=await query(`SELECT CASE WHEN min(a.nextattemptat) IS NULL THEN NULL ELSE greatest(0,extract(epoch FROM (min(a.nextattemptat)-now()))*1000)::float8 END AS delay
-        ${join} WHERE $1::text='' AND j.source='greenhouse' AND j.userid IS NOT NULL AND NOT ${ready}
+        ${join} WHERE $1::text='' AND (${visibleJob}) AND j.userid IS NOT NULL AND NOT ${ready}
         AND NOT a.failed AND a.fingerprint=${sourceFingerprint} AND a.processingversion=$2`,['',config.processingVersion,config.model])
       return rows[0]?.delay ?? null
     },
     async next(afterOwner = '') {
       // Keyset owner rotation: one document per owner turn, no owner list in memory.
       const {rows} = await query(`WITH owners AS (
-        SELECT DISTINCT j.userid ${join} WHERE j.source='greenhouse' AND j.userid IS NOT NULL AND ${eligible}
+        SELECT DISTINCT j.userid ${join} WHERE (${visibleJob}) AND j.userid IS NOT NULL AND ${eligible}
       ) SELECT userid FROM owners ORDER BY (userid>$1) DESC,userid LIMIT 1`, [afterOwner,config.processingVersion,config.model])
       return rows[0]?.userid || null
     },
     async candidates(db, owner) {
-      const {rows} = await query(`SELECT j.id ${join} WHERE j.userid=$1 AND j.source='greenhouse' AND ${eligible}
+      const {rows} = await query(`SELECT j.id ${join} WHERE j.userid=$1 AND (${visibleJob}) AND ${eligible}
         ORDER BY j.createdat,j.id LIMIT 1`, [owner,config.processingVersion,config.model])
       return rows.map(row=>row.id)
     },
@@ -54,7 +55,7 @@ export function createAutomaticIndexStore(pool, config) {
     async failures(owner) {
       const {rows}=await query(`SELECT count(*) FILTER(WHERE a.failed)::int AS failed,
         count(*) FILTER(WHERE NOT a.failed AND a.nextattemptat>now())::int AS cooling
-        ${join} WHERE j.userid=$1 AND j.source='greenhouse' AND NOT ${ready}
+        ${join} WHERE j.userid=$1 AND (${visibleJob}) AND NOT ${ready}
         AND a.fingerprint=${sourceFingerprint} AND a.processingversion=$2`,[owner,config.processingVersion,config.model])
       return rows[0]
     }

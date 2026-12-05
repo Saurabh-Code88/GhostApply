@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-12-05T18:57:27.293Z",
+  "checks": [
+    "Additive migration preserves all legacy column values, vectors, chunks, histories and unowned ownership",
+    "Owner source uniqueness, cross-owner rejection, revisions, enable/disable and explicit idempotent configured-catalog import",
+    "Mixed-provider serial hunt, regional identity isolation, public listing visibility, durable per-source progress and idempotency keys",
+    "Provider-neutral refetch preserves existing Greenhouse ID, application history, document/hash/index markers and embedding bytes",
+    "Rate limiting affects one source without discarding another source success",
+    "URL collisions are explicit durable outcomes and never transfer application state or overwrite another vacancy",
+    "Expired lease recovery fences stale writers and resumes per-job observations idempotently",
+    "Startup recovery resumes abandoned work without idle polling; expired run deadlines settle durably",
+    "Configuration changes invalidate in-flight writes; queued cancellation durably settles all progress",
+    "Lifecycle rejects unsafe observations; trusted synthetic authority needs two observations 24h apart; reappearance resets evidence without status changes",
+    "Soft removal prevents selection and retains attributed historical jobs",
+    "Authenticated HTTP 202 returns before completion; durable progress, global concurrent rejection, active cancellation and CORS methods are correct",
+    "Default application cannot activate multi-source hunts or leak provider rows into existing workflows",
+    "Unified HTTP source creation and 202 hunt persist all providers, separate Lever regions, and exclude unlisted Ashby jobs",
+    "Actual automatic indexing covers four sources; unchanged refetch preserves IDs, hashes and every chunk vector without embedding calls"
+  ],
+  "resources": {
+    "created": [
+      "ghostapply-01f-1796497047293-network",
+      "ghostapply-01f-1796497047293-data",
+      "ghostapply-01f-1796497047293-postgres"
+    ],
+    "removed": [
+      "ghostapply-01f-1796497047293-postgres",
+      "ghostapply-01f-1796497047293-data",
+      "ghostapply-01f-1796497047293-network"
+    ]
+  },
+  "passed": false,
+  "migrationPreservation": {
+    "legacyColumnProjectionSha256": "a0e8cbb16a5dbcb662a816f9be970cf17d2ecaaf9e41093c29ae423cf9cd6b11",
+    "matching": true,
+    "tables": 9
+  },
+  "failureCode": "42883"
+}

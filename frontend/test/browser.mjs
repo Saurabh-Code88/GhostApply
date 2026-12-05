@@ -29,6 +29,8 @@ try{
   if(path==='/auth/register'){state.register=true;return send({message:'If registration is available, you can now sign in.'},202)}
   if(path==='/auth/login')return send({token:'ui-fixture-not-a-real-token',user:{id:'u_1700000000000_fixture',name:'UI Fixture',email:'ui-fixture@example.invalid'}})
   if(path==='/auth/me')return send({user:{id:'u_1700000000000_fixture',name:'UI Fixture',email:'ui-fixture@example.invalid'}})
+  if(path==='/api/sources')return send({sources:[]})
+  if(path==='/api/hunts/config')return send({enabled:false})
   if(path==='/api/jobs/stats')return send({total:all.length,today:state.empty?0:2,companies:3,lastSuccessfulFetchAt:new Date().toISOString(),timezone:'Asia/Kolkata'})
   if(path==='/api/rag/status')return send({availableDocuments:5,indexedDocuments:state.pending?0:5,pendingDocuments:state.pending?5:0,staleDocuments:0,validChunks:state.pending?0:10,ready:!state.pending,...(state.auto?{automaticIndexing:true,indexingState:state.pending?'indexing':'ready',failedDocuments:0}: {})})
   if(path==='/api/jobs/fetch'){

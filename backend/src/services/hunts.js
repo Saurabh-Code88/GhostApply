@@ -6,7 +6,7 @@ const codes=new Set(['TIMEOUT','NETWORK','RATE_LIMITED','HTTP_ERROR','INVALID_RE
 const input=()=>new HttpError(400,'INVALID_INPUT','Invalid source or hunt request')
 function label(value){if(value===null)return null;if(typeof value!=='string'||!value.trim()||value.length>200||/[\u0000-\u001f<>]/.test(value))throw input();return value.trim()}
 function fields(body,allowed){if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(key=>!allowed.includes(key)))throw input()}
-export function createHuntService({pool,store=createHuntStore(pool),providers=createHuntProviders(),environment=process.env}={}){
+export function createHuntService({pool,store=createHuntStore(pool),providers=createHuntProviders(),environment=process.env,onPersist=()=>{}}={}){
  let running=null,stopped=false,recoveryTimer,controller,currentId
  async function execute(lease){
   controller=new AbortController();currentId=lease.id
@@ -23,9 +23,9 @@ export function createHuntService({pool,store=createHuntStore(pool),providers=cr
      result=await providers.retrieve(source,{signal:controller.signal})
      if(controller.signal.aborted)throw Object.assign(Error(),{code:'LEASE_LOST'})
      if(result.status==='failed')throw Object.assign(Error(),{code:result.error?.code||'INVALID_RESPONSE'})
-     for(const job of result.jobs){if(controller.signal.aborted)throw Object.assign(Error(),{code:'LEASE_LOST'});await store.save(lease,fetch,job)}
+     for(const job of result.jobs){if(controller.signal.aborted)throw Object.assign(Error(),{code:'LEASE_LOST'});const outcome=await store.save(lease,fetch,job);if(outcome==='inserted'||outcome==='updated')onPersist()}
      await store.completeSource(lease,fetch,result) // all providers lack proven closure authority
-    }catch(error){if(!stopped)await store.failSource(lease,fetch,codes.has(error.code)?error.code:'STORAGE_FAILED',result?.snapshot)}
+    }catch(error){if(!stopped)await store.failSource(lease,fetch,codes.has(error.code)?error.code:'STORAGE_FAILED',result?.snapshot,result?.counts)}
    }
    if(!stopped)await store.finish(lease)
   }finally{clearTimeout(deadline);clearInterval(heartbeat);controller=null;currentId=null}
@@ -45,7 +45,7 @@ export function createHuntService({pool,store=createHuntStore(pool),providers=cr
   async validate(user,body){fields(body,['url','sourceId']);if(body.sourceId!==undefined&&(typeof body.sourceId!=='string'||body.sourceId.length>100))throw input();const board=providers.identify(body.url)
    if(body.sourceId){const source=await store.getSource(user,body.sourceId);if(source.canonicalkey!==board.key)throw input()}
    const result=await providers.retrieve({...board,boardtoken:board.token,label:undefined},{})
-   const status=result.status==='failed'?'failed':result.snapshot.invalidRecords?'partial':'valid'
+   const status=result.status==='failed'?'failed':result.snapshot.invalidRecords||!result.snapshot.enumerationComplete||!result.snapshot.identityComplete?'partial':'valid'
    if(body.sourceId)await store.validation(user,body.sourceId,status,result.error?.code??null)
    return {identity:board,status,counts:result.counts,error:result.error} // no employer text/IDs in validation response
   },

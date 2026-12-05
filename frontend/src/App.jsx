@@ -16,7 +16,7 @@ function Workspace({session,onLogout}){
  const fetcher=useFetchJobs(session.token,onLogout,refresh)
  return <AppShell view={view} onNavigate={setView} user={session.user} onLogout={onLogout}>
   {view==='overview'&&<Overview stats={stats} knowledge={knowledge} fetcher={fetcher} onNavigate={setView} onRefresh={refresh}/>}
-  {view==='jobs'&&<JobsWorkspace token={session.token} onUnauthorized={onLogout} revision={revision} fetcher={fetcher} knowledge={knowledge} onAsk={seed=>{setAskSeed(seed);setView('ask')}}/>}
+  {view==='jobs'&&<JobsWorkspace onComplete={refresh} token={session.token} onUnauthorized={onLogout} revision={revision} fetcher={fetcher} knowledge={knowledge} onAsk={seed=>{setAskSeed(seed);setView('ask')}}/>}
   {view==='ask'&&<AskWorkspace token={session.token} onUnauthorized={onLogout} knowledge={knowledge} initial={askSeed}/>}
   {view==='resume'&&<ResumeWorkspace token={session.token} onUnauthorized={onLogout}/>}
  </AppShell>
@@ -24,7 +24,7 @@ function Workspace({session,onLogout}){
 
 export default function App() {
   const [session, setSession] = useState(null), [loading, setLoading] = useState(true)
-  const logout = useCallback(() => { sessionStorage.removeItem('ga_v3_token'); setSession(null) }, [])
+  const logout = useCallback(() => { sessionStorage.removeItem('ga_v3_token');sessionStorage.removeItem('ga_active_hunt'); setSession(null) }, [])
   useEffect(() => {
     // v2 localStorage tokens are not read or reused; v3 requires issuer/audience-bound tokens.
     const token = sessionStorage.getItem('ga_v3_token'), controller = new AbortController()
