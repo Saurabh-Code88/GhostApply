@@ -1,0 +1,52 @@
+{
+  "checkedAt": "2026-12-05T14:49:14.381Z",
+  "passed": false,
+  "stage": "full constrained API integration",
+  "database": "ghostapply_s07_1796482064542",
+  "errorCode": "ERR_ASSERTION",
+  "state": {
+    "Status": "running",
+    "Running": true,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 48427,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-05T14:47:57.43558104Z",
+    "FinishedAt": "0001-01-01T00:00:00Z",
+    "Health": {
+      "Status": "starting",
+      "FailingStreak": 0,
+      "Log": [
+        {
+          "Start": "2026-12-05T14:48:28.752329433Z",
+          "End": "2026-12-05T14:48:33.220555317Z",
+          "ExitCode": 1,
+          "Output": "src/scripts/healthcheck.sh: connect: Connection refused\nsrc/scripts/healthcheck.sh: line 7: /dev/tcp/127.0.0.1/3001: Connection refused\n"
+        },
+        {
+          "Start": "2026-12-05T14:49:03.222178037Z",
+          "End": "2026-12-05T14:49:07.317912532Z",
+          "ExitCode": 1,
+          "Output": "src/scripts/healthcheck.sh: connect: Connection refused\nsrc/scripts/healthcheck.sh: line 7: /dev/tcp/127.0.0.1/3001: Connection refused\n"
+        }
+      ]
+    }
+  },
+  "limits": {
+    "memoryMiB": 512,
+    "cpu": 0.1,
+    "swap": false
+  },
+  "checks": [
+    "Unmigrated production startup fails with sanitized migration diagnostic",
+    "All seven migrations applied by ordinary Prisma migrate deploy to a fresh unique fixture database"
+  ],
+  "measurements": {},
+  "httpHealthSamples": [],
+  "telemetry": [],
+  "probeSamples": [],
+  "criticalHealthEvidence": []
+}

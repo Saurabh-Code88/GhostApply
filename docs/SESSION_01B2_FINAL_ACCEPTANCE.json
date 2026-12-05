@@ -1,0 +1,62 @@
+{
+  "passed": false,
+  "runs": [
+    {
+      "run": 1,
+      "prefix": "ghostapply-01b2-run1-1796482621687",
+      "image": "ghostapply-01b2-runtime:cooperative",
+      "created": [
+        "ghostapply-01b2-run1-1796482621687-network",
+        "ghostapply-01b2-run1-1796482621687-data",
+        "ghostapply-01b2-run1-1796482621687-postgres"
+      ],
+      "removed": [
+        "ghostapply-01b2-run1-1796482621687-postgres",
+        "ghostapply-01b2-run1-1796482621687-data",
+        "ghostapply-01b2-run1-1796482621687-network"
+      ],
+      "storage": {
+        "passed": true,
+        "checks": [
+          "Unchanged adapter/coordinator refetch preserves real job ID, creation date, document hash, application status/history and binary pgvector bytes",
+          "Same provider identity/URL is independently stored for two owners; nonexistent owner is rejected",
+          "Independent PostgreSQL sessions reject same-owner overlap, permit different owners and release advisory locks",
+          "Production coordinator enforces same-owner and process-wide admission before parallel ingestion",
+          "Incomplete, failed and storage-failed snapshots cannot delete jobs or change application history/status; no lifecycle reconciliation exists"
+        ],
+        "liveProviderCalls": 0
+      },
+      "passed": false,
+      "failureCode": 1
+    },
+    {
+      "run": 2,
+      "prefix": "ghostapply-01b2-run2-1796483158065",
+      "image": "ghostapply-01b2-runtime:cooperative",
+      "created": [
+        "ghostapply-01b2-run2-1796483158065-network",
+        "ghostapply-01b2-run2-1796483158065-data",
+        "ghostapply-01b2-run2-1796483158065-postgres"
+      ],
+      "removed": [
+        "ghostapply-01b2-run2-1796483158065-postgres",
+        "ghostapply-01b2-run2-1796483158065-data",
+        "ghostapply-01b2-run2-1796483158065-network"
+      ],
+      "storage": {
+        "passed": true,
+        "checks": [
+          "Unchanged adapter/coordinator refetch preserves real job ID, creation date, document hash, application status/history and binary pgvector bytes",
+          "Same provider identity/URL is independently stored for two owners; nonexistent owner is rejected",
+          "Independent PostgreSQL sessions reject same-owner overlap, permit different owners and release advisory locks",
+          "Production coordinator enforces same-owner and process-wide admission before parallel ingestion",
+          "Incomplete, failed and storage-failed snapshots cannot delete jobs or change application history/status; no lifecycle reconciliation exists"
+        ],
+        "liveProviderCalls": 0
+      },
+      "passed": true,
+      "apiReport": "SESSION_01B2_FINAL_RUN2_INTEGRATION.json",
+      "runtimeContainer": "ghostapply-s07-1796483180301"
+    }
+  ]
+}

@@ -1,0 +1,615 @@
+{
+  "decision": "NO_GO_HEALTH_RELIABILITY",
+  "reason": "Only one complete strict pass; unchanged candidate repetition had four serving HTTP timeouts",
+  "image": "sha256:0a7e0aa7a2c662b9ecab310bdb1b66495eb9665430721d3a44abf8d11ff29470",
+  "backendTests": 275,
+  "runs": [
+    {
+      "report": "SESSION_01B2_FINAL_RUN2_INTEGRATION.json",
+      "passed": true,
+      "measurements": {
+        "startupMs": 41812.6853,
+        "peakMiB": 129.3671875,
+        "indexingMs": 39887.77859999999,
+        "concurrentMs": 2180.1740999999893,
+        "shutdownMs": 932.670300000027,
+        "fetchMs": 2156
+      },
+      "httpSamples": 23,
+      "httpFailures": [],
+      "maxProbeMs": 2615.945399999997,
+      "criticalHealthEvidence": [
+        {
+          "ordinal": 1,
+          "pendingDocuments": 30,
+          "indexingDocuments": 1
+        },
+        {
+          "ordinal": 2,
+          "pendingDocuments": 29,
+          "indexingDocuments": 0
+        },
+        {
+          "ordinal": 3,
+          "pendingDocuments": 29,
+          "indexingDocuments": 1
+        }
+      ],
+      "telemetry": [
+        {
+          "phase": "warm_idle",
+          "eventLoopMaxMs": 94.961663,
+          "cpuStat": "usage_usec 3659881\nuser_usec 2942742\nsystem_usec 717139\nnr_periods 380\nnr_throttled 378\nthrottled_usec 44229007\nnr_bursts 0\nburst_usec 0\n",
+          "cpuMax": "10000 100000\n",
+          "swapMax": "0\n",
+          "memoryPeakBytes": 103403520
+        },
+        {
+          "phase": "after_active_indexing",
+          "eventLoopMaxMs": 2401.239039,
+          "cpuStat": "usage_usec 3682793\nuser_usec 3296608\nsystem_usec 386184\nnr_periods 373\nnr_throttled 366\nthrottled_usec 53116395\nnr_bursts 0\nburst_usec 0\n",
+          "cpuMax": "10000 100000\n",
+          "swapMax": "0\n",
+          "memoryPeakBytes": 128135168
+        },
+        {
+          "phase": "after_concurrent_ingestion_retrieval",
+          "eventLoopMaxMs": 2403.336191,
+          "cpuStat": "usage_usec 4296735\nuser_usec 3853956\nsystem_usec 442779\nnr_periods 458\nnr_throttled 425\nthrottled_usec 59529575\nnr_bursts 0\nburst_usec 0\n",
+          "cpuMax": "10000 100000\n",
+          "swapMax": "0\n",
+          "memoryPeakBytes": 134782976
+        },
+        {
+          "phase": "post_restart_indexing",
+          "eventLoopMaxMs": 900.726783,
+          "cpuStat": "usage_usec 3198829\nuser_usec 2697179\nsystem_usec 501649\nnr_periods 320\nnr_throttled 319\nthrottled_usec 47309565\nnr_bursts 0\nburst_usec 0\n",
+          "cpuMax": "10000 100000\n",
+          "swapMax": "0\n",
+          "memoryPeakBytes": 130170880
+        },
+        {
+          "phase": "before_shutdown",
+          "eventLoopMaxMs": 900.726783,
+          "cpuStat": "usage_usec 3308588\nuser_usec 2799325\nsystem_usec 509263\nnr_periods 332\nnr_throttled 331\nthrottled_usec 50893773\nnr_bursts 0\nburst_usec 0\n",
+          "cpuMax": "10000 100000\n",
+          "swapMax": "0\n",
+          "memoryPeakBytes": 130170880
+        }
+      ]
+    },
+    {
+      "report": "SESSION_01B2_REPEAT_RUN1_INTEGRATION_FAILURE.json",
+      "passed": false,
+      "measurements": {
+        "startupMs": 83539.5838,
+        "idleMemory": "118MiB / 512MiB",
+        "indexingMs": 95135.6111,
+        "warmMemory": "119.6MiB / 512MiB",
+        "concurrentMs": 8487.857400000008,
+        "fetchSummary": {
+          "status": "success",
+          "partialSuccess": false,
+          "companiesAttempted": 8,
+          "companiesSucceeded": 8,
+          "companiesFailed": 0,
+          "jobsRetrieved": 32,
+          "relevantJobs": 32,
+          "newJobsInserted": 32,
+          "existingJobsUpdated": 0,
+          "duplicatesSkipped": 0,
+          "invalidRecords": 0,
+          "durationMs": 8397,
+          "companies": [
+            {
+              "company": "CloudSEK",
+              "token": "cloudsek",
+              "status": "success",
+              "retrieved": 4,
+              "relevant": 4,
+              "invalid": 0,
+              "coverage": {
+                "relevantEngineering": 4,
+                "india": 4,
+                "remoteIndia": 0,
+                "unknownGeography": 0,
+                "declaredInternships": 4,
+                "indiaExperience": {
+                  "internship": 4,
+                  "entry_level": 0,
+                  "junior": 0,
+                  "experienced": 0,
+                  "senior": 0,
+                  "unknown": 0
+                }
+              }
+            },
+            {
+              "company": "Enterpret",
+              "token": "enterpret",
+              "status": "success",
+              "retrieved": 4,
+              "relevant": 4,
+              "invalid": 0,
+              "coverage": {
+                "relevantEngineering": 4,
+                "india": 4,
+                "remoteIndia": 0,
+                "unknownGeography": 0,
+                "declaredInternships": 4,
+                "indiaExperience": {
+                  "internship": 4,
+                  "entry_level": 0,
+                  "junior": 0,
+                  "experienced": 0,
+                  "senior": 0,
+                  "unknown": 0
+                }
+              }
+            },
+            {
+              "company": "HackerRank",
+              "token": "hackerrank",
+              "status": "success",
+              "retrieved": 4,
+              "relevant": 4,
+              "invalid": 0,
+              "coverage": {
+                "relevantEngineering": 4,
+                "india": 4,
+                "remoteIndia": 0,
+                "unknownGeography": 0,
+                "declaredInternships": 4,
+                "indiaExperience": {
+                  "internship": 4,
+                  "entry_level": 0,
+                  "junior": 0,
+                  "experienced": 0,
+                  "senior": 0,
+                  "unknown": 0
+                }
+              }
+            },
+            {
+              "company": "Karya",
+              "token": "karya",
+              "status": "success",
+              "retrieved": 4,
+              "relevant": 4,
+              "invalid": 0,
+              "coverage": {
+                "relevantEngineering": 4,
+                "india": 4,
+                "remoteIndia": 0,
+                "unknownGeography": 0,
+                "declaredInternships": 4,
+                "indiaExperience": {
+                  "internship": 4,
+                  "entry_level": 0,
+                  "junior": 0,
+                  "experienced": 0,
+                  "senior": 0,
+                  "unknown": 0
+                }
+              }
+            },
+            {
+              "company": "NK Securities Research",
+              "token": "nksecuritiesresearch",
+              "status": "success",
+              "retrieved": 4,
+              "relevant": 4,
+              "invalid": 0,
+              "coverage": {
+                "relevantEngineering": 4,
+                "india": 4,
+                "remoteIndia": 0,
+                "unknownGeography": 0,
+                "declaredInternships": 4,
+                "indiaExperience": {
+                  "internship": 4,
+                  "entry_level": 0,
+                  "junior": 0,
+                  "experienced": 0,
+                  "senior": 0,
+                  "unknown": 0
+                }
+              }
+            },
+            {
+              "company": "Rubrik",
+              "token": "rubrik",
+              "status": "success",
+              "retrieved": 4,
+              "relevant": 4,
+              "invalid": 0,
+              "coverage": {
+                "relevantEngineering": 4,
+                "india": 4,
+                "remoteIndia": 0,
+                "unknownGeography": 0,
+                "declaredInternships": 4,
+                "indiaExperience": {
+                  "internship": 4,
+                  "entry_level": 0,
+                  "junior": 0,
+                  "experienced": 0,
+                  "senior": 0,
+                  "unknown": 0
+                }
+              }
+            },
+            {
+              "company": "Schrödinger",
+              "token": "schrdinger",
+              "status": "success",
+              "retrieved": 4,
+              "relevant": 4,
+              "invalid": 0,
+              "coverage": {
+                "relevantEngineering": 4,
+                "india": 4,
+                "remoteIndia": 0,
+                "unknownGeography": 0,
+                "declaredInternships": 4,
+                "indiaExperience": {
+                  "internship": 4,
+                  "entry_level": 0,
+                  "junior": 0,
+                  "experienced": 0,
+                  "senior": 0,
+                  "unknown": 0
+                }
+              }
+            },
+            {
+              "company": "TrueFoundry",
+              "token": "truefoundry",
+              "status": "success",
+              "retrieved": 4,
+              "relevant": 4,
+              "invalid": 0,
+              "coverage": {
+                "relevantEngineering": 4,
+                "india": 4,
+                "remoteIndia": 0,
+                "unknownGeography": 0,
+                "declaredInternships": 4,
+                "indiaExperience": {
+                  "internship": 4,
+                  "entry_level": 0,
+                  "junior": 0,
+                  "experienced": 0,
+                  "senior": 0,
+                  "unknown": 0
+                }
+              }
+            }
+          ],
+          "coverage": {
+            "relevantEngineering": 32,
+            "india": 32,
+            "remoteIndia": 0,
+            "unknownGeography": 0,
+            "declaredInternships": 32,
+            "indiaExperience": {
+              "internship": 32,
+              "entry_level": 0,
+              "junior": 0,
+              "experienced": 0,
+              "senior": 0,
+              "unknown": 0
+            }
+          }
+        }
+      },
+      "httpSamples": 47,
+      "httpFailures": [
+        {
+          "phase": "warm_idle",
+          "status": null,
+          "durationMs": 4019.9734000000026
+        },
+        {
+          "phase": "active_indexing",
+          "status": null,
+          "durationMs": 4022.5308000000077
+        },
+        {
+          "phase": "active_indexing",
+          "status": null,
+          "durationMs": 4010.136599999998
+        },
+        {
+          "phase": "active_indexing",
+          "status": null,
+          "durationMs": 4010.8482999999833
+        }
+      ],
+      "maxProbeMs": 8211.195899999992,
+      "criticalHealthEvidence": [
+        {
+          "ordinal": 1,
+          "pendingDocuments": 30,
+          "indexingDocuments": 1
+        },
+        {
+          "ordinal": 2,
+          "pendingDocuments": 28,
+          "indexingDocuments": 0
+        },
+        {
+          "ordinal": 3,
+          "pendingDocuments": 27,
+          "indexingDocuments": 0
+        }
+      ],
+      "telemetry": [
+        {
+          "phase": "warm_idle",
+          "eventLoopMaxMs": 200.015871,
+          "cpuStat": "usage_usec 8269680\nuser_usec 6716217\nsystem_usec 1553463\nnr_periods 824\nnr_throttled 820\nthrottled_usec 114220841\nnr_bursts 0\nburst_usec 0\n",
+          "cpuMax": "10000 100000\n",
+          "swapMax": "0\n",
+          "memoryPeakBytes": 104386560
+        },
+        {
+          "phase": "after_active_indexing",
+          "eventLoopMaxMs": 4303.355903,
+          "cpuStat": "usage_usec 9218808\nuser_usec 8035264\nsystem_usec 1183543\nnr_periods 921\nnr_throttled 919\nthrottled_usec 141243645\nnr_bursts 0\nburst_usec 0\n",
+          "cpuMax": "10000 100000\n",
+          "swapMax": "0\n",
+          "memoryPeakBytes": 123658240
+        },
+        {
+          "phase": "after_concurrent_ingestion_retrieval",
+          "eventLoopMaxMs": 7503.609855,
+          "cpuStat": "usage_usec 11639905\nuser_usec 10080732\nsystem_usec 1559172\nnr_periods 1198\nnr_throttled 1159\nthrottled_usec 174558873\nnr_bursts 0\nburst_usec 0\n",
+          "cpuMax": "10000 100000\n",
+          "swapMax": "0\n",
+          "memoryPeakBytes": 130850816
+        },
+        {
+          "phase": "post_restart_indexing",
+          "eventLoopMaxMs": 1700.790271,
+          "cpuStat": "usage_usec 10799212\nuser_usec 8667264\nsystem_usec 2131947\nnr_periods 1099\nnr_throttled 1093\nthrottled_usec 177694843\nnr_bursts 0\nburst_usec 0\n",
+          "cpuMax": "10000 100000\n",
+          "swapMax": "0\n",
+          "memoryPeakBytes": 131047424
+        },
+        {
+          "phase": "before_shutdown",
+          "eventLoopMaxMs": 1700.790271,
+          "cpuStat": "usage_usec 10817304\nuser_usec 8683305\nsystem_usec 2133998\nnr_periods 1102\nnr_throttled 1094\nthrottled_usec 177785604\nnr_bursts 0\nburst_usec 0\n",
+          "cpuMax": "10000 100000\n",
+          "swapMax": "0\n",
+          "memoryPeakBytes": 131047424
+        }
+      ]
+    }
+  ],
+  "resourceLedgers": [
+    {
+      "report": "SESSION_01B2_ACCEPTANCE.json",
+      "passed": false,
+      "runs": [
+        {
+          "run": 1,
+          "prefix": "ghostapply-01b2-run1-1796481149221",
+          "image": "ghostapply-01b2-runtime:validation",
+          "created": [
+            "ghostapply-01b2-run1-1796481149221-network",
+            "ghostapply-01b2-run1-1796481149221-data",
+            "ghostapply-01b2-run1-1796481149221-postgres"
+          ],
+          "removed": [
+            "ghostapply-01b2-run1-1796481149221-postgres",
+            "ghostapply-01b2-run1-1796481149221-data",
+            "ghostapply-01b2-run1-1796481149221-network"
+          ],
+          "storage": {
+            "passed": true,
+            "checks": [
+              "Unchanged adapter/coordinator refetch preserves real job ID, creation date, document hash, application status/history and binary pgvector bytes",
+              "Same provider identity/URL is independently stored for two owners; nonexistent owner is rejected",
+              "Independent PostgreSQL sessions reject same-owner overlap, permit different owners and release advisory locks",
+              "Production coordinator enforces same-owner and process-wide admission before parallel ingestion",
+              "Incomplete, failed and storage-failed snapshots cannot delete jobs or change application history/status; no lifecycle reconciliation exists"
+            ],
+            "liveProviderCalls": 0
+          },
+          "passed": false,
+          "failureCode": 1
+        },
+        {
+          "run": 2,
+          "prefix": "ghostapply-01b2-run2-1796481513641",
+          "image": "ghostapply-01b2-runtime:validation",
+          "created": [
+            "ghostapply-01b2-run2-1796481513641-network",
+            "ghostapply-01b2-run2-1796481513641-data",
+            "ghostapply-01b2-run2-1796481513641-postgres"
+          ],
+          "removed": [
+            "ghostapply-01b2-run2-1796481513641-postgres",
+            "ghostapply-01b2-run2-1796481513641-data",
+            "ghostapply-01b2-run2-1796481513641-network"
+          ],
+          "storage": {
+            "passed": true,
+            "checks": [
+              "Unchanged adapter/coordinator refetch preserves real job ID, creation date, document hash, application status/history and binary pgvector bytes",
+              "Same provider identity/URL is independently stored for two owners; nonexistent owner is rejected",
+              "Independent PostgreSQL sessions reject same-owner overlap, permit different owners and release advisory locks",
+              "Production coordinator enforces same-owner and process-wide admission before parallel ingestion",
+              "Incomplete, failed and storage-failed snapshots cannot delete jobs or change application history/status; no lifecycle reconciliation exists"
+            ],
+            "liveProviderCalls": 0
+          },
+          "passed": false,
+          "failureCode": 1
+        }
+      ]
+    },
+    {
+      "report": "SESSION_01B2_COOPERATIVE_ACCEPTANCE.json",
+      "passed": false,
+      "runs": [
+        {
+          "run": 1,
+          "prefix": "ghostapply-01b2-run1-1796482049103",
+          "image": "ghostapply-01b2-runtime:cooperative",
+          "created": [
+            "ghostapply-01b2-run1-1796482049103-network",
+            "ghostapply-01b2-run1-1796482049103-data",
+            "ghostapply-01b2-run1-1796482049103-postgres"
+          ],
+          "removed": [
+            "ghostapply-01b2-run1-1796482049103-postgres",
+            "ghostapply-01b2-run1-1796482049103-data",
+            "ghostapply-01b2-run1-1796482049103-network"
+          ],
+          "storage": {
+            "passed": true,
+            "checks": [
+              "Unchanged adapter/coordinator refetch preserves real job ID, creation date, document hash, application status/history and binary pgvector bytes",
+              "Same provider identity/URL is independently stored for two owners; nonexistent owner is rejected",
+              "Independent PostgreSQL sessions reject same-owner overlap, permit different owners and release advisory locks",
+              "Production coordinator enforces same-owner and process-wide admission before parallel ingestion",
+              "Incomplete, failed and storage-failed snapshots cannot delete jobs or change application history/status; no lifecycle reconciliation exists"
+            ],
+            "liveProviderCalls": 0
+          },
+          "passed": false,
+          "failureCode": 1
+        },
+        {
+          "run": 2,
+          "prefix": "ghostapply-01b2-run2-1796482167225",
+          "image": "ghostapply-01b2-runtime:cooperative",
+          "created": [
+            "ghostapply-01b2-run2-1796482167225-network",
+            "ghostapply-01b2-run2-1796482167225-data",
+            "ghostapply-01b2-run2-1796482167225-postgres"
+          ],
+          "removed": [
+            "ghostapply-01b2-run2-1796482167225-postgres",
+            "ghostapply-01b2-run2-1796482167225-data",
+            "ghostapply-01b2-run2-1796482167225-network"
+          ],
+          "storage": {
+            "passed": true,
+            "checks": [
+              "Unchanged adapter/coordinator refetch preserves real job ID, creation date, document hash, application status/history and binary pgvector bytes",
+              "Same provider identity/URL is independently stored for two owners; nonexistent owner is rejected",
+              "Independent PostgreSQL sessions reject same-owner overlap, permit different owners and release advisory locks",
+              "Production coordinator enforces same-owner and process-wide admission before parallel ingestion",
+              "Incomplete, failed and storage-failed snapshots cannot delete jobs or change application history/status; no lifecycle reconciliation exists"
+            ],
+            "liveProviderCalls": 0
+          },
+          "passed": false,
+          "failureCode": 1
+        }
+      ]
+    },
+    {
+      "report": "SESSION_01B2_FINAL_ACCEPTANCE.json",
+      "passed": false,
+      "runs": [
+        {
+          "run": 1,
+          "prefix": "ghostapply-01b2-run1-1796482621687",
+          "image": "ghostapply-01b2-runtime:cooperative",
+          "created": [
+            "ghostapply-01b2-run1-1796482621687-network",
+            "ghostapply-01b2-run1-1796482621687-data",
+            "ghostapply-01b2-run1-1796482621687-postgres"
+          ],
+          "removed": [
+            "ghostapply-01b2-run1-1796482621687-postgres",
+            "ghostapply-01b2-run1-1796482621687-data",
+            "ghostapply-01b2-run1-1796482621687-network"
+          ],
+          "storage": {
+            "passed": true,
+            "checks": [
+              "Unchanged adapter/coordinator refetch preserves real job ID, creation date, document hash, application status/history and binary pgvector bytes",
+              "Same provider identity/URL is independently stored for two owners; nonexistent owner is rejected",
+              "Independent PostgreSQL sessions reject same-owner overlap, permit different owners and release advisory locks",
+              "Production coordinator enforces same-owner and process-wide admission before parallel ingestion",
+              "Incomplete, failed and storage-failed snapshots cannot delete jobs or change application history/status; no lifecycle reconciliation exists"
+            ],
+            "liveProviderCalls": 0
+          },
+          "passed": false,
+          "failureCode": 1
+        },
+        {
+          "run": 2,
+          "prefix": "ghostapply-01b2-run2-1796483158065",
+          "image": "ghostapply-01b2-runtime:cooperative",
+          "created": [
+            "ghostapply-01b2-run2-1796483158065-network",
+            "ghostapply-01b2-run2-1796483158065-data",
+            "ghostapply-01b2-run2-1796483158065-postgres"
+          ],
+          "removed": [
+            "ghostapply-01b2-run2-1796483158065-postgres",
+            "ghostapply-01b2-run2-1796483158065-data",
+            "ghostapply-01b2-run2-1796483158065-network"
+          ],
+          "storage": {
+            "passed": true,
+            "checks": [
+              "Unchanged adapter/coordinator refetch preserves real job ID, creation date, document hash, application status/history and binary pgvector bytes",
+              "Same provider identity/URL is independently stored for two owners; nonexistent owner is rejected",
+              "Independent PostgreSQL sessions reject same-owner overlap, permit different owners and release advisory locks",
+              "Production coordinator enforces same-owner and process-wide admission before parallel ingestion",
+              "Incomplete, failed and storage-failed snapshots cannot delete jobs or change application history/status; no lifecycle reconciliation exists"
+            ],
+            "liveProviderCalls": 0
+          },
+          "passed": true,
+          "apiReport": "SESSION_01B2_FINAL_RUN2_INTEGRATION.json",
+          "runtimeContainer": "ghostapply-s07-1796483180301"
+        }
+      ]
+    },
+    {
+      "report": "SESSION_01B2_REPEAT_ACCEPTANCE.json",
+      "passed": false,
+      "requiredRuns": 1,
+      "runs": [
+        {
+          "run": 1,
+          "prefix": "ghostapply-01b2-run1-1796486455866",
+          "image": "ghostapply-01b2-runtime:cooperative",
+          "created": [
+            "ghostapply-01b2-run1-1796486455866-network",
+            "ghostapply-01b2-run1-1796486455866-data",
+            "ghostapply-01b2-run1-1796486455866-postgres"
+          ],
+          "removed": [
+            "ghostapply-01b2-run1-1796486455866-postgres",
+            "ghostapply-01b2-run1-1796486455866-data",
+            "ghostapply-01b2-run1-1796486455866-network"
+          ],
+          "storage": {
+            "passed": true,
+            "checks": [
+              "Unchanged adapter/coordinator refetch preserves real job ID, creation date, document hash, application status/history and binary pgvector bytes",
+              "Same provider identity/URL is independently stored for two owners; nonexistent owner is rejected",
+              "Independent PostgreSQL sessions reject same-owner overlap, permit different owners and release advisory locks",
+              "Production coordinator enforces same-owner and process-wide admission before parallel ingestion",
+              "Incomplete, failed and storage-failed snapshots cannot delete jobs or change application history/status; no lifecycle reconciliation exists"
+            ],
+            "liveProviderCalls": 0
+          },
+          "passed": false,
+          "failureCode": 1
+        }
+      ]
+    }
+  ]
+}

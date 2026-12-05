@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { ragConfig } from '../src/config/rag.js'
 import { preprocessDocument, chunkDocument, textHash } from '../src/services/jobDocuments.js'
+import {createHash} from 'node:crypto'
 import { createRagEmbeddings, validateUnitVector } from '../src/services/ragEmbeddings.js'
 import { createEmbeddingGenerator } from '../src/utils/embeddings.js'
 import { createRagService, retrievalOptions, indexingOptions } from '../src/services/rag.js'
@@ -25,6 +26,12 @@ test('chunking is deterministic, tokenizer-bounded and content-hashed with stabl
   const a=chunkDocument(description('x'),tokenizer,config),b=chunkDocument(description('x'),tokenizer,config)
   assert.deepEqual(a,b);assert.ok(a.length>1);assert.ok(a.every((c,i)=>c.chunkIndex===i&&c.tokenCount<=64&&c.contentHash===textHash(c.content)))
   assert.equal(new Set(a.map(c=>c.contentHash)).size,a.length);assert.equal(a[0].sectionLabel,'Responsibilities')
+})
+test('synchronous chunking preserves the pre-change golden fingerprint',()=>{
+ const tokens={model_max_length:256,encode:(s,{add_special_tokens=true}={})=>Array(Math.ceil(s.length/4)+(add_special_tokens?2:0)).fill(1)}
+ const text='Required qualifications\n\n'+('Python C++ SQL and Unicode 💻 skills. '.repeat(180)),profile=ragConfig({})
+ const result=chunkDocument(text,tokens,profile)
+ assert.equal(createHash('sha256').update(JSON.stringify(result)).digest('hex'),'6bf393eeae23e925fed7b8786d3455a12e3eb506badb4e441606049306f0fc67')
 })
 test('paragraph boundaries are preferred and overlap retains source context within budget',()=>{
   const first=Array.from({length:40},(_,i)=>'first'+i).join(' '),second=Array.from({length:40},(_,i)=>'second'+i).join(' ')

@@ -1,0 +1,104 @@
+{
+  "decision": {
+    "isolatedDevelopment": "GO",
+    "productionDeployment": "NO_GO_HEALTH_RELIABILITY",
+    "healthOptimization": "deferred to integrated v4 release validation"
+  },
+  "backendTests": {
+    "passed": 275,
+    "failed": 0,
+    "skipped": 0
+  },
+  "branch": "feature/ghostapply-v4-agentic",
+  "stagedFiles": 0,
+  "preservation": {
+    "beforeAndClosureSha256": "B314489355C3C4F1A277CB1009AC5ECCC3BDC40A80B2E645B986CF75A785FA51",
+    "equal": true
+  },
+  "retainedReports": [
+    {
+      "name": "SESSION_01B1.md",
+      "sha256": "1493b03c1a5a0b702adab5754ac049f9a53f765d053fb4fc7b966a5b09391436"
+    },
+    {
+      "name": "SESSION_01B1_INTEGRATION.json",
+      "sha256": "93c5303eabd8a5e0833a2df521aaf7a7b5b819f8c4e8bdf6b13313685f972325"
+    },
+    {
+      "name": "SESSION_01B1_INTEGRATION_FAILURE.json",
+      "sha256": "c41bf8bca8a1cef50732e70610c74c82adcff705f5f21cfaa785d1bdcc8c6c85"
+    },
+    {
+      "name": "SESSION_01B1_PRESERVATION.json",
+      "sha256": "2fb4e889c899fce9c2354c020dfa4e5834234ea1cbc298ad07c8a4b72913bb00"
+    },
+    {
+      "name": "SESSION_01B1_VALIDATION.json",
+      "sha256": "b4e7db397a1919ed5b5571994baeda996f3bead5e988167204ba29e6ab69752e"
+    },
+    {
+      "name": "SESSION_01B2.md",
+      "sha256": "c3045be9c0c8a40434654a54cc2e18c56910ffccbd4568f1ecc0a74499b72426"
+    },
+    {
+      "name": "SESSION_01B2_ACCEPTANCE.json",
+      "sha256": "6bed19e44f8530e2eeb7f37b54af10d6fb8ec4edb906f4fce395541fb6076249"
+    },
+    {
+      "name": "SESSION_01B2_COOPERATIVE_ACCEPTANCE.json",
+      "sha256": "7af20f3de83891fee44c66a768a7cd0a4c39b8a8cf87ac5f7bc0e5cc676299f8"
+    },
+    {
+      "name": "SESSION_01B2_COOPERATIVE_RUN1_INTEGRATION_FAILURE.json",
+      "sha256": "fd715a4c22c540f81c42de2a3d622fdcd725c02f9665c5835b76376a23c6bce1"
+    },
+    {
+      "name": "SESSION_01B2_COOPERATIVE_RUN2_INTEGRATION_FAILURE.json",
+      "sha256": "ba432881049bf221795a4bab399d744625f34494c8ddcc0cc91ced5ed2466acf"
+    },
+    {
+      "name": "SESSION_01B2_CPU_COMPONENTS.json",
+      "sha256": "ab7dcebe7c5e1db3d8b34d1e334dc6ea98b42b6bea965fe54ed2b04fd58f6cf9"
+    },
+    {
+      "name": "SESSION_01B2_FINAL_ACCEPTANCE.json",
+      "sha256": "b01787ec9cbd6cfdbe57371f2518c5b39a92bd83c36c6b51a531ec1dcb206e6f"
+    },
+    {
+      "name": "SESSION_01B2_FINAL_RUN1_INTEGRATION_FAILURE.json",
+      "sha256": "d5bc59aa72bb6bb39cdb0248dd96ad9fd89b9304a29da0bc10eab484a086514e"
+    },
+    {
+      "name": "SESSION_01B2_FINAL_RUN2_INTEGRATION.json",
+      "sha256": "63919ee1634e8a26827d5823c6c72d5474dc0c5392265f30dac682a3083efdd0"
+    },
+    {
+      "name": "SESSION_01B2_ISOLATION.json",
+      "sha256": "3a47ad9a040491acd71ed411e8000c010a01dd6e65e998e931a3156221505b65"
+    },
+    {
+      "name": "SESSION_01B2_PRESERVATION.json",
+      "sha256": "5ce0a5ab55a98e0663dcd30ce82cf8f7b2b731e194720ffd3d9cd515856427e1"
+    },
+    {
+      "name": "SESSION_01B2_REPEAT_ACCEPTANCE.json",
+      "sha256": "5d0ea1a68cc5640193c37a76d4b547806883913c19e966d0b2bf0cdd11e681b3"
+    },
+    {
+      "name": "SESSION_01B2_REPEAT_RUN1_INTEGRATION_FAILURE.json",
+      "sha256": "b43ddec015e8f180f5cb5a84d90a17bb7de44a5c09c751b8d2c1ac462f5c2b24"
+    },
+    {
+      "name": "SESSION_01B2_RUN1_INTEGRATION_FAILURE.json",
+      "sha256": "3e123573288f04165fc5b6de46b755b8ff353856cfc3a018bc151b6303a6644b"
+    },
+    {
+      "name": "SESSION_01B2_RUN2_INTEGRATION_FAILURE.json",
+      "sha256": "c3641e7a7e0ba0bba1f9e4f08d7cf99d3714294695d442c4467865395b8040cf"
+    },
+    {
+      "name": "SESSION_01B2_VALIDATION.json",
+      "sha256": "3230ec5f45538d7f53e139e73da75edadfac6dc2360d544e560cace8470556cc"
+    }
+  ]
+}

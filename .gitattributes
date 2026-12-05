@@ -1,2 +1,3 @@
 # Preserve byte-verified public licensing metadata across Windows/Linux checkouts.
 backend/models/* text eol=lf
+backend/src/scripts/*.sh text eol=lf

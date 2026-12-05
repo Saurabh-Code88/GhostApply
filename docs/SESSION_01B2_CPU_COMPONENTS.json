@@ -1,0 +1,51 @@
+﻿{
+    "passed":  true,
+    "node":  "v24.23.0",
+    "samples":  [
+                    {
+                        "name":  "cached_model_and_tokenizer_initialization",
+                        "wallMs":  13796.380050000002,
+                        "cpuMs":  1381.437,
+                        "eventLoopMaxMs":  3099.590655
+                    },
+                    {
+                        "name":  "synchronous_chunking",
+                        "wallMs":  1306.085411,
+                        "cpuMs":  135.217,
+                        "eventLoopMaxMs":  99.811327
+                    },
+                    {
+                        "name":  "cooperative_chunking",
+                        "wallMs":  2306.953619,
+                        "cpuMs":  231.258,
+                        "eventLoopMaxMs":  304.611327
+                    },
+                    {
+                        "name":  "eligibility_review",
+                        "wallMs":  93.84870099999898,
+                        "cpuMs":  7.72,
+                        "eventLoopMaxMs":  20.365311
+                    },
+                    {
+                        "name":  "qualification_passage_selection",
+                        "wallMs":  103.90069999999832,
+                        "cpuMs":  13.793,
+                        "eventLoopMaxMs":  30.326783
+                    },
+                    {
+                        "name":  "eligibility_evidence_selection",
+                        "wallMs":  5.041400000001886,
+                        "cpuMs":  5.179,
+                        "eventLoopMaxMs":  79.626239
+                    },
+                    {
+                        "name":  "short_query_inference",
+                        "wallMs":  500.73980400000073,
+                        "cpuMs":  47.653,
+                        "eventLoopMaxMs":  20.430847
+                    }
+                ],
+    "chunksIdentical":  true,
+    "chunkCount":  4,
+    "networkRequests":  0
+}

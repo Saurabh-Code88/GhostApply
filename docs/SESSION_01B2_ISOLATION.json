@@ -1,0 +1,258 @@
+{
+  "runs": [
+    {
+      "label": "v3",
+      "image": "ghostapply-runtime:local",
+      "container": "ghostapply-01b2-isolation-v3-1796480291664",
+      "samples": [
+        {
+          "phase": "idle",
+          "type": "docker_exec_true",
+          "wallMs": 1671.6531000000105,
+          "ok": true
+        },
+        {
+          "phase": "idle",
+          "type": "node_startup",
+          "wallMs": 2960.706999999995,
+          "ok": true
+        },
+        {
+          "phase": "idle",
+          "type": "node_http",
+          "wallMs": 3643.9182,
+          "ok": true
+        },
+        {
+          "phase": "idle",
+          "type": "bash_http",
+          "wallMs": 1436.0099999999948,
+          "ok": true
+        },
+        {
+          "phase": "idle",
+          "type": "docker_exec_true",
+          "wallMs": 2459.671800000011,
+          "ok": true
+        },
+        {
+          "phase": "idle",
+          "type": "node_startup",
+          "wallMs": 5553.918699999995,
+          "ok": true
+        },
+        {
+          "phase": "idle",
+          "type": "node_http",
+          "wallMs": 9615.852499999994,
+          "ok": true
+        },
+        {
+          "phase": "idle",
+          "type": "bash_http",
+          "wallMs": 2583.522800000006,
+          "ok": true
+        },
+        {
+          "phase": "model_load_or_inference",
+          "type": "bash_http",
+          "wallMs": 10677.725600000005,
+          "ok": false
+        },
+        {
+          "phase": "model_load_or_inference",
+          "type": "node_http",
+          "wallMs": 17464.683900000004,
+          "ok": false
+        },
+        {
+          "phase": "model_load_or_inference",
+          "type": "docker_exec_true",
+          "wallMs": 4404.468699999998,
+          "ok": true
+        },
+        {
+          "phase": "model_load_or_inference",
+          "type": "bash_http",
+          "wallMs": 10154.414900000003,
+          "ok": false
+        },
+        {
+          "phase": "model_load_or_inference",
+          "type": "node_http",
+          "wallMs": 17136.236999999994,
+          "ok": true
+        },
+        {
+          "phase": "model_load_or_inference",
+          "type": "docker_exec_true",
+          "wallMs": 5175.1061000000045,
+          "ok": true
+        },
+        {
+          "phase": "model_load_or_inference",
+          "type": "bash_http",
+          "wallMs": 5595.104399999982,
+          "ok": true
+        },
+        {
+          "phase": "model_load_or_inference",
+          "type": "node_http",
+          "wallMs": 19305.67240000001,
+          "ok": true
+        },
+        {
+          "phase": "model_load_or_inference",
+          "type": "docker_exec_true",
+          "wallMs": 2804.9086000000243,
+          "ok": true
+        }
+      ],
+      "phase": "model_load_or_inference",
+      "cpuBefore": "usage_usec 10187952\nuser_usec 7662808\nsystem_usec 2525144\nnr_periods 1033\nnr_throttled 1008\nthrottled_usec 184354905\nnr_bursts 0\nburst_usec 0\n0.42 0.26 0.28 8/292 223",
+      "metrics": {
+        "phase": "complete",
+        "error": null,
+        "completed": 10,
+        "node": "v24.23.0",
+        "eventLoopMaxMs": 15804.137471,
+        "eventLoopMeanMs": 75.44388114285715,
+        "eventLoopUtilization": {
+          "idle": 50955.680149,
+          "active": 84249.56036699997,
+          "utilization": 0.6231234828285374
+        },
+        "rssMiB": 180.18359375
+      },
+      "cpuAfter": "usage_usec 20514154\nuser_usec 15590585\nsystem_usec 4923568\nnr_periods 2076\nnr_throttled 2040\nthrottled_usec 416534403\nnr_bursts 0\nburst_usec 0\n200802304\n0.25 0.26 0.27 2/295 351",
+      "removed": true
+    },
+    {
+      "label": "v4",
+      "image": "ghostapply-01b1-runtime:validation",
+      "container": "ghostapply-01b2-isolation-v4-1796480501349",
+      "samples": [
+        {
+          "phase": "idle",
+          "type": "docker_exec_true",
+          "wallMs": 1161.4502000000211,
+          "ok": true
+        },
+        {
+          "phase": "idle",
+          "type": "node_startup",
+          "wallMs": 2399.126099999994,
+          "ok": true
+        },
+        {
+          "phase": "idle",
+          "type": "node_http",
+          "wallMs": 5195.130399999965,
+          "ok": true
+        },
+        {
+          "phase": "idle",
+          "type": "bash_http",
+          "wallMs": 1327.7442000000156,
+          "ok": true
+        },
+        {
+          "phase": "idle",
+          "type": "docker_exec_true",
+          "wallMs": 1276.3735999999917,
+          "ok": true
+        },
+        {
+          "phase": "idle",
+          "type": "node_startup",
+          "wallMs": 1895.7687999999616,
+          "ok": true
+        },
+        {
+          "phase": "idle",
+          "type": "node_http",
+          "wallMs": 5142.177099999972,
+          "ok": true
+        },
+        {
+          "phase": "idle",
+          "type": "bash_http",
+          "wallMs": 1168.8706999999704,
+          "ok": true
+        },
+        {
+          "phase": "model_load_or_inference",
+          "type": "bash_http",
+          "wallMs": 6332.684699999983,
+          "ok": true
+        },
+        {
+          "phase": "model_load_or_inference",
+          "type": "node_http",
+          "wallMs": 12392.677500000049,
+          "ok": false
+        },
+        {
+          "phase": "model_load_or_inference",
+          "type": "docker_exec_true",
+          "wallMs": 3008.1032000000123,
+          "ok": true
+        },
+        {
+          "phase": "model_load_or_inference",
+          "type": "bash_http",
+          "wallMs": 4442.810200000007,
+          "ok": true
+        },
+        {
+          "phase": "model_load_or_inference",
+          "type": "node_http",
+          "wallMs": 8083.062699999951,
+          "ok": true
+        },
+        {
+          "phase": "model_load_or_inference",
+          "type": "docker_exec_true",
+          "wallMs": 2971.962600000028,
+          "ok": true
+        },
+        {
+          "phase": "model_load_or_inference",
+          "type": "bash_http",
+          "wallMs": 4599.339600000007,
+          "ok": true
+        },
+        {
+          "phase": "model_load_or_inference",
+          "type": "node_http",
+          "wallMs": 8054.764000000025,
+          "ok": true
+        },
+        {
+          "phase": "model_load_or_inference",
+          "type": "docker_exec_true",
+          "wallMs": 2333.899399999995,
+          "ok": true
+        }
+      ],
+      "phase": "model_load_or_inference",
+      "cpuBefore": "usage_usec 9881934\nuser_usec 7860399\nsystem_usec 2021534\nnr_periods 1001\nnr_throttled 975\nthrottled_usec 188430319\nnr_bursts 0\nburst_usec 0\n0.26 0.25 0.27 2/291 206",
+      "metrics": {
+        "phase": "complete",
+        "error": null,
+        "completed": 10,
+        "node": "v24.23.0",
+        "eventLoopMaxMs": 8229.224447,
+        "eventLoopMeanMs": 54.238953928038015,
+        "eventLoopUtilization": {
+          "idle": 39609.136208,
+          "active": 40295.406566999976,
+          "utilization": 0.5042943137847145
+        },
+        "rssMiB": 181.17578125
+      },
+      "cpuAfter": "usage_usec 15561856\nuser_usec 12461968\nsystem_usec 3099888\nnr_periods 1595\nnr_throttled 1545\nthrottled_usec 289841535\nnr_bursts 0\nburst_usec 0\n134889472\n0.37 0.30 0.28 6/295 319",
+      "removed": true
+    }
+  ]
+}

@@ -30,6 +30,6 @@ RUN rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /us
     && mkdir -p /app/data/models /app/uploads && chown -R node:node /app/data /app/uploads
 USER node
 EXPOSE 3001
-HEALTHCHECK --interval=30s --timeout=15s --start-period=120s --start-interval=30s --retries=3 CMD ["node", "src/scripts/healthcheck.js"]
+HEALTHCHECK --interval=30s --timeout=15s --start-period=120s --start-interval=30s --retries=3 CMD ["/usr/bin/timeout", "--kill-after=1s", "4s", "/usr/bin/bash", "src/scripts/healthcheck.sh"]
 ENTRYPOINT ["dumb-init", "--"]
 CMD ["node", "src/production.js"]

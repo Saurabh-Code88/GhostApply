@@ -1,0 +1,153 @@
+{
+  "checkedAt": "2026-12-05T15:05:47.341Z",
+  "passed": false,
+  "stage": "full constrained API integration",
+  "database": "ghostapply_s07_1796482635929",
+  "errorCode": "Error",
+  "state": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 137,
+    "Error": "",
+    "StartedAt": "2026-12-05T14:57:28.673931911Z",
+    "FinishedAt": "2026-12-05T14:59:12.743274269Z",
+    "Health": {
+      "Status": "unhealthy",
+      "FailingStreak": 1,
+      "Log": [
+        {
+          "Start": "2026-12-05T14:57:59.808927775Z",
+          "End": "2026-12-05T14:58:03.991666939Z",
+          "ExitCode": 1,
+          "Output": "src/scripts/healthcheck.sh: connect: Connection refused\nsrc/scripts/healthcheck.sh: line 7: /dev/tcp/127.0.0.1/3001: Connection refused\n"
+        },
+        {
+          "Start": "2026-12-05T14:58:34.001003865Z",
+          "End": "2026-12-05T14:58:39.594737675Z",
+          "ExitCode": 0,
+          "Output": ""
+        },
+        {
+          "Start": "2026-12-05T14:59:09.598939224Z",
+          "End": "2026-12-05T14:59:12.496948473Z",
+          "ExitCode": 137,
+          "Output": ""
+        }
+      ]
+    }
+  },
+  "limits": {
+    "memoryMiB": 512,
+    "cpu": 0.1,
+    "swap": false
+  },
+  "checks": [
+    "Unmigrated production startup fails with sanitized migration diagnostic",
+    "All seven migrations applied by ordinary Prisma migrate deploy to a fresh unique fixture database",
+    "Non-root Linux backend, pgvector health, real fixture login, private registration, profile owner isolation, LLM-free strict-company search and idle worker"
+  ],
+  "measurements": {
+    "startupMs": 67847.2723,
+    "idleMemory": "117.2MiB / 512MiB"
+  },
+  "httpHealthSamples": [
+    {
+      "phase": "warm_idle",
+      "status": 200,
+      "durationMs": 263.61560000000463
+    },
+    {
+      "phase": "warm_idle",
+      "status": 200,
+      "durationMs": 96.17889999999898
+    },
+    {
+      "phase": "warm_idle",
+      "status": 200,
+      "durationMs": 597.4949999999953
+    },
+    {
+      "phase": "warm_idle",
+      "status": 200,
+      "durationMs": 287.85800000000745
+    },
+    {
+      "phase": "warm_idle",
+      "status": 200,
+      "durationMs": 188.46759999998903
+    },
+    {
+      "phase": "warm_idle",
+      "status": 200,
+      "durationMs": 93.80689999999595
+    },
+    {
+      "phase": "warm_idle",
+      "status": 200,
+      "durationMs": 506.85269999998854
+    },
+    {
+      "phase": "warm_idle",
+      "status": null,
+      "durationMs": 4015.7698999999993
+    },
+    {
+      "phase": "warm_idle",
+      "status": 200,
+      "durationMs": 1673.3638999999966
+    },
+    {
+      "phase": "warm_idle",
+      "status": 200,
+      "durationMs": 2769.608400000012
+    },
+    {
+      "phase": "warm_idle",
+      "status": 200,
+      "durationMs": 131.363400000002
+    }
+  ],
+  "telemetry": [
+    {
+      "phase": "warm_idle",
+      "cpuStat": "usage_usec 6751388\nuser_usec 5595462\nsystem_usec 1155925\nnr_periods 672\nnr_throttled 669\nthrottled_usec 87580937\nnr_bursts 0\nburst_usec 0\n",
+      "cpuMax": "10000 100000\n",
+      "memoryPeakBytes": 105984000,
+      "swapMax": "0\n",
+      "hostLoadAverage": "1.98 1.09 0.88 4/333 35",
+      "startupEventLoopMaxMs": 7411.335167,
+      "eventLoopMaxMs": 299.368447,
+      "eventLoopMeanMs": 133.14184533333332,
+      "eventLoopP99Ms": 299.368447,
+      "eventLoopUtilization": {
+        "idle": 1878.04528,
+        "active": 24421.818672999936,
+        "utilization": 0.9285910648299845
+      },
+      "healthHandlerMs": [
+        1203.9587820000015,
+        100.08539799999562
+      ]
+    }
+  ],
+  "probeSamples": [
+    {
+      "phase": "warm_idle",
+      "durationMs": 5805.022800000006
+    },
+    {
+      "phase": "warm_idle",
+      "durationMs": 4937.631699999998
+    },
+    {
+      "phase": "warm_idle",
+      "durationMs": 1913.9885000000068
+    }
+  ],
+  "criticalHealthEvidence": []
+}
