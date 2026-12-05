@@ -1,0 +1,83 @@
+{
+  "checkedAt": "2026-12-05T13:50:45.324Z",
+  "resources": {
+    "created": [
+      "ghostapply-01b1-1796478645324-network",
+      "ghostapply-01b1-1796478645324-data",
+      "ghostapply-01b1-1796478645324-postgres"
+    ],
+    "removed": [
+      "ghostapply-01b1-1796478645324-postgres",
+      "ghostapply-01b1-1796478645324-data",
+      "ghostapply-01b1-1796478645324-network"
+    ],
+    "imagesRetained": [
+      "ghostapply-01b1-runtime:validation",
+      "ghostapply-01b1-operator:validation"
+    ],
+    "previousAttemptPrefixes": [
+      "ghostapply-01b1-1796477976519",
+      "ghostapply-01b1-1796478054166",
+      "ghostapply-01b1-1796478123481"
+    ],
+    "previousAttemptResourcesRemoved": true,
+    "runtimeContainerRemoved": "ghostapply-s07-1796478669196",
+    "transientContainersAutoRemoved": [
+      "ghostapply-01b1-1796478645324-storage-migration",
+      "ghostapply-s07-1796478669196-unmigrated",
+      "ghostapply-s07-1796478669196-migration",
+      "ghostapply-01b1-1796478645324-inference"
+    ]
+  },
+  "stage": "network-disabled constrained inference",
+  "storage": {
+    "passed": true,
+    "checks": [
+      "Unchanged adapter/coordinator refetch preserves real job ID, creation date, document hash, application status/history and binary pgvector bytes",
+      "Same provider identity/URL is independently stored for two owners; nonexistent owner is rejected",
+      "Independent PostgreSQL sessions reject same-owner overlap, permit different owners and release advisory locks",
+      "Production coordinator enforces same-owner and process-wide admission before parallel ingestion",
+      "Incomplete, failed and storage-failed snapshots cannot delete jobs or change application history/status; no lifecycle reconciliation exists"
+    ],
+    "liveProviderCalls": 0
+  },
+  "runtimePassed": false,
+  "runtimeContainer": "ghostapply-s07-1796478669196",
+  "inference": {
+    "mode": "synthetic cached-only Linux inference; no provider calls or database",
+    "node": "v24.23.0",
+    "architecture": "x64",
+    "idleRssMiB": 71.96484375,
+    "modelInitializationMs": 21095.159451000003,
+    "batchMs": 17001.318743999997,
+    "textsPerSecond": 0.23527586655074367,
+    "foregroundDuringBackgroundMs": 2498.6910389999975,
+    "combinedMs": 9001.853630999998,
+    "totalMs": 96008.14129099999,
+    "rssMiB": 183.26171875,
+    "peakRssMiB": 183.26171875,
+    "cgroupCurrentMiB": 116.1875,
+    "cgroupPeakMiB": 122.37890625,
+    "syntheticExpandedFetch": {
+      "boards": 23,
+      "vacancies": 1840,
+      "retainedDocuments": 1840,
+      "requests": 23,
+      "peakNetworkConcurrency": 2,
+      "durationMs": 48703.887864000004
+    },
+    "networkRequests": 0
+  },
+  "passed": false,
+  "completedAt": "2026-12-05T14:01:12.225Z",
+  "decision": "NO_GO_HEALTH_RELIABILITY",
+  "strictAcceptancePassed": false,
+  "finalVerification": {
+    "localAggregateOutputsIdentical": true,
+    "historicalTablesAndIndexesUnchanged": true,
+    "remainingSessionContainersVolumesNetworks": 0,
+    "existingPostgresAndRedisHealthy": true,
+    "backendRegressionPassed": 273,
+    "gitDiffCheckPassed": true
+  }
+}

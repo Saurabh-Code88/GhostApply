@@ -1,0 +1,307 @@
+{
+  "checkedAt": "2026-12-05T13:56:49.431Z",
+  "passed": false,
+  "collectHealthFailures": true,
+  "healthProbeFailures": [
+    {
+      "ordinal": 2,
+      "code": "ERR_ASSERTION"
+    }
+  ],
+  "scheduledHealthPassed": false,
+  "mode": "synthetic disposable Linux production validation",
+  "database": "ghostapply_s07_1796478669196",
+  "image": "ghostapply-01b1-runtime:validation",
+  "checks": [
+    "Unmigrated production startup fails with sanitized migration diagnostic",
+    "All seven migrations applied by ordinary Prisma migrate deploy to a fresh unique fixture database",
+    "Non-root Linux backend, pgvector health, real fixture login, private registration, profile owner isolation, LLM-free strict-company search and idle worker",
+    "Real cached Linux MiniLM automatic fixture indexing, health availability during indexing, cited cohort conflict, missing-Groq retrieval fallback and unchanged-refetch vector preservation",
+    "Real authenticated fetch route with eight mocked boards runs concurrently with hybrid retrieval inside the constrained application process",
+    "Backend restart preserves schema readiness",
+    "SIGTERM drains HTTP/index worker and exits zero without forced kill"
+  ],
+  "memoryLimitMiB": 512,
+  "cpuQuota": 0.1,
+  "swapAllowed": false,
+  "cgroupPeakMiB": 133.28515625,
+  "startupMs": 56327.685300000005,
+  "idleMemory": "43.07MiB / 512MiB",
+  "warmMemory": "123.4MiB / 512MiB",
+  "indexingMs": 91113.49850000002,
+  "concurrentMs": 5544.328600000008,
+  "fetchSummary": {
+    "status": "success",
+    "partialSuccess": false,
+    "companiesAttempted": 8,
+    "companiesSucceeded": 8,
+    "companiesFailed": 0,
+    "jobsRetrieved": 32,
+    "relevantJobs": 32,
+    "newJobsInserted": 32,
+    "existingJobsUpdated": 0,
+    "duplicatesSkipped": 0,
+    "invalidRecords": 0,
+    "durationMs": 4419,
+    "companies": [
+      {
+        "company": "CloudSEK",
+        "token": "cloudsek",
+        "status": "success",
+        "retrieved": 4,
+        "relevant": 4,
+        "invalid": 0,
+        "coverage": {
+          "relevantEngineering": 4,
+          "india": 4,
+          "remoteIndia": 0,
+          "unknownGeography": 0,
+          "declaredInternships": 4,
+          "indiaExperience": {
+            "internship": 4,
+            "entry_level": 0,
+            "junior": 0,
+            "experienced": 0,
+            "senior": 0,
+            "unknown": 0
+          }
+        }
+      },
+      {
+        "company": "Enterpret",
+        "token": "enterpret",
+        "status": "success",
+        "retrieved": 4,
+        "relevant": 4,
+        "invalid": 0,
+        "coverage": {
+          "relevantEngineering": 4,
+          "india": 4,
+          "remoteIndia": 0,
+          "unknownGeography": 0,
+          "declaredInternships": 4,
+          "indiaExperience": {
+            "internship": 4,
+            "entry_level": 0,
+            "junior": 0,
+            "experienced": 0,
+            "senior": 0,
+            "unknown": 0
+          }
+        }
+      },
+      {
+        "company": "HackerRank",
+        "token": "hackerrank",
+        "status": "success",
+        "retrieved": 4,
+        "relevant": 4,
+        "invalid": 0,
+        "coverage": {
+          "relevantEngineering": 4,
+          "india": 4,
+          "remoteIndia": 0,
+          "unknownGeography": 0,
+          "declaredInternships": 4,
+          "indiaExperience": {
+            "internship": 4,
+            "entry_level": 0,
+            "junior": 0,
+            "experienced": 0,
+            "senior": 0,
+            "unknown": 0
+          }
+        }
+      },
+      {
+        "company": "Karya",
+        "token": "karya",
+        "status": "success",
+        "retrieved": 4,
+        "relevant": 4,
+        "invalid": 0,
+        "coverage": {
+          "relevantEngineering": 4,
+          "india": 4,
+          "remoteIndia": 0,
+          "unknownGeography": 0,
+          "declaredInternships": 4,
+          "indiaExperience": {
+            "internship": 4,
+            "entry_level": 0,
+            "junior": 0,
+            "experienced": 0,
+            "senior": 0,
+            "unknown": 0
+          }
+        }
+      },
+      {
+        "company": "NK Securities Research",
+        "token": "nksecuritiesresearch",
+        "status": "success",
+        "retrieved": 4,
+        "relevant": 4,
+        "invalid": 0,
+        "coverage": {
+          "relevantEngineering": 4,
+          "india": 4,
+          "remoteIndia": 0,
+          "unknownGeography": 0,
+          "declaredInternships": 4,
+          "indiaExperience": {
+            "internship": 4,
+            "entry_level": 0,
+            "junior": 0,
+            "experienced": 0,
+            "senior": 0,
+            "unknown": 0
+          }
+        }
+      },
+      {
+        "company": "Rubrik",
+        "token": "rubrik",
+        "status": "success",
+        "retrieved": 4,
+        "relevant": 4,
+        "invalid": 0,
+        "coverage": {
+          "relevantEngineering": 4,
+          "india": 4,
+          "remoteIndia": 0,
+          "unknownGeography": 0,
+          "declaredInternships": 4,
+          "indiaExperience": {
+            "internship": 4,
+            "entry_level": 0,
+            "junior": 0,
+            "experienced": 0,
+            "senior": 0,
+            "unknown": 0
+          }
+        }
+      },
+      {
+        "company": "Schrödinger",
+        "token": "schrdinger",
+        "status": "success",
+        "retrieved": 4,
+        "relevant": 4,
+        "invalid": 0,
+        "coverage": {
+          "relevantEngineering": 4,
+          "india": 4,
+          "remoteIndia": 0,
+          "unknownGeography": 0,
+          "declaredInternships": 4,
+          "indiaExperience": {
+            "internship": 4,
+            "entry_level": 0,
+            "junior": 0,
+            "experienced": 0,
+            "senior": 0,
+            "unknown": 0
+          }
+        }
+      },
+      {
+        "company": "TrueFoundry",
+        "token": "truefoundry",
+        "status": "success",
+        "retrieved": 4,
+        "relevant": 4,
+        "invalid": 0,
+        "coverage": {
+          "relevantEngineering": 4,
+          "india": 4,
+          "remoteIndia": 0,
+          "unknownGeography": 0,
+          "declaredInternships": 4,
+          "indiaExperience": {
+            "internship": 4,
+            "entry_level": 0,
+            "junior": 0,
+            "experienced": 0,
+            "senior": 0,
+            "unknown": 0
+          }
+        }
+      }
+    ],
+    "coverage": {
+      "relevantEngineering": 32,
+      "india": 32,
+      "remoteIndia": 0,
+      "unknownGeography": 0,
+      "declaredInternships": 32,
+      "indiaExperience": {
+        "internship": 32,
+        "entry_level": 0,
+        "junior": 0,
+        "experienced": 0,
+        "senior": 0,
+        "unknown": 0
+      }
+    }
+  },
+  "healthLatencies": [
+    289.34290000001783,
+    98.65789999999106,
+    10.082400000013877
+  ],
+  "syntheticIndexedChunks": 4,
+  "observedDatabaseConnections": 4,
+  "configuredRawPoolMaximum": 6,
+  "configuredPrismaPoolMaximum": 2,
+  "shutdownMs": 3533.150499999989,
+  "imageBytes": 1144472380,
+  "frontendImageBytes": null,
+  "liveGreenhouseRequests": 0,
+  "liveGroqRequests": 0,
+  "originalDatabaseWrites": 0,
+  "disposableDatabaseRetained": true,
+  "operatorImage": "ghostapply-01b1-operator:validation",
+  "runtimeHealth": {
+    "Status": "starting",
+    "FailingStreak": 0,
+    "Log": [
+      {
+        "Start": "2026-12-05T13:53:17.160788541Z",
+        "End": "2026-12-05T13:53:28.450795846Z",
+        "ExitCode": 1,
+        "Output": ""
+      },
+      {
+        "Start": "2026-12-05T13:53:58.452501663Z",
+        "End": "2026-12-05T13:54:10.851423046Z",
+        "ExitCode": 0,
+        "Output": ""
+      },
+      {
+        "Start": "2026-12-05T13:54:40.853256492Z",
+        "End": "2026-12-05T13:54:48.051358494Z",
+        "ExitCode": 137,
+        "Output": ""
+      },
+      {
+        "Start": "2026-12-05T13:55:20.681493262Z",
+        "End": "2026-12-05T13:55:36.389035817Z",
+        "ExitCode": 1,
+        "Output": ""
+      },
+      {
+        "Start": "2026-12-05T13:56:06.390874764Z",
+        "End": "2026-12-05T13:56:23.39241836Z",
+        "ExitCode": 1,
+        "Output": ""
+      }
+    ]
+  },
+  "healthProbeMs": [
+    7808.551200000002,
+    20209.591399999976
+  ],
+  "validationContainersRetained": false,
+  "validationContainer": "ghostapply-s07-1796478669196"
+}
