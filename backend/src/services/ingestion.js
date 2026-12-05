@@ -1,12 +1,12 @@
 import { greenhouseBoards } from '../config/greenhouse.js'
-import { createGreenhouse } from './greenhouse.js'
+import { createProviderRegistry } from './providers.js'
 import { createIngestionStore } from '../db/ingestion.js'
 import { HttpError } from '../utils/httpError.js'
 import { requireUserId } from '../utils/tenant.js'
 import { discoveryCoverage } from '../utils/discoveryCoverage.js'
 
 export function createIngestionService({ pool, environment = process.env, store = createIngestionStore(pool),
-  retrieve = createGreenhouse().retrieve, boards = () => greenhouseBoards(environment), now = () => new Date(), logger = console } = {}) {
+  retrieve = createProviderRegistry().retrieve, boards = () => greenhouseBoards(environment), now = () => new Date(), logger = console, onSnapshot = () => {} } = {}) {
   const active = new Set()
   return {
     async fetch(userId) {
@@ -41,17 +41,25 @@ export function createIngestionService({ pool, environment = process.env, store 
           for (const company of companies) {
             for (const job of company.jobs) {
               if (!job.relevant) continue
-              const key = `${job.boardToken}:${job.providerJobId}`
+              const key = `${job.source}:${job.boardToken}:${job.providerJobId}`
               if (seen.has(key)) { summary.duplicatesSkipped++; continue }
               seen.add(key)
               let outcome
-              try { outcome = await session.save(job, now()) } catch { throw failStorage() }
+              try { outcome = await session.save(job, now()) } catch {
+                for (const source of companies) if(source.snapshot) { source.snapshot.storageFailure=true; source.snapshot.lifecycleAuthoritative=false }
+                onSnapshot(companies.map(source=>source.snapshot).filter(Boolean))
+                throw failStorage()
+              }
               if (outcome === 'inserted') summary.newJobsInserted++
               else if (outcome === 'updated') summary.existingJobsUpdated++
               else summary.duplicatesSkipped++
             }
           }
-          if (summary.companiesSucceeded) { try { await session.complete(now()) } catch { throw failStorage() } }
+          if (summary.companiesSucceeded) { try { await session.complete(now()) } catch {
+            for(const source of companies)if(source.snapshot){source.snapshot.storageFailure=true;source.snapshot.lifecycleAuthoritative=false}
+            onSnapshot(companies.map(source=>source.snapshot).filter(Boolean));throw failStorage()
+          } }
+          onSnapshot(companies.map(source=>source.snapshot).filter(Boolean))
           summary.partialSuccess = summary.companiesSucceeded > 0 && (summary.companiesFailed > 0 || summary.invalidRecords > 0)
           summary.status = !summary.companiesSucceeded ? 'failed' : summary.partialSuccess ? 'partial' : 'success'
           summary.durationMs = now() - started

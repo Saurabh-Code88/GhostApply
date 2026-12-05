@@ -15,12 +15,15 @@ export function createIngestionStore(pool) {
         if (owner.rowCount !== 1) throw new HttpError(401, 'UNAUTHORIZED', 'Account no longer exists')
         return await work({
           save: async (job, fetchedAt) => {
+            // Foundation admits only the currently enabled provider. Extra internal
+            // normalized metadata is intentionally not persisted in the v3 schema.
+            if(job.source !== 'greenhouse') throw new HttpError(400, 'UNSUPPORTED_PROVIDER', 'Unsupported provider')
             await client.query('BEGIN')
             try {
               const found = await client.query(`SELECT id, source, providerjobid, boardtoken, documenthash FROM jobs
-                WHERE userid = $1 AND ((source = 'greenhouse' AND boardtoken = $2 AND providerjobid = $3) OR url = $4) FOR UPDATE`,
-                [userId, job.boardToken, job.providerJobId, job.url])
-              if (found.rows.length > 1 || found.rows.some(row => row.source !== 'greenhouse' || (row.providerjobid && (row.providerjobid !== job.providerJobId || row.boardtoken !== job.boardToken)))) {
+                WHERE userid = $1 AND ((source = $5 AND boardtoken = $2 AND providerjobid = $3) OR url = $4) FOR UPDATE`,
+                [userId, job.boardToken, job.providerJobId, job.url, job.source])
+              if (found.rows.length > 1 || found.rows.some(row => row.source !== job.source || (row.providerjobid && (row.providerjobid !== job.providerJobId || row.boardtoken !== job.boardToken)))) {
                 await client.query('COMMIT'); return 'duplicate'
               }
               const old = found.rows[0]
