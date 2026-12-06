@@ -1,0 +1,38 @@
+{
+  "checkedAt": "2026-12-06T02:07:50.632Z",
+  "passed": false,
+  "checks": [
+    "Restored historical snapshot and additive Research/Application Agent migration preserve every existing table value, embedding and index definition",
+    "Mocked hunt/index/match produces two compatible saved positive controls without modifying historical vacancies",
+    "Durable research batches are idempotent; two job-specific records reuse one source-backed company cache",
+    "Six-document no-LLM packages deduplicate identical inputs; user edits survive regeneration and reset requires confirmation/current revision",
+    "Historical uncertain/conflicting vacancies retain honest company unknowns, eligibility warnings and original application evidence",
+    "Research/package creation, reads, edits and source selection reject cross-owner access",
+    "Markdown, escaped LaTeX and printable standalone HTML exports are complete; direct PDF absence is explicit",
+    "Cancellation aborts in-flight research and expired execution leases recover queued items without duplicate packages"
+  ],
+  "resources": {
+    "created": [
+      "ghostapply-sprint03-1796522870631-network",
+      "ghostapply-sprint03-1796522870631-data",
+      "ghostapply-sprint03-1796522870631-postgres"
+    ],
+    "removed": [
+      "ghostapply-sprint03-1796522870631-postgres",
+      "ghostapply-sprint03-1796522870631-data",
+      "ghostapply-sprint03-1796522870631-network"
+    ]
+  },
+  "liveEmployerRequests": 0,
+  "paidLlmCalls": 0,
+  "migration": {
+    "name": "20261209000000_research_applications",
+    "tablesPreserved": 19,
+    "oldIndexesPreserved": 43,
+    "matching": true
+  },
+  "screenshots": [],
+  "failure": {
+    "code": "TimeoutError"
+  }
+}

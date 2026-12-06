@@ -4,7 +4,8 @@ import {sourceFingerprint as ragFingerprint,ready} from './rag.js'
 import {requireUserId} from '../utils/tenant.js'
 import {HttpError} from '../utils/httpError.js'
 // Structured workplace/provider evidence can change without changing RAG text.
-const sourceFingerprint=`encode(sha256(convert_to(jsonb_build_array(${ragFingerprint},j.providermetadata,j.applicationurl,j.url)::text,'UTF8')),'hex')`
+export const matchJobFingerprint=`encode(sha256(convert_to(jsonb_build_array(${ragFingerprint},j.providermetadata,j.applicationurl,j.url)::text,'UTF8')),'hex')`
+const sourceFingerprint=matchJobFingerprint
 export function createMatchStore(pool,config){
  const read=(sql,args=[])=>pool.query({text:sql,values:args,query_timeout:5000})
  const tx=async work=>{const c=await pool.connect();try{await c.query('BEGIN');await c.query("SET LOCAL statement_timeout='5s'");await c.query("SET LOCAL lock_timeout='3s'");const r=await work(c);await c.query('COMMIT');return r}catch(e){await c.query('ROLLBACK').catch(()=>{});throw e}finally{c.release()}}

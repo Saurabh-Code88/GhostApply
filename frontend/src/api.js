@@ -20,3 +20,4 @@ export function applicationUrl(value) {
   try { const url = new URL(value); return ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password ? url.href : null }
   catch { return null }
 }
+export async function apiDownload(path,token){const r=await fetch(base+path,{headers:{Authorization:'Bearer '+token}});if(!r.ok)throw new ApiError(r.status,'EXPORT_FAILED','Resume export could not be completed');return r.blob()}

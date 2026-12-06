@@ -1,0 +1,22 @@
+{
+  "checkedAt": "2026-12-06T01:57:19.405Z",
+  "passed": false,
+  "checks": [],
+  "resources": {
+    "created": [
+      "ghostapply-sprint03-1796522239404-network",
+      "ghostapply-sprint03-1796522239404-data",
+      "ghostapply-sprint03-1796522239404-postgres"
+    ],
+    "removed": [
+      "ghostapply-sprint03-1796522239404-postgres",
+      "ghostapply-sprint03-1796522239404-data",
+      "ghostapply-sprint03-1796522239404-network"
+    ]
+  },
+  "liveEmployerRequests": 0,
+  "paidLlmCalls": 0,
+  "failure": {
+    "code": "Error"
+  }
+}

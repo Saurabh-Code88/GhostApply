@@ -322,6 +322,7 @@ model MatchRunItem {
   @@map("match_run_items")
 }
 model JobMatch {
+  @@unique([id,userId],map: "job_matches_id_owner_preparation_key")
   id String @id
   userId String @map("userid")
   jobId String @map("jobid")
@@ -355,4 +356,104 @@ model MatchHuntReceipt {
   userId String @map("userid")
   enqueuedAt DateTime @default(now()) @db.Timestamptz @map("enqueuedat")
   @@map("match_hunt_receipts")
+}
+
+// Research/preparation uses parameterized pg; owner foreign keys/state checks are in SQL.
+model CompanyResearch {
+  id String @id
+  userId String @map("userid")
+  companyKey String @map("companykey")
+  company String
+  website String?
+  facts Json
+  fingerprint String
+  researchedAt DateTime @default(now()) @db.Timestamptz @map("researchedat")
+  expiresAt DateTime @db.Timestamptz @map("expiresat")
+  @@unique([userId,companyKey])
+  @@unique([id,userId])
+  @@map("company_research")
+}
+
+model JobResearch {
+  id String @id
+  userId String @map("userid")
+  jobId String @map("jobid")
+  jobHash String @map("jobhash")
+  companyResearchId String @map("companyresearchid")
+  evidence Json
+  fingerprint String
+  createdAt DateTime @default(now()) @db.Timestamptz @map("createdat")
+  @@unique([userId,jobId,fingerprint])
+  @@unique([id,userId])
+  @@map("job_research")
+}
+
+model PreparationRun {
+  id String @id
+  userId String @map("userid")
+  requestKey String @map("requestkey")
+  kind String
+  options Json
+  status String @default("queued")
+  leaseToken String? @map("leasetoken")
+  leaseUntil DateTime? @db.Timestamptz @map("leaseuntil")
+  attempts Int @default(0)
+  cancelRequested Boolean @default(false) @map("cancelrequested")
+  selected Int
+  processed Int @default(0)
+  deadlineAt DateTime @default(dbgenerated("now() + interval '6 minutes'")) @db.Timestamptz @map("deadlineat")
+  failureCode String? @map("failurecode")
+  createdAt DateTime @default(now()) @db.Timestamptz @map("createdat")
+  finishedAt DateTime? @db.Timestamptz @map("finishedat")
+  @@unique([userId,requestKey])
+  @@unique([id,userId])
+  @@map("preparation_runs")
+}
+
+model PreparationItem {
+  runId String @map("runid")
+  userId String @map("userid")
+  jobId String @map("jobid")
+  status String @default("queued")
+  researchId String? @map("researchid")
+  packageId String? @map("packageid")
+  failureCode String? @map("failurecode")
+  attempts Int @default(0)
+  @@id([runId,jobId])
+  @@map("preparation_items")
+}
+
+model ApplicationPackage {
+  id String @id
+  userId String @map("userid")
+  jobId String @map("jobid")
+  inputHash String @map("inputhash")
+  contextVersion String @map("contextversion")
+  jobHash String @map("jobhash")
+  researchId String @map("researchid")
+  matchId String @map("matchid")
+  eligibility String
+  generated Json
+  drafts Json
+  evidence Json
+  generation Json
+  revision Int @default(1)
+  edited Boolean @default(false)
+  reviewStatus String @default("draft") @map("reviewstatus")
+  createdAt DateTime @default(now()) @db.Timestamptz @map("createdat")
+  updatedAt DateTime @default(now()) @db.Timestamptz @map("updatedat")
+  @@unique([userId,jobId,inputHash])
+  @@unique([id,userId])
+  @@map("application_packages")
+}
+
+model ApplicationPackageEdit {
+  packageId String @map("packageid")
+  userId String @map("userid")
+  revision Int
+  drafts Json
+  reviewStatus String @map("reviewstatus")
+  createdAt DateTime @default(now()) @db.Timestamptz @map("createdat")
+  @@id([packageId,revision])
+  @@map("application_package_edits")
 }

@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-12-06T02:27:24.114Z",
+  "branch": "feature/ghostapply-v4-agentic",
+  "sprint02Checkpoint": "9f0c2e9525babb59ead87fe23c6749deebc13687",
+  "reviewedPaths": 39,
+  "stagedFiles": 0,
+  "privateAndWhitespaceIssues": [],
+  "diffCheck": true,
+  "backendTests": 396,
+  "backendPassed": true,
+  "frontendTests": 15,
+  "browserChecks": 40,
+  "browserErrors": [],
+  "integrationPassed": true,
+  "integrationGroups": 9,
+  "disposableCleanup": true,
+  "personalSprint03MigrationApplied": true,
+  "productionAccess": false,
+  "pushed": false,
+  "passed": true
+}

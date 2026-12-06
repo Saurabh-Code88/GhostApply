@@ -20,9 +20,12 @@ import {createHuntService} from './services/hunts.js'
 import {createSourcesRouter,createHuntsRouter} from './routes/hunts.js'
 import {createMatchAgent} from './services/matchAgent.js'
 import {createMatchesRouter} from './routes/matches.js'
+import {createPreparationAgent} from './services/preparationAgent.js'
+import {createPreparationRouter} from './routes/preparation.js'
+import {createPreparationLlm} from './services/preparationLlm.js'
 
 export function createApp({ prisma, pool, getDBHealth, saveResumeEmbedding, env = process.env,
-  resumeService, profile, candidateProfiles, authLimits, ingestion, fetchLimits, ragService, ragSearchService, ragLimits, indexWorker, huntService,matchService, allowHunts=false, uploadDirectory = fileURLToPath(new URL('../uploads/', import.meta.url)) }) {
+  resumeService, profile, candidateProfiles, authLimits, ingestion, fetchLimits, ragService, ragSearchService, ragLimits, indexWorker, huntService,matchService,preparationService, allowHunts=false, uploadDirectory = fileURLToPath(new URL('../uploads/', import.meta.url)) }) {
   const config = runtimeConfig(env), app = express()
   app.disable('x-powered-by'); app.set('trust proxy', config.trustProxy)
   app.use(securityHeaders)
@@ -44,6 +47,10 @@ export function createApp({ prisma, pool, getDBHealth, saveResumeEmbedding, env 
   const huntsEnabled=(allowHunts||config.multiSource)&&!config.production
   const matchesEnabled=huntsEnabled&&env.MATCH_AGENT_ENABLED==='true'
   const matches=()=>app.locals.matchService||=(matchService||createMatchAgent({pool,config:ragConfig(env)}))
+  const preparationEnabled=matchesEnabled&&env.PREPARATION_AGENT_ENABLED==='true'
+  const preparation=()=>app.locals.preparationService||=(preparationService||createPreparationAgent({pool,matcher:matches(),llm:createPreparationLlm({environment:env})}))
+  app.use('/api/preparation',requireAuth,createPreparationRouter(preparation,preparationEnabled))
+  if(preparationEnabled&&pool)preparation().start()
   const hunts=()=>app.locals.huntService||=(huntService||createHuntService({pool,environment:env,onPersist:()=>indexWorker?.wake(),onComplete:(owner,id)=>matchesEnabled?matches().huntCompleted(owner,id):undefined}))
   app.use('/api/matches',requireAuth,createMatchesRouter(matches,matchesEnabled))
   app.use('/api/sources',requireAuth,createSourcesRouter(hunts))

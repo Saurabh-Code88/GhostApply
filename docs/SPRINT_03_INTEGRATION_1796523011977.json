@@ -1,0 +1,77 @@
+{
+  "checkedAt": "2026-12-06T02:10:11.978Z",
+  "passed": true,
+  "checks": [
+    "Restored historical snapshot and additive Research/Application Agent migration preserve every existing table value, embedding and index definition",
+    "Mocked hunt/index/match produces two compatible saved positive controls without modifying historical vacancies",
+    "Durable research batches are idempotent; two job-specific records reuse one source-backed company cache",
+    "Six-document no-LLM packages deduplicate identical inputs; user edits survive regeneration and reset requires confirmation/current revision",
+    "Historical uncertain/conflicting vacancies retain honest company unknowns, eligibility warnings and original application evidence",
+    "Research/package creation, reads, edits and source selection reject cross-owner access",
+    "Markdown, escaped LaTeX and printable standalone HTML exports are complete; direct PDF absence is explicit",
+    "Cancellation aborts in-flight research and expired execution leases recover queued items without duplicate packages",
+    "Actual browser navigates Matches -> Research -> Applications, edits/reviews drafts, compares original resume, downloads export and verifies original links at desktop/mobile widths"
+  ],
+  "resources": {
+    "created": [
+      "ghostapply-sprint03-1796523011977-network",
+      "ghostapply-sprint03-1796523011977-data",
+      "ghostapply-sprint03-1796523011977-postgres"
+    ],
+    "removed": [
+      "ghostapply-sprint03-1796523011977-postgres",
+      "ghostapply-sprint03-1796523011977-data",
+      "ghostapply-sprint03-1796523011977-network"
+    ]
+  },
+  "liveEmployerRequests": 0,
+  "paidLlmCalls": 0,
+  "migration": {
+    "name": "20261209000000_research_applications",
+    "tablesPreserved": 19,
+    "oldIndexesPreserved": 43,
+    "matching": true
+  },
+  "screenshots": [
+    "screenshots/sprint03/01-company-research.png",
+    "screenshots/sprint03/02-application-package.png",
+    "screenshots/sprint03/03-edited-comparison.png",
+    "screenshots/sprint03/04-mobile-applications.png"
+  ],
+  "preparation": {
+    "historicalExamples": [
+      {
+        "title": "Engineering Intern – Gen AI for FP&A Platform",
+        "company": "Drivetrain",
+        "eligibility": "needs_verification",
+        "warning": "Eligibility needs verification. Resolve the listed unknown requirements before declaring eligibility.",
+        "mode": "deterministic"
+      },
+      {
+        "title": "Backend Engineer",
+        "company": "Drivetrain",
+        "eligibility": "confirmed_conflict",
+        "warning": "Eligibility conflict: professionalExperienceYears: Employer minimum 3 years exceeds confirmed 0 professional years",
+        "mode": "deterministic"
+      }
+    ],
+    "fixtureExamples": [
+      {
+        "title": "Full Stack Developer",
+        "company": "Synthetic Preparation Co",
+        "eligibility": "compatible",
+        "mode": "deterministic",
+        "coverLetter": "Dear Hiring Team,\n\nI would like to apply for the Full Stack Developer position at Synthetic Preparation Co.\n\nMy user-confirmed technical skills include Python, SQL, JavaScript, TypeScript, Node.js, Express, React, PostgreSQL, MongoDB, REST APIs, Basic AI and RAG development.\n\nMy confirmed professional experience is 0 years; academic projects and internships are separate.\n\nMy original resume is the factual foundation; project details have not been inferred.\n\nCompatible with known requirements; verify the current employer listing before applying.\n\nPlease consider my background against the published requirements. I would welcome clarification on any eligibility questions.\n\nRegards,\nSynthetic 2026 Graduate",
+        "applicationUrl": "https://boards.greenhouse.io/sprint03fixture/jobs/93002"
+      }
+    ],
+    "companyFetches": 2,
+    "originalJobsAndEmbeddingFingerprint": "69b0cfd1f2cbdd8218556ceb809e9350cfad5a43a19b785630ff775d771683c3",
+    "originalResumePreserved": true,
+    "packages": 4,
+    "browserErrors": [],
+    "paidLlmRequests": 0,
+    "liveEmployerRequests": 0,
+    "pdf": "Printable HTML plus Markdown/LaTeX; no server PDF dependency"
+  }
+}

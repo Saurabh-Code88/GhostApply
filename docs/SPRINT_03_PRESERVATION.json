@@ -1,0 +1,157 @@
+{
+  "checkedAt": "2026-12-06T02:27:20.491Z",
+  "readOnly": true,
+  "v3": {
+    "database": "ghostapply",
+    "tables": {
+      "_prisma_migrations": {
+        "count": 7,
+        "hash": "49455054766bef26ba33f9546325f6af"
+      },
+      "candidate_profiles": {
+        "count": 1,
+        "hash": "899429d11ab713237f1c365c59e8cba3"
+      },
+      "job_document_chunks": {
+        "count": 2113,
+        "hash": "459e9df7e0805cf1e2ec7ee5fa509ffc"
+      },
+      "jobs": {
+        "count": 575,
+        "hash": "ce8f61fbd5f95f3f9a8211e60b627a11"
+      },
+      "outreach_logs": {
+        "count": 0,
+        "hash": null
+      },
+      "rag_index_attempts": {
+        "count": 0,
+        "hash": null
+      },
+      "resumes": {
+        "count": 3,
+        "hash": "f61b5fa7ca665b8b962c3c93a0b0bd38"
+      },
+      "schedules": {
+        "count": 0,
+        "hash": null
+      },
+      "users": {
+        "count": 4,
+        "hash": "7b2b01025531a8c9b8b8c599f73f98c5"
+      }
+    },
+    "indexDefinitions": 20,
+    "indexDefinitionSha256": "376d62a36f94a151ff3fd4ab5b0f2354c4743327f7055c7adc258cf3665b9c2e",
+    "historicalPreservation": true
+  },
+  "personalV4": {
+    "database": "ghostapply_v4_personal",
+    "tables": {
+      "_prisma_migrations": {
+        "count": 11,
+        "hash": "8c88e4da0cf4b5d69404f724e8e89365"
+      },
+      "application_package_edits": {
+        "count": 0,
+        "hash": null
+      },
+      "application_packages": {
+        "count": 1,
+        "hash": "3f23e922c85e601c343de7715d5de124"
+      },
+      "candidate_match_preferences": {
+        "count": 0,
+        "hash": null
+      },
+      "candidate_profiles": {
+        "count": 1,
+        "hash": "fbc41541322749fa7523161d0a752710"
+      },
+      "company_research": {
+        "count": 1,
+        "hash": "06c415a897bb8fb7ad73a5104b23e683"
+      },
+      "company_sources": {
+        "count": 6,
+        "hash": "e2850154611c714359529cc6ea799e4d"
+      },
+      "hunt_observations": {
+        "count": 60,
+        "hash": "0720233af3173cf6f8d6c45242896c4b"
+      },
+      "hunt_runs": {
+        "count": 1,
+        "hash": "e42b1877cb3f068d9bb33167ce07b8cd"
+      },
+      "job_document_chunks": {
+        "count": 375,
+        "hash": "fe43fe972917ff16469b1ae683833c66"
+      },
+      "job_matches": {
+        "count": 60,
+        "hash": "4bc5a3bdfc97a84ae52da17d759f05b3"
+      },
+      "job_research": {
+        "count": 1,
+        "hash": "48fd4da790b68939f7b0e86d717d9509"
+      },
+      "jobs": {
+        "count": 60,
+        "hash": "4dafce42eed2fc1bace18d96fe824749"
+      },
+      "match_hunt_receipts": {
+        "count": 1,
+        "hash": "1f44d4d0352375695f039704ed389ac5"
+      },
+      "match_resume_vectors": {
+        "count": 1,
+        "hash": "7344565ceb53d163555d7a1e882c1eb1"
+      },
+      "match_run_items": {
+        "count": 60,
+        "hash": "5df50423483bab47ed5feaacea81ee72"
+      },
+      "match_runs": {
+        "count": 1,
+        "hash": "5e74d1cdaf4f567884594cfa2266335b"
+      },
+      "outreach_logs": {
+        "count": 0,
+        "hash": null
+      },
+      "preparation_items": {
+        "count": 6,
+        "hash": "2dee515f460254db8aa5fea3479acd41"
+      },
+      "preparation_runs": {
+        "count": 6,
+        "hash": "1f3ff289074d42d46d9557d6359b3100"
+      },
+      "rag_index_attempts": {
+        "count": 0,
+        "hash": null
+      },
+      "resumes": {
+        "count": 1,
+        "hash": "c4418c0fb67420ae03426cd04a4373d7"
+      },
+      "schedules": {
+        "count": 0,
+        "hash": null
+      },
+      "source_fetch_runs": {
+        "count": 6,
+        "hash": "5de64c084b268b21aa33f0c66006336d"
+      },
+      "users": {
+        "count": 1,
+        "hash": "88aa2ef39e2e8fcbe7fb1847ee9c91d0"
+      }
+    },
+    "indexDefinitions": 59,
+    "indexDefinitionSha256": "683e1a2af23a73b5f82b59aec2d7849fda2996c6ac2e6e8504c801242c165239",
+    "historicalPreservation": true,
+    "historicalJobsAndEmbeddingSha256": "cc4629f4661512221c93d9896b7dfef0ee60fb6b942ec428c8089d16aefbf583"
+  }
+}

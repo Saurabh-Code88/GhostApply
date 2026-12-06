@@ -1,0 +1,30 @@
+{
+  "checkedAt": "2026-12-06T01:48:10.143Z",
+  "passed": false,
+  "checks": [
+    "Restored historical snapshot and additive Research/Application Agent migration preserve every existing table value, embedding and index definition"
+  ],
+  "resources": {
+    "created": [
+      "ghostapply-sprint03-1796521690141-network",
+      "ghostapply-sprint03-1796521690141-data",
+      "ghostapply-sprint03-1796521690141-postgres"
+    ],
+    "removed": [
+      "ghostapply-sprint03-1796521690141-postgres",
+      "ghostapply-sprint03-1796521690141-data",
+      "ghostapply-sprint03-1796521690141-network"
+    ]
+  },
+  "liveEmployerRequests": 0,
+  "paidLlmCalls": 0,
+  "migration": {
+    "name": "20261209000000_research_applications",
+    "tablesPreserved": 19,
+    "oldIndexesPreserved": 43,
+    "matching": true
+  },
+  "failure": {
+    "code": "ERR_ASSERTION"
+  }
+}
