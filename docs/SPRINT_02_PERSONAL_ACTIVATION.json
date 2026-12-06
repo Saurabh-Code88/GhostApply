@@ -1,0 +1,31 @@
+{
+  "checkedAt": "2026-12-06T01:24:45.436Z",
+  "approved": true,
+  "identityVerified": true,
+  "retainedBackupVerified": true,
+  "onlyMigrationApplied": "20261208000000_match_agent",
+  "migrationCount": 10,
+  "existingTablesCompared": 12,
+  "tableFingerprints": {
+    "candidate_profiles": "fbc41541322749fa7523161d0a752710",
+    "company_sources": "1d7bb6ebedc1d40079d4df378636a97c",
+    "hunt_observations": "99d9147f8b23c5658d9ee189bb12b273",
+    "hunt_runs": "e42b1877cb3f068d9bb33167ce07b8cd",
+    "job_document_chunks": "c679c9615285c541abbeb4508ae38996",
+    "jobs": "870a60c5ee18284f824b7fb7f67b5374",
+    "outreach_logs": "d41d8cd98f00b204e9800998ecf8427e",
+    "rag_index_attempts": "d41d8cd98f00b204e9800998ecf8427e",
+    "resumes": "c4418c0fb67420ae03426cd04a4373d7",
+    "schedules": "d41d8cd98f00b204e9800998ecf8427e",
+    "source_fetch_runs": "59c60e8bf987f1303ff13ebb4f696f08",
+    "users": "88aa2ef39e2e8fcbe7fb1847ee9c91d0"
+  },
+  "existingDataAndEmbeddingsUnchanged": true,
+  "localActivation": true,
+  "healthHttp": 200,
+  "matchRunStatus": "succeeded",
+  "matchedJobs": 60,
+  "applicationClosedAfterSmoke": true,
+  "v3Touched": false,
+  "passed": true
+}

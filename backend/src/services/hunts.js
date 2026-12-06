@@ -9,7 +9,7 @@ const codes=new Set(['TIMEOUT','NETWORK','RATE_LIMITED','HTTP_ERROR','INVALID_RE
 const input=()=>new HttpError(400,'INVALID_INPUT','Invalid source or hunt request')
 function label(value){if(value===null)return null;if(typeof value!=='string'||!value.trim()||value.length>200||/[\u0000-\u001f<>]/.test(value))throw input();return value.trim()}
 function fields(body,allowed){if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(key=>!allowed.includes(key)))throw input()}
-export function createHuntService({pool,store=createHuntStore(pool),providers=createHuntProviders(),environment=process.env,onPersist=()=>{},resolver}={}){
+export function createHuntService({pool,store=createHuntStore(pool),providers=createHuntProviders(),environment=process.env,onPersist=()=>{},onComplete=async()=>{},resolver}={}){
  const careerEnabled=environment.NODE_ENV!=='production'&&environment.MULTISOURCE_HUNTS_ENABLED==='true'
  const career=()=>resolver??=createCareerResolver({providers,secret:environment.JWT_SECRET})
  const requireCareer=()=>{if(!careerEnabled)throw new HttpError(503,'HUNT_ACTIVATION_GATED','Career discovery requires explicit isolated local activation')}
@@ -33,7 +33,7 @@ export function createHuntService({pool,store=createHuntStore(pool),providers=cr
      await store.completeSource(lease,fetch,result) // all providers lack proven closure authority
     }catch(error){if(!stopped)await store.failSource(lease,fetch,codes.has(error.code)?error.code:'STORAGE_FAILED',result?.snapshot,result?.counts)}
    }
-   if(!stopped)await store.finish(lease)
+   if(!stopped){await store.finish(lease);try{await onComplete(lease.owner,lease.id)}catch{}}
   }finally{clearTimeout(deadline);clearInterval(heartbeat);controller=null;currentId=null}
  }
  async function work(){

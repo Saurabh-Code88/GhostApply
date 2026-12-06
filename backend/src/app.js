@@ -18,9 +18,11 @@ import { createCandidateProfileStore } from './services/candidateProfile.js'
 import { fileURLToPath } from 'node:url'
 import {createHuntService} from './services/hunts.js'
 import {createSourcesRouter,createHuntsRouter} from './routes/hunts.js'
+import {createMatchAgent} from './services/matchAgent.js'
+import {createMatchesRouter} from './routes/matches.js'
 
 export function createApp({ prisma, pool, getDBHealth, saveResumeEmbedding, env = process.env,
-  resumeService, profile, candidateProfiles, authLimits, ingestion, fetchLimits, ragService, ragSearchService, ragLimits, indexWorker, huntService, allowHunts=false, uploadDirectory = fileURLToPath(new URL('../uploads/', import.meta.url)) }) {
+  resumeService, profile, candidateProfiles, authLimits, ingestion, fetchLimits, ragService, ragSearchService, ragLimits, indexWorker, huntService,matchService, allowHunts=false, uploadDirectory = fileURLToPath(new URL('../uploads/', import.meta.url)) }) {
   const config = runtimeConfig(env), app = express()
   app.disable('x-powered-by'); app.set('trust proxy', config.trustProxy)
   app.use(securityHeaders)
@@ -28,7 +30,7 @@ export function createApp({ prisma, pool, getDBHealth, saveResumeEmbedding, env 
     if (req.headers.origin && !config.origins.includes(req.headers.origin)) return next(new HttpError(403, 'ORIGIN_DENIED', 'Origin is not allowed'))
     next()
   })
-  app.use(cors({ origin: config.origins, credentials: false, allowedHeaders: ['Authorization', 'Content-Type'], methods: ['GET', 'POST','PATCH','DELETE'] }))
+  app.use(cors({ origin: config.origins, credentials: false, allowedHeaders: ['Authorization', 'Content-Type'], methods: ['GET', 'POST','PUT','PATCH','DELETE'] }))
   app.use(rateLimit({ maximum: 120, windowMs: 60000 }))
   app.use(express.json({ limit: '64kb', inflate:false }))
   const requireAuth = createRequireAuth(prisma, config.secret)
@@ -40,10 +42,14 @@ export function createApp({ prisma, pool, getDBHealth, saveResumeEmbedding, env 
   }))
   app.use('/auth', createAuthRouter(prisma, config.secret, requireAuth, authLimits,config.registrationEnabled))
   const huntsEnabled=(allowHunts||config.multiSource)&&!config.production
-  const hunts=()=>app.locals.huntService||=(huntService||createHuntService({pool,environment:env,onPersist:()=>indexWorker?.wake()}))
+  const matchesEnabled=huntsEnabled&&env.MATCH_AGENT_ENABLED==='true'
+  const matches=()=>app.locals.matchService||=(matchService||createMatchAgent({pool,config:ragConfig(env)}))
+  const hunts=()=>app.locals.huntService||=(huntService||createHuntService({pool,environment:env,onPersist:()=>indexWorker?.wake(),onComplete:(owner,id)=>matchesEnabled?matches().huntCompleted(owner,id):undefined}))
+  app.use('/api/matches',requireAuth,createMatchesRouter(matches,matchesEnabled))
   app.use('/api/sources',requireAuth,createSourcesRouter(hunts))
   app.use('/api/hunts',requireAuth,createHuntsRouter(hunts,huntsEnabled))
   if(huntsEnabled)hunts().start()
+  if(matchesEnabled&&pool){indexWorker?.subscribe?.(()=>matches().wake());matches().start()}
   app.use('/api/jobs', requireAuth, createJobsRouter(prisma, { ingestion: ingestion || createIngestionService({ pool, environment: env, durableAdmission:huntsEnabled }), fetchLimits, indexWorker,multiSource:huntsEnabled }))
   let rag, hybrid
   const llm=createLlmService({environment:env})
@@ -59,7 +65,7 @@ export function createApp({ prisma, pool, getDBHealth, saveResumeEmbedding, env 
     return indexWorker ? indexWorker.status(userId,status) : status
   } },ragLimits))
   app.use('/api/resumes', requireAuth, rateLimit({ maximum: 10 }), createResumesRouter({ prisma,
-    resumes: resumeService || createResumeService({ prisma, pool, saveResumeEmbedding }), profile: profile || llm.profile, candidateProfiles:profiles, uploadDirectory }))
+    resumes: resumeService || createResumeService({ prisma, pool, saveResumeEmbedding }), profile: profile || llm.profile, candidateProfiles:profiles, uploadDirectory,onCandidateChange:owner=>matchesEnabled?matches().changed(owner):undefined }))
   app.use((req, res, next) => next(new HttpError(404, 'NOT_FOUND', 'Endpoint not found')))
   app.use(errorHandler)
   return app

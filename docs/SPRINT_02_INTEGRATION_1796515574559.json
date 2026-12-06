@@ -1,0 +1,245 @@
+{
+  "checkedAt": "2026-12-06T00:06:14.560Z",
+  "passed": true,
+  "checks": [
+    "Restored historical snapshot and additive Match Agent migration preserve every existing table value, embedding and index definition",
+    "Historical 60-job replay uses real MiniLM once for the resume, existing job vectors, eligibility-first explanations and zero job re-embedding",
+    "Unchanged matching is idempotent: no duplicate records, no repeated resume inference and original document/vector/history fingerprint preserved",
+    "Owner-scoped list/review authorization and composite database foreign keys reject cross-owner matches",
+    "Durable cancellation, expired execution-lease recovery and global advisory locking behave correctly",
+    "Actual hunt completion queues automatic matching; current indexing event resumes pending semantic scores without an extra search or idle scheduler",
+    "Authenticated Match API preserves ownership, rejects filter/owner overrides and returns durable HTTP 202 runs",
+    "Real browser supports preferences, ranked/saved/conflicting matches, evidence, original links, responsive layout and automatic rematching after PDF resume replacement"
+  ],
+  "resources": {
+    "created": [
+      "ghostapply-sprint02-1796515574559-network",
+      "ghostapply-sprint02-1796515574559-data",
+      "ghostapply-sprint02-1796515574559-postgres"
+    ],
+    "removed": [
+      "ghostapply-sprint02-1796515574559-postgres",
+      "ghostapply-sprint02-1796515574559-data",
+      "ghostapply-sprint02-1796515574559-network"
+    ]
+  },
+  "liveEmployerRequests": 0,
+  "paidLlmCalls": 0,
+  "migration": {
+    "name": "20261208000000_match_agent",
+    "tablesPreserved": 13,
+    "oldIndexesPreserved": 32,
+    "matching": true
+  },
+  "replay": {
+    "historical": true,
+    "jobs": 60,
+    "eligibility": {
+      "confirmed_conflict": 38,
+      "needs_verification": 22
+    },
+    "strong": 0,
+    "representative": [
+      {
+        "title": "Software Engineer (UI) - Winter Intern",
+        "company": "Rubrik",
+        "provider": "greenhouse",
+        "score": 88,
+        "eligibility": "confirmed_conflict",
+        "matchingSkills": [
+          "React",
+          "TypeScript",
+          "JavaScript"
+        ],
+        "missingRequiredSkills": [],
+        "reasons": [
+          {
+            "field": "graduationYear",
+            "reason": "Only explicit academic cohort years; dates alone are not graduation requirements",
+            "evidence": "2027 graduates of Circuital branches only"
+          }
+        ]
+      },
+      {
+        "title": "SDE I",
+        "company": "Hevo Data",
+        "provider": "lever",
+        "score": 82,
+        "eligibility": "needs_verification",
+        "matchingSkills": [
+          "TypeScript",
+          "Python"
+        ],
+        "missingRequiredSkills": [],
+        "reasons": []
+      },
+      {
+        "title": "Associate Software Development Engineer (SDE) Intern",
+        "company": "Hevo Data",
+        "provider": "lever",
+        "score": 82,
+        "eligibility": "needs_verification",
+        "matchingSkills": [
+          "TypeScript",
+          "Python"
+        ],
+        "missingRequiredSkills": [],
+        "reasons": []
+      },
+      {
+        "title": "Associate SDE",
+        "company": "Hevo Data",
+        "provider": "lever",
+        "score": 76,
+        "eligibility": "needs_verification",
+        "matchingSkills": [
+          "TypeScript",
+          "Python"
+        ],
+        "missingRequiredSkills": [],
+        "reasons": []
+      },
+      {
+        "title": "Associate SDE- Pune",
+        "company": "Hevo Data",
+        "provider": "lever",
+        "score": 71,
+        "eligibility": "needs_verification",
+        "matchingSkills": [
+          "TypeScript",
+          "Python"
+        ],
+        "missingRequiredSkills": [],
+        "reasons": []
+      },
+      {
+        "title": "Software Engineer (Data Engineering)",
+        "company": "Drivetrain",
+        "provider": "lever",
+        "score": 70,
+        "eligibility": "confirmed_conflict",
+        "matchingSkills": [
+          "SQL"
+        ],
+        "missingRequiredSkills": [],
+        "reasons": [
+          {
+            "field": "professionalExperienceYears",
+            "reason": "Employer minimum 1 years exceeds confirmed 0 professional years",
+            "evidence": "- 1-5+ years in a data engineering role(high-growth startup environments highly preferred)."
+          }
+        ]
+      },
+      {
+        "title": "SDE3, Infrastructure Security Engineer (DevSecOps)",
+        "company": "Sarvam AI",
+        "provider": "ashby",
+        "score": 63,
+        "eligibility": "needs_verification",
+        "matchingSkills": [
+          "Python"
+        ],
+        "missingRequiredSkills": [
+          "Kubernetes"
+        ],
+        "reasons": []
+      },
+      {
+        "title": "Engineering Intern – Gen AI for FP&A Platform",
+        "company": "Drivetrain",
+        "provider": "lever",
+        "score": 61,
+        "eligibility": "needs_verification",
+        "matchingSkills": [],
+        "missingRequiredSkills": [],
+        "reasons": []
+      }
+    ],
+    "conflicts": [
+      {
+        "title": "Software Engineer (UI) - Winter Intern",
+        "company": "Rubrik",
+        "score": 88,
+        "reasons": [
+          {
+            "field": "graduationYear",
+            "reason": "Only explicit academic cohort years; dates alone are not graduation requirements",
+            "evidence": "2027 graduates of Circuital branches only"
+          }
+        ]
+      },
+      {
+        "title": "Software Engineer (Data Engineering)",
+        "company": "Drivetrain",
+        "score": 70,
+        "reasons": [
+          {
+            "field": "professionalExperienceYears",
+            "reason": "Employer minimum 1 years exceeds confirmed 0 professional years",
+            "evidence": "- 1-5+ years in a data engineering role(high-growth startup environments highly preferred)."
+          }
+        ]
+      },
+      {
+        "title": "Lead Software Engineer - Full Stack",
+        "company": "Freshworks",
+        "score": 59,
+        "reasons": [
+          {
+            "field": "professionalExperienceYears",
+            "reason": "Employer minimum 5 years exceeds confirmed 0 professional years",
+            "evidence": "Professional Timeline: 5 to 8 years of progressive experience building and scaling software products within fast-paced product engineering teams."
+          }
+        ]
+      },
+      {
+        "title": "Lead Software Engineer - Full Stack",
+        "company": "Freshworks",
+        "score": 59,
+        "reasons": [
+          {
+            "field": "professionalExperienceYears",
+            "reason": "Employer minimum 5 years exceeds confirmed 0 professional years",
+            "evidence": "Professional Timeline: 5 to 8 years of progressive experience building and scaling software products within fast-paced product engineering teams."
+          }
+        ]
+      },
+      {
+        "title": "Senior AI Engineer - Enterprise Agentic Systems",
+        "company": "Rubrik",
+        "score": 58,
+        "reasons": [
+          {
+            "field": "professionalExperienceYears",
+            "reason": "Employer minimum 8 years exceeds confirmed 0 professional years",
+            "evidence": "The ideal candidate combines strong full-stack engineering fundamentals with a systems mindset for reliability and scale, and has spent meaningful hands-on time (1–2 years) building AI-agentified applications not just experimenting with AI tools, but shipping agentic features in production. We are targeting 8+ years of overall software engineering experience; this is flexible for candidates who demonstrate strong depth across full-stack, distributed systems, and applied AI engineering skills dur"
+          }
+        ]
+      }
+    ],
+    "resumeEmbeddingCalls": 1,
+    "jobEmbeddingCalls": 0
+  },
+  "screenshots": [
+    "screenshots/sprint02/01-ranked-matches.png",
+    "screenshots/sprint02/02-preferences.png",
+    "screenshots/sprint02/03-saved-shortlist.png",
+    "screenshots/sprint02/04-conflict-evidence.png",
+    "screenshots/sprint02/05-mobile-matches.png",
+    "screenshots/sprint02/06-rematched-resume.png"
+  ],
+  "browser": {
+    "passed": true,
+    "errors": [],
+    "mobileOverflow": false,
+    "normalFormLogin": true,
+    "resumeRegeneration": true,
+    "originalLinkVerified": true
+  },
+  "embeddingReuse": {
+    "resumeEmbeddingCalls": 2,
+    "newFixtureJobChunks": 1,
+    "existingJobReembeddingCalls": 0
+  },
+  "currentMatches": 61
+}

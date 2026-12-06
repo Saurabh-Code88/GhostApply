@@ -116,6 +116,7 @@ model Job {
   @@unique([userId, source, providerRegion, boardToken, providerJobId], map: "jobs_owner_provider_key")
   @@index([userId, source, createdAt], map: "jobs_owner_source_created_idx")
   @@unique([userId, url], map: "jobs_userid_url_key")
+  @@unique([id,userId], map: "jobs_id_owner_match_key")
   @@index([userId, createdAt], map: "jobs_userid_createdat_idx")
   embedding Unsupported("vector(384)")?
 
@@ -278,4 +279,80 @@ model HuntObservation {
   createdAt DateTime @default(now()) @db.Timestamptz @map("createdat")
   @@id([fetchId,providerJobId])
   @@map("hunt_observations")
+}
+
+// Match Agent uses parameterized pg and SQL-enforced owner composite keys.
+model CandidateMatchPreferences {
+  userId String @id @map("userid")
+  preferences Json @default("{}")
+  revision Int @default(1)
+  updatedAt DateTime @default(now()) @db.Timestamptz @map("updatedat")
+  @@map("candidate_match_preferences")
+}
+model MatchRun {
+  id String @id
+  userId String @map("userid")
+  contextVersion String @map("contextversion")
+  context Json
+  reason String
+  algorithm String
+  status String @default("queued")
+  leaseToken String? @map("leasetoken")
+  leaseUntil DateTime? @db.Timestamptz @map("leaseuntil")
+  attempts Int @default(0)
+  selected Int @default(0)
+  processed Int @default(0)
+  cancelRequested Boolean @default(false) @map("cancelrequested")
+  failureCode String? @map("failurecode")
+  truncated Boolean @default(false)
+  deadlineAt DateTime @default(dbgenerated("now() + interval '15 minutes'")) @db.Timestamptz @map("deadlineat")
+  createdAt DateTime @default(now()) @db.Timestamptz @map("createdat")
+  finishedAt DateTime? @db.Timestamptz @map("finishedat")
+  @@unique([id,userId])
+  @@map("match_runs")
+}
+model MatchRunItem {
+  runId String @map("runid")
+  userId String @map("userid")
+  jobId String @map("jobid")
+  jobHash String @map("jobhash")
+  status String @default("pending")
+  failureCode String? @map("failurecode")
+  @@id([runId,jobId])
+  @@map("match_run_items")
+}
+model JobMatch {
+  id String @id
+  userId String @map("userid")
+  jobId String @map("jobid")
+  contextVersion String @map("contextversion")
+  resumeHash String @map("resumehash")
+  jobHash String @map("jobhash")
+  algorithm String
+  score Decimal? @db.Decimal(5,2)
+  eligibility String
+  explanation Json
+  semanticPending Boolean @default(true) @map("semanticpending")
+  reviewStatus String @default("new") @map("reviewstatus")
+  createdAt DateTime @default(now()) @db.Timestamptz @map("createdat")
+  updatedAt DateTime @default(now()) @db.Timestamptz @map("updatedat")
+  @@unique([userId,jobId,contextVersion,jobHash,algorithm])
+  @@index([userId,contextVersion,eligibility,score(sort: Desc)],map: "job_matches_owner_rank")
+  @@map("job_matches")
+}
+model MatchResumeVector {
+  userId String @map("userid")
+  resumeHash String @map("resumehash")
+  model String
+  processingVersion String @map("processingversion")
+  embedding Unsupported("vector(384)")
+  createdAt DateTime @default(now()) @db.Timestamptz @map("createdat")
+  @@id([userId,resumeHash,model,processingVersion])
+  @@map("match_resume_vectors")
+}
+model MatchHuntReceipt {
+  huntId String @id @map("huntid")
+  userId String @map("userid")
+  enqueuedAt DateTime @default(now()) @db.Timestamptz @map("enqueuedat")
+  @@map("match_hunt_receipts")
 }

@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-12-06T00:01:19.829Z",
+  "identity": {
+    "project": "ghostapply-v4-personal",
+    "container": "ghostapply-v4-personal-postgres",
+    "volume": "ghostapply_v4_personal_data",
+    "database": "ghostapply_v4_personal",
+    "owner": "ghostapply_v4",
+    "port": 5434
+  },
+  "verified": true,
+  "migrations": 9,
+  "volumeDesignation": "Explicitly designated external personal v4 volume; original historical Compose creation label is not used as permission to select other resources",
+  "v3Touched": false,
+  "backup": {
+    "relativePath": ".cache/v4-backups/personal-v4-pre-sprint02-1796515279833.dump",
+    "bytes": 1018609,
+    "sha256": "f2ca200071b119ba9e812b28d7fecf609093dce06c38fbe889a23d954b5b9c09",
+    "archiveDirectoryValidated": true,
+    "containsPrivateData": true,
+    "committable": false
+  }
+}

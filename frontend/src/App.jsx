@@ -4,6 +4,8 @@ import AuthForm from './components/AuthForm.jsx'
 import JobsWorkspace from './components/JobsWorkspace.jsx'
 import AskWorkspace from './components/AskWorkspace.jsx'
 import ResumeWorkspace from './components/ResumeWorkspace.jsx'
+import MatchesWorkspace from './components/MatchesWorkspace.jsx'
+import './styles/matches.css'
 import AppShell from './components/AppShell.jsx'
 import Overview from './components/Overview.jsx'
 import {LoadingState} from './components/ui.jsx'
@@ -19,6 +21,7 @@ function Workspace({session,onLogout}){
   {view==='jobs'&&<JobsWorkspace onComplete={refresh} token={session.token} onUnauthorized={onLogout} revision={revision} fetcher={fetcher} knowledge={knowledge} onAsk={seed=>{setAskSeed(seed);setView('ask')}}/>}
   {view==='ask'&&<AskWorkspace token={session.token} onUnauthorized={onLogout} knowledge={knowledge} initial={askSeed}/>}
   {view==='resume'&&<ResumeWorkspace token={session.token} onUnauthorized={onLogout}/>}
+  {view==='matches'&&<MatchesWorkspace token={session.token} onUnauthorized={onLogout}/>}
  </AppShell>
 }
 
