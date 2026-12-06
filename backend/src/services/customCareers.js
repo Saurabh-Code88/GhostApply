@@ -13,6 +13,7 @@ export function normalizeStructuredJob(raw,source){
  const id=typeof raw.identifier?.value==='string'?raw.identifier.value:createHash('sha256').update(hosted).digest('hex')
  const job=normalizePublicJob({id,title:raw.title,description:raw.description,company:raw.hiringOrganization?.name,location:readable.join(' | '),country:countries[0]??null,workplaceType:remote?'remote':'unknown',employmentType:[raw.employmentType].flat().filter(v=>typeof v==='string').join(' '),postedAt:raw.datePosted,hostedUrl:hosted,applicationUrl:typeof raw.applicationUrl==='string'?new URL(raw.applicationUrl,hosted).href:null},{...source,provider:'custom'})
  if(raw.validThrough&&Number.isFinite(Date.parse(raw.validThrough))&&Date.parse(raw.validThrough)<Date.now())job.relevant=false
+ if(raw.applicationMethod)job.providerMetadata.applicationMethod=raw.applicationMethod
  return job
 }
 export function createCustomCareers(options={}){return {provider:'custom',parseSupportedUrl:()=>null,retrieve:async sources=>{

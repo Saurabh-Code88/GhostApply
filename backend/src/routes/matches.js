@@ -8,7 +8,7 @@ export function createMatchesRouter(service,enabled){
  router.get('/preferences',asyncRoute(async(req,res)=>res.json(await service().preferences(req.user.userId))))
  router.put('/preferences',asyncRoute(async(req,res)=>res.json(await service().preferences(req.user.userId,req.body))))
  router.get('/',asyncRoute(async(req,res)=>{
-  if(Object.keys(req.query).some(k=>!['page','category'].includes(k))||req.query.page!==undefined&&!/^[1-9]\d{0,3}$/.test(req.query.page)||req.query.category&&!['all','strong','compatible','needs_verification','confirmed_conflict','saved'].includes(req.query.category))throw new HttpError(400,'INVALID_MATCH_FILTER','Use supported match categories and page')
+  if(Object.keys(req.query).some(k=>!['page','category'].includes(k))||req.query.page!==undefined&&!/^[1-9]\d{0,3}$/.test(req.query.page)||req.query.category&&!['all','strong','compatible','needs_verification','confirmed_conflict','promising','unsuitable','saved'].includes(req.query.category))throw new HttpError(400,'INVALID_MATCH_FILTER','Use supported match categories and page')
   res.json(await service().list(req.user.userId,{page:Number(req.query.page??1),category:req.query.category??'all'}))
  }))
  router.post('/runs',asyncRoute(async(req,res)=>{if(req.body&&Object.keys(req.body).length)throw new HttpError(400,'INVALID_MATCH_REQUEST','No job IDs or owner overrides are accepted');res.status(202).json(await service().enqueue(req.user.userId))}))

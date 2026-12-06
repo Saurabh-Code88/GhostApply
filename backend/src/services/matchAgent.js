@@ -4,10 +4,12 @@ import {createRagEmbeddings,validateUnitVector} from './ragEmbeddings.js'
 import {scoreMatch,MATCH_ALGORITHM,versionHash} from './matchScoring.js'
 import {validateMatchPreferences} from './matchPreferences.js'
 import {HttpError} from '../utils/httpError.js'
+import {createRoleClassifier} from './roleIntelligence.js'
 const parseVector=v=>typeof v==='string'?JSON.parse(v):v
 export function cosine(a,b){if(!Array.isArray(a)||!Array.isArray(b)||a.length!==384||b.length!==384||a.some(v=>!Number.isFinite(v))||b.some(v=>!Number.isFinite(v)))throw Error('INVALID_VECTOR');const dot=a.reduce((s,v,i)=>s+v*b[i],0),norm=Math.sqrt(a.reduce((s,v)=>s+v*v,0)*b.reduce((s,v)=>s+v*v,0));return norm?Math.max(-1,Math.min(1,dot/norm)):0}
 export function createMatchAgent({pool,config=ragConfig(),store=createMatchStore(pool,config),embeddings=createRagEmbeddings({config,lowPriority:true}),logger=console}={}){
  let running=null,stopped=false,generation=0,recoveryTimer
+ const classifyRole= createRoleClassifier(embeddings)
  const context=async owner=>{const data=await store.context(owner),resumeHash=versionHash(data.resume),snapshot={profile:data.profile,preferences:validateMatchPreferences(data.preferences),resumeHash,model:config.model,processingVersion:config.processingVersion};return {...data,resumeHash,snapshot,algorithm:MATCH_ALGORITHM,version:versionHash({...snapshot,algorithm:MATCH_ALGORITHM})}}
  const ready=async()=>{if(!await store.available())throw new HttpError(503,'MATCH_MIGRATION_REQUIRED','Match Agent requires the separately approved local database migration')}
  async function work(){
@@ -34,7 +36,7 @@ export function createMatchAgent({pool,config=ragConfig(),store=createMatchStore
         vector=validateUnitVector(await embeddings.embed(text))
         await store.saveResumeVector(run.userid,current.resumeHash,vector)
        }
-       const result=scoreMatch(job,current.profile,current.preferences,indexed?cosine(parseVector(vector),parseVector(job.vector)):null)
+       const result=scoreMatch(job,current.profile,current.preferences,indexed?cosine(parseVector(vector),parseVector(job.vector)):null,await classifyRole(job))
        if(result.semanticPending)waiting=true
        if(!await store.save(c,run,job,result))break
        await c.query("UPDATE match_runs SET leaseuntil=now()+interval '120 seconds' WHERE id=$1 AND leasetoken=$2 AND status='running'",[run.id,run.token])

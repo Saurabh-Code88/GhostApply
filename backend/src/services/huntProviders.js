@@ -19,7 +19,7 @@ export function createHuntProviders(options={}){
    const factory={greenhouse:createGreenhouse,lever:createLever,ashby:createAshby,smartrecruiters:createSmartRecruiters,custom:createCustomCareers}[source.provider]
    const controller=new AbortController(),started=Date.now(),timer=setTimeout(()=>controller.abort(),sourceBudget)
    try{
-    const adapter=factory({...options,concurrency:1,sourceSignal:signal?AbortSignal.any([signal,controller.signal]):controller.signal})
+    const adapter=factory({...options,...(source.provider!=='custom'&&options.apiRequest?{request:options.apiRequest}:{}),concurrency:1,sourceSignal:signal?AbortSignal.any([signal,controller.signal]):controller.signal})
     let [result]=await adapter.retrieve([{token:source.boardtoken??source.token,region:source.region,name:source.label??source.name??undefined,sourceurl:source.sourceurl??source.sourceUrl,verifiedEmployer:source.provenance==='legacy_configured_catalog'}])
     if(controller.signal.aborted||Date.now()-started>=sourceBudget)result={...result,status:'failed',jobs:[],error:{code:'TIMEOUT',message:'Source execution budget exceeded'},snapshot:{...result.snapshot,enumerationComplete:false,budgetFailure:'DURATION'}}
     return standardizeFetch(source,result)

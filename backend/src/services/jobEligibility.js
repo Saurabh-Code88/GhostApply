@@ -1,19 +1,15 @@
 import { reviewExperience, reviewLocation } from '../utils/jobClassification.js'
-import { classifyRole } from '../utils/jobDocument.js'
+import {classifyRoleFamily} from './roleIntelligence.js'
 // Read-time interpretation only: persisted documents/hashes and adapter versions
 // remain unchanged. Incidental technology mentions in descriptions are not roles.
 export function reviewRole(job) {
- const title=job.title||''
- if(/\b(?:sales|gtm|marketing|recruiter|account executive|product manager|business development|artist|designer|compliance)\b/i.test(title))return 'unknown'
- if(/\b(?:qa|quality assurance|sdet|test(?:ing)?|automation\s*(?:&|and)\s*quality)\b/i.test(title))return 'qa'
- if(/\b(?:engineer(?:ing)?|develop(?:er|ment)|intern|research(?:er| scientist)?|scientist)\b/i.test(title)&&/\b(?:ai|ml|machine learning|artificial intelligence|gen[ -]?ai|generative ai|llms?|rag)\b/i.test(title)&&! /\b(?:qa|quality assurance|sdet|test(?:ing)?)\b/i.test(title))return 'ai_ml'
- return classifyRole(title,job.department??job.providerMetadata?.team??'unknown')
+ return classifyRoleFamily(job).primary
 }
 export function reviewRoles(job) {
  const primary=reviewRole(job)
  if(primary==='unknown')return ['unknown']
  if(primary==='qa')return ['qa']
- return [...new Set([primary,classifyRole(job.title||'',job.department??job.providerMetadata?.team??'')])].filter(r=>r!=='unknown')
+ return classifyRoleFamily(job).families
 }
 
 const locationText=value=>String(value||'').toLowerCase().replace(/bangalore/g,'bengaluru').replace(/gurgaon/g,'gurugram')
@@ -40,6 +36,8 @@ export function reviewEligibility(job) {
  if(storedIndiaRemote&&review.remote&&['india','india_remote'].includes(review.geography))review.geography='india_remote'
  if(review.remote&&review.geography==='india')review.geography='india_remote'
  review.geographicConflict=Boolean(storedIndiaRemote&&['other','unknown'].includes(review.geography))
+ const foreignInPerson=/\bcollaborate in[ -]person\b[^.!?\n]{0,80}\bin\s+(?:san jose|san francisco|new york|london)\b/i.test(job.description||'')
+ if(['india','india_remote'].includes(review.geography)&&foreignInPerson)review.geographicConflict=true
  review.locationEvidence={structuredWorkplace:structured,textualWorkplace:textual,storedGeography:job.locationEligibility??'unknown',textualGeography:reviewLocation(job.location,job.description).geography}
  // Structured adapter geography can restrict a textual inference; never promote unknown.
  if(job.provider&&job.provider!=='greenhouse'&&['unknown','other'].includes(job.locationEligibility))review.geography=job.locationEligibility

@@ -4,7 +4,7 @@ import {reviewRole} from './jobEligibility.js'
 import {publicCareerUrl} from './careerTransport.js'
 import {decodeHTML} from 'entities'
 export function normalizePublicJob(raw,source){
- const text=(v,max=200000)=>{if(v===undefined||v===null)return '';if(typeof v!=='string'||v.length>max)throw Error('INVALID_RECORD');return /<\/?(?:p|div|section|ul|li|br|a|strong|h[1-6]|span|script|style|iframe|svg|img|b|i|code|pre)\b/i.test(v)?htmlToText(v):decodeHTML(v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').trim()}
+ const text=(v,max=200000)=>{if(v===undefined||v===null)return '';if(typeof v!=='string'||v.length>max)throw Error('INVALID_RECORD');const decoded=decodeHTML(v);return /<\/?(?:p|div|section|ul|li|br|a|strong|h[1-6]|span|script|style|iframe|svg|img|b|i|code|pre)\b/i.test(decoded)?htmlToText(v):decoded.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').trim()}
  const title=text(raw.title,1000),description=text(raw.description),company=text(raw.company??source.name??source.label,200)||null
  if(!title||!description||typeof raw.id!=='string'||!raw.id||raw.id.length>200)throw Error('INVALID_RECORD')
  const evidenceUrl=value=>{publicCareerUrl(value);return new URL(value).href}

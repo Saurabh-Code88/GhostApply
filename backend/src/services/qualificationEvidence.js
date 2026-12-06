@@ -1,7 +1,7 @@
 import { skillsIn } from './queryIntent.js'
 
 
-const preferred = /\b(?:prefer(?:red|ably)?|good[ -]to[ -]have|nice[ -]to[ -]have|bonus|optional|ideally)\b/i
+const preferred = /\b(?:prefer(?:red|ably)?|good[ -]to[ -]have|nice[ -]to[ -]have|bonus|optional|ideally|added advantage|a (?:strong )?plus)\b/i
 const required = /^(?:required|requirements?|mandatory|must[ -]have|minimum(?: eligibility| qualifications?| criteria)?|essential)\b|\b(?:required|mandatory|a must)[.!)]?$|\bmust (?:have|be|know|possess|demonstrate)\b|\brequired for (?:this|the) (?:role|position)\b|\bapply only if\b/i
 
 // Read-only, deliberately conservative. Stored section labels can span several
@@ -13,14 +13,15 @@ export function qualificationClauses(text,{completeSource=false,eligibilityOnly=
   const facts=[],seen=new Set(); let section='unknown'
   for (const raw of text.split(/\n/)) {
     const line=raw.trim(); if(!line)continue
-    const heading=line.replace(/^[-*•]+\s*/,'').replace(/[\s*_:\u003f]+$/,'').trim()
+    const heading=line.replace(/^[^\p{L}\p{N}]+/u,'').replace(/^\d+[.)]\s*/,'').replace(/[\s*_:\u003f]+$/,'').trim()
     if(/^(?:what it takes|what (?:you bring|we(?:'|\u2019)?re looking for|we are looking for)|who you are|your (?:skills and experience|qualifications)|basic qualifications|eligibility(?: criteria)?|skills required|required skills and qualifications)$/i.test(heading)){section='required';continue}
     if(/^(?:even better if you have|what would be a bonus)$/i.test(heading)){section='preferred';continue}
     if(/^(?:your (?:role|responsibilities)|what you will do|the role|key responsibilities|about the role)$/i.test(heading)){section='responsibility';continue}
     if(/^(?:testimonials?|(?:hear|learn) from (?:our )?(?:former )?interns?|intern (?:stories|experiences)|why .+\??|our culture|perks(?: and benefits)?|equal opportunit(?:y|ies)|life as an intern.*|don't take our word.*|our past interns.*|what you(?:'|\u2019)?ll gain|what we value|inclusion @.*|join us in securing.*|our technology)$/i.test(heading)){section='boilerplate';continue}
     if(/^(?:preferred(?: qualifications?| skills?| requirements?)?|good[ -]to[ -]have|nice[ -]to[ -]have|bonus(?: qualifications?)?)$/i.test(heading)){section='preferred';continue}
-    if(/^(?:required(?: qualifications?| skills?)?|requirements?|minimum(?: eligibility| qualifications?| criteria| requirements?){0,2}|must[ -]have)$/i.test(heading)){section='required';continue}
+    if(/^(?:required(?: qualifications?| (?:technical )?skills?(?: sets?)?)?|qualifications|eligibility(?:\s*(?:&|and)\s*experience)?|key skills|skills?\s*(?:&|and)\s*experience|requirements?|minimum(?: eligibility| qualifications?| criteria| requirements?){0,2}|must[ -]have)$/i.test(heading)){section='required';continue}
     if(/^(?:responsibilities|what you(?:\u2019|')?ll do)$/i.test(heading)){section='responsibility';continue}
+    if(/^(?:what we use|our tech(?:nology)? stack|tech(?:nology)? stack|technologies we use)$/i.test(heading)){section='unknown';continue}
     if(line.length<90&&/^(?:about (?:us|(?:the )?company)|our (?:company|mission)|benefits)/i.test(heading)){section='company';continue}
     if(line.length<90&&/^(?:about (?:you|the job)|join us)/i.test(heading)){section='unknown';continue}
     if(/^about [^.!?]{1,65}$/i.test(heading)){section='unknown';continue}

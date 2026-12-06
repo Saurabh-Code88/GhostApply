@@ -1,4 +1,5 @@
 import CareerImport from './CareerImport.jsx'
+import QueryDiscovery from './QueryDiscovery.jsx'
 import {useCallback,useEffect,useRef,useState} from 'react'
 import {apiRequest} from '../api.js'
 import {dateTime,human} from '../presentation.js'
@@ -39,6 +40,7 @@ export default function CompanyWatchlist({token,onUnauthorized,onComplete,onSour
    <button className="button primary" disabled={busy||!candidate||(detection?.requiresConfirmation&&!confirmed)}>Add source</button>
   </form>
   {detection&&<Notice title={'Detection: '+detection.status}>{detection.message||'Confidence: '+detection.confidence}{!!detection.candidates?.length&&<><label>Resolved recruitment source<select value={candidate} onChange={e=>{setCandidate(e.target.value);setConfirmed(false)}}><option value="">Select a source</option>{detection.candidates.map(c=><option key={c.source.key} value={c.source.key}>{c.source.provider} / {c.source.region} / {c.source.token}</option>)}</select></label>{detection.requiresConfirmation&&<label><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/>I reviewed and confirm this uncertain or ambiguous source</label>}<details><summary>Supporting detection evidence</summary>{detection.evidence.map((e,i)=><p key={i} className="caption">{e.method}: {e.url}</p>)}</details><p className="caption">Detection does not verify current vacancies. Validate the saved source before hunting.</p></>}</Notice>}
+  <QueryDiscovery token={token} enabled={enabled} onSaved={async()=>{await load();onComplete?.()}} onError={failure}/>
   <CareerImport token={token} onSaved={load} onError={failure}/>
   <details><summary>Accepted board URL examples</summary><p>https://boards.greenhouse.io/company<br/>https://jobs.lever.co/company<br/>https://jobs.eu.lever.co/company<br/>https://jobs.ashbyhq.com/company</p><p>A board token or your label does not verify the employer's legal identity.</p></details>
   {validation&&<Notice title={'Validation: '+validation.status}>{validation.identity.provider} / {validation.identity.region} / {validation.identity.token} · {validation.counts.retrieved} retrieved{validation.error&&' · '+(advice[validation.error.code]||validation.error.message)}</Notice>}

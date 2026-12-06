@@ -18,9 +18,9 @@ test('genuine zero-experience positive retains a high role/skill score without m
 test('one/two-year professional requirements cannot be overridden by perfect semantic similarity',()=>{
  for(const years of [1,2,5]){const r=scoreMatch({...job,description:'Required qualifications:\nMinimum '+years+' years of professional software experience required.'},profile,prefs,1);assert.equal(r.eligibility,'confirmed_conflict');assert.equal(r.strong,false);assert.ok(r.conflicts.some(c=>c.field==='professionalExperienceYears'))}
 })
-test('explicitly flexible experience targets remain verification checks, not invented mandatory thresholds',()=>{
+test('flexible tenure stays uncertain but cannot make an explicitly senior title fresher-compatible',()=>{
  const r=scoreMatch({...job,title:'Senior AI Engineer',description:'Required qualifications:\nWe are targeting 8+ years of overall software engineering experience; this is flexible for equivalent candidates.'},profile,prefs,1)
- assert.equal(r.eligibility,'needs_verification');assert.equal(r.strong,false)
+ assert.equal(r.eligibility,'confirmed_conflict');assert.equal(r.strong,false);assert.ok(r.conflicts.some(c=>c.field==='careerLevel'));assert.ok(!r.conflicts.some(c=>c.field==='professionalExperienceYears'))
 })
 test('graduation and same-scale academic conflicts remain distinct evidence-backed hard exclusions',()=>{
  const r=scoreMatch({...job,description:'Required qualifications:\n2027 graduates only.\nCGPA at least 8 out of 10 required.'},{confirmed:{...profile.confirmed,cgpa:{value:7,scale:10}}},prefs,1)
