@@ -457,3 +457,96 @@ model ApplicationPackageEdit {
   @@id([packageId,revision])
   @@map("application_package_edits")
 }
+
+model ApplicationTracker {
+  id String @id
+  userId String @map("userid")
+  jobId String @map("jobid")
+  status String @default("discovered")
+  packageId String? @map("packageid")
+  resumeId String? @map("resumeid")
+  resumeHash String? @map("resumehash")
+  notes String @default("")
+  contacts Json @default("[]")
+  appliedAt DateTime? @db.Timestamptz @map("appliedat")
+  interviewAt DateTime? @db.Timestamptz @map("interviewat")
+  followupAt DateTime? @db.Timestamptz @map("followupat")
+  revision Int @default(1)
+  createdAt DateTime @default(now()) @db.Timestamptz @map("createdat")
+  updatedAt DateTime @default(now()) @db.Timestamptz @map("updatedat")
+  @@unique([userId,jobId])
+  @@unique([id,userId])
+  @@index([userId,updatedAt(sort: Desc)],map:"tracker_owner_updated")
+  @@index([followupAt,interviewAt],map:"tracker_reminders")
+  @@map("application_tracker")
+}
+
+model ApplicationTrackerEvent {
+  id String @id
+  trackerId String @map("trackerid")
+  userId String @map("userid")
+  fromStatus String? @map("fromstatus")
+  toStatus String @map("tostatus")
+  kind String
+  details Json @default("{}")
+  createdAt DateTime @default(now()) @db.Timestamptz @map("createdat")
+  @@map("application_tracker_events")
+}
+
+model AutomationSettings {
+  userId String @id @map("userid")
+  config Json
+  enabled Boolean @default(false)
+  consentAt DateTime? @db.Timestamptz @map("consentat")
+  nextAt DateTime? @db.Timestamptz @map("nextat")
+  revision Int @default(1)
+  triggerId String? @unique @map("triggerid")
+  triggerHash String? @map("triggerhash")
+  updatedAt DateTime @default(now()) @db.Timestamptz @map("updatedat")
+  @@map("automation_settings")
+}
+
+model WorkflowRun {
+  id String @id
+  userId String @map("userid")
+  triggerKey String @map("triggerkey")
+  trigger String
+  config Json
+  stage String @default("hunt")
+  status String @default("queued")
+  huntId String? @map("huntid")
+  matchId String? @map("matchid")
+  researchId String? @map("researchid")
+  preparationId String? @map("preparationid")
+  selected Json @default("[]")
+  counters Json @default("{}")
+  cancelRequested Boolean @default(false) @map("cancelrequested")
+  leaseToken String? @map("leasetoken")
+  leaseUntil DateTime? @db.Timestamptz @map("leaseuntil")
+  failureCode String? @map("failurecode")
+  attempts Int @default(0)
+  stageAttempts Int @default(0) @map("stageattempts")
+  createdAt DateTime @default(now()) @db.Timestamptz @map("createdat")
+  updatedAt DateTime @default(now()) @db.Timestamptz @map("updatedat")
+  deadlineAt DateTime @default(dbgenerated("(now() + '00:30:00'::interval)")) @db.Timestamptz @map("deadlineat")
+  finishedAt DateTime? @db.Timestamptz @map("finishedat")
+  @@unique([userId,triggerKey])
+  @@index([userId,createdAt(sort: Desc)],map:"workflow_owner_recent")
+  @@map("workflow_runs")
+}
+
+model AgentNotification {
+  id String @id
+  userId String @map("userid")
+  eventKey String @map("eventkey")
+  kind String
+  title String
+  target String
+  entityId String? @map("entityid")
+  details Json @default("{}")
+  readAt DateTime? @db.Timestamptz @map("readat")
+  createdAt DateTime @default(now()) @db.Timestamptz @map("createdat")
+  @@unique([userId,eventKey])
+  @@index([userId,createdAt(sort: Desc)],map:"notifications_owner_recent")
+  @@map("agent_notifications")
+}

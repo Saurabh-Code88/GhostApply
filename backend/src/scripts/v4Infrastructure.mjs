@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url'
 import dotenv from 'dotenv'
 import pg from 'pg'
 const exec=promisify(execFile),command=process.argv[2],root=new URL('../../',import.meta.url)
-const phase=process.argv.includes('--sprint03')?'03':'02'
+const phase=process.argv.includes('--sprint04')?'04':process.argv.includes('--sprint03')?'03':'02'
 if(!['verify','backup'].includes(command))throw Error('Use verify or backup; this tool does not mutate infrastructure or apply migrations')
 const env=dotenv.parse(await readFile(new URL('.env.v4.local',root),'utf8')),url=new URL(env.DATABASE_URL)
 if(url.hostname!=='127.0.0.1'||url.port!=='5434'||url.pathname!=='/ghostapply_v4_personal'||url.username!=='ghostapply_v4')throw Error('Personal v4 database identity mismatch')

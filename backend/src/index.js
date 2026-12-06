@@ -26,6 +26,7 @@ export async function startServer({ env = process.env, loadDatabase = () => impo
       http.once('error', reject)
     })
     const close = async () => {
+      await app.locals.workflowService?.close()
       await app.locals.huntService?.close()
       await app.locals.preparationService?.close()
       await app.locals.matchService?.close()

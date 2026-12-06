@@ -1,0 +1,42 @@
+{
+  "checkedAt": "2026-12-06T03:27:11.393Z",
+  "passed": false,
+  "checks": [
+    "Restored historical snapshot and additive Tracker/Workflow Agent migration preserve every existing table value, embedding and index definition",
+    "Explicit schedule consent is required; default recurrence remains disabled and source budgets are owner-scoped",
+    "Hunt -> delayed real MiniLM indexing -> Match -> compatible selection -> Research -> Prepare -> review queue completes despite an independent source failure; unknown/conflicting jobs are excluded",
+    "Human package approval, explicit manual application, dates, contacts and immutable event history work without rewriting legacy job/application history; reminders and notification read state persist",
+    "Tracker, workflow, notification, package and source relationships reject cross-owner access",
+    "Controlled mocked refetch preserves identities, chunks/embedding bytes, user-edited packages and advanced tracker status; confirmed company research is cached",
+    "Restarted orchestrator recovers an expired durable execution lease with idempotent downstream records",
+    "Active workflow cancellation reaches the provider transport and cannot advance to preparation",
+    "Daily schedule coalesces fourteen missed days to one zero-result run, rejects duplicate triggers, honors disablement and scopes/rotates external trigger credentials"
+  ],
+  "resources": {
+    "created": [
+      "ghostapply-sprint04-1796527631393-network",
+      "ghostapply-sprint04-1796527631393-data",
+      "ghostapply-sprint04-1796527631393-postgres"
+    ],
+    "removed": [
+      "ghostapply-sprint04-1796527631393-postgres",
+      "ghostapply-sprint04-1796527631393-data",
+      "ghostapply-sprint04-1796527631393-network"
+    ]
+  },
+  "liveEmployerRequests": 0,
+  "paidLlmCalls": 0,
+  "migration": {
+    "name": "20261210000000_tracker_orchestration",
+    "tablesPreserved": 25,
+    "oldIndexesPreserved": 59,
+    "matching": true
+  },
+  "screenshots": [
+    "screenshots/sprint04/01-daily-review.png",
+    "screenshots/sprint04/02-automation-preferences.png"
+  ],
+  "failure": {
+    "code": "TimeoutError"
+  }
+}

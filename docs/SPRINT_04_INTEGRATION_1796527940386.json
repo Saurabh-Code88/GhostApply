@@ -1,0 +1,74 @@
+{
+  "checkedAt": "2026-12-06T03:32:20.386Z",
+  "passed": true,
+  "checks": [
+    "Restored historical snapshot and additive Tracker/Workflow Agent migration preserve every existing table value, embedding and index definition",
+    "Explicit schedule consent is required; default recurrence remains disabled and source budgets are owner-scoped",
+    "Hunt -> delayed real MiniLM indexing -> Match -> compatible selection -> Research -> Prepare -> review queue completes despite an independent source failure; unknown/conflicting jobs are excluded",
+    "Human package approval, explicit manual application, dates, contacts and immutable event history work without rewriting legacy job/application history; reminders and notification read state persist",
+    "Tracker, workflow, notification, package and source relationships reject cross-owner access",
+    "Controlled mocked refetch preserves identities, chunks/embedding bytes, user-edited packages and advanced tracker status; confirmed company research is cached",
+    "Restarted orchestrator recovers an expired durable execution lease with idempotent downstream records",
+    "Active workflow cancellation reaches the provider transport and cannot advance to preparation",
+    "Daily schedule coalesces fourteen missed days to one zero-result run, rejects duplicate triggers, honors disablement and scopes/rotates external trigger credentials",
+    "Actual browser runs the workflow, displays disabled schedule and daily review, edits manual tracker status/notes, views Kanban/list/history, and opens the original link without changing submission status at desktop/mobile widths",
+    "Rate-limited sources fail honestly without automated repeated retry or application preparation"
+  ],
+  "resources": {
+    "created": [
+      "ghostapply-sprint04-1796527940386-network",
+      "ghostapply-sprint04-1796527940386-data",
+      "ghostapply-sprint04-1796527940386-postgres"
+    ],
+    "removed": [
+      "ghostapply-sprint04-1796527940386-postgres",
+      "ghostapply-sprint04-1796527940386-data",
+      "ghostapply-sprint04-1796527940386-network"
+    ]
+  },
+  "liveEmployerRequests": 0,
+  "paidLlmCalls": 0,
+  "migration": {
+    "name": "20261210000000_tracker_orchestration",
+    "tablesPreserved": 25,
+    "oldIndexesPreserved": 59,
+    "matching": true
+  },
+  "screenshots": [
+    "screenshots/sprint04/01-daily-review.png",
+    "screenshots/sprint04/02-automation-preferences.png",
+    "screenshots/sprint04/03-tracker-kanban.png",
+    "screenshots/sprint04/04-tracker-list.png",
+    "screenshots/sprint04/05-mobile-tracker.png"
+  ],
+  "workflow": {
+    "firstRun": {
+      "status": "partial",
+      "counters": {
+        "partial": true,
+        "selected": 1,
+        "newVacancies": 3,
+        "failedSources": 1,
+        "contextVersion": "5da05bf01c1358ba872a6cc456dd03160811c64692f424582c5d42693252c744",
+        "researchedJobs": 1,
+        "companiesChecked": 2,
+        "preparedPackages": 1,
+        "updatedVacancies": 0,
+        "compatibleMatches": 1,
+        "needsVerification": 1,
+        "successfulSources": 1,
+        "confirmedConflicts": 1,
+        "researchedCompanies": 0
+      }
+    },
+    "applicationStatus": "interview",
+    "companyFetches": 1,
+    "originalHistoricalDataAndEmbeddingFingerprint": "69b0cfd1f2cbdd8218556ceb809e9350cfad5a43a19b785630ff775d771683c3",
+    "originalResumePreserved": true,
+    "packages": 3,
+    "browserErrors": [],
+    "liveEmployerRequests": 0,
+    "paidLlmRequests": 0,
+    "personalMigrationApplied": false
+  }
+}

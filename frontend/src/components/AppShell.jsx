@@ -1,7 +1,7 @@
 import {useRef,useState} from 'react'
 import {Brand,Icon} from './ui.jsx'
 import {initials} from '../presentation.js'
-const destinations=[['overview','grid','Overview'],['jobs','jobs','Discover Jobs'],['matches','jobs','Matches'],['research','search','Research'],['applications','file','Applications'],['ask','spark','Ask AI'],['resume','file','My Resume']]
+const destinations=[['overview','grid','Overview'],['jobs','jobs','Discover Jobs'],['matches','jobs','Matches'],['research','search','Research'],['applications','file','Applications'],['tracker','jobs','Tracker'],['automation','clock','Daily review'],['ask','spark','Ask AI'],['resume','file','My Resume']]
 export default function AppShell({view,onNavigate,user,onLogout,children}){
  const [collapsed,setCollapsed]=useState(false),drawer=useRef(null),main=useRef(null)
  function navigate(next){onNavigate(next);drawer.current?.close();requestAnimationFrame(()=>main.current?.focus())}

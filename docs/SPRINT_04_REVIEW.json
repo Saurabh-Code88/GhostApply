@@ -1,0 +1,81 @@
+{
+  "checkedAt": "2026-12-06T13:13:41.970Z",
+  "branch": "feature/ghostapply-v4-agentic",
+  "sprint03Checkpoint": "cd94b6a419631d69248a189e0095ccaaa2af16c6",
+  "reviewedPaths": 37,
+  "stagedFiles": 0,
+  "privateAndWhitespaceIssues": [],
+  "diffCheck": true,
+  "backendTests": 407,
+  "backendPassed": true,
+  "frontendTests": 15,
+  "browserChecks": 40,
+  "browserErrors": [],
+  "integrationPassed": true,
+  "integrationGroups": 11,
+  "disposableCleanup": true,
+  "personalSprint04MigrationApplied": true,
+  "productionAccess": false,
+  "pushed": false,
+  "passed": true,
+  "resourceLedger": [
+    {
+      "report": "SPRINT_04_INTEGRATION_1796525458427.json",
+      "passed": false,
+      "created": 3,
+      "removed": 3,
+      "clean": true
+    },
+    {
+      "report": "SPRINT_04_INTEGRATION_1796527003007.json",
+      "passed": false,
+      "created": 3,
+      "removed": 3,
+      "clean": true
+    },
+    {
+      "report": "SPRINT_04_INTEGRATION_1796527136202.json",
+      "passed": false,
+      "created": 3,
+      "removed": 3,
+      "clean": true
+    },
+    {
+      "report": "SPRINT_04_INTEGRATION_1796527281731.json",
+      "passed": false,
+      "created": 3,
+      "removed": 3,
+      "clean": true
+    },
+    {
+      "report": "SPRINT_04_INTEGRATION_1796527468420.json",
+      "passed": false,
+      "created": 3,
+      "removed": 3,
+      "clean": true
+    },
+    {
+      "report": "SPRINT_04_INTEGRATION_1796527631393.json",
+      "passed": false,
+      "created": 3,
+      "removed": 3,
+      "clean": true
+    },
+    {
+      "report": "SPRINT_04_INTEGRATION_1796527775688.json",
+      "passed": true,
+      "created": 3,
+      "removed": 3,
+      "clean": true
+    },
+    {
+      "report": "SPRINT_04_INTEGRATION_1796527940386.json",
+      "passed": true,
+      "created": 3,
+      "removed": 3,
+      "clean": true
+    }
+  ],
+  "totalDisposableResourcesCreated": 24,
+  "totalDisposableResourcesRemoved": 24
+}

@@ -6,6 +6,8 @@ import AskWorkspace from './components/AskWorkspace.jsx'
 import ResumeWorkspace from './components/ResumeWorkspace.jsx'
 import MatchesWorkspace from './components/MatchesWorkspace.jsx'
 import PreparationWorkspace from './components/PreparationWorkspace.jsx'
+import WorkflowWorkspace from './components/WorkflowWorkspace.jsx'
+import './styles/workflow.css'
 import './styles/preparation.css'
 import './styles/matches.css'
 import AppShell from './components/AppShell.jsx'
@@ -26,6 +28,7 @@ function Workspace({session,onLogout}){
   {view==='resume'&&<ResumeWorkspace token={session.token} onUnauthorized={onLogout}/>}
   {view==='matches'&&<MatchesWorkspace token={session.token} onUnauthorized={onLogout} onResearch={id=>{setPreparationSeed(id);setView('research')}} onPrepare={id=>{setPreparationSeed(id);setView('applications')}}/>}
   {['research','applications'].includes(view)&&<PreparationWorkspace key={view} token={session.token} onUnauthorized={onLogout} mode={view} initialJobId={preparationSeed}/>}
+  {['automation','tracker'].includes(view)&&<WorkflowWorkspace key={view} token={session.token} onUnauthorized={onLogout} mode={view} onNavigate={setView}/>}
  </AppShell>
 }
 

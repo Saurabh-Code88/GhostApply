@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-12-06T13:11:55.993Z",
+  "identity": {
+    "project": "ghostapply-v4-personal",
+    "container": "ghostapply-v4-personal-postgres",
+    "volume": "ghostapply_v4_personal_data",
+    "database": "ghostapply_v4_personal",
+    "owner": "ghostapply_v4",
+    "port": 5434
+  },
+  "verified": true,
+  "migrations": 11,
+  "volumeDesignation": "Explicitly designated external personal v4 volume; original historical Compose creation label is not used as permission to select other resources",
+  "v3Touched": false
+}

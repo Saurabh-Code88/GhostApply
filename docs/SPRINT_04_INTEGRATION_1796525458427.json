@@ -1,0 +1,31 @@
+{
+  "checkedAt": "2026-12-06T02:50:58.427Z",
+  "passed": false,
+  "checks": [
+    "Restored historical snapshot and additive Tracker/Workflow Agent migration preserve every existing table value, embedding and index definition",
+    "Explicit schedule consent is required; default recurrence remains disabled and source budgets are owner-scoped"
+  ],
+  "resources": {
+    "created": [
+      "ghostapply-sprint04-1796525458427-network",
+      "ghostapply-sprint04-1796525458427-data",
+      "ghostapply-sprint04-1796525458427-postgres"
+    ],
+    "removed": [
+      "ghostapply-sprint04-1796525458427-postgres",
+      "ghostapply-sprint04-1796525458427-data",
+      "ghostapply-sprint04-1796525458427-network"
+    ]
+  },
+  "liveEmployerRequests": 0,
+  "paidLlmCalls": 0,
+  "migration": {
+    "name": "20261210000000_tracker_orchestration",
+    "tablesPreserved": 25,
+    "oldIndexesPreserved": 59,
+    "matching": true
+  },
+  "failure": {
+    "code": "ERR_ASSERTION"
+  }
+}

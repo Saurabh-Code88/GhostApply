@@ -23,9 +23,11 @@ import {createMatchesRouter} from './routes/matches.js'
 import {createPreparationAgent} from './services/preparationAgent.js'
 import {createPreparationRouter} from './routes/preparation.js'
 import {createPreparationLlm} from './services/preparationLlm.js'
+import {createWorkflowAgent} from './services/workflowAgent.js'
+import {createWorkflowRouter,createExternalWorkflowRouter} from './routes/workflow.js'
 
 export function createApp({ prisma, pool, getDBHealth, saveResumeEmbedding, env = process.env,
-  resumeService, profile, candidateProfiles, authLimits, ingestion, fetchLimits, ragService, ragSearchService, ragLimits, indexWorker, huntService,matchService,preparationService, allowHunts=false, uploadDirectory = fileURLToPath(new URL('../uploads/', import.meta.url)) }) {
+  resumeService, profile, candidateProfiles, authLimits, ingestion, fetchLimits, ragService, ragSearchService, ragLimits, indexWorker, huntService,matchService,preparationService,workflowService, allowHunts=false, uploadDirectory = fileURLToPath(new URL('../uploads/', import.meta.url)) }) {
   const config = runtimeConfig(env), app = express()
   app.disable('x-powered-by'); app.set('trust proxy', config.trustProxy)
   app.use(securityHeaders)
@@ -52,6 +54,11 @@ export function createApp({ prisma, pool, getDBHealth, saveResumeEmbedding, env 
   app.use('/api/preparation',requireAuth,createPreparationRouter(preparation,preparationEnabled))
   if(preparationEnabled&&pool)preparation().start()
   const hunts=()=>app.locals.huntService||=(huntService||createHuntService({pool,environment:env,onPersist:()=>indexWorker?.wake(),onComplete:(owner,id)=>matchesEnabled?matches().huntCompleted(owner,id):undefined}))
+  const workflowEnabled=preparationEnabled&&env.WORKFLOW_AGENT_ENABLED==='true'
+  const workflow=()=>app.locals.workflowService||=(workflowService||createWorkflowAgent({pool,hunts:hunts(),matcher:matches(),preparation:preparation(),indexer:indexWorker}))
+  app.use('/api/workflow-trigger',createExternalWorkflowRouter(workflow,workflowEnabled))
+  app.use('/api/workflow',requireAuth,createWorkflowRouter(workflow,workflowEnabled))
+  if(workflowEnabled&&pool){workflow().start();indexWorker?.subscribe?.(()=>workflow().wake())}
   app.use('/api/matches',requireAuth,createMatchesRouter(matches,matchesEnabled))
   app.use('/api/sources',requireAuth,createSourcesRouter(hunts))
   app.use('/api/hunts',requireAuth,createHuntsRouter(hunts,huntsEnabled))
