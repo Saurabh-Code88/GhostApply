@@ -1,0 +1,705 @@
+{
+  "checkedAt": "2026-12-11T13:40:06.962Z",
+  "passed": true,
+  "collectHealthFailures": false,
+  "healthProbeFailures": [],
+  "scheduledHealthPassed": true,
+  "mode": "synthetic disposable Linux production validation",
+  "database": "ghostapply_s07_1796996210865",
+  "image": "ghostapply-v4-runtime:warmup",
+  "checks": [
+    "Unmigrated production startup fails with sanitized migration diagnostic",
+    "All checked-in migrations applied by ordinary Prisma migrate deploy to a fresh unique fixture database",
+    "Explicit production v4 routes enabled with authenticated owner scope; recurrence globally disabled",
+    "Non-root Linux backend, pgvector health, real fixture login, private registration, profile owner isolation, LLM-free strict-company search and idle worker",
+    "Real cached Linux MiniLM automatic fixture indexing, health availability during indexing, cited cohort conflict, missing-Groq retrieval fallback and unchanged-refetch vector preservation",
+    "Real authenticated fetch route with eight mocked boards runs concurrently with hybrid retrieval inside the constrained application process",
+    "Backend restart preserves schema readiness",
+    "SIGTERM drains HTTP/index worker and exits zero without forced kill"
+  ],
+  "memoryLimitMiB": 512,
+  "cpuQuota": 0.1,
+  "swapAllowed": false,
+  "cgroupPeakMiB": 132.625,
+  "startupMs": 37081.1172,
+  "idleMemory": "120.2MiB / 512MiB",
+  "warmMemory": "125.9MiB / 512MiB",
+  "indexingMs": 47770.931699999994,
+  "concurrentMs": 6474.278999999995,
+  "fetchSummary": {
+    "status": "success",
+    "partialSuccess": false,
+    "companiesAttempted": 8,
+    "companiesSucceeded": 8,
+    "companiesFailed": 0,
+    "jobsRetrieved": 32,
+    "relevantJobs": 32,
+    "newJobsInserted": 32,
+    "existingJobsUpdated": 0,
+    "duplicatesSkipped": 0,
+    "invalidRecords": 0,
+    "durationMs": 6443,
+    "companies": [
+      {
+        "company": "CloudSEK",
+        "token": "cloudsek",
+        "status": "success",
+        "retrieved": 4,
+        "relevant": 4,
+        "invalid": 0,
+        "coverage": {
+          "relevantEngineering": 4,
+          "india": 4,
+          "remoteIndia": 0,
+          "unknownGeography": 0,
+          "declaredInternships": 4,
+          "indiaExperience": {
+            "internship": 4,
+            "entry_level": 0,
+            "junior": 0,
+            "experienced": 0,
+            "senior": 0,
+            "unknown": 0
+          }
+        }
+      },
+      {
+        "company": "Enterpret",
+        "token": "enterpret",
+        "status": "success",
+        "retrieved": 4,
+        "relevant": 4,
+        "invalid": 0,
+        "coverage": {
+          "relevantEngineering": 4,
+          "india": 4,
+          "remoteIndia": 0,
+          "unknownGeography": 0,
+          "declaredInternships": 4,
+          "indiaExperience": {
+            "internship": 4,
+            "entry_level": 0,
+            "junior": 0,
+            "experienced": 0,
+            "senior": 0,
+            "unknown": 0
+          }
+        }
+      },
+      {
+        "company": "HackerRank",
+        "token": "hackerrank",
+        "status": "success",
+        "retrieved": 4,
+        "relevant": 4,
+        "invalid": 0,
+        "coverage": {
+          "relevantEngineering": 4,
+          "india": 4,
+          "remoteIndia": 0,
+          "unknownGeography": 0,
+          "declaredInternships": 4,
+          "indiaExperience": {
+            "internship": 4,
+            "entry_level": 0,
+            "junior": 0,
+            "experienced": 0,
+            "senior": 0,
+            "unknown": 0
+          }
+        }
+      },
+      {
+        "company": "Karya",
+        "token": "karya",
+        "status": "success",
+        "retrieved": 4,
+        "relevant": 4,
+        "invalid": 0,
+        "coverage": {
+          "relevantEngineering": 4,
+          "india": 4,
+          "remoteIndia": 0,
+          "unknownGeography": 0,
+          "declaredInternships": 4,
+          "indiaExperience": {
+            "internship": 4,
+            "entry_level": 0,
+            "junior": 0,
+            "experienced": 0,
+            "senior": 0,
+            "unknown": 0
+          }
+        }
+      },
+      {
+        "company": "NK Securities Research",
+        "token": "nksecuritiesresearch",
+        "status": "success",
+        "retrieved": 4,
+        "relevant": 4,
+        "invalid": 0,
+        "coverage": {
+          "relevantEngineering": 4,
+          "india": 4,
+          "remoteIndia": 0,
+          "unknownGeography": 0,
+          "declaredInternships": 4,
+          "indiaExperience": {
+            "internship": 4,
+            "entry_level": 0,
+            "junior": 0,
+            "experienced": 0,
+            "senior": 0,
+            "unknown": 0
+          }
+        }
+      },
+      {
+        "company": "Rubrik",
+        "token": "rubrik",
+        "status": "success",
+        "retrieved": 4,
+        "relevant": 4,
+        "invalid": 0,
+        "coverage": {
+          "relevantEngineering": 4,
+          "india": 4,
+          "remoteIndia": 0,
+          "unknownGeography": 0,
+          "declaredInternships": 4,
+          "indiaExperience": {
+            "internship": 4,
+            "entry_level": 0,
+            "junior": 0,
+            "experienced": 0,
+            "senior": 0,
+            "unknown": 0
+          }
+        }
+      },
+      {
+        "company": "Schrödinger",
+        "token": "schrdinger",
+        "status": "success",
+        "retrieved": 4,
+        "relevant": 4,
+        "invalid": 0,
+        "coverage": {
+          "relevantEngineering": 4,
+          "india": 4,
+          "remoteIndia": 0,
+          "unknownGeography": 0,
+          "declaredInternships": 4,
+          "indiaExperience": {
+            "internship": 4,
+            "entry_level": 0,
+            "junior": 0,
+            "experienced": 0,
+            "senior": 0,
+            "unknown": 0
+          }
+        }
+      },
+      {
+        "company": "TrueFoundry",
+        "token": "truefoundry",
+        "status": "success",
+        "retrieved": 4,
+        "relevant": 4,
+        "invalid": 0,
+        "coverage": {
+          "relevantEngineering": 4,
+          "india": 4,
+          "remoteIndia": 0,
+          "unknownGeography": 0,
+          "declaredInternships": 4,
+          "indiaExperience": {
+            "internship": 4,
+            "entry_level": 0,
+            "junior": 0,
+            "experienced": 0,
+            "senior": 0,
+            "unknown": 0
+          }
+        }
+      }
+    ],
+    "coverage": {
+      "relevantEngineering": 32,
+      "india": 32,
+      "remoteIndia": 0,
+      "unknownGeography": 0,
+      "declaredInternships": 32,
+      "indiaExperience": {
+        "internship": 32,
+        "entry_level": 0,
+        "junior": 0,
+        "experienced": 0,
+        "senior": 0,
+        "unknown": 0
+      }
+    }
+  },
+  "healthLatencies": [
+    94.14839999999094,
+    104.71399999999267,
+    5.303400000004331
+  ],
+  "syntheticIndexedChunks": 4,
+  "observedDatabaseConnections": 7,
+  "configuredRawPoolMaximum": 6,
+  "configuredPrismaPoolMaximum": 2,
+  "shutdownMs": 1182.3326000000234,
+  "imageBytes": 1146376754,
+  "frontendImageBytes": null,
+  "liveGreenhouseRequests": 0,
+  "liveGroqRequests": 0,
+  "originalDatabaseWrites": 0,
+  "disposableDatabaseRetained": true,
+  "strictHealth": true,
+  "probeSamples": [
+    {
+      "phase": "warm_idle",
+      "durationMs": 2578.909599999999
+    },
+    {
+      "phase": "warm_idle",
+      "durationMs": 4046.937899999997
+    },
+    {
+      "phase": "warm_idle",
+      "durationMs": 3020.3179999999993
+    },
+    {
+      "phase": "concurrent_ingestion_retrieval",
+      "durationMs": 4747.787200000006
+    },
+    {
+      "phase": "post_restart_indexing",
+      "durationMs": 2325.292699999991
+    },
+    {
+      "phase": "post_restart_indexing",
+      "durationMs": 5115.130399999995
+    },
+    {
+      "phase": "post_restart_indexing",
+      "durationMs": 1217.7149999999965
+    }
+  ],
+  "httpHealthSamples": [
+    {
+      "phase": "warm_idle",
+      "status": 200,
+      "durationMs": 185.84240000000136
+    },
+    {
+      "phase": "warm_idle",
+      "status": 200,
+      "durationMs": 194.52530000000115
+    },
+    {
+      "phase": "warm_idle",
+      "status": 200,
+      "durationMs": 394.7942999999941
+    },
+    {
+      "phase": "warm_idle",
+      "status": 200,
+      "durationMs": 85.16949999999633
+    },
+    {
+      "phase": "warm_idle",
+      "status": 200,
+      "durationMs": 100.0705999999991
+    },
+    {
+      "phase": "warm_idle",
+      "status": 200,
+      "durationMs": 1996.2688000000053
+    },
+    {
+      "phase": "warm_idle",
+      "status": 200,
+      "durationMs": 49.538000000000466
+    },
+    {
+      "phase": "active_indexing",
+      "status": 200,
+      "durationMs": 400.5003999999899
+    },
+    {
+      "phase": "active_indexing",
+      "status": 200,
+      "durationMs": 2579.185700000002
+    },
+    {
+      "phase": "active_indexing",
+      "status": 200,
+      "durationMs": 2697.038799999995
+    },
+    {
+      "phase": "active_indexing",
+      "status": 200,
+      "durationMs": 190.9418999999907
+    },
+    {
+      "phase": "active_indexing",
+      "status": 200,
+      "durationMs": 897.2836000000098
+    },
+    {
+      "phase": "active_indexing",
+      "status": 200,
+      "durationMs": 480.7713999999978
+    },
+    {
+      "phase": "active_indexing",
+      "status": 200,
+      "durationMs": 101.12200000000303
+    },
+    {
+      "phase": "active_indexing",
+      "status": 200,
+      "durationMs": 7.782500000001164
+    },
+    {
+      "phase": "concurrent_ingestion_retrieval",
+      "status": 200,
+      "durationMs": 1380.2664000000077
+    },
+    {
+      "phase": "concurrent_ingestion_retrieval",
+      "status": 200,
+      "durationMs": 996.2315999999992
+    },
+    {
+      "phase": "concurrent_ingestion_retrieval",
+      "status": 200,
+      "durationMs": 580.4236000000092
+    },
+    {
+      "phase": "concurrent_ingestion_retrieval",
+      "status": 200,
+      "durationMs": 102.05669999998645
+    },
+    {
+      "phase": "post_restart_indexing",
+      "status": 200,
+      "durationMs": 70.06959999998799
+    },
+    {
+      "phase": "post_restart_indexing",
+      "status": 200,
+      "durationMs": 93.99969999998575
+    },
+    {
+      "phase": "post_restart_indexing",
+      "status": 200,
+      "durationMs": 74.50860000000102
+    },
+    {
+      "phase": "post_restart_indexing",
+      "status": 200,
+      "durationMs": 66.08539999998175
+    },
+    {
+      "phase": "post_restart_indexing",
+      "status": 200,
+      "durationMs": 788.349200000026
+    },
+    {
+      "phase": "post_restart_indexing",
+      "status": 200,
+      "durationMs": 99.99530000000959
+    },
+    {
+      "phase": "post_restart_indexing",
+      "status": 200,
+      "durationMs": 295.55809999999474
+    },
+    {
+      "phase": "post_restart_indexing",
+      "status": 200,
+      "durationMs": 85.78119999999763
+    },
+    {
+      "phase": "post_restart_indexing",
+      "status": 200,
+      "durationMs": 5.908300000010058
+    },
+    {
+      "phase": "post_restart_indexing",
+      "status": 200,
+      "durationMs": 3.897399999987101
+    },
+    {
+      "phase": "post_restart_indexing",
+      "status": 200,
+      "durationMs": 4.961800000019139
+    },
+    {
+      "phase": "post_restart_indexing",
+      "status": 200,
+      "durationMs": 21.75669999999809
+    },
+    {
+      "phase": "post_restart_indexing",
+      "status": 200,
+      "durationMs": 440.4918999999936
+    },
+    {
+      "phase": "post_restart_indexing",
+      "status": 200,
+      "durationMs": 3.1385000000009313
+    },
+    {
+      "phase": "post_restart_indexing",
+      "status": 200,
+      "durationMs": 10.632600000011735
+    },
+    {
+      "phase": "post_restart_indexing",
+      "status": 200,
+      "durationMs": 4.386799999978393
+    },
+    {
+      "phase": "post_restart_indexing",
+      "status": 200,
+      "durationMs": 41.2725999999966
+    },
+    {
+      "phase": "post_restart_indexing",
+      "status": 200,
+      "durationMs": 497.8344999999972
+    }
+  ],
+  "telemetry": [
+    {
+      "phase": "warm_idle",
+      "cpuStat": "usage_usec 3695773\nuser_usec 3034770\nsystem_usec 661002\nnr_periods 369\nnr_throttled 368\nthrottled_usec 46532225\nnr_bursts 0\nburst_usec 0\n",
+      "cpuMax": "10000 100000\n",
+      "memoryPeakBytes": 107110400,
+      "swapMax": "0\n",
+      "hostLoadAverage": "0.82 0.80 0.69 3/345 28",
+      "startupEventLoopMaxMs": 5603.590143,
+      "eventLoopMaxMs": 101.122047,
+      "eventLoopMeanMs": 99.69664,
+      "eventLoopP99Ms": 101.122047,
+      "eventLoopUtilization": {
+        "idle": 1098.090827,
+        "active": 14198.573153000187,
+        "utilization": 0.9282137053912074
+      },
+      "healthHandlerMs": [
+        99.66059700000187,
+        91.95659700000397
+      ]
+    },
+    {
+      "phase": "after_active_indexing",
+      "cpuStat": "usage_usec 4486281\nuser_usec 3915093\nsystem_usec 571187\nnr_periods 447\nnr_throttled 446\nthrottled_usec 60566687\nnr_bursts 0\nburst_usec 0\n",
+      "cpuMax": "10000 100000\n",
+      "memoryPeakBytes": 125075456,
+      "swapMax": "0\n",
+      "hostLoadAverage": "0.56 0.72 0.67 2/346 29",
+      "startupEventLoopMaxMs": 3397.386239,
+      "eventLoopMaxMs": 3210.739711,
+      "eventLoopMeanMs": 273.8311346086956,
+      "eventLoopP99Ms": 3210.739711,
+      "eventLoopUtilization": {
+        "idle": 1545.257348,
+        "active": 21450.337383000253,
+        "utilization": 0.9328020272545139
+      },
+      "healthHandlerMs": [
+        399.6319749999966,
+        2.2747999999992317,
+        98.28849400000036,
+        1.5604999999995925,
+        91.0881950000039,
+        0.7131000000008498,
+        0.934399999998277,
+        98.3007959999959,
+        0.9490989999976591
+      ]
+    },
+    {
+      "phase": "after_concurrent_ingestion_retrieval",
+      "cpuStat": "usage_usec 5860528\nuser_usec 5116093\nsystem_usec 744435\nnr_periods 613\nnr_throttled 580\nthrottled_usec 87245541\nnr_bursts 0\nburst_usec 0\n",
+      "cpuMax": "10000 100000\n",
+      "memoryPeakBytes": 137723904,
+      "swapMax": "0\n",
+      "hostLoadAverage": "0.43 0.69 0.66 7/351 36",
+      "startupEventLoopMaxMs": 3397.386239,
+      "eventLoopMaxMs": 3210.739711,
+      "eventLoopMeanMs": 103.10894933333333,
+      "eventLoopP99Ms": 1701.838847,
+      "eventLoopUtilization": {
+        "idle": 7207.822465,
+        "active": 32889.96668600033,
+        "utilization": 0.8202438933015292
+      },
+      "healthHandlerMs": [
+        399.6319749999966,
+        2.2747999999992317,
+        98.28849400000036,
+        1.5604999999995925,
+        91.0881950000039,
+        0.7131000000008498,
+        0.934399999998277,
+        98.3007959999959,
+        0.9490989999976591,
+        1.5049999999973807,
+        94.10869100000127,
+        1.5738989999954356,
+        1.1078999999954249,
+        194.84960200000205,
+        96.07035600000381,
+        0.4179980000044452
+      ]
+    },
+    {
+      "phase": "post_restart_indexing",
+      "cpuStat": "usage_usec 4615092\nuser_usec 3854704\nsystem_usec 760388\nnr_periods 464\nnr_throttled 462\nthrottled_usec 72222334\nnr_bursts 0\nburst_usec 0\n",
+      "cpuMax": "10000 100000\n",
+      "memoryPeakBytes": 128770048,
+      "swapMax": "0\n",
+      "hostLoadAverage": "0.35 0.64 0.65 1/348 49",
+      "startupEventLoopMaxMs": 3802.136575,
+      "eventLoopMaxMs": 602.931199,
+      "eventLoopMeanMs": 84.967424,
+      "eventLoopP99Ms": 502.792191,
+      "eventLoopUtilization": {
+        "idle": 6399.033839,
+        "active": 19197.385350000037,
+        "utilization": 0.7500027721944029
+      },
+      "healthHandlerMs": [
+        104.55193000000145,
+        1.7929040000017267,
+        1.2824020000007295,
+        93.518505,
+        2.323499999998603,
+        1.7264999999970314,
+        1.3173999999999069,
+        0.9320000000006985,
+        1.8055999999996857,
+        1.371500000001106,
+        96.70164199999999,
+        2.0463010000021313,
+        0.7908010000028298,
+        0.9334000000017113
+      ]
+    },
+    {
+      "phase": "before_shutdown",
+      "cpuStat": "usage_usec 5376612\nuser_usec 4446893\nsystem_usec 929719\nnr_periods 632\nnr_throttled 527\nthrottled_usec 80617423\nnr_bursts 0\nburst_usec 0\n",
+      "cpuMax": "10000 100000\n",
+      "memoryPeakBytes": 130007040,
+      "swapMax": "0\n",
+      "hostLoadAverage": "0.27 0.61 0.63 2/361 56",
+      "startupEventLoopMaxMs": 3802.136575,
+      "eventLoopMaxMs": 602.931199,
+      "eventLoopMeanMs": 38.955008,
+      "eventLoopP99Ms": 299.630591,
+      "eventLoopUtilization": {
+        "idle": 20672.291417,
+        "active": 22803.38440399978,
+        "utilization": 0.5245090265620485
+      },
+      "healthHandlerMs": [
+        104.55193000000145,
+        1.7929040000017267,
+        1.2824020000007295,
+        93.518505,
+        2.323499999998603,
+        1.7264999999970314,
+        1.3173999999999069,
+        0.9320000000006985,
+        1.8055999999996857,
+        1.371500000001106,
+        96.70164199999999,
+        2.0463010000021313,
+        0.7908010000028298,
+        0.9334000000017113,
+        0.6930999999967753,
+        0.6561999999976251,
+        2.676801000001433,
+        93.88433900000382,
+        0.5990999999994528,
+        1.7761009999958333,
+        0.7219009999971604,
+        27.83719800000108,
+        2.1863000000012107,
+        98.0137939999986
+      ]
+    }
+  ],
+  "criticalHealthEvidence": [
+    {
+      "ordinal": 1,
+      "pendingDocuments": 29,
+      "indexingDocuments": 0
+    },
+    {
+      "ordinal": 2,
+      "pendingDocuments": 29,
+      "indexingDocuments": 1
+    },
+    {
+      "ordinal": 3,
+      "pendingDocuments": 28,
+      "indexingDocuments": 1
+    }
+  ],
+  "operatorImage": "ghostapply-v4-operator:warmup",
+  "runtimeHealth": {
+    "Status": "healthy",
+    "FailingStreak": 0,
+    "Log": [
+      {
+        "Start": "2026-12-11T13:37:27.403453912Z",
+        "End": "2026-12-11T13:37:30.076838136Z",
+        "ExitCode": 1,
+        "Output": "src/scripts/healthcheck.sh: connect: Connection refused\nsrc/scripts/healthcheck.sh: line 7: /dev/tcp/127.0.0.1/3001: Connection refused\n"
+      },
+      {
+        "Start": "2026-12-11T13:38:22.159171676Z",
+        "End": "2026-12-11T13:38:24.725134118Z",
+        "ExitCode": 0,
+        "Output": ""
+      },
+      {
+        "Start": "2026-12-11T13:38:54.726904916Z",
+        "End": "2026-12-11T13:38:57.629697154Z",
+        "ExitCode": 0,
+        "Output": ""
+      },
+      {
+        "Start": "2026-12-11T13:39:29.585647106Z",
+        "End": "2026-12-11T13:39:31.416897526Z",
+        "ExitCode": 1,
+        "Output": "src/scripts/healthcheck.sh: connect: Connection refused\nsrc/scripts/healthcheck.sh: line 7: /dev/tcp/127.0.0.1/3001: Connection refused\n"
+      },
+      {
+        "Start": "2026-12-11T13:40:01.417930191Z",
+        "End": "2026-12-11T13:40:03.016360787Z",
+        "ExitCode": 0,
+        "Output": ""
+      }
+    ]
+  },
+  "healthProbeMs": [
+    2578.909599999999,
+    4046.937899999997,
+    3020.3179999999993,
+    4747.787200000006,
+    2325.292699999991,
+    5115.130399999995,
+    1217.7149999999965
+  ],
+  "validationContainersRetained": false,
+  "validationContainer": "ghostapply-s07-1796996210865"
+}

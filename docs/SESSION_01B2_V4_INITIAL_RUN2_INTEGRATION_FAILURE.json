@@ -1,0 +1,97 @@
+{
+  "checkedAt": "2026-12-11T13:24:36.497Z",
+  "passed": false,
+  "stage": "full constrained API integration",
+  "database": "ghostapply_s07_1796995441041",
+  "errorCode": "ERR_ASSERTION",
+  "state": {
+    "Status": "running",
+    "Running": true,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 21774,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-11T13:24:07.130907923Z",
+    "FinishedAt": "0001-01-01T00:00:00Z",
+    "Health": {
+      "Status": "starting",
+      "FailingStreak": 0,
+      "Log": []
+    }
+  },
+  "limits": {
+    "memoryMiB": 512,
+    "cpu": 0.1,
+    "swap": false
+  },
+  "checks": [
+    "Unmigrated production startup fails with sanitized migration diagnostic",
+    "All checked-in migrations applied by ordinary Prisma migrate deploy to a fresh unique fixture database"
+  ],
+  "measurements": {
+    "startupMs": 19659.6374
+  },
+  "httpHealthSamples": [
+    {
+      "phase": "warm_idle",
+      "status": 200,
+      "durationMs": 65.64890000000014
+    },
+    {
+      "phase": "warm_idle",
+      "status": 200,
+      "durationMs": 185.37379999999757
+    },
+    {
+      "phase": "warm_idle",
+      "status": 200,
+      "durationMs": 96.94999999999709
+    },
+    {
+      "phase": "warm_idle",
+      "status": 200,
+      "durationMs": 2195.818900000002
+    }
+  ],
+  "telemetry": [
+    {
+      "phase": "warm_idle",
+      "cpuStat": "usage_usec 2003807\nuser_usec 1819864\nsystem_usec 183943\nnr_periods 198\nnr_throttled 196\nthrottled_usec 22568853\nnr_bursts 0\nburst_usec 0\n",
+      "cpuMax": "10000 100000\n",
+      "memoryPeakBytes": 40271872,
+      "swapMax": "0\n",
+      "hostLoadAverage": "0.74 0.86 0.61 3/349 22",
+      "startupEventLoopMaxMs": 210.239487,
+      "eventLoopMaxMs": 200.802303,
+      "eventLoopMeanMs": 120.0488448,
+      "eventLoopP99Ms": 200.802303,
+      "eventLoopUtilization": {
+        "idle": 592.415629,
+        "active": 1812.617686999899,
+        "utilization": 0.7536767474035171
+      },
+      "healthHandlerMs": [
+        494.478823999998,
+        95.33910499999911
+      ]
+    }
+  ],
+  "probeSamples": [
+    {
+      "phase": "warm_idle",
+      "durationMs": 1731.9231999999975
+    },
+    {
+      "phase": "warm_idle",
+      "durationMs": 584.4091999999982
+    },
+    {
+      "phase": "warm_idle",
+      "durationMs": 1004.1743999999999
+    }
+  ],
+  "criticalHealthEvidence": []
+}

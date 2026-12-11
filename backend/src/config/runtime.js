@@ -8,9 +8,12 @@ function validate(env) {
   if(env.HEALTHCHECK_MODE&&!['readiness','liveness'].includes(env.HEALTHCHECK_MODE))throw new Error('Invalid HEALTHCHECK_MODE')
   if(env.NODE_ENV&&!['development','test','production'].includes(env.NODE_ENV))throw new Error('Invalid NODE_ENV')
   const production=env.NODE_ENV==='production'
+  if(env.V4_PRODUCTION_ENABLED!==undefined&&!['true','false'].includes(env.V4_PRODUCTION_ENABLED))throw Error('Invalid v4 activation')
+  const v4Production=production&&env.V4_PRODUCTION_ENABLED==='true'
+  if(v4Production&&env.MULTISOURCE_HUNTS_ENABLED!=='true')throw Error('Explicit hunt activation required')
   if(env.MULTISOURCE_HUNTS_ENABLED!==undefined&&!['true','false'].includes(env.MULTISOURCE_HUNTS_ENABLED))throw Error('Invalid multi-source setting')
   const multiSource=env.MULTISOURCE_HUNTS_ENABLED==='true'
-  if(multiSource){const db=new URL(env.DATABASE_URL);if(production||!['localhost','127.0.0.1','[::1]'].includes(db.hostname)||db.pathname==='/ghostapply'||db.port==='5433')throw Error('Multi-source development requires an isolated loopback database')}
+  if(multiSource&&!v4Production){const db=new URL(env.DATABASE_URL);if(production||!['localhost','127.0.0.1','[::1]'].includes(db.hostname)||db.pathname==='/ghostapply'||db.port==='5433')throw Error('Multi-source development requires an isolated loopback database')}
   if (typeof env.JWT_SECRET !== 'string' || Buffer.byteLength(env.JWT_SECRET) < 32 || /change-me|replace-me|your-secret/i.test(env.JWT_SECRET)) {
     throw new Error('JWT_SECRET must contain at least 32 bytes of strong random secret material')
   }
@@ -42,5 +45,5 @@ function validate(env) {
     if (!['http:', 'https:'].includes(url.protocol) || url.origin !== origin || url.username || url.password) throw new Error('FRONTEND_URL must contain exact HTTP(S) origins')
     if (env.NODE_ENV === 'production' && url.protocol !== 'https:' && !['localhost', '127.0.0.1'].includes(url.hostname)) throw new Error('Production FRONTEND_URL must use HTTPS')
   }
-  return { secret: env.JWT_SECRET, multiSource, port, trustProxy, origins, production, onDemandIndexing:env.RAG_IDLE_MODE==='on_demand', livenessHealth:env.HEALTHCHECK_MODE==='liveness', registrationEnabled:env.REGISTRATION_ENABLED===undefined?!production:env.REGISTRATION_ENABLED==='true' }
+  return { secret: env.JWT_SECRET, multiSource, v4Production, port, trustProxy, origins, production, onDemandIndexing:env.RAG_IDLE_MODE==='on_demand', livenessHealth:env.HEALTHCHECK_MODE==='liveness', registrationEnabled:env.REGISTRATION_ENABLED===undefined?!production:env.REGISTRATION_ENABLED==='true' }
 }

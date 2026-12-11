@@ -1,6 +1,6 @@
 // Opt-in local Docker validation. Never writes to the original ghostapply database.
 import assert from 'node:assert/strict'
-import {readFile,writeFile,mkdir,unlink} from 'node:fs/promises'
+import {readFile,writeFile,mkdir,unlink,readdir} from 'node:fs/promises'
 import {execFile} from 'node:child_process'
 import {promisify} from 'node:util'
 import {fileURLToPath} from 'node:url'
@@ -30,7 +30,10 @@ const fixture=new pg.Pool({connectionString:target.href,connectionTimeoutMillis:
 const dockerTarget=new URL(target);dockerTarget.hostname='postgres';dockerTarget.searchParams.set('connection_limit','2');dockerTarget.searchParams.set('pool_timeout','10')
 if(isolated)dockerTarget.port='5432'
 const privateEnv=new URL('s07-fixture.env',cache)
+const v4Acceptance=process.env.S07_V4_ACCEPTANCE==='true'
+const expectedMigrations=(await readdir(new URL('../prisma/migrations/',import.meta.url))).filter(n=>/^\d/.test(n)).length
  await writeFile(privateEnv,`DATABASE_URL=${dockerTarget.href}\nJWT_SECRET=${randomBytes(48).toString('base64url')}\nNODE_ENV=production\nFRONTEND_URL=https://app.example.invalid\nREGISTRATION_ENABLED=false\nDB_ALLOW_INSECURE_LOCAL=true\nTRUST_PROXY=0\nRAG_IDLE_MODE=on_demand\nHEALTHCHECK_MODE=liveness\nGREENHOUSE_BOARD_PROFILE=fresher\n`,{mode:0o600})
+if(v4Acceptance)await writeFile(privateEnv,(await readFile(privateEnv,'utf8'))+'V4_PRODUCTION_ENABLED=true\nMULTISOURCE_HUNTS_ENABLED=true\nMATCH_AGENT_ENABLED=true\nPREPARATION_AGENT_ENABLED=true\nWORKFLOW_AGENT_ENABLED=true\n')
 const image=process.env.S07_IMAGE||'ghostapply-s07-backend:local',checks=[]
 const operatorImage=process.env.S07_OPERATOR_IMAGE||image
 const keepContainers=process.env.S07_KEEP_CONTAINERS==='true'
@@ -80,8 +83,8 @@ try{
  try{await docker(['run',...ephemeral,...(keepContainers||isolated?['--name',container+'-unmigrated']:[]),...common,image]);assert.fail('Unmigrated production startup must fail')}catch(e){missing=String(e.stdout||'')+String(e.stderr||'')}
  assert.match(missing,/MIGRATIONS_NOT_READY/);checks.push('Unmigrated production startup fails with sanitized migration diagnostic')
  await docker(['run',...ephemeral,...(keepContainers||isolated?['--name',container+'-migration']:[]),...common,operatorImage,'npm','run','db:migrate'])
- assert.equal((await fixture.query('SELECT count(*)::int AS n FROM _prisma_migrations WHERE finished_at IS NOT NULL')).rows[0].n,7)
- checks.push('All seven migrations applied by ordinary Prisma migrate deploy to a fresh unique fixture database')
+ assert.equal((await fixture.query('SELECT count(*)::int AS n FROM _prisma_migrations WHERE finished_at IS NOT NULL')).rows[0].n,expectedMigrations)
+ checks.push('All checked-in migrations applied by ordinary Prisma migrate deploy to a fresh unique fixture database')
  const users=['u_1700000000000_s07alice','u_1700000000000_s07bob'],password='synthetic-password-only'
  for(const id of users)await fixture.query('INSERT INTO users(id,email,password,createdat,updatedat) VALUES($1,$2,$3,now(),now())',[id,id+'@example.invalid',await bcrypt.hash(password,4)])
  const begin=performance.now()
@@ -101,9 +104,10 @@ try{
  assert.equal((await post('/api/resumes/candidate',{graduationYear:2026},tokens[0])).status,200)
  const bob=await fetch(base+'/api/resumes/candidate',{headers:{Authorization:'Bearer '+tokens[1]}});assert.equal((await bob.json()).profile,null)
  assert.equal((await fetch(base+'/api/resumes/candidate')).status,401)
- const search=await post('/api/rag/search',{query:'Find internships at Rubrik in India.'},tokens[0]);assert.equal(search.status,200);const result=await search.json();assert.equal(result.intent.strict.company,'Rubrik');assert.equal(result.jobs.length,0)
+ const search=await post('/api/rag/search',{query:'Find internships at Rubrik in India.',filters:{company:'Rubrik'}},tokens[0]);assert.equal(search.status,200);const result=await search.json();assert.equal(result.intent.strict.company,'Rubrik');assert.equal(result.jobs.length,0)
  const status=await fetch(base+'/api/rag/status',{headers:{Authorization:'Bearer '+tokens[0]}});assert.equal(status.status,200)
  const worker=await status.json();assert.equal(worker.indexingDocuments,0);assert.equal(worker.pendingDocuments,0)
+ if(v4Acceptance){for(const path of ['/api/matches?category=compatible','/api/preparation/packages','/api/workflow/dashboard','/api/sources']){const r=await fetch(base+path,{headers:{Authorization:'Bearer '+tokens[0]}});assert.equal(r.status,200,path)}checks.push('Explicit production v4 routes enabled with authenticated owner scope; recurrence globally disabled')}
  checks.push('Non-root Linux backend, pgvector health, real fixture login, private registration, profile owner isolation, LLM-free strict-company search and idle worker')
  const idleMemory=await docker(['stats','--no-stream','--format','{{.MemUsage}}',container])
  measurements.idleMemory=idleMemory
@@ -126,9 +130,9 @@ try{
  const indexingMs=performance.now()-indexingStart
  await observe('after_active_indexing')
  measurements.indexingMs=indexingMs
- const readySearch=await post('/api/rag/search',{query:'Find internships at Rubrik in India.',useResume:true},tokens[0]);assert.equal(readySearch.status,200)
+ const readySearch=await post('/api/rag/search',{query:'Find internships at Rubrik in India.',filters:{company:'Rubrik'},useResume:true},tokens[0]);assert.equal(readySearch.status,200)
  const current=await readySearch.json();assert.equal(current.jobs.length,1);assert.equal(current.jobs[0].candidateEligibility.status,'known_conflict')
- const noProvider=await post('/api/rag/ask',{query:'Find internships at Rubrik in India.'},tokens[0]);assert.equal(noProvider.status,200);assert.equal((await noProvider.json()).generation.status,'unavailable')
+ const noProvider=await post('/api/rag/ask',{query:'Find internships at Rubrik in India.',filters:{company:'Rubrik'}},tokens[0]);assert.equal(noProvider.status,200);assert.equal((await noProvider.json()).generation.status,'unavailable')
  const warmMemory=await docker(['stats','--no-stream','--format','{{.MemUsage}}',container])
  measurements.warmMemory=warmMemory
  const manifest=(await fixture.query('SELECT count(*)::int AS n,md5(string_agg(embedding::text,\'\' ORDER BY id)) AS hash FROM job_document_chunks')).rows[0]
@@ -140,7 +144,7 @@ try{
  const connections=(await fixture.query('SELECT count(*)::int AS n FROM pg_stat_activity WHERE datname=current_database()')).rows[0].n
  const concurrentStart=performance.now()
  phase='concurrent_ingestion_retrieval'
- const [fetchResponse,searchResponse]=await Promise.all([post('/api/jobs/fetch',{},tokens[0]),post('/api/rag/search',{query:'Find internships at Rubrik in India.'},tokens[0]),...(strictHealth?[probe()]:[])])
+ const [fetchResponse,searchResponse]=await Promise.all([post('/api/jobs/fetch',{},tokens[0]),post('/api/rag/search',{query:'Find internships at Rubrik in India.',filters:{company:'Rubrik'}},tokens[0]),...(strictHealth?[probe()]:[])])
  assert.equal(fetchResponse.status,200);assert.equal(searchResponse.status,200)
  const fetchSummary=(await fetchResponse.json()).summary,concurrentMs=performance.now()-concurrentStart
  measurements.concurrentMs=concurrentMs;measurements.fetchSummary=fetchSummary

@@ -48,7 +48,7 @@ export function createApp({ prisma, pool, getDBHealth, saveResumeEmbedding, env 
     res.status(health.db === 'up' && health.vector === 'ready' ? 200 : 503).json({ ...health })
   }))
   app.use('/auth', createAuthRouter(prisma, config.secret, requireAuth, authLimits,config.registrationEnabled))
-  const huntsEnabled=(allowHunts||config.multiSource)&&!config.production
+  const huntsEnabled=(allowHunts||config.multiSource)&&(!config.production||config.v4Production)
   const matchesEnabled=huntsEnabled&&env.MATCH_AGENT_ENABLED==='true'
   const matches=()=>app.locals.matchService||=(matchService||createMatchAgent({pool,config:ragConfig(env)}))
   const preparationEnabled=matchesEnabled&&env.PREPARATION_AGENT_ENABLED==='true'
@@ -58,11 +58,11 @@ export function createApp({ prisma, pool, getDBHealth, saveResumeEmbedding, env 
   const hunts=()=>app.locals.huntService||=(huntService||createHuntService({pool,environment:env,...(huntsEnabled?{providers:createHuntProviders({apiRequest:publicApiRequest})}:{}),onPersist:()=>indexWorker?.wake(),onComplete:(owner,id)=>matchesEnabled?matches().huntCompleted(owner,id):undefined}))
   const discovery=()=>app.locals.queryDiscovery||=createQueryDiscovery({pool,onPersist:()=>indexWorker?.wake(),onComplete:(owner,id)=>matchesEnabled?matches().huntCompleted(owner,id):undefined})
   app.post('/api/discovery/search',requireAuth,rateLimit({maximum:6,windowMs:60000,key:req=>req.user.userId}),asyncRoute(async(req,res)=>{
-   if(!huntsEnabled)throw new HttpError(503,'HUNT_ACTIVATION_GATED','Query discovery is enabled only in isolated local development')
+   if(!huntsEnabled)throw new HttpError(503,'HUNT_ACTIVATION_GATED','Query discovery requires explicit operator activation')
    res.json(await discovery().search(req.user.userId,req.body))
   }))
   const workflowEnabled=preparationEnabled&&env.WORKFLOW_AGENT_ENABLED==='true'
-  const workflow=()=>app.locals.workflowService||=(workflowService||createWorkflowAgent({pool,hunts:hunts(),matcher:matches(),preparation:preparation(),indexer:indexWorker}))
+  const workflow=()=>app.locals.workflowService||=(workflowService||createWorkflowAgent({pool,hunts:hunts(),matcher:matches(),preparation:preparation(),indexer:indexWorker,recurringEnabled:!config.production}))
   app.use('/api/workflow-trigger',createExternalWorkflowRouter(workflow,workflowEnabled))
   app.use('/api/workflow',requireAuth,createWorkflowRouter(workflow,workflowEnabled))
   if(workflowEnabled&&pool){workflow().start();indexWorker?.subscribe?.(()=>workflow().wake())}

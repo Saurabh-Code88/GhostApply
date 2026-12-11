@@ -5,7 +5,7 @@ import { createAutomaticIndexer } from './services/automaticIndex.js'
 import { ragConfig } from './config/rag.js'
 import {assertProductionSchema,startupDiagnostic} from './config/startup.js'
 
-export async function startServer({ env = process.env, loadDatabase = () => import('./db/client.js'),host='0.0.0.0' } = {}) {
+export async function startServer({ env = process.env, loadDatabase = () => import('./db/client.js'),host='0.0.0.0',warmModel=async()=>{const {generateEmbedding}=await import('./utils/embeddings.js');await generateEmbedding.getLocalPipeline({localOnly:true})} } = {}) {
   const config = runtimeConfig(env)
   if (!env.DATABASE_URL) throw new Error('DATABASE_URL is required')
   const database = await loadDatabase()
@@ -18,6 +18,10 @@ export async function startServer({ env = process.env, loadDatabase = () => impo
       if(health.db!=='up'||health.vector!=='ready')throw Object.assign(new Error('Schema not ready'),{code:'MIGRATIONS_NOT_READY'})
       // Warm the ORM before listening/background inference competes for a tiny CPU quota.
       await database.prisma.$connect()
+      // Cold transformer/tokenizer initialization blocks the JS thread at tiny
+      // CPU quotas. Finish it before admitting serving-phase health requests.
+      // Bundled local assets only; failure stays a startup failure, not healthy.
+      if(config.v4Production)await warmModel()
     }
     indexWorker=createAutomaticIndexer({pool:database.default,config:ragConfig(env),onDemand:config.onDemandIndexing})
     const app = createApp({ ...database, pool: database.default, env, indexWorker })
