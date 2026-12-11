@@ -14,7 +14,10 @@ export function qualificationClauses(text,{completeSource=false,eligibilityOnly=
   for (const raw of text.split(/\n/)) {
     const line=raw.trim(); if(!line)continue
     const heading=line.replace(/^[^\p{L}\p{N}]+/u,'').replace(/^\d+[.)]\s*/,'').replace(/[\s*_:\u003f]+$/,'').trim()
-    if(/^(?:what it takes|what (?:you bring|we(?:'|\u2019)?re looking for|we are looking for)|who you are|your (?:skills and experience|qualifications)|basic qualifications|eligibility(?: criteria)?|skills required|required skills and qualifications)$/i.test(heading)){section='required';continue}
+    if(/^(?:what it takes|what (?:you bring|we(?:'|\u2019)?re looking for|we are looking for|are we looking for)|who you are|your (?:skills and experience|qualifications)|basic qualifications|eligibility(?: criteria)?|skills required|required skills and qualifications)$/i.test(heading)){section='required';continue}
+    // Notes can contain eligibility clauses after responsibilities or benefits.
+    // Reset scope without inventing mandatory status for the entire notes section.
+    if(/^(?:please note|important notes?|additional information)$/i.test(heading)){section='unknown';continue}
     if(/^(?:even better if you have|what would be a bonus)$/i.test(heading)){section='preferred';continue}
     if(/^(?:your (?:role|responsibilities)|what you will do|the role|key responsibilities|about the role)$/i.test(heading)){section='responsibility';continue}
     if(/^(?:testimonials?|(?:hear|learn) from (?:our )?(?:former )?interns?|intern (?:stories|experiences)|why .+\??|our culture|perks(?: and benefits)?|equal opportunit(?:y|ies)|life as an intern.*|don't take our word.*|our past interns.*|what you(?:'|\u2019)?ll gain|what we value|inclusion @.*|join us in securing.*|our technology)$/i.test(heading)){section='boilerplate';continue}

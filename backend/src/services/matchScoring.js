@@ -5,7 +5,7 @@ import {analyzeCandidate} from './candidateEligibility.js'
 import {skillsIn} from './queryIntent.js'
 import {MATCH_WEIGHTS,validateMatchPreferences} from './matchPreferences.js'
 import {classifyRoleFamily,classifyCareerLevel,normalizeJobTitle} from './roleIntelligence.js'
-export const MATCH_ALGORITHM='match-v2-fresher-gated-4'
+export const MATCH_ALGORITHM='match-v2-fresher-gated-5'
 const extra={'Express':/\bexpress(?:\.js|js)?\b/i,'MongoDB':/\bmongodb\b/i,'Django':/\bdjango\b/i,'Flask':/\bflask\b/i,'AI':/\b(?:artificial intelligence|generative ai|gen[ -]?ai)\b/i,'RAG':/\b(?:rag|retrieval augmented generation)\b/i,'LLM':/\bllms?\b/i}
 export const matchSkills=text=>[...skillsIn(text),...Object.entries(extra).filter(([,p])=>p.test(text)).map(([k])=>k)]
 const canonical=value=>String(value).toLowerCase().replace(/nodejs/g,'node.js').replace(/reactjs/g,'react').replace(/expressjs/g,'express').trim()

@@ -2,8 +2,10 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
+import {ThemeProvider,initializeTheme} from './components/ThemeProvider.jsx'
+initializeTheme()
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    <ThemeProvider><App /></ThemeProvider>
   </StrictMode>
 )

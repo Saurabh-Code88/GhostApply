@@ -200,5 +200,41 @@
     "observedFresherYield": 0,
     "observedUncertainCandidates": 2,
     "focus": "Official employer page read live; fresher route observed. Requirements, application availability and any training terms need per-job review."
+  },
+  {
+    "provider": "lever",
+    "token": "hevodata",
+    "region": "global",
+    "label": "Hevo Data",
+    "careerUrl": "https://jobs.lever.co/hevodata",
+    "evidenceUrl": "https://api.lever.co/v0/postings/hevodata?mode=json&skip=0&limit=100",
+    "verifiedAt": "2026-12-06T17:03:50.912Z",
+    "observedFresherYield": 0,
+    "observedUncertainCandidates": 4,
+    "focus": "Observed India software openings with candidate skill overlap. Institution, duration and production-experience questions remain unconfirmed; source inclusion is not confirmed eligibility."
+  },
+  {
+    "provider": "lever",
+    "token": "Wayground",
+    "region": "global",
+    "label": "Wayground",
+    "careerUrl": "https://jobs.lever.co/Wayground",
+    "evidenceUrl": "https://api.lever.co/v0/postings/Wayground?mode=json&skip=0&limit=100",
+    "verifiedAt": "2026-12-06T17:03:50.913Z",
+    "observedFresherYield": 0,
+    "observedUncertainCandidates": 1,
+    "focus": "Observed India software openings with candidate skill overlap. Institution, duration and production-experience questions remain unconfirmed; source inclusion is not confirmed eligibility."
+  },
+  {
+    "provider": "ashby",
+    "token": "plane",
+    "region": "global",
+    "label": "Plane",
+    "careerUrl": "https://jobs.ashbyhq.com/plane",
+    "evidenceUrl": "https://api.ashbyhq.com/posting-api/job-board/plane?includeCompensation=false",
+    "verifiedAt": "2026-12-06T17:03:50.913Z",
+    "observedFresherYield": 0,
+    "observedUncertainCandidates": 3,
+    "focus": "Observed India software openings with candidate skill overlap. Institution, duration and production-experience questions remain unconfirmed; source inclusion is not confirmed eligibility."
   }
 ]

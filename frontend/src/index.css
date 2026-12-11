@@ -4,3 +4,10 @@
 @import './styles/auth-resume.css';
 @import './styles/responsive.css';
 @import './styles/watchlist.css';
+
+@import './styles/workflow.css';
+@import './styles/preparation.css';
+@import './styles/matches.css';
+@import './styles/product.css';
+@import './styles/tokens.css';
+@import './styles/premium.css';

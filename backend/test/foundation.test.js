@@ -137,6 +137,7 @@ test('CORS, headers, malformed JSON and database errors have safe contracts', as
   const ok = await f.request('/api/jobs', { headers: { Origin: 'http://localhost:5173' } })
   assert.equal(ok.headers.get('X-Content-Type-Options'), 'nosniff'); assert.equal(ok.headers.get('X-Frame-Options'), 'DENY')
   assert.equal(ok.headers.get('Access-Control-Allow-Origin'), 'http://localhost:5173'); assert.equal(ok.headers.get('X-Powered-By'), null)
+  assert.equal(ok.headers.get('Access-Control-Expose-Headers'), 'Retry-After')
   assert.equal((await f.request('/auth/login', { method: 'POST', body: '{' })).status, 400)
   f.prisma.job.findMany = async () => { throw new Error('Sensitive database credentials must not escape') }
   const failed = await f.request('/api/jobs'); assert.equal(failed.status, 500); assert.ok(!(await failed.text()).includes('Sensitive'))

@@ -1,0 +1,88 @@
+﻿@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/InterVariable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root, :root[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #101114;
+  --panel: #191b20;
+  --panel-hover: #20232a;
+  --panel-raised: #24262d;
+  --sidebar-bg: #14161a;
+  --input-bg: #14161b;
+  --stroke: #343741;
+  --stroke-strong: #515765;
+  --ink: #f4f4f5;
+  --ink-secondary: #bdc2ce;
+  --ink-muted: #9da6b7;
+  --brand: #c1a8ff;
+  --brand-fill: #b69af5;
+  --brand-on: #211432;
+  --brand-soft: #2b2340;
+  --green: #72e6a1;
+  --green-soft: #153024;
+  --amber: #f5ce82;
+  --amber-soft: #332919;
+  --red: #ffafbd;
+  --red-soft: #39222c;
+  --blue: #a0c4ff;
+  --blue-soft: #1c2c45;
+  --shadow-panel: 0 2px 6px #00000014;
+  --shadow-overlay: 0 18px 70px #00000080;
+  --scrim: #07090db8;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --canvas: #f4f5f7;
+  --panel: #ffffff;
+  --panel-hover: #f6f5fb;
+  --panel-raised: #eef0f5;
+  --sidebar-bg: #fbfbfd;
+  --input-bg: #ffffff;
+  --stroke: #d6dbe5;
+  --stroke-strong: #8a94a7;
+  --ink: #1b1d29;
+  --ink-secondary: #4f596c;
+  --ink-muted: #626d80;
+  --brand: #6940b4;
+  --brand-fill: #7045bb;
+  --brand-on: #ffffff;
+  --brand-soft: #eee7fc;
+  --green: #136539;
+  --green-soft: #e5f6eb;
+  --amber: #875011;
+  --amber-soft: #fff3dc;
+  --red: #ae2c49;
+  --red-soft: #ffedf1;
+  --blue: #285da2;
+  --blue-soft: #eaf2ff;
+  --shadow-panel: 0 2px 7px #17263f09;
+  --shadow-overlay: 0 18px 70px #15243e24;
+  --scrim: #171c3866;
+}
+:root {
+  --font-ui: 'Inter', 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-xs: 0.8125rem;
+  --font-sm: 0.875rem;
+  --font-body: 0.9375rem;
+  --font-reading: 1rem;
+  --font-job: 1.125rem;
+  --font-section: 1.25rem;
+  --font-page: clamp(1.75rem, 2.4vw, 2.125rem);
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 14px;
+  --motion-fast: 130ms; --motion-normal: 200ms; --motion-slow: 280ms;
+  --ease-ui: cubic-bezier(.2,.7,.2,1);
+  --bg: var(--canvas); --surface: var(--panel); --raised: var(--panel-raised);
+  --border: var(--stroke); --text: var(--ink); --secondary: var(--ink-secondary);
+  --muted: var(--ink-muted); --accent: var(--brand); --accent-fill: var(--brand-fill);
+  --success: var(--green); --warning: var(--amber); --error: var(--red); --radius: var(--radius-md);
+  font-family: var(--font-ui); font-size: 16px; line-height: 1.6;
+  font-synthesis: none; font-optical-sizing: auto;
+  color: var(--ink); background: var(--canvas);
+}
+

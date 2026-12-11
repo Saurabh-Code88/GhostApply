@@ -37,7 +37,7 @@ export function createApp({ prisma, pool, getDBHealth, saveResumeEmbedding, env 
     if (req.headers.origin && !config.origins.includes(req.headers.origin)) return next(new HttpError(403, 'ORIGIN_DENIED', 'Origin is not allowed'))
     next()
   })
-  app.use(cors({ origin: config.origins, credentials: false, allowedHeaders: ['Authorization', 'Content-Type'], methods: ['GET', 'POST','PUT','PATCH','DELETE'] }))
+  app.use(cors({ origin: config.origins, credentials: false, allowedHeaders: ['Authorization', 'Content-Type'], exposedHeaders:['Retry-After'], methods: ['GET', 'POST','PUT','PATCH','DELETE'] }))
   app.use(rateLimit({ maximum: 120, windowMs: 60000 }))
   app.use(express.json({ limit: '64kb', inflate:false }))
   const requireAuth = createRequireAuth(prisma, config.secret)
