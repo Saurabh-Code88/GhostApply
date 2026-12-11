@@ -1,0 +1,11 @@
+{
+  "mode": "Disposable empty PostgreSQL 18 database; no production reads or writes",
+  "image": "ghostapply-v4-runtime:warmup",
+  "checks": [
+    "All 12 migrations present without removing migration history",
+    "Accepted runtime starts against expanded schema with v4 flags OFF",
+    "Legacy authentication, job browsing/stats, resume/candidate access and strict RAG search work",
+    "New v4 execution surfaces remain gated; no recurring workflow or provider call starts"
+  ],
+  "passed": true
+}

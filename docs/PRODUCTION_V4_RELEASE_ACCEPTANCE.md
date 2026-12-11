@@ -93,7 +93,7 @@ These are local images, not deployed commits.
 - Production account authentication and live discovery, matching, preparation and tracking have not been exercised. No valid user token was manufactured, and no synthetic production account was created.
 - Merge/main push and annotated `v4.0.0` creation remain gated on successful actual production acceptance.
 
-## Final outcome
+## Outcome at the prior acceptance checkpoint
 
 **Two strict warmup-candidate passes achieved. Deployment remains BLOCKED on authenticated Render operator access and verification/rehearsal of the actual provider rollback configuration.**
 
@@ -102,3 +102,15 @@ These are local images, not deployed commits.
 
 No production writes, deployment, merge, tag or push occurred. New release changes remain local and uncommitted. Sign in to the opened Render dashboard to continue; do not put provider credentials in chat. Production-account sign-in will also be needed for genuine post-deployment user acceptance.
 
+
+## Resumed deployment checkpoint
+
+The completed runtime checks were reused, not rerun. Production activation/warmup changes were committed at `2c0c89e`. The new [rollback compatibility smoke](../backend/integration/v4Rollback.mjs) passed against a disposable empty PostgreSQL 18 database with all twelve migrations and the accepted runtime with v4 flags OFF. It verified normal login, protected legacy endpoints, resume/candidate access and strict RAG search; v4 execution endpoints returned 503. No production connection or account data was used. See [result](V4_ROLLBACK_COMPATIBILITY.json).
+
+Use the accepted schema-aware backend with v4 activation and all agent flags OFF, alongside the preserved v3 frontend, as the compatibility fallback. Do not deploy the old v3 backend binary against the expanded schema or remove migration records. The actual provider rollback revision still needs capture from Render before production writes.
+
+The first rollback-fixture attempt correctly failed production URL validation because its disposable URL omitted a password. Only the fixture was corrected to use a generated password; runtime security policy was unchanged.
+
+Release pushes use Render's documented `[skip render]` commit marker to prevent automatic deployment from the push. Actual service Auto-Deploy settings must still be inspected and set to Off before the manual rollout. Source: [Render deploy controls](https://render.com/docs/deploys).
+
+The browser session available to this agent still redirects the Render dashboard to `/login-next` after navigation, despite the user being signed in elsewhere. The signed-in dashboard must be shared or signed in within this controlled browser. No production migration, environment edit, deployment, main merge or v4 tag has occurred. Deployment authorization is retained; only authenticated operator access is missing.
